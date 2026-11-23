@@ -11,6 +11,9 @@ local chests = {
     [64114] = {quest = "bear-room", item = 3358, position = Position(32141, 32097, 11)},
     [64115] = {quest = "bear-room", item = 3354, position = Position(32144, 32096, 11)},
     [64116] = {quest = "bear-room", item = 2853, position = Position(32146, 32097, 11)},
+    [64110] = {quest = "katana", item = 2969, itemAction = 4603, position = Position(32176, 32132, 9)},
+    [64111] = {quest = "katana", item = 3300, position = Position(32174, 32149, 11)},
+    [64112] = {quest = "katana", item = 3367, position = Position(32175, 32145, 11)},
     [9197] = {quest = "triangle-tower", contents = {3083, 3029, 3097}, position = Position(32565, 32119, 3)},
     [9212] = {quest = "alawar-vault", item = 3026, position = Position(32105, 31567, 9)},
     [9213] = {quest = "alawar-vault", item = 3301, position = Position(32109, 31567, 9)},
@@ -19,7 +22,9 @@ local chests = {
 local function cloneReward(chest, reward)
     if not reward.contents then
         local template = chest:getSize() == 1 and chest:getItem(0)
-        return template and template:getId() == reward.item and template:clone() or nil
+        if not template or template:getId() ~= reward.item then return nil end
+        if reward.itemAction and template:getActionId() ~= reward.itemAction then return nil end
+        return template:clone()
     end
     if chest:getSize() ~= #reward.contents then return nil end
 

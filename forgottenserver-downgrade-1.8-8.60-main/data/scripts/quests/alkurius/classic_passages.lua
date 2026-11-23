@@ -30,6 +30,38 @@ end
 registerPassage("aid", 5638, Position(32148,32105,11), Position(32145,32101,11), 1791)
 registerPassage("uid", 50023, Position(32573,32121,7), Position(32566,32119,7), 1270)
 
+local katanaLeverPosition = Position(32182, 32145, 11)
+local katanaDoorPosition = Position(32177, 32148, 11)
+local katanaLever = Action()
+
+function katanaLever.onUse(player, lever)
+    if lever:getPosition() ~= katanaLeverPosition or (lever:getId() ~= 2772 and lever:getId() ~= 2773) then
+        return false
+    end
+    local tile = Tile(katanaDoorPosition)
+    if not tile then return false end
+
+    local closedDoor = tile:getItemById(5107)
+    if closedDoor then
+        if not closedDoor:transform(5108) then return false end
+        lever:transform(2772)
+        return true
+    end
+
+    local openDoor = tile:getItemById(5108)
+    if not openDoor then return false end
+    if tile:getCreatureCount() > 0 then
+        player:sendCancelMessage("The passage is occupied.")
+        return true
+    end
+    if not openDoor:transform(5107) then return false end
+    lever:transform(2773)
+    return true
+end
+
+katanaLever:aid(5637)
+katanaLever:register()
+
 local senjaLeverPosition = Position(32180, 31633, 8)
 local senjaWallId = 2128
 local senjaLever = Action()
