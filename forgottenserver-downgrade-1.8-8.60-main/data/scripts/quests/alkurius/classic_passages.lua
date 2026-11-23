@@ -62,6 +62,22 @@ end
 katanaLever:aid(5637)
 katanaLever:register()
 
+local rookgaardKeyDoors = GlobalEvent("RookgaardQuestKeyDoors")
+function rookgaardKeyDoors.onStartup()
+    for _, entry in ipairs({
+        {position = Position(32145, 32100, 11), aid = 4601, closed = 1632, locked = 1631},
+        {position = Position(32179, 32149, 10), aid = 4603, closed = 5107, locked = 5106},
+    }) do
+        local tile = Tile(entry.position)
+        local door = tile and tile:getItemById(entry.closed)
+        if door and door:getActionId() == entry.aid then
+            door:transform(entry.locked)
+        end
+    end
+    return true
+end
+rookgaardKeyDoors:register()
+
 local senjaLeverPosition = Position(32180, 31633, 8)
 local senjaWallId = 2128
 local senjaLever = Action()

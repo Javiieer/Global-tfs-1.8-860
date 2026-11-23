@@ -15,4 +15,6 @@ Queda pendiente una ronda completa con pala, cuerda, llave y un personaje de Roo
 
 Una prueba Lua con objetos simulados comprobó que la palanca abre y cierra, y que conserva la puerta abierta si alguien ocupa la casilla. En cada cuerpo comprobó el reintento tras una entrega fallida y el bloqueo tras un cobro exitoso. El contenido, las posiciones y el AID de la llave se cotejaron en el OTBM.
 
+En la instancia aislada, el motor abrió y cerró la puerta de la palanca y clonó la llave con su AID. Tres exploradores llegaron por teletransporte a sus cuerpos respectivos, recibieron el premio y comprobaron que el segundo intento quedaba bloqueado. [Resultados de Astra](resultados/pruebas-katana/clasificacion.csv)
+
 [Guía histórica de Katana Quest](https://tibia-wiki.com/8.60/en/quests/Katana_Quest)

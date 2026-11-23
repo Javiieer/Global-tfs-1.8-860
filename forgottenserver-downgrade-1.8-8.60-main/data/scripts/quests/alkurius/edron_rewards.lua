@@ -11,6 +11,7 @@ local chests = {
     [64114] = {quest = "bear-room", item = 3358, position = Position(32141, 32097, 11)},
     [64115] = {quest = "bear-room", item = 3354, position = Position(32144, 32096, 11)},
     [64116] = {quest = "bear-room", item = 2853, position = Position(32146, 32097, 11)},
+    [64113] = {quest = "bear-room", item = 2970, itemAction = 4601, position = Position(32150, 32112, 12)},
     [64110] = {quest = "katana", item = 2969, itemAction = 4603, position = Position(32176, 32132, 9)},
     [64111] = {quest = "katana", item = 3300, position = Position(32174, 32149, 11)},
     [64112] = {quest = "katana", item = 3367, position = Position(32175, 32145, 11)},

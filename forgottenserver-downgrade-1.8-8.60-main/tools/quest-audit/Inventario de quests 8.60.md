@@ -2,13 +2,15 @@
 
 El corte histórico es la actualización 8.60 del 30 de junio de 2010. El estado de Mateuz corresponde al 23 de noviembre de 2026.
 
-**202 entradas históricas conciliadas.** 2 con su mecánica central comprobada, 10 con avance comprobado, 54 con referencia local pendiente y 136 por ubicar en el servidor. El apéndice incluye eventos y grupos adicionales, fuera de ese conteo.
+**202 entradas históricas conciliadas.** 2 con su mecánica central comprobada, 11 con avance comprobado, 53 con referencia local pendiente y 136 por ubicar en el servidor. El apéndice incluye eventos y grupos adicionales, fuera de ese conteo.
 
 Una casilla ☑ marca una mecánica terminada según la evidencia disponible. Para cadenas, la casilla se marca tras probar entrada, requisitos, estado, premio y salida. Los recorridos con teletransporte directo solo acreditan los pasos observados. Un storage de Alkurius es una referencia de investigación; el estado persistente definitivo se verifica en Mateuz.
 
 Para cada prueba anotar coordenadas XYZ, AID/UID o NPC, personaje sin privilegios, resultado esperado y observado, archivo de evidencia y commit. Usar el OTBM convertido a Client ID, el items.otb de Mateuz y la instancia aislada. En recompensas únicas, comprobar inventario, segundo intento y persistencia al reiniciar. En quests repetibles, comprobar la política propia de la tarea.
 
 La base de 202 entradas procede del índice histórico. Algunas fichas agrupan misiones o intercambio de objetos. Las fichas sin cruce local todavía requieren verificar su guía completa y el comportamiento de cada paso. El cruce local usa los registros de scripts, mapa y pruebas disponibles. Cuando el índice aporta el nombre pero falta una ficha local, la fila describe el trabajo de localización; su implementación y su recorrido siguen por verificar.
+
+Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 8.60. Usar Alkurius para localizar AID, UID, posiciones y plantillas de ítems. Implementar cada paso con las herramientas y el estado persistente de Mateuz. Dejar fuera los NPC propios de Alkurius, sus sistemas globales, los atajos y los premios agregados que queden fuera de la referencia histórica.
 
 [Índice histórico 8.60](https://tibia-wiki.com/8.60/en/quests) · [Correcciones históricas de misiones](https://www.tibia.com/news/?id=1235&subtopic=newsarchive) · [Anuncio oficial de 8.60](https://www.tibia.com/news/?id=1387&subtopic=newsarchive) · [Catálogo local](resultados/catalogo.csv) · [Disparadores y coordenadas](resultados/disparadores.csv)
 
@@ -28,22 +30,23 @@ La base de 202 entradas procede del índice histórico. Algunas fichas agrupan m
 | ☑ | Doublet Quest | Grupo «doublet» (Rookgaard), 1 sitio. Punto: 32084,32181,8. [Ficha](../quest-research/rookgaard.md) | Mecánica cerrada en Astra: usar la tabla de Rookgaard y verificar el bloqueo del segundo cobro. |
 | ☑ | Studded Shield Quest | Grupo «banana» (Rookgaard), 1 sitio. Punto: 32172,32169,7. [Ficha](../quest-research/rookgaard.md) | Mecánica cerrada en Astra: la palmera entrega banana una vez y Willie la acepta a cambio del escudo. |
 
-### Parcial · 10
+### Parcial · 11
 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
 | ☐ | Alawar's Vault Quest | Grupo «Alawar's Vault» (Carlin), 1 sitio. Punto: 32180,31633,8. [Ficha](../quest-research/alawar.md) | Probar Destroy Field, palanca y portal de ida y vuelta a pie. Completar Folda, llaves 4502/4503 y cofres interiores. |
 | ☐ | Annihilator | Grupo «annihilator» (Edron), 2 sitios. Punto: 33216,31671,13. [Ficha](../quest-research/desert-y-persistencia.md) | Probar cuatro jugadores sin privilegios, requisitos, palanca, demonios, escape y elección excluyente entre los cuatro cofres. Existe evidencia del cobro de Magic Sword. |
-| ☐ | Bear Room Quest | Grupo «bearroomQuestLever» (Rookgaard), 1 sitio. Punto: 32148,32105,11. [Ficha](../quest-research/pasajes-clasicos.md) | Recorrer cueva y conseguir la llave; probar puerta AID 4601 y los tres cofres sin teletransporte. |
+| ☐ | Bear Room Quest | Palanca AID 5638, acceso con pico y cofre UID 64113. [Ficha](../quest-research/pasajes-clasicos.md) | Recorrer la cueva, conseguir la llave con el pico, usarla en la puerta AID 4601 y comprobar los tres cofres sin teletransporte. La entrega de la llave ya se probó en Astra. |
 | ☐ | Behemoth Quest | Grupo «behemoth» (Edron), 1 sitio. Punto: 33290,31715,12. [Ficha](../quest-research/edron.md) | Verificar el recorrido de Edron, puerta de nivel 80, acceso a la sala y combate antes de los cuatro cofres. |
 | ☐ | Black Knight Quest | Grupo «Black Knight» (Venore), 1 sitio. Punto: 32813,31964,7. [Ficha](../quest-research/resultados/pruebas-recompensas/clasificacion.csv) | Obtener la llave en el recorrido normal, usarla en la puerta de la villa, entrar, combatir y cobrar los premios finales. |
 | ☐ | Demon Helmet Quest | Grupo «demon helmet» (Edron), 1 sitio. Punto: 33330,31574,15. [Ficha](../quest-research/edron.md) | Localizar las placas originales AID 980, validar puerta de nivel 100 y recorrido hasta la palanca y sus tres cofres. |
 | ☐ | The Desert Dungeon Quest | Grupo «The Desert Dungeon» (Desert), 1 sitio. Punto: 32673,32086,8. [Ficha](../quest-research/desert-y-persistencia.md) | Reunir cuatro jugadores reales de nivel y vocación válidos con sus ofrendas. Probar traslado, ambos cofres, salida y rechazo con una ofrenda faltante. |
+| ☐ | Katana Quest | Palanca AID 5637, puerta AID 4603 y tres cuerpos. [Ficha](../quest-research/katana.md) | Probar el recorrido a pie, la apertura de la tumba, el uso de la llave y la salida. Astra ya verificó la entrega de los tres premios. |
 | ☐ | Parchment Room Quest | Grupo «Parchment Room» (Edron), 1 sitio. Punto: 33063,31624,15. [Ficha](../quest-research/edron.md) | Disparar la trampa en vivo, observar los cuatro monstruos y localizar/probar la puerta que consume la llave AID 6010. |
 | ☐ | Plate Armor Quest | Grupo «Plate Armor» (Venore), 1 sitio. Punto: 33327,32182,7. [Ficha](../quest-research/resultados/persistencia-quests/clasificacion.csv) | El cofre se cobró en Astra y persistió tras reinicio. Reprobar la llegada y salida desde la entrada normal. |
 | ☐ | Triangle Tower Quest | Grupo «Triangle Tower» (Desert), 1 sitio. Punto: 32573,32121,7. [Ficha](../quest-research/pasajes-clasicos.md) | Recorrer la entrada, accionar la palanca y subir hasta el cofre sin teletransporte. Verificar las tres piezas guardadas. |
 
-### Referenciada · 54
+### Referenciada · 53
 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
@@ -74,7 +77,6 @@ La base de 202 entradas procede del índice histórico. Algunas fichas agrupan m
 | ☐ | The Inquisition Quest | Grupo «The Inquisition» (Tibia), storage de origen 12160, 49 sitios. Punto: 32314,32245,9 | Verificar acceso con Henricus, salas y jefes en orden, destinos de portales, premios, diario y outfit. |
 | ☐ | Iron Helmet Quest | Grupo «ironHelmetLever» (ToolQuest) | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Iron Helmet. |
 | ☐ | The Isle of Evil Quest | Grupo «evil island» (Kazordoon) | Probar inicio con Rapanaio, transporte, encuentros, recompensa y vuelta al punto de partida. |
-| ☐ | Katana Quest | Palanca AID 5637, puerta AID 4603 y tres cuerpos. [Ficha](../quest-research/katana.md) | Probar en Astra la ruta con pala y cuerda, la entrega y uso de la llave, la palanca, ambos premios y la salida. El manejador pasó las pruebas Lua con objetos simulados. |
 | ☐ | Killing in the Name of... Quest | Grupo «killinginthenameof», 7 sitios. Punto: 32992,31443,7. [Ficha](../quest-research/cocodrilos.md) | Desglosar las tareas elegibles en 8.60. Revisar inscripción, contadores, reportes, puntos y acceso a jefes. Crocodiles y The Snapper quedan pendientes; ver ficha propia. |
 | ☐ | Koshei the Deathless Quest | Grupo «koshei amulet» (Darashia) | Verificar fragmentos del amuleto, ensamblaje, ingreso a la tumba y uso sobre el jefe antes del cobro. |
 | ☐ | Life Ring Quest | Grupo «Life Ring» (Thais), 2 sitios. Punto: 32413,32230,10 | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Dragon Necklace. |

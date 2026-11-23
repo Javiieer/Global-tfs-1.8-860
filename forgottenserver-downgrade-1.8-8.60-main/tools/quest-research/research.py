@@ -258,6 +258,7 @@ if __name__ == "__main__":
     suite.add_argument("--verify-classic-caves", action="store_true")
     suite.add_argument("--verify-alawar", action="store_true")
     suite.add_argument("--walk-doublet", action="store_true")
+    suite.add_argument("--verify-katana", action="store_true")
     args = parser.parse_args()
     if args.verify_rewards:
         RESULTS = RESULTS / "pruebas-recompensas"
@@ -311,6 +312,19 @@ if __name__ == "__main__":
         }
         if args.verify_willie:
             del WORKERS["Quest Scout Four"]
+    elif args.verify_katana:
+        RESULTS = RESULTS / "pruebas-katana"
+        fixtures = {
+            "One": ("katana-key", (32176, 32132, 9)),
+            "Two": ("katana-sword", (32174, 32149, 11)),
+            "Three": ("katana-helmet", (32175, 32145, 11)),
+        }
+        WORKERS = {f"Quest Scout {scout}": dict(id=identifier, quest="Katana", stand=position,
+                                             target=position, item=4240, verify=True)
+                   for scout, (identifier, position) in fixtures.items()}
+        position = (32150, 32112, 12)
+        WORKERS["Quest Scout Five"] = dict(id="bear-key", quest="Bear Room", stand=position,
+                                         target=position, item=2472, verify=True)
     elif args.walk_doublet:
         RESULTS = RESULTS / "recorrido-doublet"
         position = (32084, 32181, 8)

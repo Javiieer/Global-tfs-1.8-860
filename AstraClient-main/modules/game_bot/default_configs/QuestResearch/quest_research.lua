@@ -33,6 +33,12 @@ local caveChecks = {
   ["Quest Scout Three"] = {id="cave-gold-arrows", item=2472, x=32146, y=32097, z=11, reward="bag"},
   ["Quest Scout Five"] = {id="cave-triangle", item=2472, x=32565, y=32119, z=3, reward="bag"},
 }
+local katanaChecks = {
+  ["Quest Scout One"] = {id="katana-key", item=4240, x=32176, y=32132, z=9, reward="silver key"},
+  ["Quest Scout Two"] = {id="katana-sword", item=4240, x=32174, y=32149, z=11, reward="katana"},
+  ["Quest Scout Three"] = {id="katana-helmet", item=4240, x=32175, y=32145, z=11, reward="viking helmet"},
+  ["Quest Scout Five"] = {id="bear-key", item=2472, x=32150, y=32112, z=12, reward="copper key"},
+}
 local expectedTown, townConfirmed
 local supplies = {
   ["Quest Scout Six"] = {item=266, stat="health", id="supply-six"},
@@ -170,6 +176,7 @@ local function observe(job, retries)
   local check = job.id:match("^rook%-") and rookChecks[worker] or rewardChecks[worker]
   if job.id:match("^cave%-") then check = caveChecks[worker] end
   if job.id:match("^alawar%-") then check = alawarChecks[worker] end
+  if job.id:match("^katana%-") or job.id == "bear-key" then check = katanaChecks[worker] end
   if not target or not check or job.id ~= check.id or job.item ~= check.item
       or pos.x ~= check.x or pos.y ~= check.y or pos.z ~= check.z
       or job.target[1] ~= check.x or job.target[2] ~= check.y or job.target[3] ~= check.z then
