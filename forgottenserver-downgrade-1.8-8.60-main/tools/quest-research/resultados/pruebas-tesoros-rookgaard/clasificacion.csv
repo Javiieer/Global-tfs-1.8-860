@@ -1,0 +1,4 @@
+﻿utc,worker,job,quest,status,expected_position,observed_position,target,expected_item,visible_items,interaction,amber_exchange
+2026-11-23T23:57:02.010911+00:00,Quest Scout One,rook-knife,Combat Knife,object_visible,"[32102, 32235, 8]","[32102, 32235, 8]","[32102, 32235, 8]",2473,"[354, 2473]",reward_and_repeat_blocked,
+2026-11-23T23:57:12.083076+00:00,Quest Scout Two,rook-rapier,Rapier,object_visible,"[32099, 32198, 9]","[32099, 32198, 9]","[32099, 32198, 9]",2473,"[351, 2473]",reward_and_repeat_blocked,
+2026-11-23T23:57:26.758447+00:00,Quest Scout Three,rook-notebook,Short Sword,object_visible,"(32171, 32197, 7)","[32171, 32197, 7]","(32171, 32197, 7)",2472,"[7272, 2472]",reward_and_repeat_blocked,True

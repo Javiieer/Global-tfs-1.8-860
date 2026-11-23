@@ -2,7 +2,7 @@
 
 El corte histórico es la actualización 8.60 del 30 de junio de 2010. El estado de Mateuz corresponde al 23 de noviembre de 2026.
 
-**202 entradas históricas conciliadas.** 3 con su mecánica central comprobada, 12 con avance comprobado, 53 con referencia local pendiente y 134 por ubicar en el servidor. El apéndice incluye eventos y grupos adicionales, fuera de ese conteo.
+**202 entradas históricas conciliadas.** 5 con su mecánica central comprobada, 13 con avance comprobado, 53 con referencia local pendiente y 131 por ubicar en el servidor. El apéndice incluye eventos y grupos adicionales, fuera de ese conteo.
 
 Una casilla ☑ marca una mecánica terminada según la evidencia disponible. Para cadenas, la casilla se marca tras probar entrada, requisitos, estado, premio y salida. Los recorridos con teletransporte directo solo acreditan los pasos observados. Un storage de Alkurius es una referencia de investigación; el estado persistente definitivo se verifica en Mateuz.
 
@@ -23,15 +23,17 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 
 ## Lista por quest
 
-### Completada · 3
+### Completada · 5
 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
+| ☑ | Combat Knife Quest | Cofre UID 64119 en `32102,32235,8`. [Ficha](../quest-research/tesoros-rookgaard.md) | Astra confirmó entrega y bloqueo del segundo cobro. El explorador llegó por teletransporte. |
 | ☑ | Doublet Quest | Grupo «doublet» (Rookgaard), 1 sitio. Punto: 32084,32181,8. [Ficha](../quest-research/rookgaard.md) | Mecánica cerrada en Astra: usar la tabla de Rookgaard y verificar el bloqueo del segundo cobro. |
 | ☑ | Pick Quest | Small Axe en `31974,32220,8` y Al Dee en `32063,32180,7`. [Ficha](../quest-research/pick.md) | Astra verificó la recogida del hacha y su canje por el pico. El explorador usó teletransporte entre ambos puntos. |
+| ☑ | Rapier Quest | Cofre UID 64120 en `32099,32198,9`. [Ficha](../quest-research/tesoros-rookgaard.md) | Astra confirmó entrega y bloqueo del segundo cobro. El explorador llegó por teletransporte. |
 | ☑ | Studded Shield Quest | Grupo «banana» (Rookgaard), 1 sitio. Punto: 32172,32169,7. [Ficha](../quest-research/rookgaard.md) | Mecánica cerrada en Astra: la palmera entrega banana una vez y Willie la acepta a cambio del escudo. |
 
-### Parcial · 12
+### Parcial · 13
 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
@@ -46,6 +48,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | Parchment Room Quest | Grupo «Parchment Room» (Edron), 1 sitio. Punto: 33063,31624,15. [Ficha](../quest-research/edron.md) | Disparar la trampa en vivo, observar los cuatro monstruos y localizar/probar la puerta que consume la llave AID 6010. |
 | ☐ | Plate Armor Quest | Grupo «Plate Armor» (Venore), 1 sitio. Punto: 33327,32182,7. [Ficha](../quest-research/resultados/persistencia-quests/clasificacion.csv) | El cofre se cobró en Astra y persistió tras reinicio. Reprobar la llegada y salida desde la entrada normal. |
 | ☐ | Present Quest | Cofre UID 64117 y canje con Seymour. [Ficha](../quest-research/present.md) | Astra confirmó el cobro único, el bloqueo en una sesión posterior y el cambio por Legion Helmet. Falta recorrer desde la entrada normal hasta el cofre y volver a la Academia a pie. |
+| ☐ | Short Sword Quest | Cofre UID 64130 en `32171,32197,7` y Amber en `32103,32182,8`. [Ficha](../quest-research/tesoros-rookgaard.md) | Astra confirmó el cobro único del cuaderno y el canje por Short Sword. Falta recorrer a pie el trayecto entre el muelle y la Academia. |
 | ☐ | Triangle Tower Quest | Grupo «Triangle Tower» (Desert), 1 sitio. Punto: 32573,32121,7. [Ficha](../quest-research/pasajes-clasicos.md) | Recorrer la entrada, accionar la palanca y subir hasta el cofre sin teletransporte. Verificar las tres piezas guardadas. |
 
 ### Referenciada · 53
@@ -106,7 +109,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | The White Raven Monastery Quest | Grupo «The White Raven Monastery», storage de origen 50200 | Probar la cadena de acceso y el permiso de viaje a Isle of the Kings, puertas y regreso. |
 | ☐ | Wrath of the Emperor Quest | Grupo «Wrath of the Emperor» (Farmine), storage de origen 12350, 80 sitios. Punto: 32801,32641,15 | Probar la cadena de Zao desde prerrequisitos, misiones y accesos hasta jefes, cobro y cierre del diario. |
 
-### Por localizar · 134
+### Por localizar · 131
 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
@@ -128,7 +131,6 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | Circle Room Quest | Sin cruce en el inventario actual | Ubicar la entrada y destino de esta ruta; comprobar el acceso, los objetos de premio y la salida con un personaje normal. Referencia para la búsqueda: Dwarven Axe. |
 | ☐ | Citizen Outfits Quest | Sin cruce en el inventario actual | Ubicar al NPC de este atuendo, validar cada complemento, sus insumos y la aplicación del look para ambos sexos. Referencia para la búsqueda: Citizen Outfit - Addon 1. |
 | ☐ | Citizen Outfits Quest on Rook | Sin cruce en el inventario actual | Ubicar al NPC de este atuendo, validar cada complemento, sus insumos y la aplicación del look para ambos sexos. |
-| ☐ | Combat Knife Quest | Sin cruce en el inventario actual | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Combat Knife. |
 | ☐ | Crusader Helmet Quest | Sin cruce en el inventario actual | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Crusader Helmet. |
 | ☐ | Crystal Wand Quest | Sin cruce en el inventario actual | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Crystal Wand. |
 | ☐ | Darashia Dragon Quest | Sin cruce en el inventario actual | Ubicar la entrada y destino de esta ruta; comprobar el acceso, los objetos de premio y la salida con un personaje normal. Referencia para la búsqueda: Life Ring. |
@@ -197,7 +199,6 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | Power Bolts Quest | Sin cruce en el inventario actual | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Burst Arrow. |
 | ☐ | Power Ring Quest | Sin cruce en el inventario actual | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Bronze Amulet. |
 | ☐ | Purple Tome Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Purple Tome. |
-| ☐ | Rapier Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Rapier. |
 | ☐ | Rest in Hallowed Ground Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Health Potion. |
 | ☐ | Ring Quest | Sin cruce en el inventario actual | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Sword Ring. |
 | ☐ | Scale Armor Quest | Sin cruce en el inventario actual | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Scale Armor. |
@@ -206,7 +207,6 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | Shadows of Yalahar Quest | Sin cruce en el inventario actual | Verificar inicio, acceso a las instalaciones, encuentros de misión y recompensa de la cadena. |
 | ☐ | Shaman Outfits Quest | Sin cruce en el inventario actual | Ubicar al NPC de este atuendo, validar cada complemento, sus insumos y la aplicación del look para ambos sexos. Referencia para la búsqueda: Shaman Outfit - Addon 1. |
 | ☐ | Shaman Treasure Quest | Sin cruce en el inventario actual | Ubicar la entrada y destino de esta ruta; comprobar el acceso, los objetos de premio y la salida con un personaje normal. Referencia para la búsqueda: Blank Rune. |
-| ☐ | Short Sword Quest | Sin cruce en el inventario actual | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Short Sword. |
 | ☐ | Silver Amulet Quest | Sin cruce en el inventario actual | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Silver Amulet. |
 | ☐ | Silver Brooch Quest | Sin cruce en el inventario actual | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Silver Brooch. |
 | ☐ | Sinatuki Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Shard. |

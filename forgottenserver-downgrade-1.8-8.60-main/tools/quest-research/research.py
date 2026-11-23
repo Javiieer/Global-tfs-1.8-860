@@ -161,8 +161,10 @@ class Bridge(BaseHTTPRequestHandler):
                        quest=job["quest"], status=status, expected_position=job["stand"],
                        observed_position=position, target=job["target"], expected_item=job["item"],
                        visible_items=items, interaction=interaction)
-            if job["id"].startswith("rook-") and job["id"] not in ("rook-present", "rook-pick"):
+            if job["id"] in ("rook-doublet", "rook-doublet-walk", "rook-banana"):
                 row["willie_exchange"] = report.get("willieExchange") is True
+            if job.get("amber_suite"):
+                row["amber_exchange"] = report.get("amberExchange") is True if job["id"] == "rook-notebook" else None
             if job["id"] == "rook-present":
                 row["seymour_exchange"] = report.get("seymourExchange") is True
             if job["id"] == "rook-pick":
@@ -266,6 +268,7 @@ if __name__ == "__main__":
     suite.add_argument("--verify-katana", action="store_true")
     suite.add_argument("--verify-present", action="store_true")
     suite.add_argument("--verify-pick", action="store_true")
+    suite.add_argument("--verify-rook-treasures", action="store_true")
     args = parser.parse_args()
     if args.verify_rewards:
         RESULTS = RESULTS / "pruebas-recompensas"
@@ -319,6 +322,16 @@ if __name__ == "__main__":
         }
         if args.verify_willie:
             del WORKERS["Quest Scout Four"]
+    elif args.verify_rook_treasures:
+        RESULTS = RESULTS / "pruebas-tesoros-rookgaard"
+        fixtures = {
+            "One": ("rook-knife", "Combat Knife", (32102, 32235, 8), 2473, False),
+            "Two": ("rook-rapier", "Rapier", (32099, 32198, 9), 2473, False),
+            "Three": ("rook-notebook", "Short Sword", (32171, 32197, 7), 2472, True),
+        }
+        WORKERS = {f"Quest Scout {scout}": dict(id=identifier, quest=quest, stand=position,
+                                             target=position, item=item, verify=True, trade=trade, amber_suite=True)
+                   for scout, (identifier, quest, position, item, trade) in fixtures.items()}
     elif args.verify_pick:
         RESULTS = RESULTS / "prueba-pick"
         position = (31974, 32220, 8)

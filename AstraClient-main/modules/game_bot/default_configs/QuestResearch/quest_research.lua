@@ -27,6 +27,9 @@ local rookChecks = {
   ["Quest Scout Six"] = {id="rook-banana", item=3639, x=32172, y=32169, z=7, reward="banana"},
   ["Quest Scout Seven"] = {id="rook-doublet-walk", item=408, x=32084, y=32181, z=8, reward="doublet"},
   ["Quest Scout Eight"] = {id="rook-present", item=2472, x=32149, y=32105, z=11, reward="backpack"},
+  ["Quest Scout One"] = {id="rook-knife", item=2473, x=32102, y=32235, z=8, reward="combat knife"},
+  ["Quest Scout Two"] = {id="rook-rapier", item=2473, x=32099, y=32198, z=9, reward="rapier"},
+  ["Quest Scout Three"] = {id="rook-notebook", item=2472, x=32171, y=32197, z=7, reward="book"},
 }
 local caveChecks = {
   ["Quest Scout One"] = {id="cave-chain-armor", item=2472, x=32141, y=32097, z=11, reward="chain armor"},
@@ -75,6 +78,7 @@ local function send(job, position, items, interaction, returned, before, after, 
     willieExchange=job.id == "rook-banana" and exchange or nil,
     seymourExchange=job.id == "rook-present" and exchange or nil,
     alDeeExchange=job.id == "rook-pick" and exchange or nil,
+    amberExchange=job.id == "rook-notebook" and exchange or nil,
     walkStart=job.walkStart,
   }, function(reply, err)
     busy = false
@@ -94,6 +98,7 @@ local trades = {
   ["rook-banana"] = {npc="Willie", position="32045,32204,7", keyword="banana", give=3587, receive=3426},
   ["rook-present"] = {npc="Seymour", position="32103,32196,7", prelude="present", keyword="box", give=2856, receive=3374, nested=2854},
   ["rook-pick"] = {npc="Al Dee", position="32063,32181,7", keyword="pick", give=3462, receive=3456},
+  ["rook-notebook"] = {npc="Amber", position="32103,32183,8", keyword="book", give=2821, receive=3294},
 }
 local activeTrade
 onTalk(function(name, _, _, text)
