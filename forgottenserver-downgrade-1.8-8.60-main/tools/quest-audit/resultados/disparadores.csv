@@ -57,7 +57,7 @@
 6697,7841,0,32212,31130,8,,,,False
 456,0,9110,32215,31130,8,,others/shrine/shrinesEntrance.lua,,False
 1060,7842,0,32215,31130,8,,,,False
-1949,30032,0,32208,31134,7,,others/teleports/svargrondCitizen.lua,,False
+1949,30032,0,32208,31134,7,,others/teleports/svargrondCitizen.lua,data/scripts/movements/others/alkurius_classic_portals.lua,False
 457,0,9111,32208,31133,8,,others/shrine/shrinesEntrance.lua,,False
 5817,7843,0,32208,31133,8,,,,False
 1949,0,9066,32214,31133,5,,others/teleports/citizen.lua,,False
@@ -97,8 +97,8 @@
 8615,0,3096,32729,31199,5,quest/Yalahar/in service of yalahar/mechanism.lua,,,False
 8615,0,3095,32734,31199,5,quest/Yalahar/in service of yalahar/mechanism.lua,,,False
 2472,2000,1288,32014,31396,7,quest/systems/system.lua,,,False
-775,9117,0,32191,31418,2,,others/shrine/shrinesExit.lua,,False
-775,9117,0,32197,31418,2,,others/shrine/shrinesExit.lua,,False
+775,9117,0,32191,31418,2,,others/shrine/shrinesExit.lua,data/scripts/movements/others/alkurius_classic_portals.lua,False
+775,9117,0,32197,31418,2,,others/shrine/shrinesExit.lua,data/scripts/movements/others/alkurius_classic_portals.lua,False
 6967,12563,0,32020,31439,1,,,,False
 2473,2000,50038,32146,31430,8,quest/systems/system.lua,,,False
 2523,2000,50056,32431,31235,8,quest/systems/system.lua,,,False
@@ -718,7 +718,7 @@
 2472,2000,9158,32668,32069,8,quest/systems/system.lua,,,False
 2472,2000,9159,32675,32069,8,quest/systems/system.lua,,,False
 1629,1001,0,32680,32083,9,,,,False
-2772,0,1912,32673,32086,8,quest/Desert/The Desert Dungeon/desertDungeonLeverQuest.lua,,,False
+2772,0,1912,32673,32086,8,quest/Desert/The Desert Dungeon/desertDungeonLeverQuest.lua,,data/scripts/quests/alkurius/desert_dungeon.lua,False
 1629,1001,0,32679,32085,11,,,,False
 5102,1020,0,32673,32100,8,,,,False
 1629,1001,0,32761,32065,8,,,,False
@@ -1473,7 +1473,7 @@
 6249,1001,0,32850,31915,8,,,,False
 2472,2000,14298,32867,31909,8,quest/systems/system.lua,,,False
 6252,1001,0,32850,31923,8,,,,False
-3634,5558,0,32813,31964,7,quest/Venore/Black Knight/blackKnightQuest.lua,,data/scripts/quests/alkurius/classic_rewards.lua,False
+3634,5558,0,32813,31964,7,quest/Venore/Black Knight/blackKnightQuest.lua,,,False
 6252,1001,0,32817,31965,8,,,,False
 3634,2001,50032,32769,31968,7,quest/systems/system2.lua,,,False
 7875,2002,0,32779,31979,9,quest/Tibia/inquisition/vampireHunt.lua,,,False
@@ -1694,10 +1694,10 @@
 355,186,0,32856,32252,8,,,,False
 5915,0,2080,32909,32207,15,,quests/pits of inferno/thrones.lua,,False
 2772,0,50106,32915,32215,15,quest/POH/pits of inferno/fireThroneLever.lua,,,False
-775,9117,0,32971,32224,7,,others/shrine/shrinesExit.lua,,False
-775,9117,0,32971,32228,7,,others/shrine/shrinesExit.lua,,False
-775,9117,0,32977,32224,7,,others/shrine/shrinesExit.lua,,False
-775,9117,0,32977,32228,7,,others/shrine/shrinesExit.lua,,False
+775,9117,0,32971,32224,7,,others/shrine/shrinesExit.lua,data/scripts/movements/others/alkurius_classic_portals.lua,False
+775,9117,0,32971,32228,7,,others/shrine/shrinesExit.lua,data/scripts/movements/others/alkurius_classic_portals.lua,False
+775,9117,0,32977,32224,7,,others/shrine/shrinesExit.lua,data/scripts/movements/others/alkurius_classic_portals.lua,False
+775,9117,0,32977,32228,7,,others/shrine/shrinesExit.lua,data/scripts/movements/others/alkurius_classic_portals.lua,False
 2469,2000,50048,33089,32030,9,quest/systems/system.lua,,,False
 2472,2000,50060,33038,32171,9,quest/systems/system.lua,,,False
 2472,2000,50061,33039,32171,9,quest/systems/system.lua,,,False
@@ -1709,7 +1709,7 @@
 2523,2000,50067,33104,32154,8,quest/systems/system.lua,,,False
 1949,24545,0,33180,32197,13,,quests/elemental spheres/soilExit.lua,,False
 1949,24545,0,33262,32202,13,,quests/elemental spheres/soilExit.lua,,False
-2474,5556,0,33327,32182,7,quest/Venore/Plate Armor/plateArmorQuest.lua,,data/scripts/quests/alkurius/classic_rewards.lua,False
+2474,5556,0,33327,32182,7,quest/Venore/Plate Armor/plateArmorQuest.lua,,,False
 2772,0,3304,32826,32263,12,quest/POH/pits of inferno/trapLever.lua,,,False
 4024,2000,9202,32778,32282,11,quest/systems/system.lua,,,False
 2971,3702,0,32778,32282,11,,,,False
@@ -1917,10 +1917,10 @@
 2772,0,2064,32874,32354,14,quest/POH/pits of inferno/levers.lua,,,False
 2772,0,2061,32874,32365,13,quest/POH/pits of inferno/levers.lua,,,False
 2772,0,2056,32887,32355,13,quest/POH/pits of inferno/levers.lua,,,False
-775,9117,0,32907,32337,15,,others/shrine/shrinesExit.lua,,False
-775,9117,0,32907,32342,15,,others/shrine/shrinesExit.lua,,False
-775,9117,0,32914,32337,15,,others/shrine/shrinesExit.lua,,False
-775,9117,0,32914,32342,15,,others/shrine/shrinesExit.lua,,False
+775,9117,0,32907,32337,15,,others/shrine/shrinesExit.lua,data/scripts/movements/others/alkurius_classic_portals.lua,False
+775,9117,0,32907,32342,15,,others/shrine/shrinesExit.lua,data/scripts/movements/others/alkurius_classic_portals.lua,False
+775,9117,0,32914,32337,15,,others/shrine/shrinesExit.lua,data/scripts/movements/others/alkurius_classic_portals.lua,False
+775,9117,0,32914,32342,15,,others/shrine/shrinesExit.lua,data/scripts/movements/others/alkurius_classic_portals.lua,False
 2469,2000,3502,32815,32502,8,quest/systems/system.lua,,,False
 7723,50203,0,32815,32505,8,,,,False
 1698,12127,0,32863,32497,9,,,,False
@@ -2077,9 +2077,9 @@
 3257,12105,0,33191,32669,15,quest/Ankrahmun/the ancient tombs/ancientRuinsTombInstruments.lua,,,False
 1949,0,3950,33174,32694,14,,quests/the ancient tombs/tombTeleports.lua,,False
 2114,0,9038,33233,32692,13,,,,False
-775,9117,0,33063,32711,5,,others/shrine/shrinesExit.lua,,False
-775,9117,0,33059,32717,5,,others/shrine/shrinesExit.lua,,False
-775,9117,0,33063,32716,5,,others/shrine/shrinesExit.lua,,False
+775,9117,0,33063,32711,5,,others/shrine/shrinesExit.lua,data/scripts/movements/others/alkurius_classic_portals.lua,False
+775,9117,0,33059,32717,5,,others/shrine/shrinesExit.lua,data/scripts/movements/others/alkurius_classic_portals.lua,False
+775,9117,0,33063,32716,5,,others/shrine/shrinesExit.lua,data/scripts/movements/others/alkurius_classic_portals.lua,False
 2772,12107,0,33118,32761,14,quest/Ankrahmun/the ancient tombs/oasisTombLeverDoor.lua,,,False
 2772,12107,0,33118,32762,14,quest/Ankrahmun/the ancient tombs/oasisTombLeverDoor.lua,,,False
 2772,12107,0,33118,32763,14,quest/Ankrahmun/the ancient tombs/oasisTombLeverDoor.lua,,,False

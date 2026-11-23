@@ -144,6 +144,8 @@ class Bridge(BaseHTTPRequestHandler):
                        quest=job["quest"], status=status, expected_position=job["stand"],
                        observed_position=position, target=job["target"], expected_item=job["item"],
                        visible_items=items, interaction=interaction)
+            if job["id"].startswith("rook-"):
+                row["willie_exchange"] = report.get("willieExchange") is True
             if job.get("entry"):
                 row.update(entry=job["entry"], exit=job["exit"], returned=returned)
             if job.get("supply"):
@@ -233,6 +235,8 @@ if __name__ == "__main__":
     suite.add_argument("--verify-supplies", action="store_true")
     suite.add_argument("--verify-gems", action="store_true")
     suite.add_argument("--verify-persistence", action="store_true")
+    suite.add_argument("--verify-rookgaard", action="store_true")
+    suite.add_argument("--verify-willie", action="store_true")
     args = parser.parse_args()
     if args.verify_rewards:
         RESULTS = RESULTS / "pruebas-recompensas"
@@ -276,6 +280,16 @@ if __name__ == "__main__":
         WORKERS["Quest Scout Ten"] = dict(id="parchment-key", quest="Parchment Room",
                                           stand=position, target=position, item=2474,
                                           verify=True, repeatOnly=True)
+    elif args.verify_rookgaard or args.verify_willie:
+        RESULTS = RESULTS / ("prueba-willie" if args.verify_willie else "pruebas-rookgaard")
+        WORKERS = {
+            "Quest Scout Four": dict(id="rook-doublet", quest="Doublet", stand=(32084,32181,8),
+                                    target=(32084,32181,8), item=408, verify=True),
+            "Quest Scout Six": dict(id="rook-banana", quest="Banana", stand=(32172,32169,7),
+                                   target=(32172,32169,7), item=3639, verify=True, trade=True),
+        }
+        if args.verify_willie:
+            del WORKERS["Quest Scout Four"]
     RESULTS.mkdir(exist_ok=True, parents=True)
     if args.command == "serve":
         with HTTPServer(("127.0.0.1", 8764), Bridge) as server:

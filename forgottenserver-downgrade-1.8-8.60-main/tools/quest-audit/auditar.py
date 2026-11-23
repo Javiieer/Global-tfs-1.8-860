@@ -27,8 +27,10 @@ EXCLUDED = {
 VERIFIED = {
     "annihilator": ("8.60 o anterior", "https://www.tibiawiki.com.br/wiki/The_Annihilator_Quest"),
     "behemoth": ("7.2", "https://www.tibiawiki.com.br/wiki/Behemoth_Quest"),
+    "banana": ("8.60 o anterior", "https://tibia-wiki.com/8.60/en/quests/Studded_Shield_Quest"),
     "black knight": ("8.60 o anterior", "https://www.tibiawiki.com.br/wiki/Black_Knight_Quest"),
     "demon helmet": ("6.4", "https://tibia-wiki.com/8.60/en/quests/Demon_Helmet_Quest"),
+    "doublet": ("8.60 o anterior", "https://tibia-wiki.com/8.60/en/quests/Doublet_Quest"),
     "the desert dungeon": ("8.60 o anterior", "https://tibia-wiki.com/8.60/en/quests/The_Desert_Dungeon_Quest"),
     "parchment room": ("7.2", "https://tibia-wiki.com/8.60/en/quests/Parchment_Room_Quest"),
     "plate armor": ("8.60 o anterior", "https://www.tibiawiki.com.br/wiki/Plate_Armor_Quest"),
@@ -311,8 +313,10 @@ def audit(args):
     status = {
         "annihilator": "implementacion Mateuz; verificacion completa pendiente",
         "behemoth": "palanca y cuatro cofres adaptados; recorrido pendiente",
+        "banana": "palmera adaptada; canje con Willie de Mateuz",
         "black knight": "llave implementada en Mateuz; cadena pendiente",
         "demon helmet": "portal y tres cofres adaptados; acceso previo pendiente",
+        "doublet": "tabla de recompensa adaptada",
         "the desert dungeon": "palanca y dos cofres adaptados; prueba de cuatro jugadores pendiente",
         "parchment room": "cofre y trampa adaptados; recorrido pendiente",
         "plate armor": "premio implementado en Mateuz; acceso y cobro pendientes",

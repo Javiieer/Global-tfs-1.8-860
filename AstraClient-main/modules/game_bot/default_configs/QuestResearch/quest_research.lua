@@ -18,6 +18,10 @@ local rewardChecks = {
   ["Quest Scout Ten"] = {id="parchment-key", item=2474, x=33063, y=31624, z=15, reward="a bag"},
 }
 local currentCheck
+local rookChecks = {
+  ["Quest Scout Four"] = {id="rook-doublet", item=408, x=32084, y=32181, z=8, reward="doublet"},
+  ["Quest Scout Six"] = {id="rook-banana", item=3639, x=32172, y=32169, z=7, reward="banana"},
+}
 local expectedTown, townConfirmed
 local supplies = {
   ["Quest Scout Six"] = {item=266, stat="health", id="supply-six"},
@@ -45,11 +49,12 @@ onTextMessage(function(_, text)
   end
 end)
 
-local function send(job, position, items, interaction, returned, before, after, soulBefore, soulAfter)
+local function send(job, position, items, interaction, returned, before, after, soulBefore, soulAfter, willieExchange)
   HTTP.postJSON(endpoint .. "/report", {
     worker=worker, world=world, job=job.id, position={position.x,position.y,position.z},
     items=items, interaction=interaction, returned=returned, before=before, after=after,
     soulBefore=soulBefore, soulAfter=soulAfter, citizenship=townConfirmed == true,
+    willieExchange=willieExchange,
   }, function(reply, err)
     busy = false
     if not err and reply and reply.accepted then
@@ -61,6 +66,35 @@ local function send(job, position, items, interaction, returned, before, after, 
         if g_game.getWorldName() == world then g_game.safeLogout() end
       end)
     end
+  end)
+end
+
+local function tradeBanana(callback)
+  local player = g_game.getLocalPlayer()
+  local bag = player and player:getInventoryItem(3)
+  if not bag then return callback(false) end
+  local function hasItem(id)
+    if g_game.findItemInContainers(id, -1) then return true end
+    for slot = 1, 10 do
+      local item = player:getInventoryItem(slot)
+      if item and item:getId() == id then return true end
+    end
+    return false
+  end
+  g_game.open(bag)
+  g_game.talk("/pos 32045,32204,7")
+  schedule(1300, function()
+    if not hasItem(3587) or hasItem(3426) then return callback(false) end
+    g_game.talk("hi")
+    schedule(1000, function()
+      g_game.talkPrivate(11, "Willie", "banana")
+      schedule(1000, function()
+        g_game.talkPrivate(11, "Willie", "yes")
+        schedule(1200, function()
+          callback(hasItem(3426) and not hasItem(3587))
+        end)
+      end)
+    end)
   end)
 end
 
@@ -122,7 +156,7 @@ local function observe(job, retries)
     return
   end
   if not job.verify then return send(job, pos, items, "not_attempted") end
-  local check = rewardChecks[worker]
+  local check = job.id:match("^rook%-") and rookChecks[worker] or rewardChecks[worker]
   if not target or not check or job.id ~= check.id or job.item ~= check.item
       or pos.x ~= check.x or pos.y ~= check.y or pos.z ~= check.z
       or job.target[1] ~= check.x or job.target[2] ~= check.y or job.target[3] ~= check.z then
@@ -143,7 +177,12 @@ local function observe(job, retries)
         outcome = "already_claimed"
       end
       currentCheck = nil
-      send(job, pos, items, outcome)
+      if job.trade and job.id == "rook-banana"
+          and (outcome == "reward_and_repeat_blocked" or outcome == "already_claimed") then
+        tradeBanana(function(success) send(job, pos, items, outcome, nil, nil, nil, nil, nil, success) end)
+      else
+        send(job, pos, items, outcome)
+      end
     end)
   end)
 end

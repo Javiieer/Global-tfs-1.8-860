@@ -1,4 +1,16 @@
 local rewards = {
+    [5639] = {
+        position = Position(32084, 32181, 8),
+        quest = "rookgaard-doublet",
+        itemId = 3379,
+        count = 1,
+    },
+    [5641] = {
+        position = Position(32172, 32169, 7),
+        quest = "rookgaard-banana",
+        itemId = 3587,
+        count = 1,
+    },
     [5556] = {
         position = Position(33327, 32182, 7),
         quest = "plate-armor",
@@ -50,5 +62,7 @@ function action.onUse(player, source)
     return true
 end
 
-action:aid(5556, 5558)
+for aid in pairs(rewards) do
+    action:aid(aid)
+end
 action:register()
