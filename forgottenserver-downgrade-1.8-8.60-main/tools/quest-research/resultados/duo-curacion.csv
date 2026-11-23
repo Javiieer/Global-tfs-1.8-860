@@ -1,0 +1,6 @@
+"vocation","test","before","after","count_before","count_after"
+"druid","IH_on_knight_hp_pct","9","29","2","1"
+"druid","UH_on_knight_hp_pct","29","73","2","1"
+"druid","GMP_on_druid_mana","100","339","2","1"
+"knight","GMP_on_knight_mana","100","100","2","2"
+"knight","GHP_on_knight_hp","869","1200","2","1"

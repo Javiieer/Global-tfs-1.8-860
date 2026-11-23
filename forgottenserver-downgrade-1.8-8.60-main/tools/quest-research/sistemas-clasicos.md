@@ -37,9 +37,13 @@ Los sanadores pueden apuntar IH y UH a otros personajes. La prueba de
 arranque valida el envío a ese destino con un combat simulado. La ronda
 de Astra confirmó el efecto sobre el propio scout y el descuento de una
 unidad de cada poción o runa. El primer ensayo usó un rango con flags que
-impiden ganar salud y mana; la prueba válida se ejecutó con grupo de
-jugador normal. Queda pendiente comprobar la curación a otro jugador
-desde el cliente, y probar runas de ataque y campos.
+impiden ganar salud y mana. Las pruebas válidas usaron el grupo normal.
+
+La [prueba con dos ventanas de Astra](resultados/duo-curacion.csv) confirmó
+IH y UH de un druida sobre un knight, con descuento de una runa por uso.
+La Great Mana Potion recuperó mana al druida y quedó intacta al intentar
+usarla con el knight. La Great Health Potion recuperó vida al knight.
+Quedan pendientes las runas de ataque y de campo.
 
 Fuentes históricas: [actualización 8.60](https://www.tibia.com/news/?id=1387&subtopic=newsarchive),
 [encantamiento clásico](https://tibia.fandom.com/wiki/Enchanting).
