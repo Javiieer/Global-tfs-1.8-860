@@ -1,0 +1,170 @@
+local world = "Alkurius Compat Test"
+local worker = g_game.getCharacterName()
+if g_game.getWorldName() ~= world or not worker:match("^Quest Scout %a+$") then return end
+
+local endpoint = "http://127.0.0.1:8764"
+info("Quest Research active for " .. worker)
+local busy, done = false, false
+local rewardChecks = {
+  ["Quest Scout Four"] = {id="four", item=3634, x=32813, y=31964, z=7, reward="silver key"},
+  ["Quest Scout Six"] = {id="six", item=2474, x=33327, y=32182, z=7, reward="plate armor"},
+  ["Quest Scout One"] = {id="behemoth-armor", item=2472, x=33298, y=31658, z=13, reward="golden armor"},
+  ["Quest Scout Two"] = {id="behemoth-shield", item=2472, x=33297, y=31658, z=13, reward="demon shield"},
+  ["Quest Scout Three"] = {id="behemoth-bag", item=2472, x=33294, y=31658, z=13, reward="bag"},
+  ["Quest Scout Five"] = {id="behemoth-halberd", item=2472, x=33295, y=31658, z=13, reward="guardian halberd"},
+  ["Quest Scout Seven"] = {id="demon-boots", item=2472, x=33313, y=31574, z=15, reward="steel boots"},
+  ["Quest Scout Eight"] = {id="demon-helmet", item=2472, x=33313, y=31575, z=15, reward="demon helmet"},
+  ["Quest Scout Nine"] = {id="demon-shield", item=2472, x=33313, y=31576, z=15, reward="demon shield"},
+  ["Quest Scout Ten"] = {id="parchment-key", item=2474, x=33063, y=31624, z=15, reward="a bag"},
+}
+local currentCheck
+local expectedTown, townConfirmed
+local supplies = {
+  ["Quest Scout Six"] = {item=266, stat="health", id="supply-six"},
+  ["Quest Scout Seven"] = {item=238, stat="mana", id="supply-seven"},
+  ["Quest Scout Eight"] = {item=3152, stat="health", id="supply-eight"},
+  ["Quest Scout Nine"] = {item=3160, stat="health", id="supply-nine"},
+}
+local gems = {
+  ["Quest Scout Six"] = {gem=3029, altar=150},
+  ["Quest Scout Seven"] = {gem=3032, altar=158},
+  ["Quest Scout Eight"] = {gem=3030, altar=146},
+  ["Quest Scout Nine"] = {gem=3033, altar=156},
+}
+
+onTextMessage(function(_, text)
+  if type(text) == "string" and expectedTown and text:find("You are now a citizen of " .. expectedTown .. ".", 1, true) then
+    townConfirmed = true
+  end
+  if not currentCheck or type(text) ~= "string" then return end
+  local message = text:lower()
+  if message:find("you have found " .. currentCheck.reward, 1, true) then
+    currentCheck.received = true
+  elseif message:find("already claimed this reward", 1, true) then
+    currentCheck.blocked = true
+  end
+end)
+
+local function send(job, position, items, interaction, returned, before, after, soulBefore, soulAfter)
+  HTTP.postJSON(endpoint .. "/report", {
+    worker=worker, world=world, job=job.id, position={position.x,position.y,position.z},
+    items=items, interaction=interaction, returned=returned, before=before, after=after,
+    soulBefore=soulBefore, soulAfter=soulAfter, citizenship=townConfirmed == true,
+  }, function(reply, err)
+    busy = false
+    if not err and reply and reply.accepted then
+      if job.matrix then return end
+      done = true
+      info("Evidence recorded: " .. job.id .. " (" .. interaction .. ")")
+      g_game.talk("/pos 32955,32052,6")
+      schedule(1100, function()
+        if g_game.getWorldName() == world then g_game.safeLogout() end
+      end)
+    end
+  end)
+end
+
+local function observe(job, retries)
+  local player = g_game.getLocalPlayer()
+  if not player or g_game.getWorldName() ~= world then return end
+  local pos = player:getPosition()
+  local arrived = pos.x == job.stand[1] and pos.y == job.stand[2] and pos.z == job.stand[3]
+  if not arrived and retries > 0 then
+    schedule(500, function() observe(job, retries - 1) end)
+    return
+  end
+  if job.entry then
+    if not arrived or not job.exit then return send(job, pos, {}, "not_attempted") end
+    g_game.talk("/pos " .. table.concat(job.exit, ","))
+    schedule(1100, function()
+      if not g_game.getLocalPlayer() then return end
+      local back = g_game.getLocalPlayer():getPosition()
+      send(job, pos, {}, "not_attempted", {back.x,back.y,back.z})
+    end)
+    return
+  end
+  if job.supply then
+    local supply = supplies[worker]
+    if not supply or job.id ~= supply.id or job.item ~= supply.item or job.supply ~= supply.stat then return end
+    local function stat()
+      return supply.stat == "mana" and player:getMana() or player:getHealth()
+    end
+    local before = stat()
+    if not arrived then return send(job, pos, {}, "not_attempted", nil, before, before) end
+    g_game.useInventoryItemWith(supply.item, player, 0)
+    schedule(1500, function()
+      if g_game.getLocalPlayer() == player then
+        send(job, pos, {}, "not_attempted", nil, before, stat())
+      end
+    end)
+    return
+  end
+  local items = {}
+  local tile = arrived and g_map.getTile({x=job.target[1], y=job.target[2], z=job.target[3]})
+  local target
+  if tile then
+    for _, item in ipairs(tile:getItems()) do
+      items[#items + 1] = item:getId()
+      if item:getId() == job.item then target = item end
+    end
+  end
+  if job.gem then
+    local expected = gems[worker]
+    if not expected or expected.gem ~= job.gem or expected.altar ~= job.item then return end
+    local mana, soul = player:getMana(), player:getSoul()
+    if not target then return send(job, pos, items, "not_attempted", nil, mana, mana, soul, soul) end
+    g_game.useInventoryItemWith(job.gem, target, 0)
+    schedule(1500, function()
+      if g_game.getLocalPlayer() == player then
+        send(job, pos, items, "not_attempted", nil, mana, player:getMana(), soul, player:getSoul())
+      end
+    end)
+    return
+  end
+  if not job.verify then return send(job, pos, items, "not_attempted") end
+  local check = rewardChecks[worker]
+  if not target or not check or job.id ~= check.id or job.item ~= check.item
+      or pos.x ~= check.x or pos.y ~= check.y or pos.z ~= check.z
+      or job.target[1] ~= check.x or job.target[2] ~= check.y or job.target[3] ~= check.z then
+    return send(job, pos, items, "no_confirmation")
+  end
+
+  currentCheck = {reward=check.reward}
+  g_game.use(target)
+  schedule(1500, function()
+    if currentCheck.received then g_game.use(target) end
+    schedule(1400, function()
+      local outcome = "no_confirmation"
+      if currentCheck.received and currentCheck.blocked then
+        outcome = "reward_and_repeat_blocked"
+      elseif currentCheck.received then
+        outcome = "reward_seen"
+      elseif currentCheck.blocked then
+        outcome = "already_claimed"
+      end
+      currentCheck = nil
+      send(job, pos, items, outcome)
+    end)
+  end)
+end
+
+local scanner = macro(1000, "Quest Research", function()
+  if busy or done then return end
+  busy = true
+  HTTP.getJSON(endpoint .. "/job?worker=" .. worker:gsub(" ", "%%20"), function(job, err)
+    if err or not job or not job.id then
+      busy = false
+      done = job and job.done or false
+      if done and job.matrix then
+        g_game.talk("/pos 32955,32052,6")
+        schedule(1100, function() g_game.safeLogout() end)
+      end
+      return
+    end
+    expectedTown = job.kind == "citizenship" and job.city or nil
+    townConfirmed = false
+    g_game.talk("/pos " .. table.concat(job.entry or job.stand, ","))
+    schedule(900, function() observe(job, 5) end)
+  end)
+end)
+scanner.setOn()

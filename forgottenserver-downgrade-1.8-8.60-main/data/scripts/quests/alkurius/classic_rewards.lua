@@ -1,0 +1,54 @@
+local rewards = {
+    [5556] = {
+        position = Position(33327, 32182, 7),
+        quest = "plate-armor",
+        itemId = 3357,
+        count = 1,
+    },
+    [5558] = {
+        position = Position(32813, 31964, 7),
+        quest = "black-knight",
+        itemId = 2969,
+        count = 1,
+        keyActionId = 5010,
+    },
+}
+
+local action = Action()
+
+function action.onUse(player, source)
+    local reward = rewards[source:getActionId()]
+    if not reward or source:getPosition() ~= reward.position then
+        return false
+    end
+
+    local quest = player:questKV(reward.quest)
+    if quest:get("reward") then
+        player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have already claimed this reward.")
+        return true
+    end
+
+    local item = Game.createItem(reward.itemId, reward.count)
+    if not item then
+        player:sendCancelMessage("The reward is unavailable.")
+        return true
+    end
+
+    if reward.keyActionId then
+        item:setActionId(reward.keyActionId)
+    end
+
+    local name = item:getName()
+    local result = player:addItemEx(item)
+    if result ~= RETURNVALUE_NOERROR then
+        player:sendCancelMessage(Game.getReturnMessage(result))
+        return true
+    end
+
+    quest:set("reward", true)
+    player:sendTextMessage(MESSAGE_INFO_DESCR, "You have found " .. name .. ".")
+    return true
+end
+
+action:aid(5556, 5558)
+action:register()

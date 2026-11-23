@@ -1,0 +1,20 @@
+npc,criterio,evidencia
+amuletseller,Comerciante añadido por Alkurius,Alkurius RAR data/npc/amuletseller.xml y AmuletShop.lua
+Archimonde,Entrenador de hechizos añadido por Alkurius,Alkurius RAR data/npc/Archimonde.xml apunta a spells/Archimonde Spell.lua
+Dark Druid,Entrenador de hechizos añadido por Alkurius,Alkurius RAR data/npc/Dark Druid.xml
+Dark Knight,Entrenador de hechizos añadido por Alkurius,Alkurius RAR data/npc/Dark Knight.xml apunta a spells/physical spell.lua
+Dark Paladin,Entrenador de hechizos añadido por Alkurius,Alkurius RAR data/npc/Dark Paladin.xml
+Dark Sorcerer,Entrenador de hechizos añadido por Alkurius,Alkurius RAR data/npc/Dark Sorcerer.xml
+Eryn,Vendedor de runas de la zona personalizada de Alkurius,Alkurius RAR data/npc/Eryn.xml y runes.lua
+Exchanger,Intercambiador añadido por Alkurius,Alkurius RAR data/npc/Exchanger.xml y Exchanger.lua
+Gewen,NPC introducido en 9.8,https://www.tibiawiki.com.br/Gewen
+Griphon,Entrenador de runas añadido por Alkurius,Alkurius RAR data/npc/Griphon.xml apunta a spells/rune spell.lua
+Henry Morgan,Comerciante añadido por Alkurius,Alkurius RAR data/npc/Henry Morgan.xml y Henry Morgan.lua
+King Spell,Entrenador de hechizos añadido por Alkurius,Alkurius RAR data/npc/King Spell.xml apunta a spells/King Spell.lua
+Lamassut,Entrenador de curación añadido por Alkurius,Alkurius RAR data/npc/Lamassut.xml apunta a spells/healing spell.lua
+Manticoree,Entrenador de hechizos añadido por Alkurius,Alkurius RAR data/npc/Manticoree.xml apunta a spells/support spells.lua
+Marco Polo,Personaje de misión añadida por Alkurius,Alkurius RAR data/npc/Marco Polo.xml y Marco_Polo.lua
+Old Farmer,Vendedor del sistema de huevos de Alkurius,Alkurius RAR data/npc/Old Farmer.xml y Old Farmer.lua
+Pagazin,Vendedor del supermercado de Alkurius,Alkurius RAR data/npc/Pagazin.xml y Pagazin.lua
+Tibian Cortes,Personaje de misión añadida por Alkurius,Alkurius RAR data/npc/Tibian Cortes.xml y Tibian_Cortes.lua
+Walmart,Vendedor del sistema de huevos de Alkurius,Alkurius RAR data/npc/Walmart.xml y Walmart.lua

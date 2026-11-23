@@ -1,0 +1,6 @@
+﻿utc,worker,job,quest,status,expected_position,observed_position,target,expected_item,visible_items,interaction,entry,exit,returned
+2026-11-23T05:29:23.234390+00:00,Quest Scout One,portal-one,Thais citizenship,destination_reached,"[32369, 32241, 7]","[32369, 32241, 7]","[32369, 32241, 7]",0,[],not_attempted,"[32369, 32246, 6]",,
+2026-11-23T05:29:29.496730+00:00,Quest Scout Two,portal-two,Thais ice shrine,round_trip_verified,"[32192, 31419, 2]","[32192, 31419, 2]","[32192, 31419, 2]",0,[],not_attempted,"[32358, 32242, 6]","[32191, 31418, 2]","[32369, 32242, 6]"
+2026-11-23T05:29:35.675300+00:00,Quest Scout Three,portal-three,Thais earth shrine,round_trip_verified,"[32972, 32227, 7]","[32972, 32227, 7]","[32972, 32227, 7]",0,[],not_attempted,"[32360, 32239, 6]","[32971, 32228, 7]","[32369, 32242, 6]"
+2026-11-23T05:29:41.773562+00:00,Quest Scout Four,portal-four,Thais fire shrine,round_trip_verified,"[32911, 32336, 15]","[32911, 32336, 15]","[32911, 32336, 15]",0,[],not_attempted,"[32380, 32242, 6]","[32907, 32337, 15]","[32369, 32242, 6]"
+2026-11-23T05:29:47.961332+00:00,Quest Scout Five,portal-five,Thais energy shrine,round_trip_verified,"(33059, 32716, 5)","[33059, 32716, 5]","(33059, 32716, 5)",0,[],not_attempted,"(32377, 32239, 6)","(33059, 32717, 5)","[32369, 32242, 6]"

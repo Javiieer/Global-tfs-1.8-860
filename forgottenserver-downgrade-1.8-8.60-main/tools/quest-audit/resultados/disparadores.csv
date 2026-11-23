@@ -1,0 +1,2378 @@
+﻿item_mateuz,aid,uid,x,y,z,referencia_action,referencia_movement,registros_literales_mateuz,uid_duplicado
+2772,5555,0,340,248,7,,others/teleports/sorcererGuildThais.lua,,False
+2772,5555,0,341,248,7,,others/teleports/sorcererGuildThais.lua,,False
+5102,1070,0,1054,1008,13,,,,False
+2031,8808,0,1145,1148,6,,,,False
+6264,1020,0,1211,1093,7,,,,False
+5736,1001,0,31950,31045,7,,,,False
+2469,2000,3500,31987,31223,7,quest/systems/system.lua,,,False
+7040,50203,0,31989,31225,7,,,,False
+2472,2000,1313,32084,31062,10,quest/systems/system.lua,,,False
+1949,25300,0,32188,31062,7,,quests/svargrond arena/arenaPit.lua,,False
+1949,25300,0,32181,31076,7,,quests/svargrond arena/arenaPit.lua,,False
+1949,25300,0,32174,31090,7,,quests/svargrond arena/arenaPit.lua,,False
+1949,25300,0,32188,31090,7,,quests/svargrond arena/arenaPit.lua,,False
+6892,1001,0,32212,31055,5,,,,False
+10145,0,23203,32229,31051,7,,quests/svargrond arena/arenaTrophy.lua,,False
+2472,28300,4038,32231,31051,7,quest/systems/system.lua,,,False
+2482,28300,4042,32235,31050,7,quest/systems/system.lua,,,False
+5131,28101,0,32227,31052,7,,,,False
+2480,28300,4039,32231,31054,7,quest/systems/system.lua,,,False
+2482,28300,4041,32235,31052,7,quest/systems/system.lua,,,False
+2482,28300,4040,32235,31054,7,quest/systems/system.lua,,,False
+2523,2000,1315,32211,31060,10,quest/systems/system.lua,,,False
+5131,27101,0,32227,31059,7,,,,False
+10145,0,23202,32229,31058,7,,quests/svargrond arena/arenaTrophy.lua,,False
+2472,27300,4033,32231,31058,7,quest/systems/system.lua,,,False
+2482,27300,4037,32235,31057,7,quest/systems/system.lua,,,False
+2482,27300,4036,32235,31059,7,quest/systems/system.lua,,,False
+2480,27300,4034,32231,31061,7,quest/systems/system.lua,,,False
+2482,27300,4035,32235,31061,7,quest/systems/system.lua,,,False
+5131,26101,0,32227,31066,7,,,,False
+10145,0,23201,32229,31065,7,,quests/svargrond arena/arenaTrophy.lua,,False
+2472,26300,4028,32231,31065,7,quest/systems/system.lua,,,False
+2482,26300,4032,32235,31064,7,quest/systems/system.lua,,,False
+2482,26300,4031,32235,31066,7,quest/systems/system.lua,,,False
+2480,26300,4029,32231,31068,7,quest/systems/system.lua,,,False
+2482,26300,4030,32235,31068,7,quest/systems/system.lua,,,False
+1949,25300,0,32195,31076,7,,quests/svargrond arena/arenaPit.lua,,False
+1949,25300,0,32202,31090,7,,quests/svargrond arena/arenaPit.lua,,False
+5131,13100,0,32233,31098,7,,,,False
+5131,13100,0,32233,31099,7,,,,False
+408,12332,0,32236,31096,2,,quests/unnatural selection/Mission2AllAroundtheWorld.lua,,False
+5131,13100,0,32233,31100,7,,,,False
+1949,25100,0,32238,31101,7,,quests/svargrond arena/arenaEnter.lua,,False
+1949,25100,0,32246,31097,7,,quests/svargrond arena/arenaEnter.lua,,False
+1949,25100,0,32241,31101,7,,quests/svargrond arena/arenaEnter.lua,,False
+2472,2000,3058,32027,31104,11,quest/systems/system.lua,,,False
+4024,2000,50040,32121,31106,12,quest/systems/system.lua,,,False
+2472,2000,50055,32154,31116,9,quest/systems/system.lua,,,False
+1949,25300,0,32167,31104,7,,quests/svargrond arena/arenaPit.lua,,False
+1949,25300,0,32181,31104,7,,quests/svargrond arena/arenaPit.lua,,False
+1949,25300,0,32195,31104,7,,quests/svargrond arena/arenaPit.lua,,False
+1949,25300,0,32209,31104,7,,quests/svargrond arena/arenaPit.lua,,False
+456,0,9112,32209,31130,8,,others/shrine/shrinesEntrance.lua,,False
+4762,7844,0,32209,31130,8,,,,False
+456,0,9109,32212,31130,8,,others/shrine/shrinesEntrance.lua,,False
+6697,7841,0,32212,31130,8,,,,False
+456,0,9110,32215,31130,8,,others/shrine/shrinesEntrance.lua,,False
+1060,7842,0,32215,31130,8,,,,False
+1949,30032,0,32208,31134,7,,others/teleports/svargrondCitizen.lua,,False
+457,0,9111,32208,31133,8,,others/shrine/shrinesEntrance.lua,,False
+5817,7843,0,32208,31133,8,,,,False
+1949,0,9066,32214,31133,5,,others/teleports/citizen.lua,,False
+7142,0,3110,32201,31154,7,quest/Svargrond/barbarian test/mead.lua,,,False
+6901,1001,0,32203,31155,8,,,,False
+2525,12566,0,32205,31153,8,,,,False
+6966,0,3018,32078,31217,7,,,,False
+2473,2000,50054,32216,31168,11,quest/systems/system.lua,,,False
+7266,0,12027,32303,31081,7,,quests/ice islands/nibelorDogSled.lua,,False
+4024,2001,3112,32258,31098,10,quest/systems/system2.lua,,,False
+7266,0,12028,32327,31045,7,,quests/ice islands/nibelorDogSled.lua,,False
+7266,0,12025,32367,31058,7,,quests/ice islands/nibelorDogSled.lua,,False
+1865,12026,0,32399,31051,7,,,,False
+1865,12026,0,32394,31062,7,,,,False
+7266,0,12026,32409,31066,7,,quests/ice islands/nibelorDogSled.lua,,False
+1865,12026,0,32393,31072,7,,,,False
+2472,2000,1348,32436,31086,7,quest/systems/system.lua,,,False
+6892,1001,0,32317,31114,6,,,,False
+6892,1001,0,32320,31135,6,,,,False
+5736,1001,0,32355,31124,7,,,,False
+599,14173,0,32321,31137,6,,quests/explorer society/carvingTPLibertyBay.lua,,False
+2523,2000,50044,32483,31110,8,quest/systems/system.lua,,,False
+3133,0,3111,32455,31165,12,,,,False
+2576,0,12031,32455,31166,12,,quests/ice islands/helheim.lua,,False
+4024,2000,50043,32490,31192,10,quest/systems/system.lua,,,False
+2469,2000,12258,32701,31082,8,quest/systems/system.lua,,,False
+1676,12258,0,32693,31085,7,,,,False
+5287,12275,0,32673,31121,7,,,,False
+5287,12275,0,32700,31123,7,,,,False
+1672,1001,0,32716,31156,7,,,,False
+8618,0,3092,32743,31161,5,quest/Yalahar/in service of yalahar/mechanism.lua,,,False
+8618,0,3091,32743,31164,5,quest/Yalahar/in service of yalahar/mechanism.lua,,,False
+8361,100,0,32699,31184,9,,,,False
+8363,12263,0,32660,31222,8,,,,False
+5122,12275,0,32705,31186,8,,,,False
+5122,12275,0,32709,31186,8,,,,False
+8615,0,3096,32729,31199,5,quest/Yalahar/in service of yalahar/mechanism.lua,,,False
+8615,0,3095,32734,31199,5,quest/Yalahar/in service of yalahar/mechanism.lua,,,False
+2472,2000,1288,32014,31396,7,quest/systems/system.lua,,,False
+775,9117,0,32191,31418,2,,others/shrine/shrinesExit.lua,,False
+775,9117,0,32197,31418,2,,others/shrine/shrinesExit.lua,,False
+6967,12563,0,32020,31439,1,,,,False
+2473,2000,50038,32146,31430,8,quest/systems/system.lua,,,False
+2523,2000,50056,32431,31235,8,quest/systems/system.lua,,,False
+355,101,0,32295,31441,8,,,,False
+7295,0,3017,32321,31455,9,quest/Tibia/explorer society/dragon.lua,,,False
+8821,0,9031,32682,31242,6,quest/Yalahar/in service of yalahar/morikSummon.lua,,,False
+6258,12264,0,32690,31241,6,,,,False
+5278,1001,0,32658,31294,7,,,,False
+2523,2000,51056,32552,31311,8,quest/systems/system.lua,,,False
+6298,0,53118,32566,31338,9,,,,False
+7131,50099,0,32603,31339,11,quest/Yalahar/the hidden city of beregar/oreWagon.lua,,,False
+5733,1001,0,32641,31304,7,,,,False
+5281,4764,0,32662,31304,7,,,,False
+5278,1001,0,32665,31305,7,,,,False
+5006,1001,0,32670,31337,6,,,,False
+8425,50127,0,32551,31379,15,,,,False
+7131,50098,0,32548,31408,11,quest/Yalahar/the hidden city of beregar/oreWagon.lua,,,False
+4024,2000,50130,32601,31386,14,quest/systems/system.lua,,,False
+8776,2001,50125,32613,31386,14,quest/systems/system2.lua,,,False
+2472,2000,9130,32582,31405,15,quest/systems/system.lua,,,False
+4240,2000,50131,32588,31406,14,quest/systems/system.lua,,,False
+1949,0,50127,32598,31402,15,,quests/the hidden city of beregar/pythiusTeleport.lua,,False
+5733,1001,0,32754,31377,15,,,,False
+5733,1001,0,32759,31377,15,,,,False
+5733,1001,0,32754,31380,15,,,,False
+5733,1001,0,32759,31380,15,,,,False
+2472,2000,64134,32549,31437,14,quest/systems/system.lua,,,False
+7131,50104,0,32700,31449,15,quest/Yalahar/the hidden city of beregar/oreWagon.lua,,,False
+7132,42150,0,32700,31452,13,quest/Yalahar/dwarven legs/oreWagon1.lua,,,False
+4024,2000,50129,32650,31467,15,quest/systems/system.lua,,,False
+7132,50107,0,32688,31472,13,quest/Yalahar/the hidden city of beregar/oreWagon.lua,,,False
+5736,1001,0,32746,31442,14,,,,False
+5736,1001,0,32746,31450,14,,,,False
+5736,1001,0,32757,31442,14,,,,False
+5736,1001,0,32757,31450,14,,,,False
+2472,2000,1342,32753,31456,1,quest/systems/system.lua,,,False
+2472,2000,50128,32754,31462,15,quest/systems/system.lua,,,False
+1629,1001,0,31943,31709,5,,,,False
+1629,1001,0,31943,31709,6,,,,False
+3221,101,0,31948,31711,6,,,,False
+5281,1001,0,31950,31721,7,,,,False
+3501,100,0,32013,31562,4,,,,False
+2472,2000,9212,32105,31567,9,quest/systems/system.lua,,,False
+2472,2000,9213,32109,31567,9,quest/systems/system.lua,,,False
+7043,1001,0,32100,31569,9,,,,False
+7043,1001,0,32100,31570,9,,,,False
+7034,4502,0,32107,31568,9,,,,False
+7034,4502,0,32108,31568,9,,,,False
+7043,1001,0,32114,31569,9,,,,False
+7043,1001,0,32114,31570,9,,,,False
+2472,2000,9230,32172,31602,10,quest/systems/system.lua,,,False
+2970,4501,0,32172,31602,10,,,,False
+2472,2000,9211,32201,31571,10,quest/systems/system.lua,,,False
+2970,4502,0,32201,31571,10,,,,False
+355,131,0,32040,31636,8,,,,False
+7043,4503,0,32035,31642,8,,,,False
+2772,4210,0,32180,31633,8,quest/Carlin/Alawar's Vault/senjaCastleLever.lua,,,False
+2472,2000,9214,32030,31688,8,quest/systems/system.lua,,,False
+2970,4503,0,32030,31688,8,,,,False
+7741,4225,0,32011,31709,7,,,,False
+1629,1001,0,32408,31590,8,,,,False
+2436,2000,9188,32424,31591,15,quest/systems/system.lua,,,False
+2436,2000,9201,32427,31591,15,quest/systems/system.lua,,,False
+2438,2000,9200,32421,31594,15,quest/systems/system.lua,,,False
+2472,2000,64137,32504,31596,14,quest/systems/system.lua,,,False
+2472,2000,9144,32479,31611,15,quest/systems/system.lua,,,False
+2472,2000,9143,32481,31611,15,quest/systems/system.lua,,,False
+5102,1030,0,32483,31630,10,,,,False
+599,0,3016,32497,31622,6,,,,False
+1642,32700,0,32500,31622,6,quest/Tibia/explorer society/carvingTPdoor.lua,,,False
+1632,1001,0,32503,31624,6,,,,False
+5111,1030,0,32479,31634,10,,,,False
+5102,1030,0,32483,31635,10,,,,False
+5111,1030,0,32486,31633,10,,,,False
+1632,1001,0,32501,31676,9,,,,False
+3654,24895,0,32348,31691,7,,,,False
+1629,1001,0,32499,31682,9,,,,False
+5111,1060,0,32483,31722,15,,,,False
+4240,2000,9131,32498,31721,15,quest/systems/system.lua,,,False
+4024,2000,9132,32500,31721,15,quest/systems/system.lua,,,False
+4024,2000,9133,32503,31724,15,quest/systems/system.lua,,,False
+7131,50112,0,32570,31508,9,quest/Yalahar/the hidden city of beregar/gapWagon.lua,,,False
+295,50109,0,32571,31508,9,quest/Yalahar/dwarven legs/oreWagon.lua,,,False
+1983,2000,4005,32546,31522,11,quest/systems/system.lua,,,False
+7131,50128,0,32578,31488,9,quest/Yalahar/the hidden city of beregar/deeperMineWagon.lua,,,False
+5287,12611,0,32584,31499,14,,,,False
+5289,12610,0,32606,31489,14,,,,False
+7739,50091,0,32607,31501,13,,quests/the hidden city of beregar/oreWagon.lua,,False
+1949,50092,0,32611,31497,14,,quests/the hidden city of beregar/elevator.lua,,False
+1949,50093,0,32611,31497,15,,quests/the hidden city of beregar/elevator.lua,,False
+5281,1001,0,32626,31499,14,,,,False
+7131,50101,0,32577,31508,9,quest/Yalahar/the hidden city of beregar/oreWagon.lua,,,False
+7131,50100,0,32599,31505,13,quest/Yalahar/the hidden city of beregar/oreWagon.lua,,,False
+7131,50109,0,32615,31514,9,quest/Yalahar/dwarven legs/oreWagon.lua,,,False
+4407,50113,0,32617,31513,9,,,,False
+7122,50116,0,32619,31514,9,,quests/the hidden city of beregar/tunnel.lua,,False
+5709,50114,0,32619,31514,9,,,,False
+5289,12612,0,32608,31516,14,,,,False
+7131,50102,0,32628,31514,9,quest/Yalahar/the hidden city of beregar/oreWagon.lua,,,False
+3919,2001,50112,32659,31493,13,quest/systems/system2.lua,,,False
+7132,50105,0,32662,31496,13,quest/Yalahar/the hidden city of beregar/oreWagon.lua,,,False
+7131,50117,0,32699,31492,11,quest/Yalahar/the hidden city of beregar/coalWagon.lua,,,False
+7122,50199,0,32648,31508,10,,,,False
+7131,50103,0,32683,31508,10,quest/Yalahar/the hidden city of beregar/oreWagon.lua,,,False
+9116,42139,0,32680,31509,12,quest/Yalahar/dwarven legs/ladder.lua,,,False
+7132,50108,0,32703,31506,12,quest/Yalahar/the hidden city of beregar/oreWagon.lua,,,False
+7920,50118,0,32718,31489,11,,,,False
+7921,50118,0,32718,31490,11,,,,False
+7921,50118,0,32719,31490,11,,,,False
+7920,50118,0,32720,31490,11,,,,False
+7921,50118,0,32720,31491,11,,,,False
+7921,50118,0,32721,31491,11,,,,False
+7131,50106,0,32720,31488,15,quest/Yalahar/the hidden city of beregar/oreWagon.lua,,,False
+7920,50118,0,32721,31492,11,,,,False
+7921,50118,0,32721,31493,11,,,,False
+7920,50118,0,32722,31493,11,,,,False
+7921,50118,0,32722,31494,11,,,,False
+7921,50118,0,32723,31494,11,,,,False
+2472,2000,64132,32515,31596,14,quest/systems/system.lua,,,False
+2473,2000,11933,32576,31572,10,quest/systems/system.lua,,,False
+6249,1001,0,32672,31610,7,,,,False
+1642,1095,0,32703,31605,14,quest/Tibia/explorer society/hellgatedoor.lua,,,False
+2472,2001,3009,32704,31605,14,quest/systems/system2.lua,,,False
+1696,1030,0,32536,31628,8,,,,False
+5098,1001,0,32582,31641,10,,,,False
+5098,1001,0,32585,31641,10,,,,False
+2472,2000,1323,32588,31642,2,quest/systems/system.lua,,,False
+5098,1001,0,32588,31641,10,,,,False
+5098,1001,0,32591,31641,10,,,,False
+5098,1001,0,32582,31644,10,,,,False
+5098,1001,0,32585,31644,10,,,,False
+2434,2000,50049,32588,31644,3,quest/systems/system.lua,,,False
+2434,2000,50050,32588,31645,3,quest/systems/system.lua,,,False
+2472,2000,50051,32590,31647,3,quest/systems/system.lua,,,False
+2472,2000,50052,32591,31647,3,quest/systems/system.lua,,,False
+5098,1001,0,32588,31644,10,,,,False
+5098,1001,0,32591,31644,10,,,,False
+6195,3033,0,32658,31645,9,,,,False
+6195,3033,0,32655,31655,9,,,,False
+5098,3012,0,32675,31649,10,,,,False
+5736,1001,0,32689,31666,10,,,,False
+5736,1001,0,32689,31669,10,,,,False
+5736,1001,0,32689,31672,10,,,,False
+5736,1001,0,32689,31675,10,,,,False
+5736,1001,0,32689,31678,10,,,,False
+1771,12332,0,32710,31668,1,,quests/unnatural selection/Mission2AllAroundtheWorld.lua,,False
+1949,0,9059,32607,31682,7,,others/teleports/citizen.lua,,False
+2772,50027,0,32625,31698,11,quest/ToolQuest/hellGateLever.lua,,,False
+1632,1001,0,32677,31699,8,,,,False
+2472,2000,9903,32699,31719,2,quest/systems/system.lua,,,False
+6252,1001,0,32218,31753,7,,,,False
+775,0,50021,32171,31853,15,,quests/the queen of the banshees/theSecondSealFlame.lua,,False
+1949,50017,0,32176,31869,15,,quests/the queen of the banshees/theSecondSealPearl.lua,,False
+1949,50017,0,32177,31869,15,,quests/the queen of the banshees/theSecondSealPearl.lua,,False
+431,50016,0,32215,31838,15,,quests/the queen of the banshees/theThirdSealWarlockTile.lua,,False
+431,50016,0,32216,31838,15,,quests/the queen of the banshees/theThirdSealWarlockTile.lua,,False
+2773,0,50018,32220,31842,15,quest/Carlin/the queen of the banshees/theThirdSeal.lua,,,False
+2773,0,50015,32220,31843,15,quest/Carlin/the queen of the banshees/theThirdSeal.lua,,,False
+2773,0,50017,32220,31844,15,quest/Carlin/the queen of the banshees/theThirdSeal.lua,,,False
+2773,0,50016,32220,31845,15,quest/Carlin/the queen of the banshees/theThirdSeal.lua,,,False
+2773,0,50019,32220,31846,15,quest/Carlin/the queen of the banshees/theThirdSeal.lua,,,False
+1959,0,50020,32215,31849,15,,quests/the queen of the banshees/theThirdSealFlame.lua,,False
+5102,1060,0,32223,31869,14,,,,False
+5113,50021,0,32246,31861,14,quest/Carlin/the queen of the banshees/lastDoor.lua,,,False
+5113,50021,0,32246,31862,14,quest/Carlin/the queen of the banshees/lastDoor.lua,,,False
+2476,2001,2286,32248,31866,8,quest/systems/system2.lua,,,False
+1983,2000,3505,32122,31912,14,quest/systems/system.lua,,,False
+5122,50203,0,32124,31914,14,,,,False
+355,101,0,32165,31890,14,,,,False
+355,101,0,32162,31921,13,,,,False
+1648,1020,0,32169,31933,7,,,,False
+2028,64028,0,32177,31925,7,,,,False
+2473,2000,39109,32180,31930,11,quest/systems/system.lua,,,False
+6264,1030,0,32180,31933,11,,,,False
+355,101,0,32204,31887,14,,,,False
+5104,50020,0,32223,31872,14,,,,False
+5104,50020,0,32223,31875,14,,,,False
+5104,50020,0,32223,31878,14,,,,False
+5104,50020,0,32223,31881,14,,,,False
+5104,50020,0,32223,31884,14,,,,False
+5104,50020,0,32223,31887,14,,,,False
+2772,0,49999,32210,31888,12,quest/Carlin/the queen of the banshees/theFirstSeal.lua,,,False
+5104,50020,0,32223,31890,14,,,,False
+2472,2000,9166,32212,31896,15,quest/systems/system.lua,,,False
+2472,2000,9165,32226,31896,15,quest/systems/system.lua,,,False
+430,0,50013,32243,31892,14,,quests/the queen of the banshees/theFourthSealSacrifice.lua,,False
+1959,0,50014,32250,31892,14,,quests/the queen of the banshees/theFourthSealFlame.lua,,False
+2472,2000,9167,32212,31910,15,quest/systems/system.lua,,,False
+2472,2000,9170,32218,31912,15,quest/systems/system.lua,,,False
+1949,0,50022,32219,31913,15,,quests/the queen of the banshees/theLastFlame.lua,,False
+2472,2000,9169,32220,31912,15,quest/systems/system.lua,,,False
+2472,2000,9168,32226,31910,15,quest/systems/system.lua,,,False
+2472,2000,61900,32078,31976,8,quest/systems/system.lua,,,False
+2472,2000,61901,32079,31976,8,quest/systems/system.lua,,,False
+2472,0,61904,32084,31976,8,,,,False
+2472,0,61905,32085,31976,8,,,,False
+2472,0,61906,32086,31976,8,,,,False
+2472,2000,61902,32091,31976,8,quest/systems/system.lua,,,False
+2472,2000,61903,32092,31976,8,quest/systems/system.lua,,,False
+2481,0,61910,32105,31978,8,,,,False
+2472,0,61907,32110,31976,8,,,,False
+2472,0,61909,32111,31977,8,,,,False
+2472,0,61908,32112,31976,8,,,,False
+1644,4534,0,32085,31988,8,,,,False
+1644,4533,0,32112,31988,8,,,,False
+5122,12564,0,32156,31951,13,,,,False
+1646,1020,0,32171,31936,7,,,,False
+431,50015,0,32187,31936,14,,quests/the queen of the banshees/theFifthSealPath.lua,,False
+431,50014,0,32187,31937,14,,quests/the queen of the banshees/theFifthSealPath.lua,,False
+431,50015,0,32187,31938,14,,quests/the queen of the banshees/theFifthSealPath.lua,,False
+431,50015,0,32187,31939,14,,quests/the queen of the banshees/theFifthSealPath.lua,,False
+431,50015,0,32188,31936,14,,quests/the queen of the banshees/theFifthSealPath.lua,,False
+431,50014,0,32188,31937,14,,quests/the queen of the banshees/theFifthSealPath.lua,,False
+431,50014,0,32188,31938,14,,quests/the queen of the banshees/theFifthSealPath.lua,,False
+431,50015,0,32188,31939,14,,quests/the queen of the banshees/theFifthSealPath.lua,,False
+431,50015,0,32189,31936,14,,quests/the queen of the banshees/theFifthSealPath.lua,,False
+431,50015,0,32189,31937,14,,quests/the queen of the banshees/theFifthSealPath.lua,,False
+431,50014,0,32189,31938,14,,quests/the queen of the banshees/theFifthSealPath.lua,,False
+431,50014,0,32189,31939,14,,quests/the queen of the banshees/theFifthSealPath.lua,,False
+431,50015,0,32190,31936,14,,quests/the queen of the banshees/theFifthSealPath.lua,,False
+431,50015,0,32190,31937,14,,quests/the queen of the banshees/theFifthSealPath.lua,,False
+431,50015,0,32190,31938,14,,quests/the queen of the banshees/theFifthSealPath.lua,,False
+431,50015,0,32190,31939,14,,quests/the queen of the banshees/theFifthSealPath.lua,,False
+431,50015,0,32191,31936,14,,quests/the queen of the banshees/theFifthSealPath.lua,,False
+431,50015,0,32191,31937,14,,quests/the queen of the banshees/theFifthSealPath.lua,,False
+431,50014,0,32191,31938,14,,quests/the queen of the banshees/theFifthSealPath.lua,,False
+431,50014,0,32191,31939,14,,quests/the queen of the banshees/theFifthSealPath.lua,,False
+431,50015,0,32187,31940,14,,quests/the queen of the banshees/theFifthSealPath.lua,,False
+431,50015,0,32188,31940,14,,quests/the queen of the banshees/theFifthSealPath.lua,,False
+431,50014,0,32189,31940,14,,quests/the queen of the banshees/theFifthSealPath.lua,,False
+431,50014,0,32190,31940,14,,quests/the queen of the banshees/theFifthSealPath.lua,,False
+431,50014,0,32191,31940,14,,quests/the queen of the banshees/theFifthSealPath.lua,,False
+1983,2000,12576,32156,31954,13,quest/systems/system.lua,,,False
+1959,0,50012,32192,31938,14,,quests/the queen of the banshees/theFifthSealFlame.lua,,False
+9561,1001,0,32318,31751,5,,,,False
+5916,4202,0,32312,31754,7,,,,False
+464,12332,0,32316,31752,0,,quests/unnatural selection/Mission2AllAroundtheWorld.lua,,False
+9561,1001,0,32318,31756,5,,,,False
+6260,3918,0,32316,31757,9,,,,False
+923,0,9069,32356,31780,9,,others/shrine/shrinesEntrance.lua,,False
+923,0,9071,32356,31783,9,,others/shrine/shrinesEntrance.lua,,False
+9363,12514,0,32367,31782,8,,,,False
+923,0,9070,32365,31780,9,,others/shrine/shrinesEntrance.lua,,False
+923,0,9072,32365,31783,9,,others/shrine/shrinesEntrance.lua,,False
+1949,0,9056,32360,31784,8,,others/teleports/citizen.lua,,False
+6252,1001,0,32354,31797,7,,,,False
+2473,2000,50031,32376,31802,7,quest/systems/system.lua,,,False
+2973,3520,0,32376,31802,7,,,,False
+2472,2000,2282,32390,31769,9,quest/systems/system.lua,,,False
+9352,1001,0,32390,31777,6,,,,False
+6249,3520,0,32400,31788,8,,,,False
+6249,3520,0,32400,31789,8,,,,False
+6249,3520,0,32398,31804,8,,,,False
+622,4207,0,32306,31821,9,,,,False
+622,4207,0,32306,31822,9,,,,False
+4240,2000,51003,32262,31861,11,quest/systems/system.lua,,,False
+2772,0,50002,32266,31863,11,quest/Carlin/the queen of the banshees/theFirstSeal.lua,,,False
+9355,1001,0,32336,31811,6,,,,False
+7892,12503,0,32337,31812,6,,,,False
+7891,12502,0,32337,31814,6,quest/Tibia/the thieves guild/climbingVine.lua,,,False
+7890,12501,0,32337,31814,7,quest/Tibia/the thieves guild/climbingVine.lua,,,False
+1676,45252,0,32441,31855,12,,,,False
+2482,2000,45253,32445,31857,12,quest/systems/system.lua,,,False
+355,101,0,32266,31892,12,,,,False
+1959,0,50004,32278,31903,13,,quests/the queen of the banshees/theFirstSealFlame.lua,,False
+355,101,0,32266,31916,12,,,,False
+2772,0,49998,32313,31908,12,quest/Carlin/the queen of the banshees/theFirstSeal.lua,,,False
+3634,0,11001,32497,31887,7,quest/Kazordoon/paradox tower/key.lua,,,False
+2472,2000,1275,32477,31900,1,quest/systems/system.lua,,,False
+2472,2000,1276,32478,31900,1,quest/systems/system.lua,,,False
+2472,2000,1277,32479,31900,1,quest/systems/system.lua,,,False
+1632,3899,0,32479,31903,4,,,,False
+2472,2000,1278,32480,31900,1,quest/systems/system.lua,,,False
+353,13002,0,32497,31888,7,,quests/paradox/paradox_deadtree.lua,,False
+2772,11005,0,32478,31904,3,quest/Kazordoon/paradox tower/paradox_lvl5.lua,,,False
+2772,11004,0,32479,31905,4,quest/Kazordoon/paradox tower/paradox_lvl4.lua,,,False
+2772,11002,0,32479,31905,6,quest/Kazordoon/paradox tower/paradox_lvl2.lua,,,False
+599,13004,0,32486,31927,7,,quests/paradox/paradox_exit.lua,,False
+599,13004,0,32487,31927,7,,quests/paradox/paradox_exit.lua,,False
+599,13004,0,32486,31928,7,,quests/paradox/paradox_exit.lua,,False
+599,13004,0,32487,31928,7,,quests/paradox/paradox_exit.lua,,False
+1644,1091,0,32259,31948,14,quest/Tibia/explorer society/bansheedoor.lua,,,False
+2469,2001,3014,32259,31949,14,quest/systems/system2.lua,,,False
+2772,0,50005,32310,31975,13,quest/Carlin/the queen of the banshees/theSixthSeal.lua,,,False
+2772,0,50007,32312,31975,13,quest/Carlin/the queen of the banshees/theSixthSeal.lua,,,False
+2772,0,50009,32314,31975,13,quest/Carlin/the queen of the banshees/theSixthSeal.lua,,,False
+2772,0,50006,32310,31976,13,quest/Carlin/the queen of the banshees/theSixthSeal.lua,,,False
+1959,0,50011,32311,31978,13,,quests/the queen of the banshees/theSixthSealFlame.lua,,False
+2772,0,50008,32312,31976,13,quest/Carlin/the queen of the banshees/theSixthSeal.lua,,,False
+2772,0,50010,32314,31976,13,quest/Carlin/the queen of the banshees/theSixthSeal.lua,,,False
+355,109,0,32363,31967,12,,,,False
+355,107,0,32371,31990,12,,,,False
+1629,1001,0,32424,31943,9,,,,False
+3990,2000,9191,32427,31943,14,quest/systems/system.lua,,,False
+2473,2000,50074,32434,31938,8,quest/systems/system.lua,,,False
+355,108,0,32385,31970,12,,,,False
+5107,1001,0,32385,31999,8,,,,False
+2473,2000,1273,32462,31947,4,quest/systems/system.lua,,,False
+2434,2000,50070,32460,31951,5,quest/systems/system.lua,,,False
+3625,8003,0,32474,31947,7,,,,False
+1648,1035,0,32475,31946,13,,,,False
+1644,42535,0,32455,31967,14,quest/Venore/sam old backpack/door.lua,,,False
+2469,2000,50071,32464,31957,5,quest/systems/system.lua,,,False
+2481,2000,1274,32467,31962,4,quest/systems/system.lua,,,False
+1648,1032,0,32510,31956,13,,,,False
+2472,2001,9226,32455,31968,14,quest/systems/system2.lua,,,False
+6260,50135,0,32467,31969,5,,,,False
+2469,2000,50134,32467,31970,5,quest/systems/system.lua,,,False
+3625,8002,0,32458,31997,7,,,,False
+2469,2000,9149,32495,31992,14,quest/systems/system.lua,,,False
+2469,2000,9148,32497,31992,14,quest/systems/system.lua,,,False
+2472,2000,1325,32534,31771,1,quest/systems/system.lua,,,False
+408,12332,0,32537,31772,1,,quests/unnatural selection/Mission2AllAroundtheWorld.lua,,False
+2473,2000,50046,32599,31776,9,quest/systems/system.lua,,,False
+2473,2000,50047,32601,31776,9,quest/systems/system.lua,,,False
+2482,2000,1380,32587,31857,14,quest/systems/system.lua,,,False
+2482,2000,1381,32587,31859,14,quest/systems/system.lua,,,False
+2772,12574,0,32576,31862,14,quest/Tibia/secret service/lever.lua,,,False
+2482,2000,1382,32587,31861,14,quest/systems/system.lua,,,False
+2472,2000,4004,32661,31855,13,quest/systems/system.lua,,,False
+7715,1000,0,32658,31856,13,,,,False
+2472,2000,50075,32532,31873,8,quest/systems/system.lua,,,False
+7723,12569,0,32537,31897,13,,,,False
+3625,8004,0,32515,31927,7,,,,False
+7131,50137,0,32553,31931,7,Map/kazordoon/oreWagons.lua,,,False
+7715,1001,0,32597,31875,9,,,,False
+7132,50138,0,32601,31875,7,Map/kazordoon/oreWagons.lua,,,False
+4240,2000,2281,32636,31873,10,quest/systems/system.lua,,,False
+7712,1001,0,32591,31901,8,,,,False
+2772,50238,0,32603,31901,4,Map/kazordoon/trapDoor.lua,,,False
+7131,50159,0,32604,31901,9,Map/kazordoon/oreWagons.lua,,,False
+7132,50230,0,32615,31899,9,Map/kazordoon/oreWagons.lua,,,False
+7132,50231,0,32617,31899,9,Map/kazordoon/oreWagons.lua,,,False
+7132,50232,0,32619,31899,9,Map/kazordoon/oreWagons.lua,,,False
+7132,50233,0,32621,31899,9,Map/kazordoon/oreWagons.lua,,,False
+7131,50158,0,32604,31904,9,Map/kazordoon/oreWagons.lua,,,False
+7131,50157,0,32604,31906,9,Map/kazordoon/oreWagons.lua,,,False
+2772,50237,0,32604,31908,3,Map/kazordoon/stone.lua,,,False
+2472,2000,64133,32604,31908,3,quest/systems/system.lua,,,False
+2472,2000,4001,32605,31908,3,quest/systems/system.lua,,,False
+2970,3800,0,32605,31908,3,,,,False
+7131,50156,0,32604,31909,9,Map/kazordoon/oreWagons.lua,,,False
+7723,100,0,32576,31923,12,,,,False
+7131,50139,0,32577,31928,0,Map/kazordoon/oreWagons.lua,,,False
+2472,2000,4003,32599,31923,6,quest/systems/system.lua,,,False
+2970,3802,0,32599,31923,6,,,,False
+7712,3801,0,32600,31926,6,,,,False
+2473,2000,9898,32598,31934,15,quest/systems/system.lua,,,False
+7132,50144,0,32624,31920,11,Map/kazordoon/oreWagons.lua,,,False
+7132,50145,0,32627,31920,11,Map/kazordoon/oreWagons.lua,,,False
+7132,50146,0,32629,31920,11,Map/kazordoon/oreWagons.lua,,,False
+7715,1001,0,32634,31920,5,,,,False
+7132,50147,0,32632,31920,11,Map/kazordoon/oreWagons.lua,,,False
+3364,8000,0,32634,31927,3,,quests/the new frontier/wayOut.lua,,False
+3363,8000,0,32637,31925,3,,quests/the new frontier/wayOut.lua,,False
+3422,8000,0,32637,31927,3,,quests/the new frontier/wayOut.lua,,False
+3365,8000,0,32638,31926,3,,quests/the new frontier/wayOut.lua,,False
+7715,3802,0,32624,31929,3,,,,False
+7715,1000,0,32639,31929,3,,,,False
+7132,50152,0,32653,31901,8,Map/kazordoon/oreWagons.lua,,,False
+7132,50153,0,32656,31901,8,Map/kazordoon/oreWagons.lua,,,False
+7132,50154,0,32658,31901,8,Map/kazordoon/oreWagons.lua,,,False
+7132,50155,0,32661,31901,8,Map/kazordoon/oreWagons.lua,,,False
+7715,3800,0,32645,31906,3,,,,False
+2472,2000,4002,32648,31905,3,quest/systems/system.lua,,,False
+2970,3801,0,32648,31905,3,,,,False
+410,0,9088,32643,31921,11,,others/shrine/shrinesEntrance.lua,,False
+410,0,9087,32649,31921,11,,others/shrine/shrinesEntrance.lua,,False
+1949,0,9060,32642,31925,12,,others/teleports/citizen.lua,,False
+410,0,9085,32643,31929,11,,others/shrine/shrinesEntrance.lua,,False
+410,0,9086,32649,31929,11,,others/shrine/shrinesEntrance.lua,,False
+2472,2000,1016,32649,31932,1,quest/systems/system.lua,,,False
+2008,2000,0,32657,31927,1,quest/systems/system.lua,,,False
+2009,2000,0,32658,31927,1,quest/systems/system.lua,,,False
+2010,2000,0,32657,31928,1,quest/systems/system.lua,,,False
+2011,2000,0,32658,31928,1,quest/systems/system.lua,,,False
+5098,1001,0,32513,31947,14,,,,False
+1629,1001,0,32527,31966,7,,,,False
+599,13001,0,32566,31957,1,,quests/paradox/paradox_entrance.lua,,False
+1646,1030,0,32567,31969,3,,,,False
+7131,50143,0,32574,31969,9,Map/kazordoon/oreWagons.lua,,,False
+7131,50142,0,32574,31972,9,Map/kazordoon/oreWagons.lua,,,False
+7131,50141,0,32574,31975,9,Map/kazordoon/oreWagons.lua,,,False
+7131,50140,0,32574,31978,9,Map/kazordoon/oreWagons.lua,,,False
+5107,1001,0,32551,31988,13,,,,False
+7712,1001,0,32576,31938,9,,,,False
+7712,1001,0,32581,31938,9,,,,False
+7712,1001,0,32580,31948,6,,,,False
+7132,50136,0,32618,31944,7,Map/kazordoon/oreWagons.lua,,,False
+7715,3802,0,32602,31975,14,,,,False
+7715,3802,0,32603,31975,14,,,,False
+2469,2000,3501,32636,31985,14,quest/systems/system.lua,,,False
+7721,50203,0,32638,31985,14,,,,False
+2472,2000,21996,32649,31969,9,quest/systems/system.lua,,,False
+2472,2000,21997,32650,31969,9,quest/systems/system.lua,,,False
+2472,2000,21998,32651,31969,9,quest/systems/system.lua,,,False
+7132,50148,0,32672,31974,15,Map/kazordoon/oreWagons.lua,,,False
+7132,50149,0,32675,31974,15,Map/kazordoon/oreWagons.lua,quests/dreamer challenge/Portal.lua,,False
+7132,50150,0,32677,31974,15,Map/kazordoon/oreWagons.lua,quests/dreamer challenge/Portal.lua,,False
+7132,50151,0,32680,31974,15,Map/kazordoon/oreWagons.lua,,,False
+2469,2000,45102,32674,31989,14,quest/systems/system.lua,,,False
+7721,45101,0,32678,31990,14,,,,False
+7723,45103,0,32681,31992,14,,,,False
+2473,2000,50058,32757,31953,9,quest/systems/system.lua,,,False
+2473,2000,50059,32757,31957,9,quest/systems/system.lua,,,False
+5107,1001,0,32728,31980,6,,,,False
+2472,2000,64123,31973,32209,12,quest/systems/system.lua,,,False
+2472,2000,64124,31977,32209,12,quest/systems/system.lua,,,False
+6252,100,0,31992,32231,12,,,,False
+1676,4531,0,32085,32003,8,,,,False
+2472,0,61913,32081,32007,8,,,,False
+2472,0,61914,32089,32007,8,,,,False
+2472,0,61911,32083,32012,8,,,,False
+2472,0,61912,32087,32012,8,,,,False
+6203,4532,0,32111,32003,8,,,,False
+2472,0,61918,32108,32007,8,,,,False
+2472,0,61915,32114,32008,8,,,,False
+2472,0,61916,32117,32008,8,,,,False
+2482,0,61917,32119,32011,8,,,,False
+5098,1001,0,32114,32047,12,,,,False
+5098,1001,0,32113,32055,12,,,,False
+5109,1001,0,32118,32059,12,,,,False
+2472,2000,64118,32039,32121,13,quest/systems/system.lua,,,False
+2473,2000,64125,32124,32064,12,quest/systems/system.lua,,,False
+2473,2000,64126,32127,32065,12,quest/systems/system.lua,,,False
+2473,2000,64127,32130,32066,12,quest/systems/system.lua,,,False
+2472,2000,64114,32141,32097,11,quest/systems/system.lua,,,False
+2472,2000,64115,32144,32096,11,quest/systems/system.lua,,,False
+2472,2000,64116,32146,32097,11,quest/systems/system.lua,,,False
+1632,4601,0,32145,32100,11,,,,False
+2772,5638,0,32148,32105,11,quest/Rookgaard/bearroomQuestLever.lua,,,False
+2472,2000,64117,32149,32105,11,quest/systems/system.lua,,,False
+355,104,0,32149,32110,11,,,,False
+2472,2000,64113,32150,32112,12,quest/systems/system.lua,,,False
+2970,4601,0,32150,32112,12,,,,False
+2472,2000,64131,32005,32139,3,quest/systems/system.lua,,,False
+2772,0,4501,32088,32148,9,,,,False
+2772,0,4502,32090,32148,9,,,,False
+2772,0,4503,32092,32148,9,,,,False
+2772,0,4504,32094,32148,9,,,,False
+2472,2000,64100,32092,32162,8,quest/systems/system.lua,,,False
+408,5639,0,32084,32181,8,quest/Rookgaard/doubletQuest.lua,,,False
+2473,2000,2013,32092,32181,8,quest/systems/system.lua,,,False
+6249,100,0,32099,32179,6,,,,False
+4240,2000,64110,32176,32132,9,quest/systems/system.lua,,,False
+2969,4603,0,32176,32132,9,,,,False
+4240,2000,64112,32175,32145,11,quest/systems/system.lua,,,False
+4240,2000,64111,32174,32149,11,quest/systems/system.lua,,,False
+2773,5637,0,32182,32145,11,quest/Rookgaard/katanaQuestLever.lua,,,False
+5107,4603,0,32179,32149,10,,,,False
+2472,2000,64128,32137,32170,4,quest/systems/system.lua,,,False
+3639,5641,0,32172,32169,7,quest/Rookgaard/bananaQuest.lua,,,False
+2472,2000,63001,32134,32181,7,quest/systems/system.lua,,,False
+6258,50203,0,32234,32140,9,,,,False
+1629,100,0,32042,32205,6,,,,False
+6252,100,0,32015,32230,12,,,,False
+2473,2000,64120,32099,32198,9,quest/systems/system.lua,,,False
+2473,2000,64119,32102,32235,8,quest/systems/system.lua,,,False
+2472,2000,63002,32106,32243,7,quest/systems/system.lua,,,False
+2472,2000,64130,32171,32197,7,quest/systems/system.lua,,,False
+4025,2000,64122,32179,32224,9,quest/systems/system.lua,,,False
+355,106,0,32377,32029,12,,,,False
+2472,2000,9163,32346,32063,12,quest/systems/system.lua,,,False
+355,103,0,32377,32056,11,,,,False
+5107,1001,0,32385,32002,8,,,,False
+5107,1001,0,32385,32005,8,,,,False
+355,109,0,32402,32022,11,,,,False
+355,110,0,32426,32029,11,,,,False
+355,111,0,32418,32056,11,,,,False
+2469,2000,50066,32456,32008,13,quest/systems/system.lua,,,False
+6264,1035,0,32448,32042,8,,,,False
+6249,3142,0,32450,32044,8,,,,False
+2472,2000,9157,32451,32048,8,quest/systems/system.lua,,,False
+2472,2000,9156,32455,32048,8,quest/systems/system.lua,,,False
+1646,1040,0,32353,32073,11,,,,False
+355,103,0,32380,32078,10,,,,False
+3133,4206,0,32408,32107,10,,,,False
+5098,3620,0,32397,32114,15,,,,False
+5098,3620,0,32395,32117,15,,,,False
+5098,3620,0,32400,32117,15,,,,False
+1632,1001,0,32446,32123,14,,,,False
+431,0,65203,32468,32119,14,,quests/devil helmet/sewer.lua,,False
+1632,1001,0,32488,32117,7,,,,False
+6258,12555,0,32310,32178,5,,,,False
+2433,2000,12575,32311,32177,5,quest/systems/system.lua,,,False
+5107,1001,0,32310,32179,8,,,,False
+6252,1001,0,32307,32183,5,,,,False
+6252,1001,0,32308,32183,6,,,,False
+1930,1000,0,32353,32131,8,,,,False
+1931,1000,0,32354,32131,8,,,,False
+2472,2000,50076,32357,32130,9,quest/systems/system.lua,,,False
+6249,1001,0,32348,32181,6,,,,False
+6252,3620,0,32393,32136,14,,,,False
+1632,1001,0,32444,32128,14,,,,False
+2434,2000,50133,32414,32148,15,quest/systems/system.lua,,,False
+2969,3650,0,32414,32148,15,,,,False
+2434,2000,50132,32411,32155,15,quest/systems/system.lua,,,False
+2969,3620,0,32411,32155,15,,,,False
+6262,1030,0,32424,32145,15,,,,False
+1629,3610,0,32447,32151,14,,,,False
+2472,2000,1255,32438,32174,15,quest/systems/system.lua,,,False
+5107,1001,0,32409,32176,6,,,,False
+8150,8000,0,32406,32190,9,,quests/the new frontier/wayOut.lua,,False
+8151,8000,0,32414,32190,9,,quests/the new frontier/wayOut.lua,,False
+6252,1001,0,32426,32184,14,,,,False
+8152,8000,0,32422,32190,9,,quests/the new frontier/wayOut.lua,,False
+8153,8000,0,32430,32190,9,,quests/the new frontier/wayOut.lua,,False
+2772,50035,0,32430,32191,9,other/other/thaisExhibition.lua,,,False
+2772,50034,0,32438,32191,9,other/other/thaisExhibition.lua,,,False
+3997,8000,0,32440,32190,10,,quests/the new frontier/wayOut.lua,,False
+2772,50056,0,32440,32191,10,other/other/thaisExhibition.lua,,,False
+2472,2001,65206,32459,32144,15,quest/systems/system2.lua,,,False
+1632,3610,0,32462,32153,14,,,,False
+2480,2001,65205,32465,32148,15,quest/systems/system2.lua,,,False
+2480,2001,65204,32466,32148,15,quest/systems/system2.lua,,,False
+5111,1030,0,32479,32174,15,,,,False
+2472,2000,9128,32500,32175,14,quest/systems/system.lua,,,False
+5107,3600,0,32506,32175,14,,,,False
+10817,8000,0,32448,32190,10,,quests/the new frontier/wayOut.lua,,False
+2772,50055,0,32448,32191,10,other/other/thaisExhibition.lua,,,False
+10800,8000,0,32456,32190,10,,quests/the new frontier/wayOut.lua,,False
+2772,50054,0,32456,32191,10,other/other/thaisExhibition.lua,,,False
+2772,50052,0,32468,32191,10,other/other/thaisExhibition.lua,,,False
+2772,50051,0,32476,32191,10,other/other/thaisExhibition.lua,,,False
+2772,50050,0,32484,32191,10,other/other/thaisExhibition.lua,,,False
+2472,2000,9129,32500,32177,14,quest/systems/system.lua,,,False
+1930,1000,0,32507,32176,13,,,,False
+1931,1000,0,32508,32176,13,,,,False
+3990,2000,9225,32509,32181,13,quest/systems/system.lua,,,False
+2969,3600,0,32509,32181,13,,,,False
+2772,50048,0,32496,32191,10,other/other/thaisExhibition.lua,,,False
+2772,50047,0,32504,32191,10,other/other/thaisExhibition.lua,,,False
+1648,1400,0,32278,32210,10,,,,False
+1648,1400,0,32284,32210,10,,,,False
+2434,12513,4025,32309,32209,8,quest/systems/system.lua,,,False
+2434,12513,4026,32309,32211,8,quest/systems/system.lua,,,False
+1642,12510,0,32314,32210,8,,,,False
+2434,12513,4027,32309,32213,8,quest/systems/system.lua,,,False
+2472,0,1304,32314,32245,9,quest/Tibia/inquisition/rewards.lua,,,False
+2472,0,1308,32316,32245,9,quest/Tibia/inquisition/rewards.lua,,,False
+2472,0,1301,32318,32245,9,quest/Tibia/inquisition/rewards.lua,,,False
+3990,2000,9217,32305,32254,9,quest/systems/system.lua,,,False
+5098,1001,0,32357,32195,7,,,,False
+2472,2001,65207,32356,32196,7,quest/systems/system2.lua,,,False
+5785,8000,0,32383,32199,9,,quests/the new frontier/wayOut.lua,,False
+8737,8000,0,32383,32206,9,,quests/the new frontier/wayOut.lua,,False
+409,0,9074,32360,32239,6,,others/shrine/shrinesEntrance.lua,,False
+409,0,9076,32377,32239,6,,others/shrine/shrinesEntrance.lua,,False
+4762,7804,0,32377,32239,6,,,,False
+2472,0,1307,32320,32245,9,quest/Tibia/inquisition/rewards.lua,,,False
+2472,0,1305,32322,32245,9,quest/Tibia/inquisition/rewards.lua,,,False
+2472,0,1306,32324,32245,9,quest/Tibia/inquisition/rewards.lua,,,False
+2472,0,1303,32326,32245,9,quest/Tibia/inquisition/rewards.lua,,,False
+2472,0,1302,32328,32245,9,quest/Tibia/inquisition/rewards.lua,,,False
+2472,0,1300,32330,32245,9,quest/Tibia/inquisition/rewards.lua,,,False
+409,0,9073,32358,32242,6,,others/shrine/shrinesEntrance.lua,,False
+409,0,9075,32380,32242,6,,others/shrine/shrinesEntrance.lua,,False
+5819,7803,0,32380,32242,6,,,,False
+1949,0,9057,32369,32246,6,,others/teleports/citizen.lua,,False
+1629,1001,0,32393,32195,8,,,,False
+8148,8000,0,32399,32199,9,,quests/the new frontier/wayOut.lua,,False
+2772,50037,0,32399,32200,9,other/other/thaisExhibition.lua,,,False
+8149,8000,0,32403,32195,9,,quests/the new frontier/wayOut.lua,,False
+2772,50036,0,32404,32195,9,other/other/thaisExhibition.lua,,,False
+9144,8000,0,32414,32200,9,,quests/the new frontier/wayOut.lua,,False
+2772,50032,0,32414,32201,9,other/other/thaisExhibition.lua,,,False
+9189,8000,0,32411,32204,9,,quests/the new frontier/wayOut.lua,,False
+2772,50031,0,32412,32204,9,other/other/thaisExhibition.lua,,,False
+8156,8000,0,32422,32200,9,,quests/the new frontier/wayOut.lua,,False
+8155,8000,0,32430,32200,9,,quests/the new frontier/wayOut.lua,,False
+8154,8000,0,32434,32197,9,,quests/the new frontier/wayOut.lua,,False
+2772,50033,0,32435,32197,9,other/other/thaisExhibition.lua,,,False
+10477,8000,0,32440,32200,10,,quests/the new frontier/wayOut.lua,,False
+2772,50038,0,32440,32201,10,other/other/thaisExhibition.lua,,,False
+9614,8000,0,32391,32208,9,,quests/the new frontier/wayOut.lua,,False
+9802,8000,0,32399,32208,9,,quests/the new frontier/wayOut.lua,,False
+2772,50030,0,32399,32209,9,other/other/thaisExhibition.lua,,,False
+9538,8000,0,32407,32208,9,,quests/the new frontier/wayOut.lua,,False
+1632,1001,0,32396,32225,7,,,,False
+2772,50129,0,32413,32230,10,quest/Thais/Life Ring/lifeRingLever.lua,,,False
+355,101,0,32437,32239,10,,,,False
+2469,2000,2237,32443,32238,11,quest/systems/system.lua,,,False
+2472,2000,1350,32385,32245,8,quest/systems/system.lua,,,False
+2772,50129,0,32414,32252,10,quest/Thais/Life Ring/lifeRingLever.lua,,,False
+2772,50053,0,32461,32197,10,other/other/thaisExhibition.lua,,,False
+10476,8000,0,32448,32200,10,,quests/the new frontier/wayOut.lua,,False
+10798,8000,0,32456,32200,10,,quests/the new frontier/wayOut.lua,,False
+2772,50039,0,32456,32201,10,other/other/thaisExhibition.lua,,,False
+2772,50040,0,32468,32201,10,other/other/thaisExhibition.lua,,,False
+2772,50041,0,32476,32201,10,other/other/thaisExhibition.lua,,,False
+2772,50049,0,32489,32197,10,other/other/thaisExhibition.lua,,,False
+2772,50042,0,32484,32201,10,other/other/thaisExhibition.lua,,,False
+2772,50043,0,32496,32201,10,other/other/thaisExhibition.lua,,,False
+5107,1001,0,32499,32245,8,,,,False
+1629,1001,0,32566,32019,6,,,,False
+1629,1001,0,32566,32022,6,,,,False
+1644,12454,0,32567,32023,6,,,,False
+1629,1001,0,32566,32023,7,,,,False
+1644,12458,0,32569,32023,6,,,,False
+2472,2001,3120,32567,32024,6,quest/systems/system2.lua,,,False
+2472,2001,3116,32569,32024,6,quest/systems/system2.lua,,,False
+1629,1001,0,32620,32004,7,,,,False
+1632,1001,0,32624,32007,7,,,,False
+3990,2000,9145,32568,32085,12,quest/systems/system.lua,,,False
+355,102,0,32517,32107,14,,,,False
+2473,2000,50063,32522,32111,15,quest/systems/system.lua,,,False
+2469,2000,4000,32563,32115,4,quest/systems/system.lua,,,False
+5104,3914,0,32563,32116,4,,,,False
+2472,2000,9197,32565,32119,3,quest/systems/system.lua,,,False
+2772,0,50023,32573,32121,7,quest/Desert/Triangle Tower/triangleTowerLever.lua,,,False
+355,112,0,32595,32068,9,,,,False
+2472,2000,64200,32590,32097,14,quest/systems/system.lua,,,False
+355,113,0,32580,32103,11,,,,False
+387,2001,65202,32589,32100,14,quest/systems/system2.lua,,,False
+5107,3666,0,32592,32102,14,,,,False
+2772,20594,0,32600,32105,14,quest/Thais/devil helmet/lever.lua,,,False
+2472,2000,9158,32668,32069,8,quest/systems/system.lua,,,False
+2472,2000,9159,32675,32069,8,quest/systems/system.lua,,,False
+1629,1001,0,32680,32083,9,,,,False
+2772,0,1912,32673,32086,8,quest/Desert/The Desert Dungeon/desertDungeonLeverQuest.lua,,,False
+1629,1001,0,32679,32085,11,,,,False
+5102,1020,0,32673,32100,8,,,,False
+1629,1001,0,32761,32065,8,,,,False
+1642,100,0,32542,32143,7,,,,False
+2772,50046,0,32512,32191,10,other/other/thaisExhibition.lua,,,False
+2772,50057,0,32524,32191,10,,,,False
+2772,50057,0,32532,32191,10,,,,False
+2772,50057,0,32540,32191,10,,,,False
+5102,1040,0,32544,32179,14,,,,False
+2772,0,3400,32614,32173,9,quest/POH/the outlaw camp/oven.lua,,,False
+1632,3303,0,32614,32175,9,,,,False
+2472,2000,3314,32623,32187,9,quest/systems/system.lua,,,False
+2972,3304,0,32623,32187,9,,,,False
+2472,2000,19912,32644,32131,8,quest/systems/system.lua,,,False
+1629,1001,0,32642,32141,11,,,,False
+1629,1001,0,32665,32141,12,,,,False
+1632,1001,0,32691,32131,10,,,,False
+2772,50045,0,32517,32197,10,other/other/thaisExhibition.lua,,,False
+2772,50044,0,32512,32201,10,other/other/thaisExhibition.lua,,,False
+2772,50057,0,32540,32201,10,,,,False
+2772,50057,0,32545,32197,10,,,,False
+4240,2000,64136,32552,32200,11,quest/systems/system.lua,,,False
+2472,2000,9153,32572,32195,14,quest/systems/system.lua,,,False
+2472,2000,9152,32575,32195,14,quest/systems/system.lua,,,False
+4240,2001,3118,32514,32248,8,quest/Tibia/postman/waldosPostHorn.lua | quest/systems/system2.lua,,,False
+5113,12457,0,32515,32248,8,,,,False
+2472,2000,9154,32578,32195,14,quest/systems/system.lua,,,False
+1632,3666,0,32578,32197,15,,,,False
+1648,1045,0,32602,32207,10,,,,False
+2472,2000,9134,32620,32198,10,quest/systems/system.lua,,,False
+6252,3304,0,32620,32199,10,,,,False
+2772,0,3401,32594,32212,9,quest/POH/the outlaw camp/powerswitch.lua,,,False
+2772,0,3402,32616,32222,10,quest/POH/the outlaw camp/powerburn.lua,,,False
+1632,3302,0,32619,32240,8,,,,False
+1632,3301,0,32619,32241,8,,,,False
+3634,2001,3312,32609,32244,7,quest/systems/system2.lua,,,False
+3634,2001,3311,32617,32250,7,quest/systems/system2.lua,,,False
+1642,1108,0,32660,32192,8,quest/Tibia/the travelling trader/outlawcampdoor.lua,,,False
+2472,2001,3020,32661,32192,8,quest/systems/system2.lua,,,False
+3634,2001,3313,32651,32244,7,quest/systems/system2.lua,,,False
+5916,0,2081,32757,32243,15,,quests/pits of inferno/thrones.lua,,False
+7757,2000,50093,32059,32265,7,quest/systems/system.lua,,,False
+7757,2000,50083,32033,32275,7,quest/systems/system.lua,,,False
+7757,2000,50080,32032,32276,5,quest/systems/system.lua,,,False
+7757,2000,50082,32033,32278,8,quest/systems/system.lua,,,False
+7757,2000,50094,32067,32264,8,quest/systems/system.lua,,,False
+2472,2000,9182,32225,32265,10,quest/systems/system.lua,,,False
+2472,2000,9181,32226,32265,10,quest/systems/system.lua,,,False
+431,50025,0,32225,32268,9,,others/quests/thaisLighthouse.lua,,False
+2772,50023,0,32227,32278,8,quest/Thais/Thais Lighthouse/thaisLightHouseLever.lua,,,False
+2772,50024,0,32225,32285,10,quest/Thais/Thais Lighthouse/thaisLightHouseLever.lua,,,False
+2772,0,12568,32199,32362,7,,,,False
+1930,1000,0,32171,32439,7,,,,False
+1931,1000,0,32172,32439,7,,,,False
+1632,3940,0,32190,32432,8,,,,False
+387,2001,65201,32219,32401,10,quest/systems/system2.lua,,,False
+1648,1050,0,32212,32435,10,,,,False
+3919,2001,12126,32181,32468,10,quest/systems/system2.lua,,,False
+1642,12125,0,32182,32468,10,,,,False
+4024,2000,9122,32239,32471,10,quest/systems/system.lua,,,False
+4024,2000,9126,32239,32478,10,quest/systems/system.lua,,,False
+4240,2000,9123,32233,32491,10,quest/systems/system.lua,,,False
+4025,2000,9124,32245,32492,10,quest/systems/system.lua,,,False
+355,104,0,32302,32257,8,,,,False
+10145,5555,0,32300,32267,7,,others/teleports/sorcererGuildThais.lua,,False
+10145,5555,0,32300,32268,7,,others/teleports/sorcererGuildThais.lua,,False
+2472,2000,1017,32316,32260,8,quest/systems/system.lua,,,False
+5104,12161,0,32316,32264,8,,,,False
+5098,1001,0,32318,32265,9,,,,False
+5733,1001,0,32314,32275,8,,,,False
+5733,1001,0,32314,32278,8,,,,False
+5733,1001,0,32317,32278,8,,,,False
+6258,1000,0,32288,32292,7,,,,False
+1632,1001,0,32321,32258,6,,,,False
+5104,0,9021,32320,32258,9,quest/Tibia/inquisition/rewardDoor.lua,,,False
+5098,1001,0,32331,32259,8,,,,False
+417,12332,0,32344,32265,0,,quests/unnatural selection/Mission2AllAroundtheWorld.lua,,False
+387,2001,3002,32371,32262,12,quest/systems/system2.lua,,,False
+5733,1001,0,32323,32275,8,,,,False
+5733,1001,0,32326,32275,8,,,,False
+6252,1001,0,32320,32277,6,,,,False
+5733,1001,0,32320,32278,8,,,,False
+5733,1001,0,32323,32278,8,,,,False
+5733,1001,0,32326,32278,8,,,,False
+5107,1001,0,32333,32277,8,,,,False
+1629,1001,0,32505,32270,8,,,,False
+2471,2000,1246,32506,32269,9,quest/systems/system.lua,,,False
+1632,1001,0,32508,32268,9,,,,False
+1672,1001,0,32475,32313,7,,,,False
+1674,62102,0,32482,32306,7,,,,False
+1674,62101,0,32486,32315,7,,,,False
+1676,62100,0,32483,32317,7,,,,False
+3656,4200,0,32344,32359,7,,,,False
+3656,4200,0,32345,32356,7,,,,False
+3656,4200,0,32348,32359,7,,,,False
+3656,4200,0,32350,32358,7,,,,False
+3656,4200,0,32340,32360,7,,,,False
+3656,4200,0,32342,32361,7,,,,False
+355,120,0,32346,32360,8,,,,False
+3656,4200,0,32349,32361,7,,,,False
+3656,4200,0,32341,32366,7,,,,False
+3656,4200,0,32342,32365,7,,,,False
+3656,4200,0,32344,32366,7,,,,False
+3656,4200,0,32348,32366,7,,,,False
+3656,4200,0,32349,32365,7,,,,False
+3656,4200,0,32352,32358,7,,,,False
+3656,4200,0,32352,32361,7,,,,False
+3656,4200,0,32354,32362,7,,,,False
+3656,4200,0,32352,32367,7,,,,False
+3656,4200,0,32346,32369,7,,,,False
+2469,2000,19909,32302,32415,7,quest/systems/system.lua,,,False
+1632,3980,0,32277,32420,10,,,,False
+5102,1025,0,32325,32389,9,,,,False
+355,121,0,32328,32413,7,,,,False
+355,119,0,32323,32418,8,,,,False
+4240,2000,9125,32256,32500,10,quest/systems/system.lua,,,False
+2472,2000,1352,32431,32509,4,quest/systems/system.lua,,,False
+2472,2000,1353,32432,32509,4,quest/systems/system.lua,,,False
+2472,2000,1354,32433,32509,4,quest/systems/system.lua,,,False
+2472,2000,1355,32434,32509,4,quest/systems/system.lua,,,False
+2472,2000,1356,32435,32509,4,quest/systems/system.lua,,,False
+2472,2000,1357,32500,32485,4,quest/systems/system.lua,,,False
+2472,2000,1358,32501,32485,4,quest/systems/system.lua,,,False
+2472,2000,1359,32502,32485,4,quest/systems/system.lua,,,False
+2472,2000,1360,32503,32485,4,quest/systems/system.lua,,,False
+2472,2000,1361,32504,32485,4,quest/systems/system.lua,,,False
+1629,1001,0,32515,32298,9,,,,False
+4240,2000,50045,32514,32303,10,quest/systems/system.lua,,,False
+1949,50087,0,32732,32264,15,,quests/pits of inferno/puminTeleport.lua,,False
+2772,0,2249,32761,32289,14,quest/Venore/dreamer challenge/walls.lua,,,False
+2772,0,2247,32761,32291,14,quest/Venore/dreamer challenge/walls.lua,,,False
+1949,0,9030,32762,32290,14,,quests/dreamer challenge/wallsTeleport.lua,,False
+2772,0,2248,32763,32289,14,quest/Venore/dreamer challenge/walls.lua,,,False
+2772,0,2246,32763,32291,14,quest/Venore/dreamer challenge/walls.lua,,,False
+2433,2000,12581,32598,32380,10,quest/systems/system.lua,,,False
+1451,12509,0,32598,32381,10,,,,False
+5131,12565,0,32599,32380,10,,,,False
+4521,0,9003,32702,32350,7,,quests/demon oak/squares.lua,,False
+4521,0,9001,32713,32339,7,,quests/demon oak/squares.lua,,False
+4521,0,9002,32706,32342,7,,quests/demon oak/squares.lua,,False
+918,0,9000,32716,32344,7,,quests/demon oak/entrance.lua,,False
+4521,0,9005,32729,32344,7,,quests/demon oak/squares.lua,,False
+2469,2016,4011,32749,32341,14,quest/systems/system.lua,,,False
+2469,2016,4012,32751,32341,14,quest/systems/system.lua,,,False
+2469,2016,4013,32753,32341,14,quest/systems/system.lua,,,False
+2469,2016,4014,32755,32341,14,quest/systems/system.lua,,,False
+4521,0,9004,32716,32360,7,,quests/demon oak/squares.lua,,False
+353,16772,0,32767,32358,15,,quests/pits of inferno/bazirTiles.lua,,False
+5915,0,2084,32717,32381,13,,quests/pits of inferno/thrones.lua,,False
+2576,16774,0,32741,32382,15,,quests/pits of inferno/bazirTiles.lua,,False
+2576,50082,0,32745,32383,15,,quests/pits of inferno/bazirTiles.lua,,False
+2576,16773,0,32749,32382,15,,quests/pits of inferno/bazirTiles.lua,,False
+2472,0,9008,32710,32393,8,quest/POH/demon oak/demonOakChest.lua,,,False
+2472,0,9009,32712,32393,8,quest/POH/demon oak/demonOakChest.lua,,,False
+2472,0,9010,32714,32393,8,quest/POH/demon oak/demonOakChest.lua,,,False
+2472,0,9011,32716,32393,8,quest/POH/demon oak/demonOakChest.lua,,,False
+1979,0,9007,32710,32398,7,quest/POH/demon oak/demonOakGravestone.lua,,,False
+2634,39512,0,32739,32392,14,quest/POH/pits of inferno/bazirMirror.lua,,,False
+6433,39511,0,32739,32392,14,quest/POH/pits of inferno/bazirMirror.lua,,,False
+2576,50083,0,32745,32392,15,,quests/pits of inferno/bazirTiles.lua,,False
+2772,12129,0,32756,32494,11,quest/Port Hope/the ape city/Mission9TheDeepestCatacombsLever.lua,,,False
+1949,12585,0,31919,32600,10,,quests/the sharttered isles/teleport.lua,,False
+5120,1080,0,31928,32633,10,,,,False
+355,163,0,31947,32593,9,,,,False
+355,180,0,31928,32670,9,,,,False
+5736,1001,0,31915,32710,7,,,,False
+470,2070,0,31914,32716,6,,others/teleports/calassa.lua,,False
+470,2070,0,31915,32716,6,,others/teleports/calassa.lua,,False
+5006,1001,0,31920,32711,6,,,,False
+4240,2000,50148,32093,32574,8,quest/systems/system.lua,,,False
+5007,1001,0,32159,32567,6,,,,False
+5756,0,3206,32340,32537,7,,others/turtles.lua,,False
+5281,1001,0,32358,32548,7,,,,False
+5281,1001,0,32364,32550,7,,,,False
+2472,2000,1363,32500,32552,4,quest/systems/system.lua,,,False
+2472,2000,1364,32501,32552,4,quest/systems/system.lua,,,False
+2472,2000,1365,32502,32552,4,quest/systems/system.lua,,,False
+2472,2000,1366,32503,32552,4,quest/systems/system.lua,,,False
+2472,2000,1367,32504,32552,4,quest/systems/system.lua,,,False
+1683,1001,0,32347,32578,7,,,,False
+1683,1001,0,32351,32586,7,,,,False
+1683,1001,0,32351,32603,7,,,,False
+6264,1060,0,32381,32731,4,,,,False
+1669,1001,0,32324,32765,6,,,,False
+1669,1001,0,32335,32765,6,,,,False
+3990,2000,50078,32406,32764,1,quest/systems/system.lua,,,False
+2472,2000,1368,32572,32512,4,quest/systems/system.lua,,,False
+2472,2000,1369,32573,32512,4,quest/systems/system.lua,,,False
+2472,2000,1370,32574,32512,4,quest/systems/system.lua,,,False
+2472,2000,1371,32575,32512,4,quest/systems/system.lua,,,False
+2472,2000,1372,32576,32512,4,quest/systems/system.lua,,,False
+2199,2001,3010,32754,32559,9,quest/systems/system2.lua,,,False
+1698,12506,0,32550,32652,10,,,,False
+2469,2000,12511,32551,32652,10,quest/systems/system.lua,,,False
+1683,1001,0,32574,32755,8,,,,False
+1698,12557,0,32639,32735,7,,,,False
+486,12332,0,32580,32741,4,,quests/unnatural selection/Mission2AllAroundtheWorld.lua,,False
+1683,1001,0,32591,32745,6,,,,False
+1949,0,9065,32595,32749,6,,others/teleports/citizen.lua,,False
+486,0,9106,32625,32740,4,,others/shrine/shrinesEntrance.lua,,False
+1060,7826,0,32625,32740,4,,,,False
+486,0,9107,32632,32740,4,,others/shrine/shrinesEntrance.lua,,False
+5818,7827,0,32632,32740,4,,,,False
+486,0,9105,32624,32744,4,,others/shrine/shrinesEntrance.lua,,False
+6696,7825,0,32624,32744,4,,,,False
+4764,7828,0,32632,32744,4,,,,False
+486,0,9108,32633,32744,4,,others/shrine/shrinesEntrance.lua,,False
+1692,1001,0,32577,32752,8,,,,False
+7357,12571,0,32640,32735,7,,quests/secret service/pirates.lua,,False
+1692,1001,0,32644,32734,7,,,,False
+1692,1001,0,32667,32731,6,,,,False
+1683,1001,0,32647,32736,7,,,,False
+599,0,3015,32665,32736,6,,,,False
+596,100,0,32776,31062,7,,,,False
+8365,1040,0,32819,31084,8,,,,False
+8365,1040,0,32819,31085,8,,,,False
+1680,1030,0,32825,31093,7,,,,False
+351,0,3106,32889,31045,9,,quests/in service of yalahar/demonTeleport.lua,,False
+352,0,3105,32893,31046,9,,quests/in service of yalahar/demonTeleport.lua,,False
+1959,4245,0,32893,31046,9,,others/teleports/yalaharDemons.lua,,False
+353,0,3103,32856,31056,9,,quests/in service of yalahar/demonTeleport.lua,,False
+1959,4244,0,32856,31056,9,,others/teleports/yalaharDemons.lua,,False
+352,0,3104,32861,31060,9,,quests/in service of yalahar/demonTeleport.lua,,False
+5733,1001,0,32904,31053,7,,,,False
+1672,1001,0,32916,31056,7,,,,False
+1680,1050,0,32909,31074,7,,,,False
+1680,1060,0,32911,31079,6,,,,False
+8230,7813,0,32908,31078,7,,others/magicianQuarter.lua,,False
+8230,7813,0,32908,31079,7,,others/magicianQuarter.lua,,False
+8230,7813,0,32909,31078,7,,others/magicianQuarter.lua,,False
+8230,7813,0,32909,31079,7,,others/magicianQuarter.lua,,False
+1680,1030,0,32911,31082,6,,,,False
+8230,7813,0,32908,31082,7,,others/magicianQuarter.lua,,False
+8230,7813,0,32908,31083,7,,others/magicianQuarter.lua,,False
+8230,7813,0,32909,31082,7,,others/magicianQuarter.lua,,False
+8230,7813,0,32909,31083,7,,others/magicianQuarter.lua,,False
+1678,1050,0,32910,31088,7,,,,False
+8618,0,9235,32775,31118,7,quest/Yalahar/in service of yalahar/mechanism.lua,,,False
+8618,0,9236,32778,31118,7,quest/Yalahar/in service of yalahar/mechanism.lua,,,False
+1672,1001,0,32820,31126,5,,,,False
+8615,0,3098,32775,31141,5,quest/Yalahar/in service of yalahar/mechanism.lua,,,False
+8615,0,3097,32775,31145,5,quest/Yalahar/in service of yalahar/mechanism.lua,,,False
+7739,0,3087,32780,31161,14,,quests/in service of yalahar/morik.lua,,False
+8852,0,3086,32783,31166,10,quest/Yalahar/in service of yalahar/lastFight.lua,,,False
+5025,0,3073,32795,31152,8,,,,False
+8435,0,3071,32823,31161,8,,,,False
+1669,1001,0,32877,31114,5,,,,False
+1672,1001,0,32969,31144,14,,,,False
+1676,12278,0,32975,31148,14,,,,False
+499,7810,0,32783,31175,10,,,,False
+1949,0,7810,32783,31175,10,,quests/in service of yalahar/lastFightTeleports.lua,,False
+1669,1001,0,32781,31178,9,,,,False
+1949,0,7809,32784,31177,9,,quests/in service of yalahar/lastFightTeleports.lua,,False
+1669,1001,0,32786,31178,9,,,,False
+1680,1080,0,32783,31193,8,,,,False
+1680,1080,0,32784,31187,9,,,,False
+2469,2000,12273,32795,31185,7,quest/systems/system.lua,,,False
+1674,12273,0,32796,31185,7,,,,False
+8431,0,3074,32796,31191,8,,,,False
+2472,0,3088,32776,31204,7,quest/Yalahar/in service of yalahar/reward.lua,,,False
+2472,0,3090,32776,31206,7,quest/Yalahar/in service of yalahar/reward.lua,,,False
+1674,12279,0,32780,31205,7,,,,False
+2472,0,3089,32776,31208,7,quest/Yalahar/in service of yalahar/reward.lua,,,False
+1674,12279,0,32780,31208,7,,,,False
+2469,2000,12272,32796,31226,7,quest/systems/system.lua,,,False
+5736,1001,0,32797,31224,7,,,,False
+1674,12272,0,32797,31226,7,,,,False
+1676,12243,0,32801,31220,7,,,,False
+1676,12243,0,32803,31220,7,,,,False
+8615,0,3099,32869,31203,5,quest/Yalahar/in service of yalahar/mechanism.lua,,,False
+8615,0,3100,32874,31203,5,quest/Yalahar/in service of yalahar/mechanism.lua,,,False
+7804,7812,0,32950,31182,6,,quests/in service of yalahar/quaraVortex.lua,,False
+7804,7812,0,32950,31183,6,,quests/in service of yalahar/quaraVortex.lua,,False
+7804,7812,0,32951,31182,6,,quests/in service of yalahar/quaraVortex.lua,,False
+7804,7812,0,32951,31183,6,,quests/in service of yalahar/quaraVortex.lua,,False
+8261,12278,0,32906,31209,14,,,,False
+1949,0,3244,32998,31177,6,,quests/killinginthenameof/boss.lua,,False
+1676,12278,0,32965,31205,14,,,,False
+5862,45440,0,33053,31020,7,quest/Farmine/the new frontier/outfit.lua,,,False
+2472,2000,9207,33057,31019,2,quest/systems/system.lua,,,False
+2773,0,3157,33079,31014,2,quest/Farmine/the new frontier/arena.lua,,,False
+9865,12139,0,33080,31019,2,,,,False
+2472,2000,3158,33053,31029,7,quest/systems/system.lua,,,False
+2472,2000,3159,33055,31029,7,quest/systems/system.lua,,,False
+9865,12139,0,33061,31025,7,,,,False
+2472,2000,3160,33057,31029,7,quest/systems/system.lua,,,False
+1949,0,3254,33115,31004,8,,quests/killinginthenameof/boss.lua,,False
+1949,0,3189,33052,31083,14,,quests/wrath of the emperor/bossesTeleport.lua,,False
+11427,0,3193,33048,31085,15,,,,False
+2772,0,3184,33078,31079,13,quest/Farmine/wrath of the emperor/Mission08UninvitedGuestsLever.lua,,,False
+1949,0,3257,33095,31075,12,,quests/killinginthenameof/boss.lua,,False
+1949,0,3190,33098,31083,14,,quests/wrath of the emperor/bossesTeleport.lua,,False
+11427,0,3194,33094,31087,15,,,,False
+10740,8026,0,33161,31061,11,,,,False
+10737,8026,0,33167,31060,11,,,,False
+10735,8026,0,33161,31066,11,,,,False
+10735,8026,0,33164,31064,11,,,,False
+10736,8026,0,33165,31067,11,,,,False
+10740,8026,0,33161,31070,11,,,,False
+10736,8026,0,33182,31059,11,,,,False
+10736,8026,0,33177,31062,11,,,,False
+10740,8026,0,33180,31063,11,,,,False
+10736,8026,0,33178,31067,11,,,,False
+10736,8026,0,33182,31066,11,,,,False
+10735,8026,0,33170,31068,11,,,,False
+10735,8026,0,33176,31070,11,,,,False
+10737,8026,0,33182,31071,11,,,,False
+10735,8026,0,33183,31069,11,,,,False
+10737,8026,0,33161,31074,11,,,,False
+10740,8026,0,33167,31075,11,,,,False
+10735,8026,0,33164,31076,11,,,,False
+10736,8026,0,33166,31081,11,,,,False
+10740,8026,0,33165,31084,11,,,,False
+10737,8026,0,33168,31073,11,,,,False
+10737,8026,0,33179,31072,11,,,,False
+10740,8026,0,33175,31078,11,,,,False
+10737,8026,0,33181,31078,11,,,,False
+10736,8026,0,33183,31076,11,,,,False
+10737,8026,0,33176,31082,11,,,,False
+10736,8026,0,33184,31072,11,,,,False
+9865,12352,0,33242,31051,10,,,,False
+1959,12382,0,33216,31067,9,,quests/wrath of the emperor/teleportsRebeltoZlak.lua,,False
+351,8024,0,33250,31064,10,,,,False
+351,8024,0,33250,31065,10,,,,False
+351,8024,0,33250,31066,10,,,,False
+351,8024,0,33250,31067,10,,,,False
+351,8024,0,33251,31064,10,,,,False
+351,8024,0,33251,31065,10,,,,False
+351,8024,0,33251,31066,10,,,,False
+351,8024,0,33251,31067,10,,,,False
+351,8024,0,33252,31065,10,,,,False
+351,8024,0,33250,31068,10,,,,False
+9857,0,3168,33261,31076,8,,quests/children of the revolution/teleport.lua,,False
+9857,8014,0,33258,31080,8,,quests/children of the revolution/click.lua,,False
+9857,8014,0,33266,31084,8,,quests/children of the revolution/click.lua,,False
+9857,8014,0,33259,31089,8,,quests/children of the revolution/click.lua,,False
+9857,8014,0,33263,31093,8,,quests/children of the revolution/click.lua,,False
+11427,0,3196,33048,31111,15,,,,False
+1949,0,3255,33066,31104,2,,quests/killinginthenameof/boss.lua,,False
+2772,0,3185,33082,31109,2,quest/Farmine/wrath of the emperor/Mission08UninvitedGuestsLever.lua,,,False
+1949,0,3192,33059,31122,14,,quests/wrath of the emperor/bossesTeleport.lua,,False
+1949,0,3197,33072,31150,15,,quests/wrath of the emperor/teleportToZalamon.lua,,False
+11239,1150,0,33080,31164,8,,,,False
+11427,0,3195,33095,31110,15,,,,False
+1949,0,3191,33101,31118,14,,quests/wrath of the emperor/bossesTeleport.lua,,False
+11285,0,3186,33092,31122,12,,,,False
+11038,0,3188,33111,31123,12,,,,False
+1949,0,12359,33111,31123,12,,quests/wrath of the emperor/dragonTeleport.lua,,False
+8288,0,3169,33265,31116,8,,quests/children of the revolution/stairs.lua,,False
+2472,2000,9205,33264,31130,7,quest/systems/system.lua,,,False
+10180,8010,0,33228,31151,8,,quests/children of the revolution/spy.lua,,False
+10180,8009,0,33229,31157,7,,quests/children of the revolution/spy.lua,,False
+10180,8009,0,33230,31157,7,,quests/children of the revolution/spy.lua,,False
+2472,2000,9210,33247,31161,6,quest/systems/system.lua,,,False
+11237,1100,0,33073,31170,7,,,,False
+11237,1100,0,33074,31170,7,,,,False
+2469,2000,12372,33073,31169,8,quest/systems/system.lua,,,False
+2472,2000,12373,33074,31169,8,quest/systems/system.lua,,,False
+2473,12374,4022,33076,31170,8,quest/systems/system.lua,,,False
+2473,12374,4023,33078,31170,8,quest/systems/system.lua,,,False
+2473,12374,4024,33080,31170,8,quest/systems/system.lua,,,False
+11431,0,3200,33073,31173,8,quest/Farmine/wrath of the emperor/Mission12JustRewards.lua,,,False
+11237,12362,0,33076,31176,8,,,,False
+11242,1001,0,33074,31183,8,,,,False
+11242,1001,0,33077,31197,8,,,,False
+11246,1100,0,33086,31199,7,,,,False
+11248,12461,0,33076,31212,7,,,,False
+11237,1100,0,33080,31212,5,,,,False
+11237,1100,0,33081,31212,5,,,,False
+11246,1100,0,33080,31215,7,,,,False
+1949,12383,0,33076,31218,8,,quests/wrath of the emperor/teleportsRebeltoZlak.lua,,False
+1949,12383,0,33076,31219,8,,quests/wrath of the emperor/teleportsRebeltoZlak.lua,,False
+11237,1080,0,33083,31216,8,,,,False
+11246,1100,0,33115,31197,7,,,,False
+11246,1100,0,33122,31197,7,,,,False
+10180,0,3163,33177,31193,7,,quests/children of the revolution/temple.lua,,False
+7890,12141,0,33187,31205,6,Map/farmine/templeOfEquilibriumVines.lua,,,False
+8795,12142,0,33187,31205,7,Map/farmine/templeOfEquilibriumVines.lua,,,False
+1949,12138,0,33163,31227,11,,quests/the new frontier/jailExit.lua,,False
+2480,2000,9203,33157,31229,15,quest/systems/system.lua,,,False
+9859,1001,0,33169,31226,11,,,,False
+9859,1001,0,33170,31226,11,,,,False
+10180,8011,0,33257,31174,7,,quests/children of the revolution/spy.lua,,False
+10180,8011,0,33258,31174,7,,quests/children of the revolution/spy.lua,,False
+10180,8028,0,33236,31220,10,,quests/wrath of the emperor/realmTeleport.lua,,False
+10180,8028,0,33237,31220,10,,quests/wrath of the emperor/realmTeleport.lua,,False
+10180,8028,0,33238,31220,10,,quests/wrath of the emperor/realmTeleport.lua,,False
+10180,8028,0,33239,31220,10,,quests/wrath of the emperor/realmTeleport.lua,,False
+10180,8028,0,33240,31220,10,,quests/wrath of the emperor/realmTeleport.lua,,False
+10180,8028,0,33241,31220,10,,quests/wrath of the emperor/realmTeleport.lua,,False
+10180,8028,0,33242,31220,10,,quests/wrath of the emperor/realmTeleport.lua,,False
+10494,8025,0,33282,31036,10,,,,False
+6380,8025,0,33282,31036,10,,,,False
+9945,8025,0,33282,31037,10,,,,False
+351,8023,0,33330,31076,8,,quests/wrath of the emperor/crate.lua,,False
+351,8023,0,33330,31077,8,,quests/wrath of the emperor/crate.lua,,False
+9125,0,3174,33351,31069,9,quest/Farmine/wrath of the emperor/Mission01Lights.lua,,,False
+9125,0,3172,33359,31070,9,quest/Farmine/wrath of the emperor/Mission01Lights.lua,,,False
+9125,0,3171,33370,31067,9,quest/Farmine/wrath of the emperor/Mission01Lights.lua,,,False
+351,8020,0,33346,31073,8,,quests/wrath of the emperor/crate.lua,,False
+351,8020,0,33346,31074,8,,quests/wrath of the emperor/crate.lua,,False
+351,8020,0,33346,31075,8,,quests/wrath of the emperor/crate.lua,,False
+9125,0,3173,33349,31075,8,quest/Farmine/wrath of the emperor/Mission01Lights.lua,,,False
+351,8018,0,33368,31075,8,,quests/wrath of the emperor/crate.lua,,False
+351,8018,0,33369,31075,8,,quests/wrath of the emperor/crate.lua,,False
+351,8018,0,33370,31075,8,,quests/wrath of the emperor/crate.lua,,False
+351,8018,0,33371,31075,8,,quests/wrath of the emperor/crate.lua,,False
+351,8018,0,33372,31075,8,,quests/wrath of the emperor/crate.lua,,False
+351,8018,0,33373,31075,8,,quests/wrath of the emperor/crate.lua,,False
+355,8019,0,33360,31078,8,,quests/wrath of the emperor/crate.lua,,False
+355,8019,0,33360,31079,8,,quests/wrath of the emperor/crate.lua,,False
+355,8019,0,33360,31080,8,,quests/wrath of the emperor/crate.lua,,False
+11316,8017,0,33381,31085,8,,quests/wrath of the emperor/crate.lua,,False
+11316,8016,0,33382,31085,8,,quests/wrath of the emperor/crate.lua,,False
+4014,32362,0,33375,31100,8,,quests/wrath of the emperor/crate.lua,,False
+4014,32362,0,33375,31101,8,,quests/wrath of the emperor/crate.lua,,False
+4014,32362,0,33375,31102,8,,quests/wrath of the emperor/crate.lua,,False
+11316,8017,0,33381,31093,8,,quests/wrath of the emperor/crate.lua,,False
+11316,8016,0,33382,31093,8,,quests/wrath of the emperor/crate.lua,,False
+11316,8016,0,33383,31093,8,,quests/wrath of the emperor/crate.lua,,False
+4014,32362,0,33376,31100,8,,quests/wrath of the emperor/crate.lua,,False
+4014,32362,0,33376,31101,8,,quests/wrath of the emperor/crate.lua,,False
+4014,32362,0,33376,31102,8,,quests/wrath of the emperor/crate.lua,,False
+4014,32362,0,33377,31100,8,,quests/wrath of the emperor/crate.lua,,False
+4014,32362,0,33377,31102,8,,quests/wrath of the emperor/crate.lua,,False
+4014,32362,0,33380,31101,8,,quests/wrath of the emperor/crate.lua,,False
+4014,32362,0,33380,31102,8,,quests/wrath of the emperor/crate.lua,,False
+4014,32362,0,33381,31101,8,,quests/wrath of the emperor/crate.lua,,False
+4014,32362,0,33381,31103,8,,quests/wrath of the emperor/crate.lua,,False
+4014,32362,0,33382,31101,8,,quests/wrath of the emperor/crate.lua,,False
+4014,32362,0,33382,31102,8,,quests/wrath of the emperor/crate.lua,,False
+4014,32362,0,33382,31103,8,,quests/wrath of the emperor/crate.lua,,False
+1949,0,3246,33286,31112,8,,quests/killinginthenameof/boss.lua,,False
+10133,8012,0,33290,31123,5,,,,False
+10133,8012,0,33291,31122,5,,,,False
+10133,8012,0,33291,31123,5,,,,False
+10133,8012,0,33292,31121,5,,,,False
+10133,8012,0,33292,31122,5,,,,False
+10133,8012,0,33292,31123,5,,,,False
+10133,8012,0,33293,31121,5,,,,False
+10133,8012,0,33293,31122,5,,,,False
+10133,8012,0,33293,31122,5,,,,False
+10133,8012,0,33293,31123,5,,,,False
+10133,8012,0,33293,31123,5,,,,False
+10133,8012,0,33294,31121,5,,,,False
+10133,8012,0,33294,31121,5,,,,False
+10133,8012,0,33294,31123,5,,,,False
+10133,8012,0,33290,31125,5,,,,False
+10133,8012,0,33291,31124,5,,,,False
+10133,8012,0,33291,31125,5,,,,False
+10133,8012,0,33291,31126,5,,,,False
+10133,8012,0,33292,31124,5,,,,False
+10133,8012,0,33292,31124,5,,,,False
+10133,8012,0,33292,31124,5,,,,False
+10133,8012,0,33292,31125,5,,,,False
+2472,2000,9204,33306,31125,9,quest/systems/system.lua,,,False
+4014,32362,0,33373,31107,8,,quests/wrath of the emperor/crate.lua,,False
+4014,32362,0,33374,31107,8,,quests/wrath of the emperor/crate.lua,,False
+4014,32362,0,33375,31107,8,,quests/wrath of the emperor/crate.lua,,False
+4014,32362,0,33373,31108,8,,quests/wrath of the emperor/crate.lua,,False
+4014,32362,0,33375,31108,8,,quests/wrath of the emperor/crate.lua,,False
+4014,32362,0,33377,31104,8,,quests/wrath of the emperor/crate.lua,,False
+4014,32362,0,33377,31105,8,,quests/wrath of the emperor/crate.lua,,False
+4014,32362,0,33377,31106,8,,quests/wrath of the emperor/crate.lua,,False
+4014,32362,0,33378,31104,8,,quests/wrath of the emperor/crate.lua,,False
+4014,32362,0,33378,31106,8,,quests/wrath of the emperor/crate.lua,,False
+4014,32362,0,33379,31104,8,,quests/wrath of the emperor/crate.lua,,False
+4014,32362,0,33379,31104,8,,quests/wrath of the emperor/crate.lua,,False
+4014,32362,0,33379,31105,8,,quests/wrath of the emperor/crate.lua,,False
+4014,32362,0,33379,31106,8,,quests/wrath of the emperor/crate.lua,,False
+4014,32362,0,33376,31110,8,,quests/wrath of the emperor/crate.lua,,False
+4014,32362,0,33376,31110,8,,quests/wrath of the emperor/crate.lua,,False
+4014,32362,0,33376,31111,8,,quests/wrath of the emperor/crate.lua,,False
+4014,32362,0,33377,31110,8,,quests/wrath of the emperor/crate.lua,,False
+4014,32362,0,33378,31111,8,,quests/wrath of the emperor/crate.lua,,False
+4014,32362,0,33377,31112,8,,quests/wrath of the emperor/crate.lua,,False
+4014,32362,0,33378,31112,8,,quests/wrath of the emperor/crate.lua,,False
+9125,8013,0,33349,31123,5,,,,False
+10180,0,3166,33357,31123,5,,quests/children of the revolution/symbols.lua,,False
+9125,8013,0,33349,31124,5,,,,False
+9125,8013,0,33349,31125,5,,,,False
+9125,8013,0,33349,31126,5,,,,False
+9125,8013,0,33349,31127,5,,,,False
+9856,0,3167,33356,31124,7,,quests/children of the revolution/teleport.lua,,False
+1949,3244,0,33310,31183,7,,quests/killinginthenameof/boss.lua,,False
+10194,2001,3162,33281,31219,7,quest/systems/system2.lua,,,False
+5281,100,0,33355,31206,8,,,,False
+351,0,3175,33362,31202,8,,quests/wrath of the emperor/prison.lua,,False
+1669,1001,0,32779,31237,7,,,,False
+418,0,9116,32781,31243,5,,others/shrine/shrinesEntrance.lua,,False
+8230,12332,0,32789,31238,3,,quests/unnatural selection/Mission2AllAroundtheWorld.lua,,False
+418,0,9113,32784,31243,5,,others/shrine/shrinesEntrance.lua,,False
+418,0,9114,32787,31243,5,,others/shrine/shrinesEntrance.lua,,False
+418,0,9115,32790,31243,5,,others/shrine/shrinesEntrance.lua,,False
+2472,2000,1340,32808,31250,8,quest/systems/system.lua,,,False
+355,101,0,32805,31258,8,,,,False
+1949,0,9067,32785,31277,7,,others/teleports/citizen.lua,,False
+5287,0,3081,32786,31286,8,quest/Yalahar/in service of yalahar/mrWestDoor.lua,,,False
+8615,0,3072,32842,31250,8,,,,False
+8618,0,3102,32853,31251,5,quest/Yalahar/in service of yalahar/mechanism.lua,,,False
+8618,0,3101,32857,31248,5,quest/Yalahar/in service of yalahar/mechanism.lua,,,False
+8363,12271,0,32879,31260,8,,,,False
+846,100,0,32884,31248,8,,,,False
+847,100,0,32885,31248,8,,,,False
+8363,100,0,32885,31259,10,,,,False
+8618,0,3093,32832,31266,5,quest/Yalahar/in service of yalahar/mechanism.lua,,,False
+8618,0,3094,32832,31269,5,quest/Yalahar/in service of yalahar/mechanism.lua,,,False
+8361,12277,0,32867,31265,10,,,,False
+2469,2001,3084,32869,31264,10,quest/systems/system2.lua,,,False
+2469,2001,3085,32940,31246,9,quest/systems/system2.lua,,,False
+8363,12277,0,32940,31248,9,,,,False
+8363,100,0,32902,31292,10,,,,False
+2472,2000,9199,33009,31251,8,quest/systems/system.lua,,,False
+5287,100,0,32802,31314,7,,,,False
+5736,1001,0,32945,31449,9,,,,False
+5736,1001,0,32951,31448,9,,,,False
+5733,1001,0,32946,31456,9,,,,False
+2469,2000,59400,32957,31457,10,quest/systems/system.lua,,,False
+8263,1150,0,32953,31460,9,,,,False
+8250,1001,0,32945,31467,5,,,,False
+5736,1001,0,32949,31466,9,,,,False
+5736,1001,0,32955,31473,9,,,,False
+2472,2000,9209,32978,31427,2,quest/systems/system.lua,,,False
+7807,0,12335,32982,31431,1,quest/Farmine/unnatural selection/Mission5RayofLight.lua,,,False
+6260,12335,0,32982,31439,3,,,,False
+5736,1001,0,32966,31450,9,,,,False
+1949,0,3241,32992,31443,7,,quests/killinginthenameof/boss.lua,,False
+8667,12441,0,32965,31457,2,,,,False
+2469,2000,59401,32967,31460,10,quest/systems/system.lua,,,False
+8261,12461,0,32962,31487,6,,,,False
+6258,45220,0,33047,31295,7,,,,False
+1959,0,33198,33136,31249,6,,quests/wrath of the emperor/entranceTeleports.lua,,False
+2472,2000,9208,33164,31257,10,quest/systems/system.lua,,,False
+10111,0,3156,33170,31248,11,quest/Farmine/the new frontier/retreat.lua,,,False
+9856,8007,0,33169,31253,10,,quests/the new frontier/trap.lua,,False
+452,8007,0,33170,31253,10,,quests/the new frontier/trap.lua,,False
+452,8007,0,33171,31253,10,,quests/the new frontier/trap.lua,,False
+9865,12137,0,33170,31260,10,,,,False
+9865,12137,0,33171,31260,10,,,,False
+7725,1060,0,33161,31265,10,,,,False
+7725,1060,0,33161,31266,10,,,,False
+6260,12331,0,33046,31302,7,,,,False
+10205,2001,12331,33054,31312,8,quest/systems/system2.lua,,,False
+2472,2000,9901,33154,31297,3,quest/systems/system.lua,,,False
+1949,12135,0,33146,31413,6,,quests/the new frontier/minotaurBoss.lua,,False
+11591,2000,3504,33215,31413,10,quest/systems/system.lua,,,False
+1689,50203,0,33216,31422,10,,,,False
+2472,2000,9902,33324,31350,7,quest/systems/system.lua,,,False
+2472,0,3164,33318,31410,8,quest/Farmine/children of the revolution/Mission3ZeeKillingFieldzzChest.lua,,,False
+9874,12304,0,33330,31411,8,,,,False
+2772,0,3198,33361,31410,9,quest/Farmine/wrath of the emperor/Mission11PaybackTimeLever.lua,,,False
+6249,1001,0,32773,31491,15,,,,False
+10195,12333,0,32990,31496,1,,quests/unnatural selection/Mission3DanceDanceEvolution.lua,,False
+10195,12333,0,32990,31497,1,,quests/unnatural selection/Mission3DanceDanceEvolution.lua,,False
+10195,12333,0,32990,31498,1,,quests/unnatural selection/Mission3DanceDanceEvolution.lua,,False
+10195,12333,0,32991,31496,1,,quests/unnatural selection/Mission3DanceDanceEvolution.lua,,False
+10195,12333,0,32991,31497,1,,quests/unnatural selection/Mission3DanceDanceEvolution.lua,,False
+10195,12333,0,32991,31498,1,,quests/unnatural selection/Mission3DanceDanceEvolution.lua,,False
+10195,12333,0,32992,31496,1,,quests/unnatural selection/Mission3DanceDanceEvolution.lua,,False
+10195,12333,0,32992,31497,1,,quests/unnatural selection/Mission3DanceDanceEvolution.lua,,False
+10195,12333,0,32992,31498,1,,quests/unnatural selection/Mission3DanceDanceEvolution.lua,,False
+1949,0,9068,33008,31493,11,,others/teleports/citizen.lua,,False
+5736,1001,0,33011,31497,10,,,,False
+7719,1001,0,32996,31527,10,,,,False
+2469,2000,12654,33004,31530,10,quest/systems/system.lua,,,False
+8193,50225,0,32960,31541,4,,others/teleports/vengothTeleports.lua,,False
+8193,50224,0,32962,31551,1,,others/teleports/vengothTeleports.lua,,False
+6264,1001,0,32990,31547,4,,,,False
+2772,9118,0,32992,31539,1,Map/farmine/elevatorLever.lua,,,False
+2772,9119,0,32992,31539,4,Map/farmine/elevatorLever.lua,,,False
+7721,12654,0,33007,31536,10,,,,False
+2772,9120,0,32994,31547,4,Map/farmine/elevatorLever.lua,,,False
+9845,0,3153,33021,31536,4,quest/Farmine/the new frontier/vine.lua,,,False
+9844,0,3154,33021,31536,6,quest/Farmine/the new frontier/vine.lua,,,False
+5131,12560,0,32772,31582,11,,,,False
+5972,2000,19911,32794,31572,7,quest/systems/system.lua,,,False
+2969,3001,0,32794,31572,7,,,,False
+2772,4250,0,32792,31579,7,quest/Ab'Dendriel/Draconia/draconiaQuestWalls.lua,,,False
+5098,3005,0,32794,31582,6,,,,False
+2969,3006,0,32801,31579,6,,,,False
+2969,3002,0,32802,31576,7,,,,False
+2969,3004,0,32807,31576,6,,,,False
+9290,4248,0,32809,31578,7,,quests/draconia/fall.lua,,False
+9290,4247,0,32810,31577,7,,quests/draconia/fall.lua,,False
+2969,3007,0,32813,31576,5,,,,False
+2435,2000,4006,32800,31582,2,quest/systems/system.lua,,,False
+2969,3008,0,32800,31582,2,,,,False
+2472,2000,4007,32803,31582,2,quest/systems/system.lua,,,False
+2472,2000,4008,32804,31582,2,quest/systems/system.lua,,,False
+5102,1025,0,32804,31583,2,,,,False
+2969,3005,0,32792,31590,6,,,,False
+2969,3003,0,32790,31593,7,,,,False
+431,4252,0,32794,31595,5,,quests/draconia/walls.lua,,False
+2772,4249,0,32792,31595,7,quest/Ab'Dendriel/Draconia/draconiaQuestWalls.lua,,,False
+5098,3007,0,32797,31592,4,,,,False
+5098,3002,0,32796,31597,7,,,,False
+5098,3008,0,32804,31585,1,,,,False
+1949,4253,0,32805,31587,1,,quests/draconia/exit.lua,,False
+431,4251,0,32810,31595,5,,quests/draconia/walls.lua,,False
+5098,3004,0,32809,31593,6,,,,False
+5098,3006,0,32814,31595,6,,,,False
+5098,3003,0,32811,31597,7,,,,False
+5098,3001,0,32814,31597,7,,,,False
+1949,4246,0,32815,31599,9,,quests/draconia/escape.lua,,False
+8193,50221,0,32939,31558,1,,others/teleports/vengothTeleports.lua,,False
+8193,50229,0,32944,31553,1,,others/teleports/vengothTeleports.lua,,False
+8193,50220,0,32950,31552,3,,others/teleports/vengothTeleports.lua,,False
+8193,50223,0,32952,31567,1,,others/teleports/vengothTeleports.lua,,False
+8193,50228,0,32937,31573,0,,others/teleports/vengothTeleports.lua,,False
+8193,50222,0,32941,31578,0,,others/teleports/vengothTeleports.lua,,False
+8193,50227,0,32951,31575,1,,others/teleports/vengothTeleports.lua,,False
+8193,50226,0,32960,31560,1,,others/teleports/vengothTeleports.lua,,False
+2473,2001,3008,32967,31719,2,quest/systems/system2.lua,,,False
+6264,1030,0,32967,31720,2,,,,False
+2469,2000,50035,32980,31727,9,quest/systems/system.lua,,,False
+2469,2000,50036,32981,31727,9,quest/systems/system.lua,,,False
+2469,2000,50037,32985,31727,9,quest/systems/system.lua,,,False
+2473,2000,64205,32984,31737,7,quest/systems/system.lua,,,False
+2773,8005,0,33064,31489,15,quest/Farmine/the new frontier/lever.lua,,,False
+7719,1001,0,33024,31525,10,,,,False
+7717,1001,0,33031,31525,10,,,,False
+7723,12134,0,33055,31529,10,,,,False
+7723,12134,0,33055,31529,12,,,,False
+6260,12134,0,33055,31529,14,,,,False
+2772,8006,0,33056,31527,10,quest/Farmine/the new frontier/lever.lua,,,False
+2772,8006,0,33056,31527,12,quest/Farmine/the new frontier/lever.lua,,,False
+2772,8006,0,33056,31527,14,quest/Farmine/the new frontier/lever.lua,,,False
+2772,9121,0,33062,31527,10,Map/farmine/elevatorLever.lua,,,False
+2772,9122,0,33062,31527,12,Map/farmine/elevatorLever.lua,,,False
+2772,9123,0,33062,31527,14,Map/farmine/elevatorLever.lua,,,False
+7723,12134,0,33056,31529,10,,,,False
+7723,12134,0,33057,31529,10,,,,False
+7723,12134,0,33056,31529,12,,,,False
+7723,12134,0,33057,31529,12,,,,False
+6260,12134,0,33056,31529,14,,,,False
+6260,12134,0,33057,31529,14,,,,False
+6264,1001,0,33060,31529,10,,,,False
+6264,1001,0,33061,31529,10,,,,False
+6264,1001,0,33062,31529,10,,,,False
+6264,1001,0,33060,31529,12,,,,False
+6264,1001,0,33061,31529,12,,,,False
+6264,1001,0,33062,31529,12,,,,False
+6264,1001,0,33060,31529,14,,,,False
+6264,1001,0,33061,31529,14,,,,False
+6264,1001,0,33062,31529,14,,,,False
+353,8000,0,33082,31532,7,,quests/the new frontier/wayOut.lua,,False
+7081,8000,0,33082,31533,7,,quests/the new frontier/wayOut.lua,,False
+1949,0,2172,33093,31574,11,,quests/inquisition/teleportMain.lua,,False
+2469,2000,23124,33136,31601,15,quest/systems/system.lua,,,False
+2469,2000,32177,33163,31603,15,quest/systems/system.lua,,,False
+2482,2000,9229,33167,31600,15,quest/systems/system.lua,,,False
+1949,0,2177,33225,31607,9,,quests/inquisition/teleportMain.lua,,False
+2474,2001,3004,33063,31624,15,quest/systems/system2.lua,,data/scripts/quests/alkurius/parchment_reward.lua,False
+2819,60999,0,33063,31624,15,,others/quests/edronParchmentRoom.lua,,False
+5111,1060,0,33085,31650,10,,,,False
+4024,2000,9139,33084,31651,12,quest/systems/system.lua,,,False
+355,131,0,33081,31652,11,,,,False
+2472,2000,9218,33078,31657,11,quest/systems/system.lua,,,False
+355,142,0,33094,31626,13,,,,False
+2469,2000,9137,33131,31624,15,quest/systems/system.lua,,,False
+2469,2000,9138,33134,31624,15,quest/systems/system.lua,,,False
+5113,1004,0,33146,31639,11,quest/Tibia/inquisition/ungreez.lua,,,False
+5113,1094,0,33151,31640,11,quest/Tibia/explorer society/edrondoor.lua,,,False
+2469,2000,9161,33109,31679,13,quest/systems/system.lua,,,False
+2469,2000,9160,33110,31679,13,quest/systems/system.lua,,,False
+1949,0,2173,33137,31671,11,,quests/inquisition/teleportMain.lua,,False
+2469,2000,9227,33158,31621,15,quest/systems/system.lua,,,False
+2469,2000,9164,33158,31622,15,quest/systems/system.lua,,,False
+2469,2001,3012,33152,31640,11,quest/systems/system2.lua,,,False
+5102,1100,0,33211,31638,13,,,,False
+1979,4012,0,33215,31667,7,,,,False
+1979,4010,0,33210,31670,7,,,,False
+5111,1100,0,33214,31671,13,,,,False
+1979,4015,0,33203,31677,6,,,,False
+1949,0,2150,33230,31633,12,,quests/inquisition/teleportMain.lua,,False
+1949,0,2166,33249,31632,13,,quests/inquisition/teleportMain.lua,,False
+2472,2215,4015,33227,31656,13,quest/systems/system.lua,,data/scripts/quests/alkurius/annihilator_rewards.lua,False
+2472,2215,4016,33229,31656,13,quest/systems/system.lua,,data/scripts/quests/alkurius/annihilator_rewards.lua,False
+2472,2215,4017,33231,31656,13,quest/systems/system.lua,,data/scripts/quests/alkurius/annihilator_rewards.lua,False
+1979,4014,0,33217,31661,7,,,,False
+2472,2215,4018,33233,31656,13,quest/systems/system.lua,,data/scripts/quests/alkurius/annihilator_rewards.lua,False
+1979,4013,0,33223,31665,7,,,,False
+1979,4011,0,33219,31671,7,,,,False
+5113,2214,0,33216,31671,13,quest/Edron/annihilator/door.lua,,data/scripts/quests/alkurius/annihilator_rewards.lua,False
+2772,0,2208,33226,31671,13,quest/Edron/annihilator/lever.lua,,data/scripts/quests/alkurius/annihilator_lever.lua,False
+1949,0,2179,33110,31681,12,,quests/inquisition/teleportMain.lua,,False
+1949,0,2157,33123,31692,11,,quests/inquisition/teleportMain.lua,,False
+2473,2000,9220,33143,31719,10,quest/systems/system.lua,,,False
+2473,2000,9219,33143,31721,10,quest/systems/system.lua,,,False
+1949,0,2178,33104,31735,11,,quests/inquisition/teleportMain.lua,,False
+2469,2000,50030,33188,31682,14,quest/systems/system.lua,,,False
+5102,1070,0,33190,31684,14,,,,False
+5102,1070,0,33195,31684,14,,,,False
+1979,4021,0,33197,31687,6,,,,False
+1949,0,2175,33199,31687,12,,quests/inquisition/teleportMain.lua,,False
+1979,4008,0,33188,31688,6,,,,False
+1979,4009,0,33190,31691,6,,,,False
+2469,2000,2209,33189,31688,14,quest/systems/system.lua,,,False
+1979,4023,0,33192,31688,6,,,,False
+1949,0,9014,33192,31691,14,,quests/inquisition/entrance.lua,,False
+2469,2000,2210,33195,31688,14,quest/systems/system.lua,,,False
+1979,4022,0,33196,31691,6,,,,False
+1979,4017,0,33203,31682,6,,,,False
+1979,4016,0,33205,31680,6,,,,False
+1979,4018,0,33203,31687,6,,,,False
+1979,4020,0,33202,31689,6,,,,False
+1979,4019,0,33204,31688,6,,,,False
+1949,0,2153,33169,31705,14,,quests/inquisition/teleportMain.lua,,False
+1949,0,2159,33175,31709,14,,quests/inquisition/teleportMain.lua,,False
+1949,0,2174,33197,31704,11,,quests/inquisition/teleportMain.lua,,False
+1949,0,2176,33165,31719,14,,quests/inquisition/teleportMain.lua,,False
+1949,0,2164,33175,31713,14,,quests/inquisition/teleportMain.lua,,False
+1949,0,2170,33170,31719,14,,quests/inquisition/teleportMain.lua,,False
+1949,0,2151,33157,31728,11,,quests/inquisition/teleportMain.lua,,False
+2772,0,9018,33224,31722,11,quest/Tibia/inquisition/brotherLever.lua,,,False
+2772,0,9017,33240,31722,11,quest/Tibia/inquisition/brotherLever.lua,,,False
+2772,0,9019,33224,31734,11,quest/Tibia/inquisition/brotherLever.lua,,,False
+1949,0,2168,33232,31734,11,,quests/inquisition/teleportMain.lua,,False
+2772,0,9020,33240,31734,11,quest/Tibia/inquisition/brotherLever.lua,,,False
+2472,2000,2214,33313,31574,15,quest/systems/system.lua,,,False
+2472,2000,2213,33313,31575,15,quest/systems/system.lua,,,False
+2472,2000,2212,33313,31576,15,quest/systems/system.lua,,,False
+2772,0,2005,33330,31574,15,quest/Edron/demon helmet/lever.lua,,data/scripts/quests/alkurius/edron_levers.lua,False
+2472,2000,9206,33343,31610,1,quest/systems/system.lua,,,False
+1949,0,2180,33355,31589,11,,quests/inquisition/teleportMain.lua,,False
+1949,0,2160,33357,31588,12,,quests/inquisition/teleportMain.lua,,False
+1949,0,2161,33365,31613,11,,quests/inquisition/teleportMain.lua,,False
+1949,0,2158,33372,31614,14,,quests/inquisition/teleportMain.lua,,False
+1949,0,2167,33339,31632,13,,quests/inquisition/teleportMain.lua,,False
+2472,2000,1298,33294,31658,13,quest/systems/system.lua,,,False
+2472,2000,1299,33295,31658,13,quest/systems/system.lua,,,False
+2472,2000,1297,33297,31658,13,quest/systems/system.lua,,,False
+2472,2000,1296,33298,31658,13,quest/systems/system.lua,,,False
+1648,1080,0,33297,31670,14,,,,False
+6262,1030,0,33302,31691,11,,,,False
+6262,1030,0,33302,31692,11,,,,False
+2772,0,2007,33290,31715,12,quest/Edron/behemoth/lever.lua,,data/scripts/quests/alkurius/edron_levers.lua,False
+1629,1001,0,32945,31758,7,,,,False
+6264,1050,0,32939,31775,9,,,,False
+2480,2000,8000,32939,31776,9,quest/systems/system.lua,,,False
+8070,45210,0,32974,31773,8,quest/Thais/Machinery of War/WarPlans.lua,,,False
+8071,45210,0,32975,31773,8,quest/Thais/Machinery of War/WarPlans.lua,,,False
+6264,1040,0,32981,31760,9,,,,False
+5736,1001,0,32869,31888,9,,,,False
+5736,1001,0,32869,31891,9,,,,False
+5736,1001,0,32869,31894,9,,,,False
+5736,1001,0,32869,31897,9,,,,False
+5736,1001,0,32869,31900,9,,,,False
+5736,1001,0,32869,31903,9,,,,False
+2469,2000,9184,32845,31917,6,quest/systems/system.lua,,,False
+2469,2000,9183,32847,31917,6,quest/systems/system.lua,,,False
+6249,1001,0,32850,31915,8,,,,False
+2472,2000,14298,32867,31909,8,quest/systems/system.lua,,,False
+6252,1001,0,32850,31923,8,,,,False
+3634,5558,0,32813,31964,7,quest/Venore/Black Knight/blackKnightQuest.lua,,data/scripts/quests/alkurius/classic_rewards.lua,False
+6252,1001,0,32817,31965,8,,,,False
+3634,2001,50032,32769,31968,7,quest/systems/system2.lua,,,False
+7875,2002,0,32779,31979,9,quest/Tibia/inquisition/vampireHunt.lua,,,False
+1989,2002,0,32779,31980,9,quest/Tibia/inquisition/vampireHunt.lua,,,False
+6249,5010,0,32824,31969,8,,,,False
+3634,2001,3027,32868,31955,11,quest/systems/system2.lua,,,False
+5104,12554,0,32872,31957,11,,,,False
+2469,2000,12570,32872,31958,11,quest/systems/system.lua,,,False
+5104,12556,0,32876,31957,11,,,,False
+3634,2001,12578,32876,31958,11,quest/systems/system2.lua,,,False
+3634,2001,9055,32880,31955,11,quest/systems/system2.lua,,,False
+5102,1050,0,32874,31974,12,,,,False
+5102,1050,0,32875,31974,12,,,,False
+1949,0,2169,33038,31752,15,,quests/inquisition/teleportMain.lua,,False
+7806,4224,0,33031,31758,8,,,,False
+1949,0,2154,33065,31771,10,,quests/inquisition/teleportMain.lua,,False
+1949,0,2152,33068,31782,13,,quests/inquisition/teleportMain.lua,,False
+2469,2000,9216,33095,31800,10,quest/systems/system.lua,,,False
+2469,2000,9215,33095,31801,10,quest/systems/system.lua,,,False
+1949,0,2155,33168,31755,13,,quests/inquisition/teleportMain.lua,,False
+1949,0,2171,33187,31759,15,,quests/inquisition/teleportMain.lua,,False
+5007,1001,0,33184,31764,6,,,,False
+1949,0,2162,33197,31768,11,,quests/inquisition/teleportMain.lua,,False
+1949,0,2163,33152,31782,12,,quests/inquisition/teleportMain.lua,,False
+6252,1001,0,33167,31787,5,,,,False
+6252,1001,0,33168,31787,5,,,,False
+6249,1001,0,33169,31789,6,,,,False
+6249,1001,0,33186,31782,7,,,,False
+6249,1001,0,33196,31782,7,,,,False
+6252,1001,0,33167,31805,6,,,,False
+6252,1001,0,33168,31794,6,,,,False
+6252,1001,0,33192,31807,5,,,,False
+6249,1001,0,33210,31792,4,,,,False
+6249,1001,0,33210,31795,4,,,,False
+6249,1001,0,33212,31792,4,,,,False
+6249,1001,0,33212,31795,4,,,,False
+6249,1001,0,33210,31798,4,,,,False
+6249,1001,0,33212,31798,4,,,,False
+6249,1001,0,33210,31801,4,,,,False
+6249,1001,0,33212,31801,4,,,,False
+6249,1001,0,33210,31804,4,,,,False
+6249,1001,0,33210,31807,4,,,,False
+1949,0,9063,33210,31804,8,,others/teleports/citizen.lua,,False
+6249,1001,0,33212,31804,4,,,,False
+6249,1001,0,33212,31807,4,,,,False
+6260,50203,0,33231,31756,5,,,,False
+1949,0,2165,33234,31758,12,,quests/inquisition/teleportMain.lua,,False
+1949,0,2156,33260,31750,13,,quests/inquisition/teleportMain.lua,,False
+2472,2000,45250,33241,31797,11,quest/systems/system.lua,,,False
+1646,1050,0,33249,31797,11,,,,False
+8365,1050,0,33265,31797,11,,,,False
+1648,1050,0,33271,31798,6,,,,False
+6252,1001,0,33197,31808,6,,,,False
+6252,1001,0,33197,31808,7,,,,False
+6249,1001,0,33211,31813,4,,,,False
+6249,1001,0,33185,31827,7,,,,False
+6249,1001,0,33197,31827,7,,,,False
+2472,2000,1349,33173,31869,12,quest/systems/system.lua,,,False
+4311,2001,50126,33178,31870,12,quest/systems/system2.lua,,,False
+1629,1001,0,33220,31832,7,,,,False
+2772,0,9026,33262,31831,12,,,,False
+409,12332,0,33263,31834,1,,quests/unnatural selection/Mission2AllAroundtheWorld.lua,,False
+410,0,9098,33266,31831,9,,others/shrine/shrinesEntrance.lua,,False
+410,0,9099,33271,31831,9,,others/shrine/shrinesEntrance.lua,,False
+2772,0,9025,33273,31831,12,,,,False
+5102,1080,0,33268,31832,10,,,,False
+410,0,9097,33264,31837,9,,others/shrine/shrinesEntrance.lua,,False
+1674,12553,0,33270,31839,3,,,,False
+2433,2000,12577,33271,31839,3,quest/systems/system.lua,,,False
+410,0,9100,33272,31837,9,,others/shrine/shrinesEntrance.lua,,False
+2772,0,9027,33262,31840,12,,,,False
+2772,0,9028,33273,31840,12,,,,False
+4024,2000,50042,33127,31885,9,quest/systems/system.lua,,,False
+2473,2000,9141,33155,31880,11,quest/systems/system.lua,,,False
+2772,0,9192,33172,31896,8,Map/edron/orcEdronLever.lua,,,False
+2469,2000,50041,33199,31923,11,quest/systems/system.lua,,,False
+2469,2000,9147,33184,31945,11,quest/systems/system.lua,,,False
+2469,2000,9146,33185,31945,11,quest/systems/system.lua,,,False
+2472,2000,1351,33318,31880,7,quest/systems/system.lua,,,False
+2476,2001,9185,32775,32006,11,quest/systems/system2.lua,,,False
+355,127,0,32775,32012,10,,,,False
+450,12550,0,32893,32013,6,,,,False
+440,12551,0,32894,32013,6,,,,False
+6252,1001,0,32874,32030,6,,,,False
+6252,1001,0,32887,32030,6,,,,False
+6252,1001,0,32874,32033,6,,,,False
+6252,1001,0,32887,32033,6,,,,False
+1642,12562,0,32906,32013,6,,,,False
+2473,2000,12580,32907,32012,6,quest/systems/system.lua,,,False
+1629,1001,0,32905,32013,7,,,,False
+1632,1001,0,32901,32030,7,,,,False
+5006,1001,0,32949,32023,6,,,,False
+1949,0,9058,32951,32035,7,,others/teleports/citizen.lua,,False
+5006,1001,0,32960,32024,6,,,,False
+6252,1001,0,32975,32035,7,,,,False
+6249,1001,0,32974,32037,5,,,,False
+6252,1001,0,32972,32037,7,,,,False
+6252,1001,0,32980,32035,7,,,,False
+6252,1001,0,32980,32038,7,,,,False
+6249,1001,0,32981,32037,7,,,,False
+6249,1001,0,32978,32042,5,,,,False
+6249,1001,0,32991,32062,5,,,,False
+6252,1001,0,33022,32050,8,,,,False
+6249,1001,0,33017,32053,5,,,,False
+6249,1001,0,33019,32053,8,,,,False
+6249,1001,0,33019,32056,8,,,,False
+6252,1001,0,32884,32079,5,,,,False
+6249,1001,0,32887,32076,5,,,,False
+6252,1001,0,32887,32079,7,,,,False
+6249,1001,0,32885,32082,7,,,,False
+6249,1001,0,32889,32081,7,,,,False
+6252,1001,0,32887,32084,7,,,,False
+6252,1001,0,32890,32086,5,,,,False
+6252,1001,0,32869,32124,6,,,,False
+6252,1001,0,32869,32127,6,,,,False
+6252,1001,0,32891,32124,6,,,,False
+6252,1001,0,32891,32127,6,,,,False
+2772,0,3333,32914,32078,5,,,,False
+409,0,9080,32958,32072,5,,others/shrine/shrinesEntrance.lua,,False
+409,0,9077,32954,32076,5,,others/shrine/shrinesEntrance.lua,,False
+410,0,9078,32958,32080,5,,others/shrine/shrinesEntrance.lua,,False
+6252,1001,0,32954,32105,7,,,,False
+6249,1001,0,32950,32109,5,,,,False
+6249,1001,0,32948,32110,7,,,,False
+6252,1001,0,32903,32112,7,,,,False
+6249,1001,0,32904,32113,5,,,,False
+6252,1001,0,32906,32115,7,,,,False
+6249,0,12579,32908,32112,7,,,,False
+6249,1001,0,32913,32119,5,,,,False
+409,0,9079,32962,32076,5,,others/shrine/shrinesEntrance.lua,,False
+6249,1001,0,32991,32065,5,,,,False
+6249,1001,0,32992,32067,7,,,,False
+6252,1001,0,32993,32064,7,,,,False
+6249,1001,0,33009,32072,6,,,,False
+6252,1001,0,32970,32084,5,,,,False
+6252,1001,0,32972,32086,7,,,,False
+6252,1001,0,32961,32090,5,,,,False
+6249,1001,0,32971,32088,7,,,,False
+6249,1001,0,32978,32083,5,,,,False
+6249,1001,0,32978,32080,7,,,,False
+6252,1001,0,32980,32084,5,,,,False
+6252,1001,0,32981,32086,7,,,,False
+6249,1001,0,32999,32096,6,,,,False
+6249,1001,0,32967,32119,6,,,,False
+6249,1001,0,32895,32141,7,,,,False
+6252,1001,0,32894,32144,6,,,,False
+6249,1001,0,32895,32144,7,,,,False
+6249,1001,0,32895,32147,7,,,,False
+6252,1001,0,32898,32140,7,,,,False
+2433,2000,12512,32902,32143,4,quest/systems/system.lua,,,False
+6249,1001,0,32900,32141,7,,,,False
+6252,1001,0,32921,32138,6,,,,False
+6249,1001,0,32934,32139,6,,,,False
+6249,1001,0,32937,32139,6,,,,False
+6252,1001,0,32899,32145,5,,,,False
+6252,1001,0,32898,32145,8,,,,False
+6249,1001,0,32900,32144,7,,,,False
+6249,1001,0,32900,32147,7,,,,False
+6252,1001,0,32898,32149,7,,,,False
+6249,1001,0,32934,32152,6,,,,False
+6249,1001,0,32937,32152,6,,,,False
+2772,0,3045,32785,32222,14,quest/Venore/dreamer challenge/lever_brotherhood.lua,,,False
+4240,2000,9180,32769,32225,7,quest/systems/system.lua,,,False
+2772,0,3047,32781,32225,14,quest/Venore/dreamer challenge/lever_brotherhood.lua,,,False
+2469,2000,41131,32783,32224,14,quest/systems/system.lua,,,False
+2772,0,3991,32778,32232,8,,,,False
+1949,50150,0,32788,32227,14,Map/kazordoon/oreWagons.lua,quests/dreamer challenge/Portal.lua,,False
+2772,0,3046,32784,32230,14,quest/Venore/dreamer challenge/lever_brotherhood.lua,,,False
+2472,10544,4019,32804,32229,11,quest/systems/system.lua,,,False
+2472,10544,4020,32806,32229,11,quest/systems/system.lua,,,False
+2472,10544,4021,32808,32229,11,quest/systems/system.lua,,,False
+2472,2000,10545,32812,32232,11,quest/systems/system.lua,,,False
+2472,2000,10546,32814,32232,11,quest/systems/system.lua,,,False
+354,2090,0,32824,32224,12,,,,False
+1482,0,2096,32824,32224,12,,quests/pits of inferno/checkThrones.lua,,False
+354,2091,0,32824,32225,12,,,,False
+1482,0,2095,32824,32225,12,,quests/pits of inferno/checkThrones.lua,,False
+354,2092,0,32824,32226,12,,,,False
+1482,0,2094,32824,32226,12,,quests/pits of inferno/checkThrones.lua,,False
+354,2093,0,32824,32227,12,,,,False
+1482,0,2093,32824,32227,12,,quests/pits of inferno/checkThrones.lua,,False
+354,2094,0,32824,32228,12,,,,False
+1482,0,2092,32824,32228,12,,quests/pits of inferno/checkThrones.lua,,False
+354,2095,0,32824,32229,12,,,,False
+1482,0,2091,32824,32229,12,,quests/pits of inferno/checkThrones.lua,,False
+354,2096,0,32824,32230,12,,,,False
+1482,0,2090,32824,32230,12,,quests/pits of inferno/checkThrones.lua,,False
+2472,2000,10547,32819,32232,11,quest/systems/system.lua,,,False
+2472,2000,10548,32824,32232,11,quest/systems/system.lua,,,False
+2472,2000,10549,32826,32232,11,quest/systems/system.lua,,,False
+2434,2000,9186,32770,32245,8,quest/systems/system.lua,,,False
+2472,2000,9223,32774,32253,8,quest/systems/system.lua,,,False
+2472,2000,9222,32776,32253,8,quest/systems/system.lua,,,False
+2472,2000,9221,32778,32253,8,quest/systems/system.lua,,,False
+2523,2000,9187,32786,32254,8,quest/systems/system.lua,,,False
+5116,1001,0,32814,32241,11,,,,False
+5116,1001,0,32817,32241,11,,,,False
+5116,1001,0,32823,32241,11,,,,False
+5116,1001,0,32826,32241,11,,,,False
+409,8816,0,32823,32249,12,,quests/pits of inferno/shortcuts.lua,,False
+410,8816,0,32824,32249,12,,quests/pits of inferno/shortcuts.lua,,False
+409,8816,0,32825,32249,12,,quests/pits of inferno/shortcuts.lua,,False
+2469,2000,41132,32835,32223,14,quest/systems/system.lua,,,False
+2772,0,3041,32837,32221,14,quest/Venore/dreamer challenge/lever_nightmare.lua,,,False
+2772,0,3043,32833,32224,14,quest/Venore/dreamer challenge/lever_nightmare.lua,,,False
+2472,2000,9151,32842,32225,8,quest/systems/system.lua,,,False
+2971,3700,0,32842,32225,8,,,,False
+1949,50149,0,32840,32226,14,Map/kazordoon/oreWagons.lua,quests/dreamer challenge/Portal.lua,,False
+2472,2000,15715,32839,32228,13,quest/systems/system.lua,,,False
+2971,3704,0,32839,32228,13,,,,False
+2772,0,3042,32836,32229,14,quest/Venore/dreamer challenge/lever_nightmare.lua,,,False
+563,0,2244,32857,32225,11,,quests/dreamer challenge/deathRing.lua,,False
+1949,0,9234,32857,32230,11,,quests/dreamer challenge/deathRingTeleport.lua,,False
+3134,0,2243,32849,32233,9,,quests/dreamer challenge/fireBugTeleport.lua,,False
+351,0,2242,32861,32236,9,,quests/dreamer challenge/carrot.lua,,False
+353,0,2241,32861,32239,9,,quests/dreamer challenge/carrot.lua,,False
+4240,2000,9155,32860,32249,9,quest/systems/system.lua,,,False
+355,186,0,32856,32252,8,,,,False
+5915,0,2080,32909,32207,15,,quests/pits of inferno/thrones.lua,,False
+2772,0,50106,32915,32215,15,quest/POH/pits of inferno/fireThroneLever.lua,,,False
+775,9117,0,32971,32224,7,,others/shrine/shrinesExit.lua,,False
+775,9117,0,32971,32228,7,,others/shrine/shrinesExit.lua,,False
+775,9117,0,32977,32224,7,,others/shrine/shrinesExit.lua,,False
+775,9117,0,32977,32228,7,,others/shrine/shrinesExit.lua,,False
+2469,2000,50048,33089,32030,9,quest/systems/system.lua,,,False
+2472,2000,50060,33038,32171,9,quest/systems/system.lua,,,False
+2472,2000,50061,33039,32171,9,quest/systems/system.lua,,,False
+2472,2000,50062,33040,32171,9,quest/systems/system.lua,,,False
+2469,2000,50072,33072,32169,2,quest/systems/system.lua,,,False
+2469,2000,50073,33078,32169,2,quest/systems/system.lua,,,False
+5104,1000,0,33038,32184,9,,,,False
+5281,1001,0,33065,32184,8,,,,False
+2523,2000,50067,33104,32154,8,quest/systems/system.lua,,,False
+1949,24545,0,33180,32197,13,,quests/elemental spheres/soilExit.lua,,False
+1949,24545,0,33262,32202,13,,quests/elemental spheres/soilExit.lua,,False
+2474,5556,0,33327,32182,7,quest/Venore/Plate Armor/plateArmorQuest.lua,,data/scripts/quests/alkurius/classic_rewards.lua,False
+2772,0,3304,32826,32263,12,quest/POH/pits of inferno/trapLever.lua,,,False
+4024,2000,9202,32778,32282,11,quest/systems/system.lua,,,False
+2971,3702,0,32778,32282,11,,,,False
+5915,0,2086,32785,32275,15,,quests/pits of inferno/thrones.lua,,False
+4240,2000,9179,32814,32281,8,quest/systems/system.lua,,,False
+431,0,3303,32826,32273,11,,quests/pits of inferno/secondTrap.lua,,False
+431,0,14551,32826,32273,12,,,,False
+4240,2000,9178,32816,32279,8,quest/systems/system.lua,,,False
+355,101,0,32774,32289,10,,,,False
+353,28833,0,32830,32308,9,,quests/pits of inferno/tileTeleports.lua,,False
+2772,0,2272,32838,32263,14,quest/Venore/dreamer challenge/tic_tac.lua,,,False
+2472,2000,41133,32846,32263,14,quest/systems/system.lua,,,False
+2772,0,3300,32850,32268,10,quest/POH/pits of inferno/stoneLever.lua,,,False
+2772,0,2004,32873,32263,14,quest/Venore/dreamer challenge/stone_teleport.lua,,,False
+5915,0,2083,32875,32264,15,,quests/pits of inferno/thrones.lua,,False
+431,8034,0,32878,32270,14,,quests/dreamer challenge/stoneTeleport.lua,,False
+431,8034,0,32881,32267,14,,quests/dreamer challenge/stoneTeleport.lua,,False
+431,8034,0,32884,32270,14,,quests/dreamer challenge/stoneTeleport.lua,,False
+431,7799,0,32842,32274,9,,quests/pits of inferno/trap.lua,,False
+431,7799,0,32842,32275,9,,quests/pits of inferno/trap.lua,,False
+5972,2000,56221,32832,32277,10,quest/systems/system.lua,,,False
+2772,8033,0,32836,32278,14,quest/Venore/dreamer challenge/tic_tac_teleport.lua,,,False
+431,7799,0,32842,32276,9,,quests/pits of inferno/trap.lua,,False
+5102,1080,0,32834,32280,10,,,,False
+2772,8033,0,32834,32285,14,quest/Venore/dreamer challenge/tic_tac_teleport.lua,,,False
+431,4001,0,32848,32277,9,,quests/pits of inferno/stone.lua,,False
+355,139,0,32851,32285,9,,,,False
+2472,2000,9198,32850,32285,14,quest/systems/system.lua,,,False
+353,28810,0,32858,32285,9,,quests/pits of inferno/tileTeleports.lua,,False
+431,8034,0,32881,32273,14,,quests/dreamer challenge/stoneTeleport.lua,,False
+353,28811,0,32836,32289,9,,quests/pits of inferno/tileTeleports.lua,,False
+354,28813,0,32839,32292,9,,quests/pits of inferno/tileTeleports.lua,,False
+351,28815,0,32844,32294,9,,quests/pits of inferno/tileTeleports.lua,,False
+353,28817,0,32832,32299,9,,quests/pits of inferno/tileTeleports.lua,,False
+353,28820,0,32843,32303,9,,quests/pits of inferno/tileTeleports.lua,,False
+353,28812,0,32851,32290,9,,quests/pits of inferno/tileTeleports.lua,,False
+353,28831,0,32858,32289,9,,quests/pits of inferno/tileTeleports.lua,,False
+353,28814,0,32857,32292,9,,quests/pits of inferno/tileTeleports.lua,,False
+353,28816,0,32852,32297,9,,quests/pits of inferno/tileTeleports.lua,,False
+353,28819,0,32855,32301,9,,quests/pits of inferno/tileTeleports.lua,,False
+353,28818,0,32862,32300,9,,quests/pits of inferno/tileTeleports.lua,,False
+353,28821,0,32834,32307,9,,quests/pits of inferno/tileTeleports.lua,,False
+5915,0,2085,32839,32305,15,,quests/pits of inferno/thrones.lua,,False
+353,28822,0,32834,32310,9,,quests/pits of inferno/tileTeleports.lua,,False
+353,28826,0,32837,32315,9,,quests/pits of inferno/tileTeleports.lua,,False
+353,28824,0,32839,32312,9,,quests/pits of inferno/tileTeleports.lua,,False
+353,28827,0,32843,32319,9,,quests/pits of inferno/tileTeleports.lua,,False
+2772,0,2055,32846,32318,12,quest/POH/pits of inferno/levers.lua,,,False
+353,28832,0,32854,32307,9,,quests/pits of inferno/tileTeleports.lua,,False
+2772,0,3302,32851,32308,11,quest/POH/pits of inferno/ladderLevers.lua,,,False
+353,28823,0,32862,32311,9,,quests/pits of inferno/tileTeleports.lua,,False
+353,28825,0,32862,32313,9,,quests/pits of inferno/tileTeleports.lua,,False
+2772,0,3301,32862,32312,11,quest/POH/pits of inferno/ladderLevers.lua,,,False
+353,28828,0,32850,32319,9,,quests/pits of inferno/tileTeleports.lua,,False
+2772,50160,0,32853,32318,9,quest/POH/pits of inferno/mazeStone.lua,,,False
+5590,0,2251,32916,32263,14,,quests/dreamer challenge/teleports.lua,,False
+2576,0,2254,32933,32269,13,,quests/dreamer challenge/teleports.lua,,False
+2576,9049,0,32933,32270,13,,quests/dreamer challenge/clockTile.lua,,False
+2576,9049,0,32933,32271,13,,quests/dreamer challenge/clockTile.lua,,False
+2576,0,2255,32934,32269,13,,quests/dreamer challenge/teleports.lua,,False
+2576,9049,0,32934,32270,13,,quests/dreamer challenge/clockTile.lua,,False
+2576,9049,0,32934,32271,13,,quests/dreamer challenge/clockTile.lua,,False
+431,0,2002,32906,32287,12,,quests/pits of inferno/ladder.lua,,False
+5572,0,2250,32916,32278,14,,quests/dreamer challenge/teleports.lua,,False
+2576,9049,0,32933,32272,13,,quests/dreamer challenge/clockTile.lua,,False
+2576,9049,0,32933,32273,13,,quests/dreamer challenge/clockTile.lua,,False
+2576,9049,0,32933,32274,13,,quests/dreamer challenge/clockTile.lua,,False
+2576,9049,0,32933,32275,13,,quests/dreamer challenge/clockTile.lua,,False
+2576,9049,0,32934,32272,13,,quests/dreamer challenge/clockTile.lua,,False
+2576,9049,0,32934,32273,13,,quests/dreamer challenge/clockTile.lua,,False
+2576,9049,0,32934,32274,13,,quests/dreamer challenge/clockTile.lua,,False
+2576,9049,0,32934,32275,13,,quests/dreamer challenge/clockTile.lua,,False
+2576,9049,0,32933,32276,13,,quests/dreamer challenge/clockTile.lua,,False
+2576,9049,0,32933,32277,13,,quests/dreamer challenge/clockTile.lua,,False
+2576,9049,0,32933,32278,13,,quests/dreamer challenge/clockTile.lua,,False
+2576,9049,0,32933,32279,13,,quests/dreamer challenge/clockTile.lua,,False
+2576,9049,0,32934,32276,13,,quests/dreamer challenge/clockTile.lua,,False
+2576,9049,0,32934,32277,13,,quests/dreamer challenge/clockTile.lua,,False
+2576,9049,0,32934,32278,13,,quests/dreamer challenge/clockTile.lua,,False
+2576,9049,0,32934,32279,13,,quests/dreamer challenge/clockTile.lua,,False
+2576,9049,0,32933,32280,13,,quests/dreamer challenge/clockTile.lua,,False
+2576,9049,0,32933,32281,13,,quests/dreamer challenge/clockTile.lua,,False
+2576,9049,0,32933,32282,13,,quests/dreamer challenge/clockTile.lua,,False
+2576,9049,0,32934,32280,13,,quests/dreamer challenge/clockTile.lua,,False
+2576,9049,0,32934,32281,13,,quests/dreamer challenge/clockTile.lua,,False
+2576,9049,0,32934,32282,13,,quests/dreamer challenge/clockTile.lua,,False
+5484,0,2252,32953,32277,13,,quests/dreamer challenge/teleports.lua,,False
+452,0,2253,32976,32271,14,,quests/dreamer challenge/teleports.lua,,False
+1629,3704,0,32779,32328,7,,,,False
+5129,1030,0,32795,32327,10,,,,False
+1629,1001,0,32786,32328,7,,,,False
+599,0,2000,32791,32328,10,,quests/pits of inferno/tibleTile.lua,,False
+599,0,2001,32791,32330,10,,quests/pits of inferno/tibleTile.lua,,False
+1982,2023,0,32791,32333,9,other/fluids/fluids.lua,,,False
+355,152,0,32794,32334,8,,,,False
+2772,0,50102,32808,32322,15,quest/POH/pits of inferno/bazirWrongLevers.lua,,,False
+1648,1050,0,32815,32328,8,,,,False
+1791,0,1022,32808,32334,11,,,,False
+2772,0,50095,32815,32333,15,quest/POH/pits of inferno/bazirWrongLevers.lua,,,False
+2772,0,2025,32820,32321,10,quest/POH/pits of inferno/walls.lua,,,False
+353,2063,0,32827,32321,11,,quests/pits of inferno/fireTiles.lua,,False
+2772,0,50096,32824,32323,15,quest/POH/pits of inferno/bazirWrongLevers.lua,,,False
+353,2062,0,32828,32321,11,,quests/pits of inferno/fireTiles.lua,,False
+353,2061,0,32829,32321,11,,quests/pits of inferno/fireTiles.lua,,False
+353,2060,0,32830,32321,11,,quests/pits of inferno/fireTiles.lua,,False
+353,2059,0,32830,32322,11,,quests/pits of inferno/fireTiles.lua,,False
+353,2058,0,32830,32323,11,,quests/pits of inferno/fireTiles.lua,,False
+353,2058,0,32830,32324,11,,quests/pits of inferno/fireTiles.lua,,False
+353,2058,0,32830,32325,11,,quests/pits of inferno/fireTiles.lua,,False
+353,2058,0,32830,32326,11,,quests/pits of inferno/fireTiles.lua,,False
+353,2058,0,32830,32327,11,,quests/pits of inferno/fireTiles.lua,,False
+1648,1050,0,32817,32328,8,,,,False
+5131,8818,0,32825,32331,11,,,,False
+353,2058,0,32830,32328,11,,quests/pits of inferno/fireTiles.lua,,False
+431,2245,0,32816,32334,9,,quests/dreamer challenge/riddle.lua,,False
+431,2245,0,32816,32335,9,,quests/dreamer challenge/riddle.lua,,False
+431,2246,0,32818,32332,9,,quests/dreamer challenge/riddle.lua,,False
+431,2246,0,32819,32332,9,,quests/dreamer challenge/riddle.lua,,False
+431,2246,0,32820,32332,9,,quests/dreamer challenge/riddle.lua,,False
+431,2246,0,32821,32332,9,,quests/dreamer challenge/riddle.lua,,False
+431,2246,0,32822,32332,9,,quests/dreamer challenge/riddle.lua,,False
+431,2246,0,32823,32332,9,,quests/dreamer challenge/riddle.lua,,False
+5131,8818,0,32825,32332,11,,,,False
+1629,1001,0,32786,32336,7,,,,False
+2772,0,1021,32800,32339,11,quest/POH/pits of inferno/oil.lua,,,False
+1949,0,3054,32815,32344,4,,quests/dreamer challenge/tower.lua,,False
+1949,0,3052,32815,32344,5,,quests/dreamer challenge/tower.lua,,False
+1949,0,3049,32815,32344,6,,quests/dreamer challenge/tower.lua,,False
+2772,0,50101,32814,32348,15,quest/POH/pits of inferno/bazirWrongLevers.lua,,,False
+2772,0,50100,32814,32349,15,quest/POH/pits of inferno/bazirWrongLevers.lua,,,False
+431,2245,0,32816,32336,9,,quests/dreamer challenge/riddle.lua,,False
+431,2245,0,32816,32337,9,,quests/dreamer challenge/riddle.lua,,False
+431,2245,0,32816,32338,9,,quests/dreamer challenge/riddle.lua,,False
+431,2245,0,32816,32339,9,,quests/dreamer challenge/riddle.lua,,False
+353,2040,0,32830,32338,11,,quests/pits of inferno/fireTiles.lua,,False
+353,2040,0,32830,32339,11,,quests/pits of inferno/fireTiles.lua,,False
+2772,0,50104,32821,32341,13,quest/POH/pits of inferno/bazirWrongLevers.lua,,,False
+2472,2000,2021,32828,32340,7,quest/systems/system.lua,,,False
+353,2040,0,32830,32340,11,,quests/pits of inferno/fireTiles.lua,,False
+353,2040,0,32830,32341,11,,quests/pits of inferno/fireTiles.lua,,False
+353,2040,0,32830,32342,11,,quests/pits of inferno/fireTiles.lua,,False
+353,2040,0,32830,32343,11,,quests/pits of inferno/fireTiles.lua,,False
+1949,0,3056,32819,32347,4,,quests/dreamer challenge/tower.lua,,False
+1949,0,3051,32818,32347,5,,quests/dreamer challenge/tower.lua,,False
+1949,0,3050,32818,32347,6,,quests/dreamer challenge/tower.lua,,False
+1949,0,3055,32822,32344,4,,quests/dreamer challenge/tower.lua,,False
+1949,0,3053,32822,32344,5,,quests/dreamer challenge/tower.lua,,False
+1949,0,3048,32822,32344,6,,quests/dreamer challenge/tower.lua,,False
+2772,0,2026,32820,32345,10,quest/POH/pits of inferno/walls.lua,,,False
+2772,0,50105,32821,32346,13,quest/POH/pits of inferno/bazirMazeLever.lua,,,False
+1949,0,50147,32826,32347,9,,quests/dreamer challenge/riddleTeleport.lua,,False
+353,2045,0,32827,32345,11,,quests/pits of inferno/fireTiles.lua,,False
+353,2044,0,32828,32345,11,,quests/pits of inferno/fireTiles.lua,,False
+353,2043,0,32829,32345,11,,quests/pits of inferno/fireTiles.lua,,False
+353,2041,0,32830,32344,11,,quests/pits of inferno/fireTiles.lua,,False
+353,2042,0,32830,32345,11,,quests/pits of inferno/fireTiles.lua,,False
+2772,0,50098,32803,32353,15,quest/POH/pits of inferno/bazirWrongLevers.lua,,,False
+2772,0,50099,32804,32357,15,quest/POH/pits of inferno/bazirWrongLevers.lua,,,False
+2772,0,50097,32811,32357,15,quest/POH/pits of inferno/bazirWrongLevers.lua,,,False
+2772,0,50103,32802,32362,15,quest/POH/pits of inferno/bazirWrongLevers.lua,,,False
+353,2049,0,32838,32327,11,,quests/pits of inferno/fireTiles.lua,,False
+353,2050,0,32839,32327,11,,quests/pits of inferno/fireTiles.lua,,False
+353,2051,0,32840,32327,11,,quests/pits of inferno/fireTiles.lua,,False
+5915,0,2082,32840,32324,15,,quests/pits of inferno/thrones.lua,,False
+2772,0,2028,32847,32327,10,quest/POH/pits of inferno/walls.lua,,,False
+353,2046,0,32832,32329,11,,quests/pits of inferno/fireTiles.lua,,False
+353,2046,0,32833,32329,11,,quests/pits of inferno/fireTiles.lua,,False
+353,2046,0,32834,32329,11,,quests/pits of inferno/fireTiles.lua,,False
+353,2046,0,32835,32329,11,,quests/pits of inferno/fireTiles.lua,,False
+353,2046,0,32836,32329,11,,quests/pits of inferno/fireTiles.lua,,False
+353,2046,0,32837,32329,11,,quests/pits of inferno/fireTiles.lua,,False
+353,2048,0,32838,32328,11,,quests/pits of inferno/fireTiles.lua,,False
+353,2047,0,32838,32329,11,,quests/pits of inferno/fireTiles.lua,,False
+2772,0,2059,32847,32332,13,quest/POH/pits of inferno/levers.lua,,,False
+353,28834,0,32858,32321,9,,quests/pits of inferno/tileTeleports.lua,,False
+353,28830,0,32848,32325,9,,quests/pits of inferno/tileTeleports.lua,,False
+5972,2000,3315,32854,32325,11,quest/systems/system.lua,,,False
+353,4002,0,32854,32326,11,,quests/pits of inferno/drawbridge.lua,,False
+353,28829,0,32858,32324,9,,quests/pits of inferno/tileTeleports.lua,,False
+2772,0,2065,32848,32335,12,quest/POH/pits of inferno/levers.lua,,,False
+2469,2000,50077,32852,32332,7,quest/systems/system.lua,,,False
+355,8817,0,32852,32333,12,,quests/pits of inferno/shortcuts.lua,,False
+2772,0,2050,32874,32334,12,quest/POH/pits of inferno/levers.lua,,,False
+2772,0,2054,32887,32330,12,quest/POH/pits of inferno/levers.lua,,,False
+2772,0,2051,32891,32328,14,quest/POH/pits of inferno/levers.lua,,,False
+353,2052,0,32832,32337,11,,quests/pits of inferno/fireTiles.lua,,False
+353,2052,0,32833,32337,11,,quests/pits of inferno/fireTiles.lua,,False
+353,2052,0,32834,32337,11,,quests/pits of inferno/fireTiles.lua,,False
+353,2052,0,32835,32337,11,,quests/pits of inferno/fireTiles.lua,,False
+353,2052,0,32836,32337,11,,quests/pits of inferno/fireTiles.lua,,False
+353,2052,0,32837,32337,11,,quests/pits of inferno/fireTiles.lua,,False
+353,2053,0,32838,32337,11,,quests/pits of inferno/fireTiles.lua,,False
+353,2054,0,32838,32338,11,,quests/pits of inferno/fireTiles.lua,,False
+353,2055,0,32838,32339,11,,quests/pits of inferno/fireTiles.lua,,False
+353,2056,0,32839,32339,11,,quests/pits of inferno/fireTiles.lua,,False
+353,2057,0,32840,32339,11,,quests/pits of inferno/fireTiles.lua,,False
+2772,0,2027,32847,32339,10,quest/POH/pits of inferno/walls.lua,,,False
+2772,0,2060,32886,32337,13,quest/POH/pits of inferno/levers.lua,,,False
+2772,0,2053,32889,32349,15,quest/POH/pits of inferno/levers.lua,,,False
+2772,0,2052,32843,32352,14,quest/POH/pits of inferno/levers.lua,,,False
+2772,0,2058,32843,32359,12,quest/POH/pits of inferno/levers.lua,,,False
+2772,0,2057,32853,32359,14,quest/POH/pits of inferno/levers.lua,,,False
+2772,0,2062,32850,32366,13,quest/POH/pits of inferno/levers.lua,,,False
+2772,0,2063,32859,32364,13,quest/POH/pits of inferno/levers.lua,,,False
+2772,0,2064,32874,32354,14,quest/POH/pits of inferno/levers.lua,,,False
+2772,0,2061,32874,32365,13,quest/POH/pits of inferno/levers.lua,,,False
+2772,0,2056,32887,32355,13,quest/POH/pits of inferno/levers.lua,,,False
+775,9117,0,32907,32337,15,,others/shrine/shrinesExit.lua,,False
+775,9117,0,32907,32342,15,,others/shrine/shrinesExit.lua,,False
+775,9117,0,32914,32337,15,,others/shrine/shrinesExit.lua,,False
+775,9117,0,32914,32342,15,,others/shrine/shrinesExit.lua,,False
+2469,2000,3502,32815,32502,8,quest/systems/system.lua,,,False
+7723,50203,0,32815,32505,8,,,,False
+1698,12127,0,32863,32497,9,,,,False
+1698,12127,0,32863,32499,9,,,,False
+1698,12127,0,32863,32501,9,,,,False
+1698,12127,0,32863,32503,9,,,,False
+1698,12127,0,32863,32505,9,,,,False
+1698,12127,0,32863,32507,9,,,,False
+1698,12127,0,32863,32509,9,,,,False
+4848,100,0,32864,32497,9,,,,False
+4848,100,0,32864,32499,9,,,,False
+4848,100,0,32864,32501,9,,,,False
+4848,100,0,32864,32503,9,,,,False
+4848,100,0,32864,32505,9,,,,False
+4848,100,0,32864,32507,9,,,,False
+4848,100,0,32864,32509,9,,,,False
+2753,2001,4010,32933,32495,7,quest/systems/system2.lua,,,False
+4025,2000,52374,33233,32279,12,quest/systems/system.lua,,,False
+5293,1040,0,33265,32278,7,,,,False
+5293,1040,0,33266,32278,7,,,,False
+5111,1060,0,33032,32398,11,,,,False
+5111,1060,0,33037,32398,11,,,,False
+1983,2000,48811,33049,32399,10,quest/systems/system.lua,,,False
+3520,4203,0,33062,32431,2,,,,False
+409,0,9092,33226,32389,5,,others/shrine/shrinesEntrance.lua,,False
+4762,7836,0,33226,32389,5,,,,False
+1669,1001,0,33224,32391,7,,,,False
+409,0,9089,33229,32389,5,,others/shrine/shrinesEntrance.lua,,False
+6697,7833,0,33229,32389,5,,,,False
+409,0,9090,33232,32389,5,,others/shrine/shrinesEntrance.lua,,False
+1060,7834,0,33232,32389,5,,,,False
+409,0,9091,33235,32389,5,,others/shrine/shrinesEntrance.lua,,False
+5818,7835,0,33235,32389,5,,,,False
+1669,1001,0,33233,32391,7,,,,False
+1672,1001,0,33239,32391,5,,,,False
+1672,1001,0,33221,32404,5,,,,False
+1669,1001,0,33224,32409,7,,,,False
+1669,1001,0,33236,32409,5,,,,False
+1669,1001,0,33236,32409,7,,,,False
+5120,1040,0,33271,32418,12,,,,False
+2472,2000,3067,33261,32444,12,quest/systems/system.lua,,,False
+5125,1001,0,33269,32440,12,,,,False
+5125,1001,0,33273,32440,12,,,,False
+5131,3066,0,33269,32446,12,,,,False
+5125,1001,0,33273,32446,12,,,,False
+1983,2000,3065,33053,32468,11,quest/systems/system.lua,,,False
+2772,12122,0,33055,32487,13,quest/Ankrahmun/the ancient tombs/activeTeleportSwitches.lua,,,False
+2772,12122,0,33036,32507,13,quest/Ankrahmun/the ancient tombs/activeTeleportSwitches.lua,,,False
+2772,12122,0,33077,32507,13,quest/Ankrahmun/the ancient tombs/activeTeleportSwitches.lua,,,False
+2772,12122,0,33130,32489,13,quest/Ankrahmun/the ancient tombs/activeTeleportSwitches.lua,,,False
+408,2001,3062,33194,32458,7,quest/systems/system2.lua,,,False
+1672,1001,0,33201,32469,6,,,,False
+1672,1001,0,33205,32471,6,,,,False
+409,12332,0,33216,32450,1,,quests/unnatural selection/Mission2AllAroundtheWorld.lua,,False
+1949,0,9061,33216,32455,2,,others/teleports/citizen.lua,,False
+2480,2000,3068,33261,32448,12,quest/systems/system.lua,,,False
+1669,1001,0,33256,32466,7,,,,False
+1669,1001,0,33260,32466,7,,,,False
+1672,1001,0,33258,32468,7,,,,False
+1654,1001,0,33250,32479,7,,,,False
+2469,2000,9190,33273,32470,11,quest/systems/system.lua,,,False
+1983,2000,3063,33305,32277,10,quest/systems/system.lua,,,False
+2469,2001,3005,33308,32279,12,quest/systems/system2.lua,,,False
+1983,2000,50064,33315,32277,11,quest/systems/system.lua,,,False
+1983,2000,50065,33315,32282,11,quest/systems/system.lua,,,False
+5116,1001,0,33281,32454,8,,,,False
+2772,12129,0,32799,32556,11,quest/Port Hope/the ape city/Mission9TheDeepestCatacombsLever.lua,,,False
+2472,2000,9127,32862,32518,11,quest/systems/system.lua,,,False
+5120,1100,0,32862,32519,11,,,,False
+1696,1999,0,32882,32527,11,,,,False
+1949,0,12129,32839,32533,9,,quests/the ape city/Mission9TheDeepestCatacombsteleport.lua,,False
+1949,0,12130,32854,32544,10,,quests/the ape city/Mission9TheDeepestCatacombsteleport.lua,,False
+2772,0,12131,32862,32555,11,quest/Port Hope/the ape city/Mission9TheDeepestCatacombsLever.lua,,,False
+2772,12129,0,32862,32557,11,quest/Port Hope/the ape city/Mission9TheDeepestCatacombsLever.lua,,,False
+2772,12122,0,33006,32563,13,quest/Ankrahmun/the ancient tombs/activeTeleportSwitches.lua,,,False
+2772,12129,0,32775,32583,11,quest/Port Hope/the ape city/Mission9TheDeepestCatacombsLever.lua,,,False
+2772,12129,0,32808,32613,11,quest/Port Hope/the ape city/Mission9TheDeepestCatacombsLever.lua,,,False
+1687,1080,0,32808,32631,11,,,,False
+2772,12129,0,32891,32590,11,quest/Port Hope/the ape city/Mission9TheDeepestCatacombsLever.lua,,,False
+1949,32778,0,32883,32633,11,,,,False
+2084,62378,0,32887,32633,11,,,,False
+2086,62378,0,32887,32634,11,,,,False
+1949,50085,0,32888,32632,11,,others/teleports/deeperBanutaShortcutTeleports.lua,,False
+2085,62378,0,32888,32633,11,,,,False
+2087,62378,0,32888,32634,11,,,,False
+1949,50086,0,32890,32632,11,,others/teleports/deeperBanutaShortcutTeleports.lua,,False
+4634,50022,0,32966,32626,5,,quests/waterfall/waterfall.lua,,False
+1949,50022,0,32967,32630,8,,quests/waterfall/waterfall.lua,,False
+1949,50022,0,32968,32629,7,,quests/waterfall/waterfall.lua,,False
+1720,50022,0,32968,32630,7,,quests/waterfall/waterfall.lua,,False
+2772,0,12354,32801,32641,15,quest/Farmine/wrath of the emperor/Mission04SacramentoftheSnakeSceptre.lua,,,False
+1949,50084,0,32858,32667,8,,others/teleports/deeperBanutaShortcutTeleports.lua,,False
+5676,2001,12125,32954,32695,8,quest/systems/system2.lua,,,False
+2472,2000,9162,32970,32646,8,quest/systems/system.lua,,,False
+2472,2000,2280,32922,32755,7,quest/systems/system.lua,,,False
+2772,12122,0,33027,32530,13,quest/Ankrahmun/the ancient tombs/activeTeleportSwitches.lua,,,False
+2472,2000,55731,33068,32529,5,quest/systems/system.lua,,,False
+2472,2000,50029,33068,32531,5,quest/systems/system.lua,,,False
+1678,1050,0,33069,32529,5,,,,False
+1678,1040,0,33069,32531,5,,,,False
+1791,13691,0,33073,32566,7,,,,False
+1949,0,50137,33083,32569,13,,quests/the ancient tombs/enterDiprathTeleportSwitchesDone.lua,,False
+2772,12122,0,33089,32514,13,quest/Ankrahmun/the ancient tombs/activeTeleportSwitches.lua,,,False
+3263,2001,2285,33094,32524,1,quest/systems/system2.lua,,,False
+1672,1001,0,33103,32526,3,,,,False
+2772,12122,0,33104,32514,13,quest/Ankrahmun/the ancient tombs/activeTeleportSwitches.lua,,,False
+1672,1001,0,33108,32523,4,,,,False
+1672,1001,0,33104,32526,3,,,,False
+1669,1001,0,33106,32524,4,,,,False
+2772,12122,0,33147,32524,13,quest/Ankrahmun/the ancient tombs/activeTeleportSwitches.lua,,,False
+1669,1001,0,33103,32531,5,,,,False
+1680,1030,0,33102,32537,6,,,,False
+1680,1030,0,33103,32537,6,,,,False
+1669,1001,0,33106,32529,4,,,,False
+1669,1001,0,33106,32530,4,,,,False
+1928,5390,0,33109,32530,3,quest/Ankrahmun/green djinn/tear.lua,,,False
+231,100,0,33133,32568,7,,,,False
+231,100,0,33214,32552,7,,,,False
+6258,12690,0,33247,32534,8,,,,False
+2114,0,9037,33276,32552,14,,,,False
+2772,12122,0,33028,32588,13,quest/Ankrahmun/the ancient tombs/activeTeleportSwitches.lua,,,False
+2114,0,9035,33073,32589,13,,,,False
+1669,1001,0,33039,32620,4,,,,False
+1678,1030,0,33050,32622,6,,,,False
+1678,1030,0,33050,32623,6,,,,False
+1666,1075,0,33083,32620,14,,,,False
+1666,1075,0,33084,32620,14,,,,False
+1672,1001,0,33049,32627,3,,,,False
+1669,100,0,33043,32631,6,,,,False
+3263,2001,3024,33048,32630,1,quest/systems/system2.lua,,,False
+1669,1001,0,33046,32633,3,,,,False
+1669,1001,0,33045,32632,4,,,,False
+1669,1001,0,33045,32632,5,,,,False
+1949,0,3955,33103,32590,15,,quests/the ancient tombs/tombTeleports.lua,,False
+1994,2000,12104,33126,32589,15,quest/systems/system.lua,,,False
+2772,12122,0,33123,32599,13,quest/Ankrahmun/the ancient tombs/activeTeleportSwitches.lua,,,False
+231,100,0,33208,32591,7,,,,False
+231,2001,3064,33212,32593,7,quest/systems/system2.lua,,,False
+231,100,0,33133,32640,7,,,,False
+4541,24894,0,33135,32652,7,,,,False
+1949,0,3956,33116,32656,15,,quests/the ancient tombs/tombTeleports.lua,,False
+2473,19910,19910,33131,32661,7,quest/Ankrahmun/Steal From Thieves/stealFromThieves.lua,,,False
+1994,2000,12101,33145,32663,15,quest/systems/system.lua,,,False
+2114,0,9039,33135,32682,12,,,,False
+3255,12105,0,33188,32660,15,quest/Ankrahmun/the ancient tombs/ancientRuinsTombInstruments.lua,,,False
+3259,12105,0,33189,32660,15,quest/Ankrahmun/the ancient tombs/ancientRuinsTombInstruments.lua,,,False
+3258,12105,0,33190,32660,15,quest/Ankrahmun/the ancient tombs/ancientRuinsTombInstruments.lua,,,False
+3262,12105,0,33191,32660,15,quest/Ankrahmun/the ancient tombs/ancientRuinsTombInstruments.lua,,,False
+1660,12105,0,33184,32665,15,quest/Ankrahmun/the ancient tombs/ancientRuinsTombInstruments.lua,,,False
+1664,1075,0,33192,32665,15,,,,False
+3256,12105,0,33188,32669,15,quest/Ankrahmun/the ancient tombs/ancientRuinsTombInstruments.lua,,,False
+3260,12105,0,33189,32669,15,quest/Ankrahmun/the ancient tombs/ancientRuinsTombInstruments.lua,,,False
+3261,12105,0,33190,32669,15,quest/Ankrahmun/the ancient tombs/ancientRuinsTombInstruments.lua,,,False
+3257,12105,0,33191,32669,15,quest/Ankrahmun/the ancient tombs/ancientRuinsTombInstruments.lua,,,False
+1949,0,3950,33174,32694,14,,quests/the ancient tombs/tombTeleports.lua,,False
+2114,0,9038,33233,32692,13,,,,False
+775,9117,0,33063,32711,5,,others/shrine/shrinesExit.lua,,False
+775,9117,0,33059,32717,5,,others/shrine/shrinesExit.lua,,False
+775,9117,0,33063,32716,5,,others/shrine/shrinesExit.lua,,False
+2772,12107,0,33118,32761,14,quest/Ankrahmun/the ancient tombs/oasisTombLeverDoor.lua,,,False
+2772,12107,0,33118,32762,14,quest/Ankrahmun/the ancient tombs/oasisTombLeverDoor.lua,,,False
+2772,12107,0,33118,32763,14,quest/Ankrahmun/the ancient tombs/oasisTombLeverDoor.lua,,,False
+1664,1075,0,33123,32762,14,,,,False
+1662,12107,0,33122,32765,14,quest/Ankrahmun/the ancient tombs/oasisTombLeverDoor.lua,,,False
+1994,2000,12106,33182,32712,14,quest/systems/system.lua,,,False
+231,100,0,33233,32704,7,,,,False
+1666,1075,0,33257,32706,13,,,,False
+1666,1075,0,33262,32706,13,,,,False
+231,100,0,33282,32743,7,,,,False
+2114,0,9034,33293,32741,13,,,,False
+1959,0,60015,34143,32188,5,,,,False
+2473,2001,3114,31937,32771,13,quest/systems/system2.lua,,,False
+5749,1093,3113,31939,32771,13,quest/Tibia/explorer society/calassadoor.lua,,,False
+5287,100,0,31934,32838,7,,,,False
+1683,1001,0,31967,32851,1,,,,False
+5007,1001,0,31967,32886,6,,,,False
+2472,2000,17525,31981,32893,0,quest/systems/system.lua,,,False
+5116,1001,0,31927,32926,6,,,,False
+5736,1001,0,31950,32917,5,,,,False
+5733,1001,0,31936,32921,5,,,,False
+5736,1001,0,31950,32921,5,,,,False
+5736,1001,0,31936,32930,5,,,,False
+5658,0,3152,32024,32830,4,,,,False
+1648,1050,0,32084,32776,11,,,,False
+2472,2000,27079,32088,32780,11,quest/systems/system.lua,,,False
+5278,1001,0,32003,32856,6,,,,False
+5278,1001,0,32010,32863,7,,,,False
+5736,1001,0,32026,32882,5,,,,False
+3990,2000,3450,32131,32949,7,quest/systems/system.lua,,,False
+2478,2000,63101,32144,32968,13,quest/systems/system.lua,,,False
+2478,2000,63102,32139,32978,13,quest/systems/system.lua,,,False
+7867,2003,0,32256,32790,7,,,,False
+1949,0,9064,32313,32818,7,,others/teleports/citizen.lua,,False
+5116,1001,0,32316,32822,8,,,,False
+1669,1001,0,32326,32770,7,,,,False
+7941,12505,0,32359,32787,6,quest/Tibia/the thieves guild/fishnappingDoor.lua,,,False
+1669,1001,0,32359,32787,7,,,,False
+7938,2001,12507,32359,32791,6,quest/systems/system2.lua,,,False
+1672,1001,0,32364,32789,7,,,,False
+2472,2000,9193,32369,32795,10,quest/systems/system.lua,,,False
+1644,12055,0,32369,32796,10,,,,False
+1669,1001,0,32347,32807,7,,,,False
+409,12332,0,32346,32808,2,,quests/unnatural selection/Mission2AllAroundtheWorld.lua,,False
+599,14174,0,32358,32807,6,,quests/explorer society/carvingTPLibertyBay.lua,,False
+1674,32700,0,32360,32808,6,quest/Tibia/explorer society/carvingTPdoor.lua,,,False
+1672,1001,0,32362,32809,6,,,,False
+1672,1001,0,32364,32810,7,,,,False
+5733,1001,0,32387,32791,11,,,,False
+6123,33216,0,32406,32794,9,quest/Outfits/hunter outfit/allHymnPianoTeleport.lua,,,False
+5125,1001,0,32396,32821,5,,,,False
+5116,1001,0,32397,32828,2,,,,False
+5125,1001,0,32291,32837,7,,,,False
+1632,1001,0,32317,32847,7,,,,False
+1629,1001,0,32300,32854,6,,,,False
+1632,1001,0,32261,32879,7,,,,False
+1629,1001,0,32269,32879,7,,,,False
+5733,1001,0,32298,32895,7,,,,False
+429,0,9101,32333,32838,8,,others/shrine/shrinesEntrance.lua,,False
+6696,7821,0,32333,32838,8,,,,False
+1632,1001,0,32323,32847,7,,,,False
+429,0,9104,32339,32832,8,,others/shrine/shrinesEntrance.lua,,False
+4762,7824,0,32339,32832,8,,,,False
+429,0,9103,32344,32838,8,,others/shrine/shrinesEntrance.lua,,False
+5819,7823,0,32344,32838,8,,,,False
+1060,7822,0,32339,32842,8,,,,False
+429,0,9102,32339,32843,8,,others/shrine/shrinesEntrance.lua,,False
+5116,1001,0,32393,32836,3,,,,False
+5756,0,3209,32472,32868,7,,others/turtles.lua,,False
+5007,1001,0,32283,32900,6,,,,False
+5007,1001,0,32298,32900,6,,,,False
+5756,0,3207,32359,32900,7,,others/turtles.lua,,False
+5756,0,3208,32415,32915,7,,others/turtles.lua,,False
+5756,0,3210,32440,32970,7,,others/turtles.lua,,False
+5756,0,3211,32490,32978,7,,others/turtles.lua,,False
+5291,1050,0,32554,32860,9,,,,False
+5756,0,3212,32523,32922,7,,others/turtles.lua,,False
+5756,0,3213,32527,32950,7,,others/turtles.lua,,False
+2904,2001,3003,32957,32834,8,quest/systems/system2.lua,,,False
+1689,1097,0,32957,32835,8,quest/Tibia/explorer society/chorurndoor.lua,,,False
+1698,12119,0,32934,32886,7,,,,False
+2473,2000,50034,32935,32886,7,quest/systems/system.lua,,,False
+1698,12128,0,32781,32910,8,,,,False
+2469,2000,50033,32782,32910,8,quest/systems/system.lua,,,False
+1994,2000,12107,33041,32772,14,quest/systems/system.lua,,,False
+1949,0,3954,33073,32781,14,,quests/the ancient tombs/tombTeleports.lua,,False
+2772,12120,0,33118,32790,14,quest/Ankrahmun/the ancient tombs/lever.lua,,,False
+2772,12120,0,33115,32797,14,quest/Ankrahmun/the ancient tombs/lever.lua,,,False
+2772,12120,0,33122,32790,14,quest/Ankrahmun/the ancient tombs/lever.lua,,,False
+422,0,9094,33131,32806,4,,others/shrine/shrinesEntrance.lua,,False
+1060,7830,0,33131,32806,4,,,,False
+422,0,9093,33126,32812,4,,others/shrine/shrinesEntrance.lua,,False
+6696,7829,0,33126,32812,4,,,,False
+2114,0,9033,33098,32816,13,,,,False
+422,0,9095,33126,32820,4,,others/shrine/shrinesEntrance.lua,,False
+5817,7831,0,33126,32820,4,,,,False
+4762,7832,0,33131,32823,4,,,,False
+422,0,9096,33131,32824,4,,others/shrine/shrinesEntrance.lua,,False
+1666,1075,0,33168,32776,15,,,,False
+2114,0,9040,33161,32831,10,,,,False
+1994,2000,3503,33235,32803,12,quest/systems/system.lua,,,False
+1662,50203,0,33235,32808,12,,,,False
+231,100,0,33027,32869,7,,,,False
+1654,1001,0,33148,32842,5,,,,False
+415,12332,0,33151,32845,2,,quests/unnatural selection/Mission2AllAroundtheWorld.lua,,False
+1651,1001,0,33145,32863,8,,,,False
+2472,2000,9195,33150,32862,7,quest/systems/system.lua,,,False
+2928,5632,0,33151,32861,7,quest/Ankrahmun/White Pearl/serpentineTowerTorch.lua,,,False
+1949,5630,0,33148,32864,7,,others/quests/whitePearl.lua,,False
+1949,5631,0,33150,32864,7,,others/quests/whitePearl.lua,,False
+1654,1001,0,33144,32868,8,,,,False
+1666,1075,0,33149,32871,11,,,,False
+424,12101,0,33147,32873,11,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33149,32873,11,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33150,32873,11,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33151,32873,11,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33147,32876,11,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33147,32879,11,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33148,32876,11,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33148,32879,11,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33149,32876,11,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33150,32879,11,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33151,32876,11,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33151,32879,11,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+5007,1001,0,33090,32887,6,,,,False
+5007,1001,0,33093,32887,6,,,,False
+425,12101,0,33147,32882,11,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33148,32882,11,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33150,32882,11,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33151,32882,11,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33148,32885,11,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33149,32885,11,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33150,32885,11,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33151,32885,11,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33147,32888,11,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33147,32891,11,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33148,32888,11,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33149,32888,11,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33149,32891,11,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33150,32888,11,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33150,32891,11,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33151,32891,11,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+1654,1001,0,33153,32842,5,,,,False
+2438,2000,14006,33155,32840,6,quest/systems/system.lua,,,False
+2473,2000,1317,33193,32832,9,quest/systems/system.lua,,,False
+1949,0,9062,33195,32849,6,,others/teleports/citizen.lua,,False
+2481,2000,1319,33199,32862,9,quest/systems/system.lua,,,False
+2772,5633,0,33152,32866,8,quest/Ankrahmun/White Pearl/serpentineTowerLever.lua,,,False
+2344,60626,0,33198,32876,11,,quests/the ancient tombs/craftHelmet.lua,,False
+231,100,0,33255,32833,7,,,,False
+2434,2000,1318,33220,32858,9,quest/systems/system.lua,,,False
+2114,0,9036,33240,32855,13,,,,False
+1994,2000,12102,33174,32932,15,quest/systems/system.lua,,,False
+1949,0,3952,33191,32959,15,,quests/the ancient tombs/tombTeleports.lua,,False
+424,12101,0,33201,32959,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+1666,1075,0,33206,32958,14,,,,False
+424,12101,0,33212,32959,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33199,32960,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33199,32961,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33199,32962,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33198,32964,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33199,32964,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33199,32966,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33198,32968,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33199,32968,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33199,32970,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33199,32971,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33198,32973,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33199,32973,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33199,32975,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33200,32962,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33201,32960,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33201,32962,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33202,32962,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33203,32960,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33203,32961,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33203,32962,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33204,32960,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33205,32962,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33206,32962,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33208,32961,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33208,32962,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33209,32962,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33210,32960,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33210,32961,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33210,32962,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33211,32960,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33212,32960,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33212,32962,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33213,32962,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33200,32964,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33200,32966,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33201,32964,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33201,32966,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33202,32966,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33203,32964,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33203,32965,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33203,32966,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33204,32964,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33205,32966,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33205,32967,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33206,32964,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33207,32964,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33207,32965,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33207,32966,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33208,32964,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33209,32966,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33210,32964,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33210,32965,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33210,32966,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33211,32964,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33211,32966,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33211,32967,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33212,32966,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33213,32964,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33200,32968,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33200,32970,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33201,32970,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33202,32968,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33202,32969,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33202,32970,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33202,32971,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33203,32968,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33204,32968,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33204,32969,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33204,32970,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33205,32968,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33205,32970,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33205,32971,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33206,32970,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33207,32968,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33207,32969,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33207,32970,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33208,32968,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33208,32970,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33209,32968,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33209,32970,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33209,32971,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33210,32968,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33211,32968,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33211,32969,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33211,32971,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33212,32971,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33213,32968,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33213,32971,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33200,32973,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33200,32975,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33201,32972,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33201,32973,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33201,32975,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33202,32972,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33203,32972,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33203,32974,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33203,32975,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33205,32972,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33205,32973,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33205,32974,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33205,32975,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33206,32975,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33207,32972,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33207,32973,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33207,32975,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33208,32973,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33208,32975,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33209,32973,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33210,32973,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33210,32974,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33210,32975,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33212,32973,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33212,32974,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33212,32975,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33198,32977,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33200,32976,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33200,32977,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33201,32977,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33202,32977,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33203,32976,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33203,32977,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33204,32977,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33205,32977,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33206,32977,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33207,32977,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33208,32977,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33209,32977,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33210,32976,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33210,32977,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33211,32977,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+424,12101,0,33212,32977,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+425,12101,0,33213,32977,14,,quests/the ancient tombs/peninsulaTombmaze.lua,,False
+1949,0,3953,33195,33002,14,,quests/the ancient tombs/tombTeleports.lua,,False
+1994,2000,12105,33186,33010,14,quest/systems/system.lua,,,False
+1666,1075,0,33368,32807,14,,,,False
+419,0,50136,33362,32811,14,,quests/the ancient tombs/enterThalasPoisonTile.lua,,False
+1994,2000,12103,33349,32825,14,quest/systems/system.lua,,,False
+419,12124,0,33305,32861,13,,quests/the ape city/Mission4ParchmentDecyphering.lua,,False
+1949,0,3951,33396,32852,14,,quests/the ancient tombs/tombTeleports.lua,,False

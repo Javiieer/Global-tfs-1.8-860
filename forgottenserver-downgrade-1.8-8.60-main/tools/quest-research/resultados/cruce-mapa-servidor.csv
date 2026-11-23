@@ -1,0 +1,11 @@
+﻿worker,quest,target,aid,uid,reference,mateuz_literal_registration,astra_observation,functional_test
+Quest Scout One,Annihilator,"(33226, 31671, 13)",0,2208,quest/Edron/annihilator/lever.lua,data/scripts/quests/alkurius/annihilator_lever.lua,object_visible,pending
+Quest Scout Two,Annihilator,"(33216, 31671, 13)",2214,0,quest/Edron/annihilator/door.lua,data/scripts/quests/alkurius/annihilator_rewards.lua,object_visible,pending
+Quest Scout Three,Annihilator,"(33229, 31656, 13)",2215,4016,quest/systems/system.lua,data/scripts/quests/alkurius/annihilator_rewards.lua,object_visible,pending
+Quest Scout Four,Black Knight,"(32813, 31964, 7)",5558,0,quest/Venore/Black Knight/blackKnightQuest.lua,data/scripts/quests/alkurius/classic_rewards.lua,object_visible,reward_and_repeat_blocked
+Quest Scout Five,Black Knight,"(32824, 31969, 8)",5010,0,,,object_visible,pending
+Quest Scout Six,Plate Armor,"(33327, 32182, 7)",5556,0,quest/Venore/Plate Armor/plateArmorQuest.lua,data/scripts/quests/alkurius/classic_rewards.lua,object_visible,reward_and_repeat_blocked
+Quest Scout Seven,Demon Helmet,"(33330, 31574, 15)",0,2005,quest/Edron/demon helmet/lever.lua,,object_visible,pending
+Quest Scout Eight,Behemoth,"(33290, 31715, 12)",0,2007,quest/Edron/behemoth/lever.lua,,object_visible,pending
+Quest Scout Nine,Desert Dungeon,"(32673, 32086, 8)",0,1912,quest/Desert/The Desert Dungeon/desertDungeonLeverQuest.lua,,object_visible,pending
+Quest Scout Ten,Queen of the Banshees,"(32246, 31861, 14)",50021,0,quest/Carlin/the queen of the banshees/lastDoor.lua,,object_visible,pending

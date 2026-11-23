@@ -1,0 +1,43 @@
+﻿archivo,npc,x,y,z,criterio,evidencia
+data/world/OTMap-spawn.xml,Gewen,32588,31942,0,NPC introducido en 9.8,https://www.tibiawiki.com.br/Gewen
+data/world/OTMap-spawn.xml,amuletseller,1157,1156,6,Comerciante añadido por Alkurius,Alkurius RAR data/npc/amuletseller.xml y AmuletShop.lua
+data/world/OTMap-spawn.xml,King Spell,32525,32376,6,Entrenador de hechizos añadido por Alkurius,Alkurius RAR data/npc/King Spell.xml apunta a spells/King Spell.lua
+data/world/OTMap-spawn.xml,Griphon,32513,32398,6,Entrenador de runas añadido por Alkurius,Alkurius RAR data/npc/Griphon.xml apunta a spells/rune spell.lua
+data/world/OTMap-spawn.xml,Lamassut,32537,32398,6,Entrenador de curación añadido por Alkurius,Alkurius RAR data/npc/Lamassut.xml apunta a spells/healing spell.lua
+data/world/OTMap-spawn.xml,Walmart,33084,32528,6,Vendedor del sistema de huevos de Alkurius,Alkurius RAR data/npc/Walmart.xml y Walmart.lua
+data/world/OTMap-spawn.xml,Henry Morgan,1162,1150,7,Comerciante añadido por Alkurius,Alkurius RAR data/npc/Henry Morgan.xml y Henry Morgan.lua
+data/world/OTMap-spawn.xml,Eryn,1106,1166,7,Vendedor de runas de la zona personalizada de Alkurius,Alkurius RAR data/npc/Eryn.xml y runes.lua
+data/world/OTMap-spawn.xml,Pagazin,32334,32087,7,Vendedor del supermercado de Alkurius,Alkurius RAR data/npc/Pagazin.xml y Pagazin.lua
+data/world/OTMap-spawn.xml,Old Farmer,32324,32095,7,Vendedor del sistema de huevos de Alkurius,Alkurius RAR data/npc/Old Farmer.xml y Old Farmer.lua
+data/world/OTMap-spawn.xml,Henry Morgan,32384,32174,7,Comerciante añadido por Alkurius,Alkurius RAR data/npc/Henry Morgan.xml y Henry Morgan.lua
+data/world/OTMap-spawn.xml,Exchanger,32327,32210,7,Intercambiador añadido por Alkurius,Alkurius RAR data/npc/Exchanger.xml y Exchanger.lua
+data/world/OTMap-spawn.xml,Marco Polo,32080,32237,7,Personaje de misión añadida por Alkurius,Alkurius RAR data/npc/Marco Polo.xml y Marco_Polo.lua
+data/world/OTMap-spawn.xml,Marco Polo,31993,32275,7,Personaje de misión añadida por Alkurius,Alkurius RAR data/npc/Marco Polo.xml y Marco_Polo.lua
+data/world/OTMap-spawn.xml,Tibian Cortes,32477,32313,7,Personaje de misión añadida por Alkurius,Alkurius RAR data/npc/Tibian Cortes.xml y Tibian_Cortes.lua
+data/world/OTMap-spawn.xml,Manticoree,32522,32386,7,Entrenador de hechizos añadido por Alkurius,Alkurius RAR data/npc/Manticoree.xml apunta a spells/support spells.lua
+data/world/OTMap-spawn.xml,Dark Paladin,32534,32388,7,Entrenador de hechizos añadido por Alkurius,Alkurius RAR data/npc/Dark Paladin.xml
+data/world/OTMap-spawn.xml,Dark Knight,32512,32387,7,Entrenador de hechizos añadido por Alkurius,Alkurius RAR data/npc/Dark Knight.xml apunta a spells/physical spell.lua
+data/world/OTMap-spawn.xml,Dark Sorcerer,32513,32397,7,Entrenador de hechizos añadido por Alkurius,Alkurius RAR data/npc/Dark Sorcerer.xml
+data/world/OTMap-spawn.xml,Dark Druid,32536,32398,7,Entrenador de hechizos añadido por Alkurius,Alkurius RAR data/npc/Dark Druid.xml
+data/world/OTMap-spawn.xml,Archimonde,32484,32313,8,Entrenador de hechizos añadido por Alkurius,Alkurius RAR data/npc/Archimonde.xml apunta a spells/Archimonde Spell.lua
+tools/quest-audit/resultados/copia-clasica/OTMap-spawn.xml,Gewen,32588,31942,0,NPC introducido en 9.8,https://www.tibiawiki.com.br/Gewen
+tools/quest-audit/resultados/copia-clasica/OTMap-spawn.xml,amuletseller,1157,1156,6,Comerciante añadido por Alkurius,Alkurius RAR data/npc/amuletseller.xml y AmuletShop.lua
+tools/quest-audit/resultados/copia-clasica/OTMap-spawn.xml,King Spell,32525,32376,6,Entrenador de hechizos añadido por Alkurius,Alkurius RAR data/npc/King Spell.xml apunta a spells/King Spell.lua
+tools/quest-audit/resultados/copia-clasica/OTMap-spawn.xml,Griphon,32513,32398,6,Entrenador de runas añadido por Alkurius,Alkurius RAR data/npc/Griphon.xml apunta a spells/rune spell.lua
+tools/quest-audit/resultados/copia-clasica/OTMap-spawn.xml,Lamassut,32537,32398,6,Entrenador de curación añadido por Alkurius,Alkurius RAR data/npc/Lamassut.xml apunta a spells/healing spell.lua
+tools/quest-audit/resultados/copia-clasica/OTMap-spawn.xml,Walmart,33084,32528,6,Vendedor del sistema de huevos de Alkurius,Alkurius RAR data/npc/Walmart.xml y Walmart.lua
+tools/quest-audit/resultados/copia-clasica/OTMap-spawn.xml,Henry Morgan,1162,1150,7,Comerciante añadido por Alkurius,Alkurius RAR data/npc/Henry Morgan.xml y Henry Morgan.lua
+tools/quest-audit/resultados/copia-clasica/OTMap-spawn.xml,Eryn,1106,1166,7,Vendedor de runas de la zona personalizada de Alkurius,Alkurius RAR data/npc/Eryn.xml y runes.lua
+tools/quest-audit/resultados/copia-clasica/OTMap-spawn.xml,Pagazin,32334,32087,7,Vendedor del supermercado de Alkurius,Alkurius RAR data/npc/Pagazin.xml y Pagazin.lua
+tools/quest-audit/resultados/copia-clasica/OTMap-spawn.xml,Old Farmer,32324,32095,7,Vendedor del sistema de huevos de Alkurius,Alkurius RAR data/npc/Old Farmer.xml y Old Farmer.lua
+tools/quest-audit/resultados/copia-clasica/OTMap-spawn.xml,Henry Morgan,32384,32174,7,Comerciante añadido por Alkurius,Alkurius RAR data/npc/Henry Morgan.xml y Henry Morgan.lua
+tools/quest-audit/resultados/copia-clasica/OTMap-spawn.xml,Exchanger,32327,32210,7,Intercambiador añadido por Alkurius,Alkurius RAR data/npc/Exchanger.xml y Exchanger.lua
+tools/quest-audit/resultados/copia-clasica/OTMap-spawn.xml,Marco Polo,32080,32237,7,Personaje de misión añadida por Alkurius,Alkurius RAR data/npc/Marco Polo.xml y Marco_Polo.lua
+tools/quest-audit/resultados/copia-clasica/OTMap-spawn.xml,Marco Polo,31993,32275,7,Personaje de misión añadida por Alkurius,Alkurius RAR data/npc/Marco Polo.xml y Marco_Polo.lua
+tools/quest-audit/resultados/copia-clasica/OTMap-spawn.xml,Tibian Cortes,32477,32313,7,Personaje de misión añadida por Alkurius,Alkurius RAR data/npc/Tibian Cortes.xml y Tibian_Cortes.lua
+tools/quest-audit/resultados/copia-clasica/OTMap-spawn.xml,Manticoree,32522,32386,7,Entrenador de hechizos añadido por Alkurius,Alkurius RAR data/npc/Manticoree.xml apunta a spells/support spells.lua
+tools/quest-audit/resultados/copia-clasica/OTMap-spawn.xml,Dark Paladin,32534,32388,7,Entrenador de hechizos añadido por Alkurius,Alkurius RAR data/npc/Dark Paladin.xml
+tools/quest-audit/resultados/copia-clasica/OTMap-spawn.xml,Dark Knight,32512,32387,7,Entrenador de hechizos añadido por Alkurius,Alkurius RAR data/npc/Dark Knight.xml apunta a spells/physical spell.lua
+tools/quest-audit/resultados/copia-clasica/OTMap-spawn.xml,Dark Sorcerer,32513,32397,7,Entrenador de hechizos añadido por Alkurius,Alkurius RAR data/npc/Dark Sorcerer.xml
+tools/quest-audit/resultados/copia-clasica/OTMap-spawn.xml,Dark Druid,32536,32398,7,Entrenador de hechizos añadido por Alkurius,Alkurius RAR data/npc/Dark Druid.xml
+tools/quest-audit/resultados/copia-clasica/OTMap-spawn.xml,Archimonde,32484,32313,8,Entrenador de hechizos añadido por Alkurius,Alkurius RAR data/npc/Archimonde.xml apunta a spells/Archimonde Spell.lua

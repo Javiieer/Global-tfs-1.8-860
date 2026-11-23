@@ -1,0 +1,11 @@
+﻿utc,worker,job,quest,status,expected_position,observed_position,target,expected_item,visible_items,interaction
+2026-11-23T05:02:06.067444+00:00,Quest Scout One,one,Annihilator,object_visible,"[33225, 31671, 13]","[33225, 31671, 13]","[33226, 31671, 13]",2772,"[410, 2772]",not_attempted
+2026-11-23T05:02:11.851905+00:00,Quest Scout Two,two,Annihilator,object_visible,"[33217, 31671, 13]","[33217, 31671, 13]","[33216, 31671, 13]",5113,"[410, 5113]",not_attempted
+2026-11-23T05:02:49.391099+00:00,Quest Scout Three,three,Annihilator,object_visible,"[33229, 31657, 13]","[33229, 31657, 13]","[33229, 31656, 13]",2472,"[410, 2472]",not_attempted
+2026-11-23T05:02:55.276106+00:00,Quest Scout Four,four,Black Knight,object_visible,"[32813, 31964, 7]","[32813, 31964, 7]","[32813, 31964, 7]",3634,"[4515, 4711, 3634]",not_attempted
+2026-11-23T05:03:01.207275+00:00,Quest Scout Five,five,Black Knight,object_visible,"[32824, 31969, 8]","[32824, 31969, 8]","[32824, 31969, 8]",6249,"[355, 6249]",not_attempted
+2026-11-23T05:03:06.999004+00:00,Quest Scout Six,six,Plate Armor,object_visible,"[33327, 32182, 7]","[33327, 32182, 7]","[33327, 32182, 7]",2474,"[486, 2474]",not_attempted
+2026-11-23T05:03:12.473722+00:00,Quest Scout Seven,seven,Demon Helmet,object_visible,"[33330, 31574, 15]","[33330, 31574, 15]","[33330, 31574, 15]",2772,"[463, 2317, 2772]",not_attempted
+2026-11-23T05:03:17.938092+00:00,Quest Scout Eight,eight,Behemoth,object_visible,"[33290, 31715, 12]","[33290, 31715, 12]","[33290, 31715, 12]",2772,"[463, 2123, 4263, 2772]",not_attempted
+2026-11-23T05:03:23.289874+00:00,Quest Scout Nine,nine,Desert Dungeon,object_visible,"[32673, 32086, 8]","[32673, 32086, 8]","[32673, 32086, 8]",2772,"[409, 2772]",not_attempted
+2026-11-23T05:03:29.181275+00:00,Quest Scout Ten,ten,Queen of the Banshees,object_visible,"(32245, 31861, 14)","[32245, 31861, 14]","(32246, 31861, 14)",5113,"[410, 5113]",not_attempted

@@ -1,0 +1,46 @@
+# Quests de Edron en Mateuz 8.60
+
+Las adaptaciones usan el mapa convertido de Alkurius como referencia local
+y los ítems, NPC, APIs y monstruos de Mateuz. Los objetos de quest se enlazan
+con su UID existente.
+
+| Quest | Elemento | Coordenadas | Identificador |
+|---|---|---|---|
+| Behemoth | Palanca | 33290,31715,12 | UID 2007 |
+| Behemoth | Rocas | X 33295–33299, Y 31677, Z 15 | Ítem 1791 |
+| Behemoth | Puerta de nivel 80 | 33297,31670,14 | AID 1080 |
+| Behemoth | Cofres | X 33294, 33295, 33297 y 33298, Y 31658, Z 13 | UID 1296–1299 |
+| Demon Helmet | Puerta de nivel 100 | 33211,31638,13 | AID 1100 |
+| Demon Helmet | Palanca | 33330,31574,15 | UID 2005 |
+| Demon Helmet | Portal y destino | 33316,31574,15 → 33322,31592,14 | Ítem 1949 |
+| Demon Helmet | Cofres | X 33313, Y 31574–31576, Z 15 | UID 2212–2214 |
+| Parchment Room | Cofre y pergamino | 33063,31624,15 | UID 3004 y AID 60999 |
+
+Pruebas en la instancia aislada:
+
+- El probe de arranque ejecutó sobre el OTBM real la retirada y restauración
+  de las cinco rocas, la apertura y cierre del portal y la comprobación del
+  contenido de los siete cofres. En la prueba de arranque se simula la entrega
+  al jugador y se restauran los objetos modificados.
+- La ronda `--verify-edron` confirmó los siete cobros y bloqueó las siete
+  repeticiones en la misma sesión. Los resultados están en
+  `resultados/pruebas-edron/clasificacion.csv`.
+- La ronda `--verify-parchment` confirmó el cobro, bloqueó la repetición y el
+  inventario guardado contiene la llave dorada 2972 con ActionID 6010 dentro
+  de la bolsa. La comprobación de arranque validó las cuatro solicitudes
+  de aparición y el temporizador de la trampa usando un simulador de
+  aparición. Queda pendiente disparar la trampa y observar los cuatro
+  monstruos desde Astra. La primera comprobación de la bolsa asumía un índice
+  fijo para la llave; la ronda de Astra y la lectura del inventario
+  guardado confirmaron su presencia independientemente del orden.
+
+El OTBM convertido conserva las puertas de nivel. El inventario del mapa no
+encontró el AID 980 de las placas de Demon Helmet ni una puerta con AID 6010.
+El script original de las placas hace referencia a 33190–33191,31629,13 y el
+de la pared a 33210–33212,31630,13. Revisar esas posiciones en Nexa antes
+de decidir dónde vincular el acceso. Quedan pendientes el recorrido normal
+hasta los cofres, el combate y la puerta que usa la llave.
+
+Referencias: [Behemoth](https://www.tibiawiki.com.br/wiki/Behemoth_Quest),
+[Demon Helmet 8.60](https://tibia-wiki.com/8.60/en/quests/Demon_Helmet_Quest),
+[Parchment Room 8.60](https://tibia-wiki.com/8.60/en/quests/Parchment_Room_Quest).

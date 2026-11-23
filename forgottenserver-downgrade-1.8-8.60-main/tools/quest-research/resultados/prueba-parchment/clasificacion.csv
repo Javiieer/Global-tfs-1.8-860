@@ -1,0 +1,2 @@
+﻿utc,worker,job,quest,status,expected_position,observed_position,target,expected_item,visible_items,interaction
+2026-11-23T05:19:39.572550+00:00,Quest Scout Ten,parchment-key,Parchment Room,object_visible,"(33063, 31624, 15)","[33063, 31624, 15]","(33063, 31624, 15)",2474,"[353, 2474, 2819]",reward_and_repeat_blocked

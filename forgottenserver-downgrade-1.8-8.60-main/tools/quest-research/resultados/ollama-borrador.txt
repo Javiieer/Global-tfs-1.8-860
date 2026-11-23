@@ -1,0 +1,5 @@
+Observaciones de Astra: 10.
+Objetos visibles: 10.
+Objetos no vistos: 0.
+Posiciones sin confirmar: 0.
+Prioridad clasificada por Ollama (qwen2.5:0.5b): Probar la interacción y persistencia de los objetos visibles.

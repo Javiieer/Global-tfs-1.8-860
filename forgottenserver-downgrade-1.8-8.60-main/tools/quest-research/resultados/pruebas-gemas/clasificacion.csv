@@ -1,0 +1,5 @@
+﻿utc,worker,job,quest,status,expected_position,observed_position,target,expected_item,visible_items,interaction,gem,mana_before,mana_after,soul_before,soul_after
+2026-11-23T05:33:47.534705+00:00,Quest Scout Six,gem-six,Ice,enchant_cost_verified,"[32193, 31419, 2]","[32193, 31419, 2]","[32194, 31418, 2]",150,"[6580, 7145, 150]",not_attempted,3029,1000,400,10,6
+2026-11-23T05:33:54.248207+00:00,Quest Scout Seven,gem-seven,Earth,enchant_cost_verified,"[32972, 32226, 7]","[32972, 32226, 7]","[32973, 32225, 7]",158,"[4515, 158]",not_attempted,3032,1000,400,10,6
+2026-11-23T05:34:00.916187+00:00,Quest Scout Eight,gem-eight,Fire,enchant_cost_verified,"[32911, 32337, 15]","[32911, 32337, 15]","[32910, 32338, 15]",146,"[7065, 146]",not_attempted,3030,1000,400,10,6
+2026-11-23T05:34:07.761689+00:00,Quest Scout Nine,gem-nine,Energy,enchant_cost_verified,"(33059, 32715, 5)","[33059, 32715, 5]","(33060, 32714, 5)",156,"[231, 156]",not_attempted,3033,1000,400,10,6

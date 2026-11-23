@@ -1,0 +1,1 @@
+{"utc": "2026-11-23T05:19:39.572550+00:00", "worker": "Quest Scout Ten", "job": "parchment-key", "quest": "Parchment Room", "status": "object_visible", "expected_position": [33063, 31624, 15], "observed_position": [33063, 31624, 15], "target": [33063, 31624, 15], "expected_item": 2474, "visible_items": [353, 2474, 2819], "interaction": "reward_and_repeat_blocked"}

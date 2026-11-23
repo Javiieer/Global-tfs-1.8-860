@@ -1,0 +1,28 @@
+﻿npc,posiciones,ramas_storage,archivo_mateuz,estado
+Alia,32361/31782/7,9.80,data/npc/crystalserver/quests/alia.lua,revisar ramas; el simbolo no fecha al NPC
+Charles,32529/32783/6,11.80,data/npc/crystalserver/quests/charles.lua,revisar ramas; el simbolo no fecha al NPC
+Chief Grarkharok,33231/31754/1,11.40,data/npc/crystalserver/quests/chief_grarkharok.lua,revisar ramas; el simbolo no fecha al NPC
+Ferus,32649/31911/11,9.80,data/npc/crystalserver/quests/ferus.lua,revisar ramas; el simbolo no fecha al NPC
+Kjesse,32211/31132/7,9.80,data/npc/crystalserver/quests/kjesse.lua,revisar ramas; el simbolo no fecha al NPC
+Lorietta,32787/31277/7,9.80,data/npc/crystalserver/quests/lorietta.lua,revisar ramas; el simbolo no fecha al NPC
+Muriel,32296/32262/7,11.02,data/npc/crystalserver/quests/muriel.lua,revisar ramas; el simbolo no fecha al NPC
+Paulie,32117/32188/8,9.1,data/npc/crystalserver/quests/paulie.lua,revisar ramas; el simbolo no fecha al NPC
+Prezil,33027/31525/15,9.80,data/npc/crystalserver/quests/prezil.lua,revisar ramas; el simbolo no fecha al NPC
+Amanda,33217/31813/8,9.80,data/npc/crystalserver/shops/buy/amanda.lua,revisar ramas; el simbolo no fecha al NPC
+Brewster,32595/32745/7,9.80,data/npc/crystalserver/shops/buy/brewster.lua,revisar ramas; el simbolo no fecha al NPC
+Isimov,32653/31926/11,9.80,data/npc/crystalserver/shops/buy/isimov.lua,revisar ramas; el simbolo no fecha al NPC
+Kasmir,33213/32453/1,9.80,data/npc/crystalserver/shops/buy/kasmir.lua,revisar ramas; el simbolo no fecha al NPC
+Maealil,32731/31633/7,9.80,data/npc/crystalserver/shops/buy/maealil.lua,revisar ramas; el simbolo no fecha al NPC
+Quentin,32369/32240/7,9.80,data/npc/crystalserver/shops/buy/quentin.lua,revisar ramas; el simbolo no fecha al NPC
+Rahkem,33196/32851/7,9.80,data/npc/crystalserver/shops/buy/rahkem.lua,revisar ramas; el simbolo no fecha al NPC
+Tyrias,32316/32823/7,9.80,data/npc/crystalserver/shops/buy/tyrias.lua,revisar ramas; el simbolo no fecha al NPC
+Yberius,32957/32076/7,9.80,data/npc/crystalserver/shops/buy/yberius.lua,revisar ramas; el simbolo no fecha al NPC
+Ahmet,33126/32810/6,11.40,data/npc/crystalserver/shops/mixed/ahmet.lua,revisar ramas; el simbolo no fecha al NPC
+Cedrik,32292/32818/7,9.80,data/npc/crystalserver/shops/mixed/cedrik.lua,revisar ramas; el simbolo no fecha al NPC
+Gail,32621/32738/6,11.80,data/npc/crystalserver/shops/mixed/gail.lua,revisar ramas; el simbolo no fecha al NPC
+Hyacinth,32138/32171/4,9.1,data/npc/crystalserver/shops/mixed/hyacinth.lua,revisar ramas; el simbolo no fecha al NPC
+Irmana,32952/32109/5,11.40,data/npc/crystalserver/shops/mixed/irmana.lua,revisar ramas; el simbolo no fecha al NPC
+Iwar,32620/31918/8,11.40,data/npc/crystalserver/shops/mixed/iwar.lua,revisar ramas; el simbolo no fecha al NPC
+Lily,32067/32225/7,9.1,data/npc/crystalserver/shops/mixed/lily.lua,revisar ramas; el simbolo no fecha al NPC
+Tamoril,32912/31018/5,11.02,data/npc/crystalserver/shops/mixed/tamoril.lua,revisar ramas; el simbolo no fecha al NPC
+Tom,32085/32199/7,9.1,data/npc/crystalserver/shops/mixed/tom.lua,revisar ramas; el simbolo no fecha al NPC

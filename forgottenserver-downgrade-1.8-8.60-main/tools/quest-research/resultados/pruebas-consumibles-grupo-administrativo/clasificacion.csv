@@ -1,0 +1,5 @@
+﻿utc,worker,job,quest,status,expected_position,observed_position,target,expected_item,visible_items,interaction,stat,before,after
+2026-11-23T05:30:41.694657+00:00,Quest Scout Six,supply-six,Health Potion,recovery_not_observed,"[32955, 32052, 6]","[32955, 32052, 6]","[32955, 32052, 6]",266,[],not_attempted,health,100,100
+2026-11-23T05:30:48.663161+00:00,Quest Scout Seven,supply-seven,Great Mana Potion,recovery_not_observed,"[32955, 32052, 6]","[32955, 32052, 6]","[32955, 32052, 6]",238,[],not_attempted,mana,100,100
+2026-11-23T05:30:55.562799+00:00,Quest Scout Eight,supply-eight,Intense Healing Rune,recovery_not_observed,"[32955, 32052, 6]","[32955, 32052, 6]","[32955, 32052, 6]",3152,[],not_attempted,health,100,100
+2026-11-23T05:31:02.507477+00:00,Quest Scout Nine,supply-nine,Ultimate Healing Rune,recovery_not_observed,"(32955, 32052, 6)","[32955, 32052, 6]","(32955, 32052, 6)",3160,[],not_attempted,health,100,100

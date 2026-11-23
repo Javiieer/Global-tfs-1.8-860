@@ -1,0 +1,52 @@
+local chests = {
+    [1296] = {quest = "behemoth", item = 3360, position = Position(33298, 31658, 13)},
+    [1297] = {quest = "behemoth", item = 3420, position = Position(33297, 31658, 13)},
+    [1298] = {quest = "behemoth", item = 2853, position = Position(33294, 31658, 13)},
+    [1299] = {quest = "behemoth", item = 3315, position = Position(33295, 31658, 13)},
+    [2212] = {quest = "demon-helmet", item = 3420, position = Position(33313, 31576, 15)},
+    [2213] = {quest = "demon-helmet", item = 3387, position = Position(33313, 31575, 15)},
+    [2214] = {quest = "demon-helmet", item = 3554, position = Position(33313, 31574, 15)},
+}
+
+local action = Action()
+function action.onUse(player, chest)
+    local uid = chest:getUniqueId()
+    local reward = chests[uid]
+    if not reward or chest:getPosition() ~= reward.position or not chest:isContainer() then
+        return false
+    end
+
+    local progress = player:questKV(reward.quest):scoped("chest")
+    local key = tostring(uid)
+    if progress:get(key) then
+        player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have already claimed this reward.")
+        return true
+    end
+
+    local template = chest:getSize() == 1 and chest:getItem(0)
+    if not template or template:getId() ~= reward.item then
+        player:sendCancelMessage("The reward is unavailable.")
+        return true
+    end
+
+    local item = template:clone()
+    if not item then
+        player:sendCancelMessage("The reward could not be created.")
+        return true
+    end
+    local name = item:getName()
+    local result = player:addItemEx(item)
+    if result ~= RETURNVALUE_NOERROR then
+        player:sendCancelMessage(Game.getReturnMessage(result))
+        return true
+    end
+
+    progress:set(key, true)
+    player:sendTextMessage(MESSAGE_INFO_DESCR, "You have found " .. name .. ".")
+    return true
+end
+
+for uid in pairs(chests) do
+    action:uid(uid)
+end
+action:register()

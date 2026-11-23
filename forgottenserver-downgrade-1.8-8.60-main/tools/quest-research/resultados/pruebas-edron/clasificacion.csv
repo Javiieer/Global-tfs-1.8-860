@@ -1,0 +1,8 @@
+﻿utc,worker,job,quest,status,expected_position,observed_position,target,expected_item,visible_items,interaction
+2026-11-23T05:16:22.617358+00:00,Quest Scout One,behemoth-armor,Behemoth,object_visible,"[33298, 31658, 13]","[33298, 31658, 13]","[33298, 31658, 13]",2472,"[429, 2472]",reward_and_repeat_blocked
+2026-11-23T05:16:31.277126+00:00,Quest Scout Two,behemoth-shield,Behemoth,object_visible,"[33297, 31658, 13]","[33297, 31658, 13]","[33297, 31658, 13]",2472,"[429, 2472]",reward_and_repeat_blocked
+2026-11-23T05:16:39.650495+00:00,Quest Scout Three,behemoth-bag,Behemoth,object_visible,"[33294, 31658, 13]","[33294, 31658, 13]","[33294, 31658, 13]",2472,"[429, 2472]",reward_and_repeat_blocked
+2026-11-23T05:16:47.997277+00:00,Quest Scout Five,behemoth-halberd,Behemoth,object_visible,"[33295, 31658, 13]","[33295, 31658, 13]","[33295, 31658, 13]",2472,"[429, 2472]",reward_and_repeat_blocked
+2026-11-23T05:16:56.313276+00:00,Quest Scout Seven,demon-boots,Demon Helmet,object_visible,"[33313, 31574, 15]","[33313, 31574, 15]","[33313, 31574, 15]",2472,"[463, 2472]",reward_and_repeat_blocked
+2026-11-23T05:17:04.359166+00:00,Quest Scout Eight,demon-helmet,Demon Helmet,object_visible,"[33313, 31575, 15]","[33313, 31575, 15]","[33313, 31575, 15]",2472,"[463, 2472]",reward_and_repeat_blocked
+2026-11-23T05:17:12.316055+00:00,Quest Scout Nine,demon-shield,Demon Helmet,object_visible,"(33313, 31576, 15)","[33313, 31576, 15]","(33313, 31576, 15)",2472,"[463, 2472]",reward_and_repeat_blocked
