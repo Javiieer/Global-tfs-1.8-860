@@ -64,6 +64,18 @@ def latest():
 
 
 def observation_status(job, report, position, items):
+    if job.get("walk"):
+        start = report["walkStart"]
+        distance = max(abs(start[i] - job["stand"][i]) for i in (0, 1))
+        if start[2] != job["stand"][2] or not 0 < distance <= 12:
+            return "walk_start_invalid"
+        if tuple(position) != job["stand"]:
+            return "walk_incomplete"
+        if job["item"] not in items:
+            return "walk_target_missing"
+        if report["interaction"] == "reward_and_repeat_blocked":
+            return "walk_reward_verified"
+        return "walk_arrived"
     if tuple(position) != job["stand"]:
         return "position_unconfirmed"
     if job.get("entry"):
@@ -120,6 +132,10 @@ class Bridge(BaseHTTPRequestHandler):
                     or not all(type(n) is int and 0 < n < 65536 for n in items)):
                 raise ValueError
             interaction = report.get("interaction", "not_attempted")
+            start = report.get("walkStart")
+            if job.get("walk") and (not isinstance(start, list) or len(start) != 3
+                                    or not all(type(n) is int for n in start)):
+                raise ValueError
             returned = report.get("returned")
             before, after = report.get("before"), report.get("after")
             soul_before, soul_after = report.get("soulBefore"), report.get("soulAfter")
@@ -146,6 +162,8 @@ class Bridge(BaseHTTPRequestHandler):
                        visible_items=items, interaction=interaction)
             if job["id"].startswith("rook-"):
                 row["willie_exchange"] = report.get("willieExchange") is True
+            if job.get("walk"):
+                row["walk_start"] = start
             if job.get("entry"):
                 row.update(entry=job["entry"], exit=job["exit"], returned=returned)
             if job.get("supply"):
@@ -239,6 +257,7 @@ if __name__ == "__main__":
     suite.add_argument("--verify-willie", action="store_true")
     suite.add_argument("--verify-classic-caves", action="store_true")
     suite.add_argument("--verify-alawar", action="store_true")
+    suite.add_argument("--walk-doublet", action="store_true")
     args = parser.parse_args()
     if args.verify_rewards:
         RESULTS = RESULTS / "pruebas-recompensas"
@@ -292,6 +311,11 @@ if __name__ == "__main__":
         }
         if args.verify_willie:
             del WORKERS["Quest Scout Four"]
+    elif args.walk_doublet:
+        RESULTS = RESULTS / "recorrido-doublet"
+        position = (32084, 32181, 8)
+        WORKERS = {"Quest Scout Seven": dict(id="rook-doublet-walk", quest="Doublet", stand=position,
+                                             target=position, item=408, verify=True, walk=True)}
     elif args.verify_alawar:
         RESULTS = RESULTS / "pruebas-alawar"
         fixtures = {

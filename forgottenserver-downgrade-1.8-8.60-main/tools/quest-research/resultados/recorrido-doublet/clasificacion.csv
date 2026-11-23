@@ -1,0 +1,2 @@
+﻿utc,worker,job,quest,status,expected_position,observed_position,target,expected_item,visible_items,interaction,willie_exchange,walk_start
+2026-11-23T19:11:42.753925+00:00,Quest Scout Seven,rook-doublet-walk,Doublet,walk_reward_verified,"(32084, 32181, 8)","[32084, 32181, 8]","(32084, 32181, 8)",408,"[408, 2523]",reward_and_repeat_blocked,False,"[32083, 32181, 8]"

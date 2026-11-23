@@ -25,6 +25,7 @@ local alawarChecks = {
 local rookChecks = {
   ["Quest Scout Four"] = {id="rook-doublet", item=408, x=32084, y=32181, z=8, reward="doublet"},
   ["Quest Scout Six"] = {id="rook-banana", item=3639, x=32172, y=32169, z=7, reward="banana"},
+  ["Quest Scout Seven"] = {id="rook-doublet-walk", item=408, x=32084, y=32181, z=8, reward="doublet"},
 }
 local caveChecks = {
   ["Quest Scout One"] = {id="cave-chain-armor", item=2472, x=32141, y=32097, z=11, reward="chain armor"},
@@ -64,14 +65,14 @@ local function send(job, position, items, interaction, returned, before, after, 
     worker=worker, world=world, job=job.id, position={position.x,position.y,position.z},
     items=items, interaction=interaction, returned=returned, before=before, after=after,
     soulBefore=soulBefore, soulAfter=soulAfter, citizenship=townConfirmed == true,
-    willieExchange=willieExchange,
+    willieExchange=willieExchange, walkStart=job.walkStart,
   }, function(reply, err)
     busy = false
     if not err and reply and reply.accepted then
       if job.matrix then return end
       done = true
       info("Evidence recorded: " .. job.id .. " (" .. interaction .. ")")
-      g_game.talk("/pos 32955,32052,6")
+      if not job.walk then g_game.talk("/pos 32955,32052,6") end
       schedule(1100, function()
         if g_game.getWorldName() == world then g_game.safeLogout() end
       end)
@@ -199,6 +200,43 @@ local function observe(job, retries)
   end)
 end
 
+local function walkToDoublet(job)
+  local check = rookChecks[worker]
+  local player = g_game.getLocalPlayer()
+  if not player or not check or check.id ~= "rook-doublet-walk"
+      or job.id ~= check.id or job.item ~= check.item or not job.verify
+      or not job.stand or not job.target then
+    busy = false
+    return
+  end
+  local destination = {x=check.x, y=check.y, z=check.z}
+  if job.stand[1] ~= check.x or job.stand[2] ~= check.y or job.stand[3] ~= check.z
+      or job.target[1] ~= check.x or job.target[2] ~= check.y or job.target[3] ~= check.z then
+    busy = false
+    return
+  end
+
+  local start = player:getPosition()
+  job.walkStart = {start.x,start.y,start.z}
+  local distance = math.max(math.abs(start.x - check.x), math.abs(start.y - check.y))
+  if start.z ~= check.z or distance == 0 or distance > 12 or player:getHealthPercent() < 50 then
+    return send(job, start, {}, "no_confirmation")
+  end
+  if not autoWalk(destination, 12) then return send(job, start, {}, "no_confirmation") end
+
+  local function arrived(attempt)
+    if g_game.getWorldName() ~= world or g_game.getLocalPlayer() ~= player then return end
+    local pos = player:getPosition()
+    if pos.z ~= check.z or player:getHealthPercent() < 50 or attempt == 0 then
+      g_game.stop()
+      return send(job, pos, {}, "no_confirmation")
+    end
+    if pos.x == check.x and pos.y == check.y then return observe(job, 0) end
+    schedule(300, function() arrived(attempt - 1) end)
+  end
+  schedule(300, function() arrived(40) end)
+end
+
 local scanner = macro(1000, "Quest Research", function()
   if busy or done then return end
   busy = true
@@ -214,6 +252,7 @@ local scanner = macro(1000, "Quest Research", function()
     end
     expectedTown = job.kind == "citizenship" and job.city or nil
     townConfirmed = false
+    if job.walk then return walkToDoublet(job) end
     g_game.talk("/pos " .. table.concat(job.entry or job.stand, ","))
     schedule(900, function() observe(job, 5) end)
   end)
