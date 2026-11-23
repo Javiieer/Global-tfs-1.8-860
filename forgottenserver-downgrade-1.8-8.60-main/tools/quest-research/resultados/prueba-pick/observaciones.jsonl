@@ -1,0 +1,1 @@
+{"utc": "2026-11-23T23:50:42.458057+00:00", "worker": "Quest Scout Nine", "job": "rook-pick", "quest": "Pick", "status": "object_visible", "expected_position": [31974, 32220, 8], "observed_position": [31974, 32220, 8], "target": [31974, 32220, 8], "expected_item": 3462, "visible_items": [354, 3462], "interaction": "loot_already_in_inventory", "al_dee_exchange": true}

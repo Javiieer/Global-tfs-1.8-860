@@ -2,7 +2,7 @@
 
 El corte histórico es la actualización 8.60 del 30 de junio de 2010. El estado de Mateuz corresponde al 23 de noviembre de 2026.
 
-**202 entradas históricas conciliadas.** 2 con su mecánica central comprobada, 12 con avance comprobado, 53 con referencia local pendiente y 135 por ubicar en el servidor. El apéndice incluye eventos y grupos adicionales, fuera de ese conteo.
+**202 entradas históricas conciliadas.** 3 con su mecánica central comprobada, 12 con avance comprobado, 53 con referencia local pendiente y 134 por ubicar en el servidor. El apéndice incluye eventos y grupos adicionales, fuera de ese conteo.
 
 Una casilla ☑ marca una mecánica terminada según la evidencia disponible. Para cadenas, la casilla se marca tras probar entrada, requisitos, estado, premio y salida. Los recorridos con teletransporte directo solo acreditan los pasos observados. Un storage de Alkurius es una referencia de investigación; el estado persistente definitivo se verifica en Mateuz.
 
@@ -23,11 +23,12 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 
 ## Lista por quest
 
-### Completada · 2
+### Completada · 3
 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
 | ☑ | Doublet Quest | Grupo «doublet» (Rookgaard), 1 sitio. Punto: 32084,32181,8. [Ficha](../quest-research/rookgaard.md) | Mecánica cerrada en Astra: usar la tabla de Rookgaard y verificar el bloqueo del segundo cobro. |
+| ☑ | Pick Quest | Small Axe en `31974,32220,8` y Al Dee en `32063,32180,7`. [Ficha](../quest-research/pick.md) | Astra verificó la recogida del hacha y su canje por el pico. El explorador usó teletransporte entre ambos puntos. |
 | ☑ | Studded Shield Quest | Grupo «banana» (Rookgaard), 1 sitio. Punto: 32172,32169,7. [Ficha](../quest-research/rookgaard.md) | Mecánica cerrada en Astra: la palmera entrega banana una vez y Willie la acepta a cambio del escudo. |
 
 ### Parcial · 12
@@ -105,7 +106,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | The White Raven Monastery Quest | Grupo «The White Raven Monastery», storage de origen 50200 | Probar la cadena de acceso y el permiso de viaje a Isle of the Kings, puertas y regreso. |
 | ☐ | Wrath of the Emperor Quest | Grupo «Wrath of the Emperor» (Farmine), storage de origen 12350, 80 sitios. Punto: 32801,32641,15 | Probar la cadena de Zao desde prerrequisitos, misiones y accesos hasta jefes, cobro y cierre del diario. |
 
-### Por localizar · 135
+### Por localizar · 134
 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
@@ -190,7 +191,6 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | Orc Shaman Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Axe Ring. |
 | ☐ | Ornamented Shield Quest | Sin cruce en el inventario actual | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Bag. |
 | ☐ | Panpipe Quest | Sin cruce en el inventario actual | Comprobar la llave 4055 y su puerta en Jakundaf Desert; validar premio y salida. |
-| ☐ | Pick Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Pick. |
 | ☐ | Pilgrimage of Ashes Quest | Sin cruce en el inventario actual | Revisar el inicio, cada waypoint de bendición, cobro, pérdida al morir y cierre del diario. |
 | ☐ | Pirate Outfits Quest | Sin cruce en el inventario actual | Ubicar al NPC de este atuendo, validar cada complemento, sus insumos y la aplicación del look para ambos sexos. Referencia para la búsqueda: Pirate Outfit - Addon 1. |
 | ☐ | Poison Daggers Quest | Sin cruce en el inventario actual | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Poison Arrow. |

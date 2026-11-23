@@ -1,0 +1,2 @@
+﻿utc,worker,job,quest,status,expected_position,observed_position,target,expected_item,visible_items,interaction,al_dee_exchange
+2026-11-23T23:50:42.458057+00:00,Quest Scout Nine,rook-pick,Pick,object_visible,"(31974, 32220, 8)","[31974, 32220, 8]","(31974, 32220, 8)",3462,"[354, 3462]",loot_already_in_inventory,True

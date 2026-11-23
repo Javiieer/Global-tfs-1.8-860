@@ -74,6 +74,7 @@ local function send(job, position, items, interaction, returned, before, after, 
     soulBefore=soulBefore, soulAfter=soulAfter, citizenship=townConfirmed == true,
     willieExchange=job.id == "rook-banana" and exchange or nil,
     seymourExchange=job.id == "rook-present" and exchange or nil,
+    alDeeExchange=job.id == "rook-pick" and exchange or nil,
     walkStart=job.walkStart,
   }, function(reply, err)
     busy = false
@@ -92,6 +93,7 @@ end
 local trades = {
   ["rook-banana"] = {npc="Willie", position="32045,32204,7", keyword="banana", give=3587, receive=3426},
   ["rook-present"] = {npc="Seymour", position="32103,32196,7", prelude="present", keyword="box", give=2856, receive=3374, nested=2854},
+  ["rook-pick"] = {npc="Al Dee", position="32063,32181,7", keyword="pick", give=3462, receive=3456},
 }
 local activeTrade
 onTalk(function(name, _, _, text)
@@ -115,6 +117,15 @@ local function tradeWithNpc(trade, callback)
   local function beginExchange()
     if not hasItem(trade.give) or hasItem(trade.receive) then
       info("Exchange prerequisites unconfirmed: " .. trade.npc)
+      return callback(false)
+    end
+    local position = player:getPosition()
+    local found = false
+    for _, creature in ipairs(g_map.getSpectators(position, false)) do
+      if creature:getName() == trade.npc then found = true; break end
+    end
+    if not found then
+      info("NPC not visible at " .. position.x .. "," .. position.y .. "," .. position.z .. ": " .. trade.npc)
       return callback(false)
     end
     activeTrade = trade.npc
@@ -214,6 +225,27 @@ local function observe(job, retries)
       end
     end)
     return
+  end
+  if job.id == "rook-pick" and worker == "Quest Scout Nine" then
+    local heldAxe = player:getInventoryItem(6)
+    if heldAxe and heldAxe:getId() == 3462 then
+      return tradeWithNpc(trades[job.id], function(success)
+        send(job, pos, items, "loot_already_in_inventory", nil, nil, nil, nil, nil, success)
+      end)
+    end
+    if not target or target:getId() ~= 3462 or pos.x ~= 31974 or pos.y ~= 32220 or pos.z ~= 8
+        or heldAxe then
+      return send(job, pos, items, "no_confirmation")
+    end
+    moveToSlot(target, 6, 1)
+    return schedule(1000, function()
+      if g_game.getLocalPlayer() ~= player then return end
+      local axe = player:getInventoryItem(6)
+      if not axe or axe:getId() ~= 3462 then return send(job, pos, items, "no_confirmation") end
+      tradeWithNpc(trades[job.id], function(success)
+        send(job, pos, items, "loot_picked_up", nil, nil, nil, nil, nil, success)
+      end)
+    end)
   end
   if not job.verify then return send(job, pos, items, "not_attempted") end
   local check = job.id:match("^rook%-") and rookChecks[worker] or rewardChecks[worker]

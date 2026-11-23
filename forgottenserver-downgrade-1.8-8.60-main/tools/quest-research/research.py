@@ -145,10 +145,11 @@ class Bridge(BaseHTTPRequestHandler):
             if job.get("gem") and not all(type(value) in (int, float) and 0 <= value < 1000000
                                           for value in (before, after, soul_before, soul_after)):
                 raise ValueError
-            if job.get("verify") and interaction not in {
-                "reward_and_repeat_blocked", "reward_seen", "already_claimed", "no_confirmation"
-            }:
-                raise ValueError
+            if job.get("verify"):
+                verified_interactions = ({"loot_picked_up", "loot_already_in_inventory", "no_confirmation"} if job["id"] == "rook-pick"
+                                         else {"reward_and_repeat_blocked", "reward_seen", "already_claimed", "no_confirmation"})
+                if interaction not in verified_interactions:
+                    raise ValueError
             if not job.get("verify") and interaction != "not_attempted":
                 raise ValueError
         except (KeyError, ValueError, TypeError):
@@ -160,10 +161,12 @@ class Bridge(BaseHTTPRequestHandler):
                        quest=job["quest"], status=status, expected_position=job["stand"],
                        observed_position=position, target=job["target"], expected_item=job["item"],
                        visible_items=items, interaction=interaction)
-            if job["id"].startswith("rook-") and job["id"] != "rook-present":
+            if job["id"].startswith("rook-") and job["id"] not in ("rook-present", "rook-pick"):
                 row["willie_exchange"] = report.get("willieExchange") is True
             if job["id"] == "rook-present":
                 row["seymour_exchange"] = report.get("seymourExchange") is True
+            if job["id"] == "rook-pick":
+                row["al_dee_exchange"] = report.get("alDeeExchange") is True
             if job.get("walk"):
                 row["walk_start"] = start
             if job.get("entry"):
@@ -262,6 +265,7 @@ if __name__ == "__main__":
     suite.add_argument("--walk-doublet", action="store_true")
     suite.add_argument("--verify-katana", action="store_true")
     suite.add_argument("--verify-present", action="store_true")
+    suite.add_argument("--verify-pick", action="store_true")
     args = parser.parse_args()
     if args.verify_rewards:
         RESULTS = RESULTS / "pruebas-recompensas"
@@ -315,6 +319,11 @@ if __name__ == "__main__":
         }
         if args.verify_willie:
             del WORKERS["Quest Scout Four"]
+    elif args.verify_pick:
+        RESULTS = RESULTS / "prueba-pick"
+        position = (31974, 32220, 8)
+        WORKERS = {"Quest Scout Nine": dict(id="rook-pick", quest="Pick", stand=position,
+                                            target=position, item=3462, verify=True)}
     elif args.verify_present:
         RESULTS = RESULTS / "prueba-present"
         position = (32149, 32105, 11)

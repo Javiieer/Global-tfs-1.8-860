@@ -12,7 +12,9 @@ if (Test-Path $pidFile) {
     $previous = Get-Process -Id ([int](Get-Content $pidFile)) -ErrorAction SilentlyContinue
     if ($previous -and $previous.Path -eq $executable) {
         $previous.CloseMainWindow() | Out-Null
-        if (!$previous.WaitForExit(4000)) { Stop-Process -Id $previous.Id }
+        if (!$previous.WaitForExit(4000) -and !$previous.HasExited) {
+            Stop-Process -InputObject $previous -ErrorAction SilentlyContinue
+        }
     }
 }
 
