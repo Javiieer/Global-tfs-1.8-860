@@ -8,7 +8,33 @@ local chests = {
     [2214] = {quest = "demon-helmet", item = 3554, position = Position(33313, 31574, 15)},
     [9158] = {quest = "desert-dungeon", item = 3035, position = Position(32668, 32069, 8)},
     [9159] = {quest = "desert-dungeon", item = 2857, position = Position(32675, 32069, 8)},
+    [64114] = {quest = "bear-room", item = 3358, position = Position(32141, 32097, 11)},
+    [64115] = {quest = "bear-room", item = 3354, position = Position(32144, 32096, 11)},
+    [64116] = {quest = "bear-room", item = 2853, position = Position(32146, 32097, 11)},
+    [9197] = {quest = "triangle-tower", contents = {3083, 3029, 3097}, position = Position(32565, 32119, 3)},
 }
+
+local function cloneReward(chest, reward)
+    if not reward.contents then
+        local template = chest:getSize() == 1 and chest:getItem(0)
+        return template and template:getId() == reward.item and template:clone() or nil
+    end
+    if chest:getSize() ~= #reward.contents then return nil end
+
+    local expected = {}
+    for _, id in ipairs(reward.contents) do expected[id] = (expected[id] or 0) + 1 end
+    local bag = Game.createItem(2853, 1)
+    if not bag then return nil end
+    for index = 0, chest:getSize() - 1 do
+        local template = chest:getItem(index)
+        local id = template and template:getId()
+        if not id or (expected[id] or 0) == 0 then return nil end
+        expected[id] = expected[id] - 1
+        local item = template:clone()
+        if not item or bag:addItemEx(item) ~= RETURNVALUE_NOERROR then return nil end
+    end
+    return bag
+end
 
 local action = Action()
 function action.onUse(player, chest)
@@ -25,13 +51,7 @@ function action.onUse(player, chest)
         return true
     end
 
-    local template = chest:getSize() == 1 and chest:getItem(0)
-    if not template or template:getId() ~= reward.item then
-        player:sendCancelMessage("The reward is unavailable.")
-        return true
-    end
-
-    local item = template:clone()
+    local item = cloneReward(chest, reward)
     if not item then
         player:sendCancelMessage("The reward could not be created.")
         return true

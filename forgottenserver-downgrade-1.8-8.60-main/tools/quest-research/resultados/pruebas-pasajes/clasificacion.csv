@@ -1,0 +1,5 @@
+﻿utc,worker,job,quest,status,expected_position,observed_position,target,expected_item,visible_items,interaction
+2026-11-23T15:56:56.468220+00:00,Quest Scout One,cave-chain-armor,Bear Room,object_visible,"[32141, 32097, 11]","[32141, 32097, 11]","[32141, 32097, 11]",2472,"[354, 2472]",reward_and_repeat_blocked
+2026-11-23T15:57:06.416993+00:00,Quest Scout Two,cave-brass-helmet,Bear Room,object_visible,"[32144, 32096, 11]","[32144, 32096, 11]","[32144, 32096, 11]",2472,"[355, 2472]",reward_and_repeat_blocked
+2026-11-23T15:57:16.010786+00:00,Quest Scout Three,cave-gold-arrows,Bear Room,object_visible,"[32146, 32097, 11]","[32146, 32097, 11]","[32146, 32097, 11]",2472,"[351, 2472]",reward_and_repeat_blocked
+2026-11-23T15:57:25.647759+00:00,Quest Scout Five,cave-triangle,Triangle Tower,object_visible,"(32565, 32119, 3)","[32565, 32119, 3]","(32565, 32119, 3)",2472,"[436, 2472]",reward_and_repeat_blocked
