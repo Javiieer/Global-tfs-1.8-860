@@ -238,6 +238,7 @@ if __name__ == "__main__":
     suite.add_argument("--verify-rookgaard", action="store_true")
     suite.add_argument("--verify-willie", action="store_true")
     suite.add_argument("--verify-classic-caves", action="store_true")
+    suite.add_argument("--verify-alawar", action="store_true")
     args = parser.parse_args()
     if args.verify_rewards:
         RESULTS = RESULTS / "pruebas-recompensas"
@@ -291,6 +292,15 @@ if __name__ == "__main__":
         }
         if args.verify_willie:
             del WORKERS["Quest Scout Four"]
+    elif args.verify_alawar:
+        RESULTS = RESULTS / "pruebas-alawar"
+        fixtures = {
+            "One": ("alawar-pearls", (32105, 31567, 9)),
+            "Two": ("alawar-broadsword", (32109, 31567, 9)),
+        }
+        WORKERS = {f"Quest Scout {scout}": dict(id=identifier, quest="Alawar's Vault", stand=position,
+                                             target=position, item=2472, verify=True)
+                   for scout, (identifier, position) in fixtures.items()}
     elif args.verify_classic_caves:
         RESULTS = RESULTS / "pruebas-pasajes"
         fixtures = {

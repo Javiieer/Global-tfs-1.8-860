@@ -12,6 +12,8 @@ local chests = {
     [64115] = {quest = "bear-room", item = 3354, position = Position(32144, 32096, 11)},
     [64116] = {quest = "bear-room", item = 2853, position = Position(32146, 32097, 11)},
     [9197] = {quest = "triangle-tower", contents = {3083, 3029, 3097}, position = Position(32565, 32119, 3)},
+    [9212] = {quest = "alawar-vault", item = 3026, position = Position(32105, 31567, 9)},
+    [9213] = {quest = "alawar-vault", item = 3301, position = Position(32109, 31567, 9)},
 }
 
 local function cloneReward(chest, reward)

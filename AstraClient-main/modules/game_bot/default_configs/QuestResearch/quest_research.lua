@@ -18,6 +18,10 @@ local rewardChecks = {
   ["Quest Scout Ten"] = {id="parchment-key", item=2474, x=33063, y=31624, z=15, reward="a bag"},
 }
 local currentCheck
+local alawarChecks = {
+  ["Quest Scout One"] = {id="alawar-pearls", item=2472, x=32105, y=31567, z=9, reward="white pearl"},
+  ["Quest Scout Two"] = {id="alawar-broadsword", item=2472, x=32109, y=31567, z=9, reward="broadsword"},
+}
 local rookChecks = {
   ["Quest Scout Four"] = {id="rook-doublet", item=408, x=32084, y=32181, z=8, reward="doublet"},
   ["Quest Scout Six"] = {id="rook-banana", item=3639, x=32172, y=32169, z=7, reward="banana"},
@@ -164,6 +168,7 @@ local function observe(job, retries)
   if not job.verify then return send(job, pos, items, "not_attempted") end
   local check = job.id:match("^rook%-") and rookChecks[worker] or rewardChecks[worker]
   if job.id:match("^cave%-") then check = caveChecks[worker] end
+  if job.id:match("^alawar%-") then check = alawarChecks[worker] end
   if not target or not check or job.id ~= check.id or job.item ~= check.item
       or pos.x ~= check.x or pos.y ~= check.y or pos.z ~= check.z
       or job.target[1] ~= check.x or job.target[2] ~= check.y or job.target[3] ~= check.z then

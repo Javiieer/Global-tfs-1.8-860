@@ -25,6 +25,7 @@ EXCLUDED = {
     "the order of the cobra": ("12.20", "https://www.tibiawiki.com.br/wiki/The_Order_of_the_Cobra_Quest"),
 }
 VERIFIED = {
+    "alawars vault": ("6.5", "https://tibia-wiki.com/8.60/en/quests/Alawars_Vault_Quest"),
     "annihilator": ("8.60 o anterior", "https://www.tibiawiki.com.br/wiki/The_Annihilator_Quest"),
     "behemoth": ("7.2", "https://www.tibiawiki.com.br/wiki/Behemoth_Quest"),
     "banana": ("8.60 o anterior", "https://tibia-wiki.com/8.60/en/quests/Studded_Shield_Quest"),
@@ -313,6 +314,7 @@ def audit(args):
     status = {
         "annihilator": "implementacion Mateuz; verificacion completa pendiente",
         "behemoth": "palanca y cuatro cofres adaptados; recorrido pendiente",
+        "alawars vault": "palanca de Senja y dos cofres adaptados; ruta de Folda pendiente",
         "banana": "palmera adaptada; canje con Willie de Mateuz",
         "black knight": "llave implementada en Mateuz; cadena pendiente",
         "demon helmet": "portal y tres cofres adaptados; acceso previo pendiente",

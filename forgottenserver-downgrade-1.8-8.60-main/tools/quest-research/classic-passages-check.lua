@@ -3,10 +3,15 @@ local probe = GlobalEvent("ClassicPassagesCheck")
 
 function probe.onStartup()
     local actions = {}
+    local senjaSetup
     local environment = setmetatable({
         Action = function()
             local function record(self, id) actions[id] = self end
             return {aid = record, uid = record, register = function() end}
+        end,
+        GlobalEvent = function()
+            senjaSetup = {register = function() end}
+            return senjaSetup
         end,
     }, {__index = _G})
     local chunk
@@ -37,6 +42,28 @@ function probe.onStartup()
         end)
         print("PASSAGE_CHECK " .. case.id .. " " .. (success and "opened and restored" or tostring(reason)))
     end
+
+    local success, reason = pcall(function()
+        local position = Position(32180, 31633, 8)
+        local tile = assert(Tile(position))
+        local lever = assert(tile:getItemById(2772), "Senja lever missing")
+        assert(lever:getActionId() == 4210, "Senja action ID mismatch")
+        assert(senjaSetup.onStartup(), "Senja wall initialization failed")
+        for x = 32186, 32189 do
+            local wall = assert(Tile(Position(x, 31626, 8)):getItemById(2128), "Senja wall missing")
+            assert(not wall:hasAttribute(ITEM_ATTRIBUTE_DURATION), "Senja wall still decays")
+        end
+        assert(actions[4210].onUse(player, lever), "Senja opening rejected")
+        assert(not tile:getItemById(2772), "Senja lever still present")
+        for x = 32186, 32189 do
+            local wall = Position(x, 31626, 8)
+            assert(not Tile(wall):getItemById(2128), "Senja wall still present")
+        end
+        local restored = assert(Game.createItem(2772, 1, position), "Senja lever restoration failed")
+        restored:setActionId(4210)
+        assert(senjaSetup.onStartup(), "Senja wall restoration failed")
+    end)
+    print("PASSAGE_CHECK 4210 " .. (success and "removed four walls and consumed lever" or tostring(reason)))
     return true
 end
 probe:register()

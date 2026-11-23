@@ -1,0 +1,3 @@
+﻿utc,worker,job,quest,status,expected_position,observed_position,target,expected_item,visible_items,interaction
+2026-11-23T17:20:16.018790+00:00,Quest Scout One,alawar-pearls,Alawar's Vault,object_visible,"[32105, 31567, 9]","[32105, 31567, 9]","[32105, 31567, 9]",2472,"[6967, 2472]",reward_and_repeat_blocked
+2026-11-23T17:20:25.605466+00:00,Quest Scout Two,alawar-broadsword,Alawar's Vault,object_visible,"(32109, 31567, 9)","[32109, 31567, 9]","(32109, 31567, 9)",2472,"[6967, 2472]",reward_and_repeat_blocked

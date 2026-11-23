@@ -29,3 +29,45 @@ end
 
 registerPassage("aid", 5638, Position(32148,32105,11), Position(32145,32101,11), 1791)
 registerPassage("uid", 50023, Position(32573,32121,7), Position(32566,32119,7), 1270)
+
+local senjaLeverPosition = Position(32180, 31633, 8)
+local senjaWallId = 2128
+local senjaLever = Action()
+
+local senjaSetup = GlobalEvent("AlawarVaultWalls")
+function senjaSetup.onStartup()
+    local leverTile = Tile(senjaLeverPosition)
+    local lever = leverTile and leverTile:getItemById(2772)
+    if not lever or lever:getActionId() ~= 4210 then return true end
+
+    for x = 32186, 32189 do
+        local position = Position(x, 31626, 8)
+        local tile = Tile(position)
+        local original = tile and tile:getItemById(2129)
+        local wall = tile and tile:getItemById(senjaWallId)
+        if not wall then wall = Game.createItem(senjaWallId, 1, position) end
+        if not wall then return false end
+        wall:removeAttribute(ITEM_ATTRIBUTE_DURATION)
+        if original then original:remove() end
+    end
+    return true
+end
+senjaSetup:register()
+
+function senjaLever.onUse(player, lever)
+    if lever:getPosition() ~= senjaLeverPosition or lever:getId() ~= 2772 then return false end
+
+    for x = 32186, 32189 do
+        local tile = Tile(Position(x, 31626, 8))
+        local wall = tile and tile:getItemById(senjaWallId)
+        if wall then
+            if not wall:remove() then return false end
+            tile:getPosition():sendMagicEffect(CONST_ME_POFF)
+        end
+    end
+
+    return lever:remove()
+end
+
+senjaLever:aid(4210)
+senjaLever:register()
