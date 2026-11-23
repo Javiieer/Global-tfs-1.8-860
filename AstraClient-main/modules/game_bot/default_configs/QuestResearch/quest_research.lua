@@ -26,6 +26,7 @@ local rookChecks = {
   ["Quest Scout Four"] = {id="rook-doublet", item=408, x=32084, y=32181, z=8, reward="doublet"},
   ["Quest Scout Six"] = {id="rook-banana", item=3639, x=32172, y=32169, z=7, reward="banana"},
   ["Quest Scout Seven"] = {id="rook-doublet-walk", item=408, x=32084, y=32181, z=8, reward="doublet"},
+  ["Quest Scout Eight"] = {id="rook-present", item=2472, x=32149, y=32105, z=11, reward="backpack"},
 }
 local caveChecks = {
   ["Quest Scout One"] = {id="cave-chain-armor", item=2472, x=32141, y=32097, z=11, reward="chain armor"},
@@ -66,12 +67,14 @@ onTextMessage(function(_, text)
   end
 end)
 
-local function send(job, position, items, interaction, returned, before, after, soulBefore, soulAfter, willieExchange)
+local function send(job, position, items, interaction, returned, before, after, soulBefore, soulAfter, exchange)
   HTTP.postJSON(endpoint .. "/report", {
     worker=worker, world=world, job=job.id, position={position.x,position.y,position.z},
     items=items, interaction=interaction, returned=returned, before=before, after=after,
     soulBefore=soulBefore, soulAfter=soulAfter, citizenship=townConfirmed == true,
-    willieExchange=willieExchange, walkStart=job.walkStart,
+    willieExchange=job.id == "rook-banana" and exchange or nil,
+    seymourExchange=job.id == "rook-present" and exchange or nil,
+    walkStart=job.walkStart,
   }, function(reply, err)
     busy = false
     if not err and reply and reply.accepted then
@@ -86,7 +89,16 @@ local function send(job, position, items, interaction, returned, before, after, 
   end)
 end
 
-local function tradeBanana(callback)
+local trades = {
+  ["rook-banana"] = {npc="Willie", position="32045,32204,7", keyword="banana", give=3587, receive=3426},
+  ["rook-present"] = {npc="Seymour", position="32103,32196,7", prelude="present", keyword="box", give=2856, receive=3374, nested=2854},
+}
+local activeTrade
+onTalk(function(name, _, _, text)
+  if name == activeTrade then info(name .. ": " .. text) end
+end)
+
+local function tradeWithNpc(trade, callback)
   local player = g_game.getLocalPlayer()
   local bag = player and player:getInventoryItem(3)
   if not bag then return callback(false) end
@@ -99,19 +111,50 @@ local function tradeBanana(callback)
     return false
   end
   g_game.open(bag)
-  g_game.talk("/pos 32045,32204,7")
-  schedule(1300, function()
-    if not hasItem(3587) or hasItem(3426) then return callback(false) end
+  g_game.talk("/pos " .. trade.position)
+  local function beginExchange()
+    if not hasItem(trade.give) or hasItem(trade.receive) then
+      info("Exchange prerequisites unconfirmed: " .. trade.npc)
+      return callback(false)
+    end
+    activeTrade = trade.npc
     g_game.talk("hi")
-    schedule(1000, function()
-      g_game.talkPrivate(11, "Willie", "banana")
+    local function offer()
+      g_game.talkPrivate(11, trade.npc, trade.keyword)
       schedule(1000, function()
-        g_game.talkPrivate(11, "Willie", "yes")
+        g_game.talkPrivate(11, trade.npc, "yes")
         schedule(1200, function()
-          callback(hasItem(3426) and not hasItem(3587))
+          activeTrade = nil
+          callback(hasItem(trade.receive) and not hasItem(trade.give))
         end)
       end)
+    end
+    schedule(1000, function()
+      if not trade.prelude then return offer() end
+      g_game.talkPrivate(11, trade.npc, trade.prelude)
+      schedule(1200, offer)
     end)
+  end
+  schedule(1300, function()
+    if trade.nested and not hasItem(trade.give) then
+      local rewardBag = g_game.findItemInContainers(trade.nested, -1)
+      if not rewardBag then
+        for slot = 1, 10 do
+          local item = player:getInventoryItem(slot)
+          if slot ~= 3 and item and item:getId() == trade.nested then
+            rewardBag = item
+            break
+          end
+        end
+      end
+      if not rewardBag then
+        info("Reward container not visible: " .. trade.npc)
+        return callback(false)
+      end
+      g_game.open(rewardBag)
+      return schedule(1500, beginExchange)
+    end
+    beginExchange()
   end)
 end
 
@@ -197,9 +240,9 @@ local function observe(job, retries)
         outcome = "already_claimed"
       end
       currentCheck = nil
-      if job.trade and job.id == "rook-banana"
+      if job.trade and trades[job.id]
           and (outcome == "reward_and_repeat_blocked" or outcome == "already_claimed") then
-        tradeBanana(function(success) send(job, pos, items, outcome, nil, nil, nil, nil, nil, success) end)
+        tradeWithNpc(trades[job.id], function(success) send(job, pos, items, outcome, nil, nil, nil, nil, nil, success) end)
       else
         send(job, pos, items, outcome)
       end

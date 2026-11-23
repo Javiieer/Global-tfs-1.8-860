@@ -160,8 +160,10 @@ class Bridge(BaseHTTPRequestHandler):
                        quest=job["quest"], status=status, expected_position=job["stand"],
                        observed_position=position, target=job["target"], expected_item=job["item"],
                        visible_items=items, interaction=interaction)
-            if job["id"].startswith("rook-"):
+            if job["id"].startswith("rook-") and job["id"] != "rook-present":
                 row["willie_exchange"] = report.get("willieExchange") is True
+            if job["id"] == "rook-present":
+                row["seymour_exchange"] = report.get("seymourExchange") is True
             if job.get("walk"):
                 row["walk_start"] = start
             if job.get("entry"):
@@ -259,6 +261,7 @@ if __name__ == "__main__":
     suite.add_argument("--verify-alawar", action="store_true")
     suite.add_argument("--walk-doublet", action="store_true")
     suite.add_argument("--verify-katana", action="store_true")
+    suite.add_argument("--verify-present", action="store_true")
     args = parser.parse_args()
     if args.verify_rewards:
         RESULTS = RESULTS / "pruebas-recompensas"
@@ -312,6 +315,11 @@ if __name__ == "__main__":
         }
         if args.verify_willie:
             del WORKERS["Quest Scout Four"]
+    elif args.verify_present:
+        RESULTS = RESULTS / "prueba-present"
+        position = (32149, 32105, 11)
+        WORKERS = {"Quest Scout Eight": dict(id="rook-present", quest="Present", stand=position,
+                                             target=position, item=2472, verify=True, trade=True)}
     elif args.verify_katana:
         RESULTS = RESULTS / "pruebas-katana"
         fixtures = {

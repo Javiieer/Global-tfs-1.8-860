@@ -1,0 +1,1 @@
+{"utc": "2026-11-23T23:33:31.893207+00:00", "worker": "Quest Scout Eight", "job": "rook-present", "quest": "Present", "status": "object_visible", "expected_position": [32149, 32105, 11], "observed_position": [32149, 32105, 11], "target": [32149, 32105, 11], "expected_item": 2472, "visible_items": [351, 2472], "interaction": "already_claimed", "seymour_exchange": true}

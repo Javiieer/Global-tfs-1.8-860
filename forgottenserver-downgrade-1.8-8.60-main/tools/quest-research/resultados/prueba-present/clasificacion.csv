@@ -1,0 +1,2 @@
+﻿utc,worker,job,quest,status,expected_position,observed_position,target,expected_item,visible_items,interaction,seymour_exchange
+2026-11-23T23:33:31.893207+00:00,Quest Scout Eight,rook-present,Present,object_visible,"(32149, 32105, 11)","[32149, 32105, 11]","(32149, 32105, 11)",2472,"[351, 2472]",already_claimed,True
