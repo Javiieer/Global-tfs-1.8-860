@@ -1,0 +1,34 @@
+BALANCE knight bootstrap
+BALANCE paladin bootstrap
+BALANCE druid bootstrap
+BALANCE knight online name=Balance Knight level=100 position=32956,32052,6
+BALANCE knight hp=1535 mana=495
+BALANCE sorcerer bootstrap
+BALANCE paladin online name=Balance Paladin level=100 position=32954,32052,6
+BALANCE paladin hp=1070 mana=1490
+BALANCE druid online name=Balance Druid level=100 position=32955,32052,6
+BALANCE druid hp=605 mana=2840
+BALANCE sorcerer online name=Balance Sorcerer level=100 position=32955,32053,6
+BALANCE sorcerer hp=605 mana=2840
+BALANCE sorcerer sample=101 cast=exori vis target=Balance Knight
+BALANCE knight hp=1434 mana=495
+BALANCE druid sample=102 cast=exori vis target=Balance Knight
+BALANCE knight hp=1352 mana=495
+BALANCE paladin sample=103 cast=exori san target=Balance Knight
+BALANCE knight hp=1312 mana=495
+BALANCE knight hp=1241 mana=495
+BALANCE paladin sample=104 attack=Balance Knight
+BALANCE knight hp=1152 mana=495
+BALANCE knight hp=1097 mana=495
+BALANCE knight hp=1041 mana=495
+BALANCE knight hp=1016 mana=495
+BALANCE druid sample=105 cast=exura sio target=Balance Knight
+BALANCE knight hp=1535 mana=495
+BALANCE knight sample=106 attack=Balance Druid
+BALANCE druid hp=579 mana=2807
+BALANCE druid hp=564 mana=2807
+BALANCE druid hp=548 mana=2807
+BALANCE druid hp=504 mana=2807
+BALANCE knight sample=107 cast=exori target=Balance Druid
+BALANCE druid hp=451 mana=2807
+BALANCE sorcerer hp=549 mana=2812
