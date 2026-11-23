@@ -28,6 +28,7 @@ end
 scheduleEvent(function()
   local password = os.getenv("ASTRA_QUEST_RESEARCH_LOCAL")
   if not password or password == "" then return end
+  g_app.setMaxFps(25)
   g_logger.info("Quest Research: bootstrap loaded")
   local create = CharacterList.create
   CharacterList.create = function(...)

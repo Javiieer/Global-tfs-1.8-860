@@ -29,6 +29,7 @@ VERIFIED = {
     "behemoth": ("7.2", "https://www.tibiawiki.com.br/wiki/Behemoth_Quest"),
     "black knight": ("8.60 o anterior", "https://www.tibiawiki.com.br/wiki/Black_Knight_Quest"),
     "demon helmet": ("6.4", "https://tibia-wiki.com/8.60/en/quests/Demon_Helmet_Quest"),
+    "the desert dungeon": ("8.60 o anterior", "https://tibia-wiki.com/8.60/en/quests/The_Desert_Dungeon_Quest"),
     "parchment room": ("7.2", "https://tibia-wiki.com/8.60/en/quests/Parchment_Room_Quest"),
     "plate armor": ("8.60 o anterior", "https://www.tibiawiki.com.br/wiki/Plate_Armor_Quest"),
     "sea of light": ("8.54", "https://www.tibiawiki.com.br/wiki/Sea_of_Light_Quest"),
@@ -312,6 +313,7 @@ def audit(args):
         "behemoth": "palanca y cuatro cofres adaptados; recorrido pendiente",
         "black knight": "llave implementada en Mateuz; cadena pendiente",
         "demon helmet": "portal y tres cofres adaptados; acceso previo pendiente",
+        "the desert dungeon": "palanca y dos cofres adaptados; prueba de cuatro jugadores pendiente",
         "parchment room": "cofre y trampa adaptados; recorrido pendiente",
         "plate armor": "premio implementado en Mateuz; acceso y cobro pendientes",
     }

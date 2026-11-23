@@ -232,6 +232,7 @@ if __name__ == "__main__":
     suite.add_argument("--verify-portals", action="store_true")
     suite.add_argument("--verify-supplies", action="store_true")
     suite.add_argument("--verify-gems", action="store_true")
+    suite.add_argument("--verify-persistence", action="store_true")
     args = parser.parse_args()
     if args.verify_rewards:
         RESULTS = RESULTS / "pruebas-recompensas"
@@ -262,6 +263,19 @@ if __name__ == "__main__":
         WORKERS = {f"Quest Scout {scout}": dict(id=f"gem-{scout.lower()}", quest=label,
                                              stand=stand, target=target, item=altar, gem=item)
                    for scout, (label, item, altar, stand, target) in GEM_TESTS.items()}
+    elif args.verify_persistence:
+        RESULTS = RESULTS / "persistencia-quests"
+        WORKERS = {worker: dict(WORKERS[worker], verify=True, repeatOnly=True)
+                   for worker in ("Quest Scout Four", "Quest Scout Six")}
+        WORKERS.update({
+            f"Quest Scout {scout}": dict(id=identifier, quest=quest, stand=position,
+                                        target=position, item=2472, verify=True, repeatOnly=True)
+            for scout, (identifier, quest, position) in EDRON_REWARDS.items()
+        })
+        position = (33063,31624,15)
+        WORKERS["Quest Scout Ten"] = dict(id="parchment-key", quest="Parchment Room",
+                                          stand=position, target=position, item=2474,
+                                          verify=True, repeatOnly=True)
     RESULTS.mkdir(exist_ok=True, parents=True)
     if args.command == "serve":
         with HTTPServer(("127.0.0.1", 8764), Bridge) as server:

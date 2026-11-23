@@ -1,0 +1,11 @@
+﻿utc,worker,job,quest,status,expected_position,observed_position,target,expected_item,visible_items,interaction
+2026-11-23T14:04:35.471864+00:00,Quest Scout Four,four,Black Knight,object_visible,"[32813, 31964, 7]","[32813, 31964, 7]","[32813, 31964, 7]",3634,"[4515, 4711, 3634]",already_claimed
+2026-11-23T14:04:44.895333+00:00,Quest Scout Six,six,Plate Armor,object_visible,"[33327, 32182, 7]","[33327, 32182, 7]","[33327, 32182, 7]",2474,"[486, 2474]",already_claimed
+2026-11-23T14:04:54.136222+00:00,Quest Scout One,behemoth-armor,Behemoth,object_visible,"[33298, 31658, 13]","[33298, 31658, 13]","[33298, 31658, 13]",2472,"[429, 2472]",already_claimed
+2026-11-23T14:05:03.335966+00:00,Quest Scout Two,behemoth-shield,Behemoth,object_visible,"[33297, 31658, 13]","[33297, 31658, 13]","[33297, 31658, 13]",2472,"[429, 2472]",already_claimed
+2026-11-23T14:05:12.883559+00:00,Quest Scout Three,behemoth-bag,Behemoth,object_visible,"[33294, 31658, 13]","[33294, 31658, 13]","[33294, 31658, 13]",2472,"[429, 2472]",already_claimed
+2026-11-23T14:05:22.255791+00:00,Quest Scout Five,behemoth-halberd,Behemoth,object_visible,"[33295, 31658, 13]","[33295, 31658, 13]","[33295, 31658, 13]",2472,"[429, 2472]",already_claimed
+2026-11-23T14:05:31.771607+00:00,Quest Scout Seven,demon-boots,Demon Helmet,object_visible,"[33313, 31574, 15]","[33313, 31574, 15]","[33313, 31574, 15]",2472,"[463, 2472]",already_claimed
+2026-11-23T14:05:41.142066+00:00,Quest Scout Eight,demon-helmet,Demon Helmet,object_visible,"[33313, 31575, 15]","[33313, 31575, 15]","[33313, 31575, 15]",2472,"[463, 2472]",already_claimed
+2026-11-23T14:05:50.963046+00:00,Quest Scout Nine,demon-shield,Demon Helmet,object_visible,"[33313, 31576, 15]","[33313, 31576, 15]","[33313, 31576, 15]",2472,"[463, 2472]",already_claimed
+2026-11-23T14:06:00.120409+00:00,Quest Scout Ten,parchment-key,Parchment Room,object_visible,"(33063, 31624, 15)","[33063, 31624, 15]","(33063, 31624, 15)",2474,"[353, 2474, 2819]",already_claimed

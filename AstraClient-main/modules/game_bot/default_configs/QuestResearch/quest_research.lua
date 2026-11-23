@@ -132,7 +132,7 @@ local function observe(job, retries)
   currentCheck = {reward=check.reward}
   g_game.use(target)
   schedule(1500, function()
-    if currentCheck.received then g_game.use(target) end
+    if currentCheck.received and not job.repeatOnly then g_game.use(target) end
     schedule(1400, function()
       local outcome = "no_confirmation"
       if currentCheck.received and currentCheck.blocked then

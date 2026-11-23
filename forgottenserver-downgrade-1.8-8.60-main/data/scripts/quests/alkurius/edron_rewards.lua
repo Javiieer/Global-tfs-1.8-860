@@ -6,6 +6,8 @@ local chests = {
     [2212] = {quest = "demon-helmet", item = 3420, position = Position(33313, 31576, 15)},
     [2213] = {quest = "demon-helmet", item = 3387, position = Position(33313, 31575, 15)},
     [2214] = {quest = "demon-helmet", item = 3554, position = Position(33313, 31574, 15)},
+    [9158] = {quest = "desert-dungeon", item = 3035, position = Position(32668, 32069, 8)},
+    [9159] = {quest = "desert-dungeon", item = 2857, position = Position(32675, 32069, 8)},
 }
 
 local action = Action()
