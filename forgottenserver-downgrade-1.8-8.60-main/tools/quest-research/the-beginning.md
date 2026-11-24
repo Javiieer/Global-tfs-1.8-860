@@ -54,11 +54,45 @@ posición en Mateuz. El cruce hacia el norte pide terminar las lecciones
 de Santiago y Zirella y haber vendido carne o jamón a Carlos. Tras
 cruzar la segunda fila, el personaje pasa a residir en Rookgaard.
 
-Al llegar a nivel 8, un personaje sin vocación que reside en Rookgaard
-recibe la ayuda para ir al Oráculo de la Academia (`32104,32190,6`).
-Queda validar el puente y el aviso a pie en Astra. El Oráculo de Mateuz
-ofrece vocación y ciudad directamente. Falta adaptar y probar la ruta
-histórica que pasa por Island of Destiny.
+## Requisitos de traslado a la ciudad elegida
+
+1. **PreRook → Rookgaard.** En Mateuz el puente pide completar The
+   Beginning: Santiago (estado 13), Zirella (8) y Carlos (7 o más
+   tras vender carne o jamón). Al cruzar hacia el norte por la fila
+   Y 32252 cambia la residencia a Rookgaard. Los encargos dan 150 EXP
+   en total y faltan 4.050 EXP para nivel 8 si no se ganó EXP adicional.
+2. **Rookgaard → Island of Destiny.** Residir en Rookgaard, tener nivel
+   8 o 9 y carecer de vocación. En la Academia (`32104,32190,6`), decir
+   `hi → yes → yes`. Se cambia la residencia al llegar a `32091,32027,7`.
+3. **Island of Destiny → continente.** Elegir una vocación con
+   `hi → join → yes` y hablar con Captain Kurt (`32097,31964,6`).
+   Decir `hi → passage → ciudad → yes`. El viaje es gratuito y exige
+   llevar como máximo 1.000 gp. El puerto recibe al personaje y el
+   templo de la nueva residencia queda como punto de reaparición.
+
+| Ciudad | Acceso | Puerto de llegada |
+| --- | --- | --- |
+| Ab'Dendriel | Gratis | `32734,31668,6` |
+| Carlin | Gratis | `32387,31820,6` |
+| Thais | Gratis | `32310,32210,6` |
+| Venore | Gratis | `32954,32022,6` |
+| Liberty Bay | Premium | `32285,32892,6` |
+| Edron | Premium | `33175,31764,6` |
+| Darashia | Premium | `33289,32481,6` |
+
+Student Book, Bear Room, Katana, Present, Short Sword y las demás
+quests de Rookgaard son opcionales para el traslado. También son
+opcionales el equipo del gremio y las cuevas de la isla. La cuenta
+Premium amplía los destinos, y el acceso al continente está disponible
+para cuentas gratuitas.
+
+Una prueba Lua con un personaje simulado recorrió el puente, el Oráculo,
+la elección de Druid y el viaje a Thais. Comprobó el rechazo por lecciones
+incompletas, residencia incorrecta, nivel fuera de rango, viaje sin
+vocación, puerto Premium, exceso de oro y fallo de teletransporte. Queda
+recorrer los diálogos y zonas en Astra. La prueba de Carlos debe incluir
+la palabra `outfit` y confirmar que abre la selección sin dar por hecha
+la venta de carne.
 
 El 24 de noviembre, Slayer pruebas confirmó en Astra que recibió el
 Coat del UID 50080 y la Torch del UID 50082. La captura muestra al

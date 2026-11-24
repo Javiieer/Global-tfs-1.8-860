@@ -113,7 +113,7 @@ local function greetCallback(npc, creature)
 		storeTalkCid[playerId] = 5
 	elseif stage == 6 then
 		if player:getItemCount(3577) > 0 or player:getItemCount(3582) > 0 then
-			npcHandler:setMessage(MESSAGE_GREET, "Welcome back, Isleth Eagonst! Do you still have that piece of meat or ham? If so, please ask me for a {trade} and I'll give you some gold for it.")
+			npcHandler:setMessage(MESSAGE_GREET, "Welcome back, |PLAYERNAME|! Do you still have that piece of meat or ham? If so, please ask me for a {trade} and I'll give you some gold for it.")
 			storeTalkCid[playerId] = 6
 		else
 			npcHandler:setMessage(MESSAGE_GREET, "Welcome back, |PLAYERNAME|! Where did you put that delicious piece of food? Did you eat it yourself? Well, if you find another one, please come back.")
@@ -152,7 +152,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
-	if table.contains({ "yes", "help", "ok" }, message) then
+	if table.contains({ "yes", "help", "ok" }, message) or (message == "outfit" and storeTalkCid[playerId] == 1) then
 		if storeTalkCid[playerId] == 1 then
 			npcHandler:say("Very well. Just choose an outfit and a colour combination that suits you. You can open this dialogue anytime by right-clicking on yourself and selecting 'Set Outfit'. Just try it and then talk to me again!", npc, creature)
 			progress:set("greeting", 2)
@@ -192,33 +192,16 @@ local function creatureSayCallback(npc, creature, type, message)
 		elseif storeTalkCid[playerId] == 7 then
 			npcHandler:say({
 				"Well, that's how trading with NPCs like me works. I think you are ready now to cross the bridge to Rookgaard, just follow the path to the northwest. Good luck, |PLAYERNAME|! ...",
-				"And by the way: if you thought all of this was boring and you'd rather skip the tutorial with your next character, just say 'skip tutorial' to Santiago. ...",
-				"Then you'll miss out on those nice items and experience though. Hehehe! It's your choice. Well, take care for now!",
 			}, npc, creature)
 			progress:set("journal", 7)
 			progress:set("greeting", 8)
 			npcHandler:removeInteraction(npc, creature)
 			npcHandler:resetNpc(creature)
 		end
-	elseif MsgContains(message, "outfit") then
-		if storeTalkCid[playerId] == 1 then
-			npcHandler:say({
-				"Well, that's how trading with NPCs like me works. I think you are ready now to cross the bridge to Rookgaard, just follow the path to the northwest. Good luck, |PLAYERNAME|! ...",
-				"And by the way: if you thought all of this was boring and you'd rather skip the tutorial with your next character, just say 'skip tutorial' to Santiago. ...",
-				"Then you'll miss out on those nice items and experience though. Hehehe! It's your choice. Well, take care for now!",
-			}, npc, creature)
-			progress:set("journal", 7)
-			progress:set("greeting", 8)
-			addEvent(function()
-				releasePlayer(npc, creature)
-			end, 1000)
-		end
 	elseif MsgContains(message, "ready") then
 		if storeTalkCid[playerId] == 7 then
 			npcHandler:say({
 				"Well, that's how trading with NPCs like me works. I think you are ready now to cross the bridge to Rookgaard, just follow the path to the northwest. Good luck, |PLAYERNAME|! ...",
-				"And by the way: if you thought all of this was boring and you'd rather skip the tutorial with your next character, just say 'skip tutorial' to Santiago. ...",
-				"Then you'll miss out on those nice items and experience though. Hehehe! It's your choice. Well, take care for now!",
 			}, npc, creature)
 			progress:set("journal", 7)
 			progress:set("greeting", 8)

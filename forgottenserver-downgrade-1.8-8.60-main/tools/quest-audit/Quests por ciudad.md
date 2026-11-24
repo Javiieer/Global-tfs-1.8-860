@@ -68,6 +68,16 @@ El mapa convertido conserva el cuerpo de Dragon Corpse (UID 64122, `32179,32224,
 
 La inspección de `OTMap-ClientID.otbm` bajo y al norte de la Academia (X 32093–32113, Y 32163–32201, Z 8–15) no encontró un nodo de objeto Torch 2920 ni identificadores de quest para esa ruta. El único cofre etiquetado del área fue Rapier (UID 64120). Falta revisar la geometría del sótano en Nexa para identificar la caja y la palanca antes de asignar sus disparadores.
 
+### Acceso a Student Book
+
+La escalera de bajada está en `32096,32190,7` (suelo 566). El
+OTBM tiene una escalera norte 1977 debajo, así que el destino calculado
+con la regla de Mateuz es `32096,32191,8`. Desde ahí, seguir por
+`32097,32191,8`, `32097,32190,8`, `32097,32189,8` y
+`32097,32188,8`. Las cuatro casillas tienen suelo y carecen de objetos
+encima. La caja queda al norte en `32097,32187,8`. Falta caminar el
+recorrido y abrir el cofre con un jugador.
+
 ### Orden para el repaso con jugador
 
 1. Con un personaje nuevo, recorrer The Beginning hasta cruzar el puente.
@@ -76,9 +86,41 @@ La inspección de `OTMap-ClientID.otbm` bajo y al norte de la Academia (X 32093�
 4. Hacer Goblin Temple y el canje de Billy en una segunda salida. Probar Wasp Tower y Lee’Delle en el sector Premium.
 5. Completar las rutas de Katana, Dragon Corpse, Minotaur Hell y Captain Iglues Treasure. Dejar la salida por el Oráculo para el final.
 
-El Oráculo de Mateuz actualmente ofrece Monk y traslada directamente a
-la ciudad elegida. La transición clásica por Island of Destiny queda
-pendiente de adaptar y verificar antes de cerrar la salida de Rookgaard.
+### Salida por Island of Destiny
+
+1. Oráculo de la Academia, `32104,32190,6`. Con nivel 8 o 9 y sin vocación, decir `hi → yes → yes`. Verificar llegada a `32091,32027,7`, residencia en la isla y vocación 0.
+2. Entrenadores. Decir `hi → join → yes`. Probar con un personaje por vocación y comprobar que un segundo entrenador rechaza cambiarla.
+3. Captain Kurt, `32097,31964,6`. Decir `hi → passage → Thais → yes`. Verificar llegada al puerto y residencia de Thais. Probar rechazo sin vocación, con más de 1.000 gp y al pedir un puerto Premium desde una cuenta gratuita.
+
+| Entrenador | Vocación | Spawn de Mateuz |
+| --- | --- | --- |
+| Sorcerer Estrella | Sorcerer | `32090,32003,7` |
+| Druid Yandur | Druid | `32109,32004,7` |
+| Paladin Narai | Paladin | `32111,31991,7` |
+| Knight Hykrion | Knight | `32089,31992,7` |
+
+El OTBM contiene el desembarco y los siete puertos. Lua verificó el
+flujo con las cuatro vocaciones, el bloqueo por cuenta gratuita, el
+límite de oro y el reintento al fallar el traslado. Faltan comprobar en
+Astra los recorridos, el equipo de los gremios y los accesos de entrenamiento.
+[Anuncio de CipSoft](https://www.tibia.com/news/?id=767&subtopic=newsarchive) · [Captain Kurt](https://www.tibia-wiki.net/wiki/Captain_Kurt)
+
+### Cofres de Island of Destiny
+
+| Gremio | UID | Equipo |
+| --- | --- | --- |
+| Knight | 61902–61903 | Soldier Helmet, Brass Armor, Brass Legs y Steel Shield, en dos bolsas. |
+| Knight | 61904–61906 | Una sola arma en total: Jagged Sword, Daramian Mace o Steel Axe. Los tres cofres existentes sustituyen provisionalmente el diálogo de Weaponmaster, que carece de spawn. |
+| Paladin | 61907–61910 | Ranger's Cloak, Ranger Legs, Bow y una bolsa con 100 Arrow y 5 Spear. |
+| Sorcerer | 61911–61914 | Mage Hat, Magician's Robe, Spellbook y Wand of Vortex. |
+| Druid | 61915–61918 | Mage Hat, Magician's Robe, Spellbook y Snakebite Rod. |
+
+Se identificaron los 17 cofres en el OTBM. La acción exige la vocación
+correcta y residencia en la isla. Las pruebas Lua comprobaron el rechazo
+de otro gremio, el reintento por falta de espacio y la elección de una sola
+arma Knight. Para verificar con jugador, bajar de cada gremio, cobrar el
+equipo, reintentar el cofre, equipar el arma y comprobar por separado los
+accesos a las cuevas de entrenamiento. [Referencia de equipo](https://www.tibiawiki.com.br/index.php?stableid=97192&title=Isle_of_Destiny)
 
 ## Rookgaard · Plan de Sword of Fury
 
