@@ -139,12 +139,12 @@ footballKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHand
 footballKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, but it's fun to play!", reset = true })
 
 -- Honey Flower
-keywordHandler:addKeyword({ "honey", "flower" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, thank you so much! Please take this piece of armor as reward." }, function(player)
-	return player:getItemCount(2984) > 0
-end, function(player)
-	player:removeItem(2984, 1)
-	player:addItem(3362, 1)
-end)
+keywordHandler:addKeyword({ "honey", "flower" }, StdModule.exchangeItem, {
+	npcHandler = npcHandler,
+	requiredItem = 2984,
+	rewardItem = 3362,
+	text = "Oh, thank you so much! Please take this piece of armor as reward.",
+})
 keywordHandler:addKeyword({ "honey", "flower" }, StdModule.say, { npcHandler = npcHandler, text = "Honey flowers are my favourites <sighs>." })
 
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Bye, bye.")

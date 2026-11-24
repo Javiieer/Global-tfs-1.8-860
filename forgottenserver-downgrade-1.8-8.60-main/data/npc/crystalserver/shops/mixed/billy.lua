@@ -132,13 +132,8 @@ keywordHandler:addAliasKeyword({ "zerbrus" })
 
 -- Health Potion Quest
 local panKeyword = keywordHandler:addKeyword({ "pan" }, StdModule.say, { npcHandler = npcHandler, text = "Have you found a pan for me?" })
-panKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "A pan! At last! Take this in case you eat something my cousin has cooked.", reset = true }, function(player)
-	return player:getItemCount(3466) > 0
-end, function(player)
-	player:removeItem(3466, 1)
-	player:addItem(7876, 1)
-end)
-panKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "Hey! You don't have one!", reset = true })
+panKeyword:addChildKeyword({ "^%s*yes%s*$" }, StdModule.exchangeItem, { npcHandler = npcHandler, requiredItem = 3466, rewardItem = 7876, text = "A pan! At last! Take this in case you eat something my cousin has cooked.", reset = true })
+panKeyword:addChildKeyword({ "^%s*yes%s*$" }, StdModule.say, { npcHandler = npcHandler, text = "Hey! You do not have one!", reset = true })
 panKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Then go and look for one!", reset = true })
 
 npcHandler:setMessage(MESSAGE_WALKAWAY, "HOW RUDE!")

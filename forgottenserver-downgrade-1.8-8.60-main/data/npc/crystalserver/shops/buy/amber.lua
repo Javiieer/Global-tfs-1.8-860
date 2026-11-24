@@ -376,16 +376,21 @@ local salmonKeyword = keywordHandler:addKeyword({ "salmon" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "Yeah! If you give me some salmon, I'll tell you another Orcish word. Okay?",
 })
-salmonKeyword:addChildKeyword({ "yes" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "Thank you. Orcs call arrows 'pixo'.",
-	reset = true,
-}, function(player)
-	return player:getItemCount(3579) > 0
-end, function(player)
-	player:removeItem(3579, 1)
+salmonKeyword:addChildKeyword({ "^%s*yes%s*$" }, function(cid)
+	local player = Player(cid)
+	if not player or not npcHandler:isFocused(cid) then
+		return false
+	end
+
+	if not player:removeItem(3579, 1) then
+		return false
+	end
+
+	npcHandler:say("Thank you. Orcs call arrows 'pixo'.", cid)
+	npcHandler:resetNpc(cid)
+	return true
 end)
-salmonKeyword:addChildKeyword({ "yes" }, StdModule.say, {
+salmonKeyword:addChildKeyword({ "^%s*yes%s*$" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "You don't have any salmon!",
 	reset = true,
@@ -401,17 +406,14 @@ local bookKeyword = keywordHandler:addKeyword({ "book" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "Do you bring me my notebook?",
 })
-bookKeyword:addChildKeyword({ "yes" }, StdModule.say, {
+bookKeyword:addChildKeyword({ "^%s*yes%s*$" }, StdModule.exchangeItem, {
 	npcHandler = npcHandler,
+	requiredItem = 2821,
+	rewardItem = 3294,
 	text = "Excellent. Here, take this short sword as a reward.",
 	reset = true,
-}, function(player)
-	return player:getItemCount(2821) > 0
-end, function(player)
-	player:addItem(3294, 1)
-	player:removeItem(2821, 1)
-end)
-bookKeyword:addChildKeyword({ "yes" }, StdModule.say, {
+})
+bookKeyword:addChildKeyword({ "^%s*yes%s*$" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "Mhm, whatever you have there, it is not my notebook.",
 	reset = true,

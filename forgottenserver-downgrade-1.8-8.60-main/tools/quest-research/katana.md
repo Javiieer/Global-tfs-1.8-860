@@ -4,6 +4,7 @@ Adaptación sobre el OTBM convertido, con los Client IDs de Mateuz y la guía hi
 
 | Paso | Coordenadas | Identificador |
 | --- | --- | --- |
+| Tumba central | `32151,32150,7` | Suelo 593 en el OTBM. La pala de Mateuz lo transforma en el agujero 594. |
 | Cuerpo con Silver Key | `32176,32132,9` | UID 64110, llave 2969 con AID 4603 |
 | Puerta con llave | `32179,32149,10` | AID 4603 |
 | Palanca oculta | `32182,32145,11` | AID 5637 |
@@ -18,3 +19,16 @@ Una prueba Lua con objetos simulados comprobó que la palanca abre y cierra, y q
 En la instancia aislada, el motor abrió y cerró la puerta de la palanca y clonó la llave con su AID. Tres exploradores llegaron por teletransporte a sus cuerpos respectivos, recibieron el premio y comprobaron que el segundo intento quedaba bloqueado. [Resultados de Astra](resultados/pruebas-katana/clasificacion.csv)
 
 [Guía histórica de Katana Quest](https://tibia-wiki.com/8.60/en/quests/Katana_Quest)
+
+La revisión de la entrada cotejó el suelo de la tumba y la transformación
+de la pala, incluido el cierre del agujero tras 60 segundos según
+`items.xml`. El recorrido a probar va por el agujero oeste hacia los
+esqueletos, luego al punto de cuerda al este y a los campos de veneno.
+Después de obtener la llave, bajar por el agujero al este, usar la llave
+AID 4603, accionar la palanca y reclamar los dos premios antes de volver.
+Anotar en Astra cualquier cambio de piso o puerta que bloquee el trayecto.
+
+Una prueba del manejador Lua con dos jugadores simulados confirmó en los
+UID 64110–64112 que un inventario lleno permite reintentar, que el segundo
+cobro exitoso se bloquea y que un segundo personaje puede reclamar su
+propio premio. [Ubicación histórica de la tumba](https://www.tibiawiki.com.br/wiki/Katana_Quest)

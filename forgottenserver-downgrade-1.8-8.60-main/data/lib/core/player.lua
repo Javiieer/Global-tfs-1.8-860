@@ -540,7 +540,9 @@ do
 		useStamina(self)
 
 		local staminaMinutes = self:getStamina()
-		if staminaMinutes > 2400 and self:isPremium() then
+		if staminaMinutes == 0 then
+			self:setExperienceRate(ExperienceRateType.STAMINA, 0)
+		elseif staminaMinutes > 2400 and self:isPremium() then
 			self:setExperienceRate(ExperienceRateType.STAMINA, 150)
 		elseif staminaMinutes <= 840 then
 			self:setExperienceRate(ExperienceRateType.STAMINA, 50)

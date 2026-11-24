@@ -110,7 +110,8 @@ function firstItems.onLogin(player)
 		return true
 	end
 
-	if lastLogin > 0 then
+	local town = player:getTown()
+	if lastLogin > 0 or (town and town:getId() == 22) then
 		return true
 	end
 

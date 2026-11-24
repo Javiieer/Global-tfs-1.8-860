@@ -2,6 +2,16 @@ modalDialog = nil
 lastDialogChoices = 0
 lastDialogChoice = 0
 lastDialogAnswer = 0
+local rookgaardObjectives = {
+  [86001] = 'Find Santiago',
+  [86002] = 'Open the chest and equip your coat',
+  [86003] = 'Bring back three cockroach legs',
+  [86004] = 'Take a branch to Zirella',
+  [86005] = 'Dig for the rope, then find Carlos',
+  [86006] = 'Cross the bridge',
+  [86007] = 'Explore the village and reach level 8',
+  [86008] = 'Find The Oracle in the Academy'
+}
 
 function init()
   g_ui.importStyle('modaldialog')
@@ -41,9 +51,19 @@ function onModalDialog(id, title, message, buttons, enterButton, escapeButton, c
   local choiceList = modalDialog:getChildById('choiceList')
   local choiceScrollbar = modalDialog:getChildById('choiceScrollBar')
   local buttonsPanel = modalDialog:getChildById('buttonsPanel')
+  local rookgaardObjective = #choices == 0 and rookgaardObjectives[id]
 
   modalDialog:setText(title)
   messageLabel:setText(message)
+  if rookgaardObjective then
+    modalDialog:setColor('#f1d69e')
+    local objective = g_ui.createWidget('RookgaardObjective', modalDialog)
+    objective:getChildById('objectiveLabel'):setText(rookgaardObjective)
+    messageLabel:setMarginTop(64)
+    messageLabel:setMarginLeft(0)
+    messageLabel:setColor('#e5ddd1')
+    buttonsPanel:setHeight(28)
+  end
   choiceList:focus()
 
   local labelHeight
@@ -77,8 +97,8 @@ function onModalDialog(id, title, message, buttons, enterButton, escapeButton, c
     local buttonId = buttons[i][1]
     local buttonText = buttons[i][2]
 
-    local button = g_ui.createWidget('ModalButton', buttonsPanel)
-    button:setText(buttonText)
+    local button = g_ui.createWidget(rookgaardObjective and 'RookgaardContinueButton' or 'ModalButton', buttonsPanel)
+    button:setText(rookgaardObjective and 'Continue' or buttonText)
     button.onClick = function(self)
                        local focusedChoice = choiceList:getFocusedChild()
                        local choice = 0xFF
@@ -106,10 +126,13 @@ function onModalDialog(id, title, message, buttons, enterButton, escapeButton, c
   buttonsWidth = buttonsWidth + horizontalPadding
 
   local labelWidth = math.min(600, math.floor(message:len() * 1.5))
+  if rookgaardObjective then
+    labelWidth = 390
+  end
   modalDialog:setWidth(math.min(modalDialog.maximumWidth, math.max(buttonsWidth, labelWidth, modalDialog.minimumWidth)))
   messageLabel:setTextWrap(true)
 
-  modalDialog:setHeight(90 + additionalHeight + messageLabel:getHeight())
+  modalDialog:setHeight(90 + additionalHeight + messageLabel:getHeight() + (rookgaardObjective and 75 or 0))
 
   local enterFunc = function()
     local focusedChoice = choiceList:getFocusedChild()

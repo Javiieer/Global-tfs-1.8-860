@@ -71,39 +71,51 @@ keywordHandler:addFarewellKeyword({ "bye" }, { npcHandler = npcHandler, text = "
 keywordHandler:addAliasKeyword({ "farewell" })
 
 -- Rats
-local ratsKeyword = keywordHandler:addKeyword({ "%d+", "dead", "rat" }, StdModule.say, { npcHandler = npcHandler }, function(player, data)
-	npcHandler.rats[player.uid] = data[1]
-	return data[1] and data[1] > 0 and data[1] < 0xFFFFFFFF
-end, function(player)
-	npcHandler:say(string.format("Have you brought %d dead rats to me to pick up your reward?", npcHandler.rats[player.uid]), player.uid)
-end)
-ratsKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "Thank you! Here is your reward.", reset = true }, function(player)
-	return player:getItemCount(3994) >= npcHandler.rats[player.uid]
-end, function(player)
-	player:removeItem(3994, npcHandler.rats[player.uid])
-	player:addMoney(2 * npcHandler.rats[player.uid])
-end)
-ratsKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "HEY! You don't have so many!", reset = true })
-ratsKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Go and find some rats to kill!", reset = true })
+local ratKeyword = keywordHandler:addKeyword({ "^%s*dead rats?%s*$", "^%s*%d+%s+dead rats?%s*$" }, function(cid, message)
+	if not npcHandler:isFocused(cid) then
+		return false
+	end
 
-local ratKeyword = keywordHandler:addKeyword({ "dead", "rat" }, StdModule.say, { npcHandler = npcHandler, text = "Have you brought a dead rat to me to pick up your reward?" })
-ratKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "Thank you! Here is your reward.", reset = true }, function(player)
-	return player:getItemCount(3994) > 0
-end, function(player)
-	player:removeItem(3994, 1)
-	player:addMoney(2)
+	local amount = tonumber(message:match("^%s*(%d+)")) or 1
+	if amount < 1 or amount >= 0xFFFFFFFF then
+		npcHandler.rats[cid] = nil
+		npcHandler:say("Tell me how many fresh dead rats you brought.", cid)
+		return true
+	end
+
+	npcHandler.rats[cid] = amount
+	local corpses = amount == 1 and "a dead rat" or string.format("%d dead rats", amount)
+	npcHandler:say("Have you brought " .. corpses .. " to me to pick up your reward?", cid)
+	return true
 end)
-ratKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "HEY! You don't have one! Stop playing tricks on me or I'll give you some extra work!", reset = true })
+ratKeyword:addChildKeyword({ "^%s*yes%s*$" }, function(cid)
+	local player = Player(cid)
+	if not player or not npcHandler:isFocused(cid) then
+		return false
+	end
+
+	local amount = npcHandler.rats[cid]
+	npcHandler.rats[cid] = nil
+	if amount and player:getItemCount(3994) >= amount and player:removeItem(3994, amount) then
+		player:addMoney(2 * amount)
+		npcHandler:say("Thank you! Here is your reward.", cid)
+	else
+		npcHandler:say("HEY! You don't have that many fresh dead rats!", cid)
+	end
+	npcHandler:resetNpc(cid)
+	return true
+end)
 ratKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "Go and find some rats to kill!", reset = true })
 
 -- Quest
 local boxKeyword = keywordHandler:addKeyword({ "box" }, StdModule.say, { npcHandler = npcHandler, text = "Do you have a suitable present box for me?" })
-boxKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npcHandler, text = "THANK YOU! Here is a helmet that will serve you well.", reset = true }, function(player)
-	return player:getItemCount(2856) > 0
-end, function(player)
-	player:removeItem(2856, 1)
-	player:addItem(3374, 1)
-end)
+boxKeyword:addChildKeyword({ "^%s*yes%s*$" }, StdModule.exchangeItem, {
+	npcHandler = npcHandler,
+	requiredItem = 2856,
+	rewardItem = 3374,
+	text = "THANK YOU! Here is a helmet that will serve you well.",
+	reset = true,
+})
 boxKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "HEY! You don't have one! Stop playing tricks on me or I'll give you some extra work!", reset = true })
 
 keywordHandler:addKeyword({ "mission" }, StdModule.say, { npcHandler = npcHandler, text = "Well, I would like to send our king a little present but I do not have a suitable box. If you find a nice box, please bring it to me." }, function(player)

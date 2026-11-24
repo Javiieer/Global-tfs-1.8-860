@@ -2,6 +2,26 @@ local config = {
     time = "09:55:00"
 }
 
+local function restockCaptainIgluesChest()
+    local tile = Tile(Position(32038, 32121, 13))
+    local chest = tile and (tile:getItemById(2472) or tile:getItemById(2481))
+    if not chest or not chest:isContainer() or chest:getUniqueId() ~= 0 or chest:getActionId() ~= 0 then
+        return
+    end
+
+    local salmonCount = chest:getItemCountById(3579)
+    if salmonCount < 12 then
+        chest:addItem(3579, 12 - salmonCount)
+    end
+
+    if chest:getItemCountById(3506) == 0 then
+        local letter = chest:addItem(3506, 1)
+        if letter then
+            letter:setAttribute(ITEM_ATTRIBUTE_TEXT, "Treasure of Captain Iglue")
+        end
+    end
+end
+
 local function ServerSave()
     if CustomMarket and CustomMarket.updateStatistics then
         CustomMarket.updateStatistics()
@@ -10,6 +30,7 @@ local function ServerSave()
     if configManager.getBoolean(configKeys.SERVER_SAVE_SHUTDOWN) then
         Game.setGameState(GAME_STATE_SHUTDOWN)
     else
+        restockCaptainIgluesChest()
         local closeAtServerSave = configManager.getBoolean(configKeys.SERVER_SAVE_CLOSE)
         if closeAtServerSave then
             Game.setGameState(GAME_STATE_CLOSED)

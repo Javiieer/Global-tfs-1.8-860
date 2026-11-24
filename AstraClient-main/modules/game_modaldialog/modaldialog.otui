@@ -88,3 +88,36 @@ ModalDialog < MainWindow
       align-right: true
 
   ChoiceScrollBar
+
+RookgaardObjective < UIWidget
+  anchors.top: parent.top
+  anchors.left: parent.left
+  anchors.right: parent.right
+  height: 52
+  background-color: #262329
+  border-width: 1
+  border-color: #766140
+  phantom: true
+
+  UIWidget
+    id: questIcon
+    size: 24 24
+    anchors.left: parent.left
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 12
+    image-source: /images/game/npcicons/icon_quest
+    phantom: true
+
+  Label
+    id: objectiveLabel
+    anchors.left: questIcon.right
+    anchors.right: parent.right
+    anchors.verticalCenter: parent.verticalCenter
+    margin-left: 12
+    margin-right: 12
+    color: #f1d69e
+    phantom: true
+
+RookgaardContinueButton < ModalButton
+  size: 104 24
+  color: #f1d69e

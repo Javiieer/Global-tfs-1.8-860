@@ -3,7 +3,7 @@
 local event = Event()
 
 function event.onGainSkillTries(player, skill, tries, artificial)
-	if artificial then
+	if artificial or not configManager.getBoolean(configKeys.BATTLEPASS_SYSTEM_ENABLED) then
 		return tries
 	end
 

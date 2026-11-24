@@ -1,4 +1,5 @@
 local loginMessage = CreatureEvent("loginMessage")
+local showTutorialHint = dofile("data/lib/rookgaard_tutorial_hints.lua")
 
 function loginMessage.onLogin(player)
     local rewardChest = player:getRewardChest()
@@ -15,8 +16,13 @@ function loginMessage.onLogin(player)
     local serverName = configManager.getString(configKeys.SERVER_NAME)
     local loginStr = "Welcome to " .. serverName .. "!"
     if player:getLastLoginSaved() <= 0 then
-        loginStr = loginStr .. " Please choose your outfit."
-        player:sendOutfitWindow()
+        local town = player:getTown()
+        if town and town:getId() == 22 then
+            showTutorialHint(player, "welcome")
+        else
+            loginStr = loginStr .. " Please choose your outfit."
+            player:sendOutfitWindow()
+        end
     else
         loginStr = string.format("Your last visit in %s: %s.", serverName, os.date("%d %b %Y %X", player:getLastLoginSaved()))
     end

@@ -12,9 +12,18 @@ local chests = {
     [64115] = {quest = "bear-room", item = 3354, position = Position(32144, 32096, 11)},
     [64116] = {quest = "bear-room", item = 2853, position = Position(32146, 32097, 11)},
     [64117] = {quest = "present", item = 2854, position = Position(32149, 32105, 11)},
+    [64118] = {quest = "captain-iglues-treasure", item = 2853, position = Position(32039, 32121, 13)},
     [64119] = {quest = "combat-knife", item = 3292, position = Position(32102, 32235, 8)},
     [64120] = {quest = "rapier", item = 3272, position = Position(32099, 32198, 9)},
+    [64122] = {quest = "dragon-corpse", item = 2853, position = Position(32179, 32224, 9)},
+    [64123] = {quest = "goblin-temple", item = 2853, position = Position(31973, 32209, 12)},
+    [64124] = {quest = "goblin-temple", item = 2853, milkVial = true, position = Position(31977, 32209, 12)},
+    [64125] = {quest = "minotaur-hell", item = 3283, position = Position(32124, 32064, 12)},
+    [64126] = {quest = "minotaur-hell", item = 2853, position = Position(32127, 32065, 12)},
+    [64127] = {quest = "minotaur-hell", item = 3483, position = Position(32130, 32066, 12)},
     [64130] = {quest = "short-sword", item = 2821, position = Position(32171, 32197, 7)},
+    [64131] = {quest = "studded-legs", item = 2984, position = Position(32005, 32139, 3)},
+    [64135] = {quest = "student-book", item = 7879, position = Position(32097, 32187, 8)},
     [64113] = {quest = "bear-room", item = 2970, itemAction = 4601, position = Position(32150, 32112, 12)},
     [64110] = {quest = "katana", item = 2969, itemAction = 4603, position = Position(32176, 32132, 9)},
     [64111] = {quest = "katana", item = 3300, position = Position(32174, 32149, 11)},
@@ -29,7 +38,22 @@ local function cloneReward(chest, reward)
         local template = chest:getSize() == 1 and chest:getItem(0)
         if not template or template:getId() ~= reward.item then return nil end
         if reward.itemAction and template:getActionId() ~= reward.itemAction then return nil end
-        return template:clone()
+        local item = template:clone()
+        if not item or not reward.milkVial then
+            return item
+        end
+
+        -- The converted map stores an empty special flask here.
+        for _, content in ipairs(item:getItems()) do
+            if content:getId() == 110 then
+                local vial = Game.createItem(2874, FLUID_MILK)
+                if not vial or not content:remove() or item:addItemEx(vial) ~= RETURNVALUE_NOERROR then
+                    return nil
+                end
+                return item
+            end
+        end
+        return nil
     end
     if chest:getSize() ~= #reward.contents then return nil end
 

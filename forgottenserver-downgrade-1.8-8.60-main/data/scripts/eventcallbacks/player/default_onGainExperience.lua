@@ -50,42 +50,9 @@ function event.onGainExperience(player, source, exp, rawExp, sendText)
 	-- Stamina modifier
 	player:updateStamina()
 
-	-- Experience Rates
+	-- Classic monster experience scales only with the server rate and stamina.
 	local staminaRate = player:getExperienceRate(ExperienceRateType.STAMINA)
-	if staminaRate ~= 100 then exp = exp * staminaRate / 100 end
-
-	local baseRate = player:getExperienceRate(ExperienceRateType.BASE)
-	if baseRate ~= 100 then exp = exp * baseRate / 100 end
-
-	local lowLevelRate = player:getExperienceRate(ExperienceRateType.LOW_LEVEL)
-	if lowLevelRate ~= 100 then exp = exp * lowLevelRate / 100 end
-
-	if player.getXpBoostTime and player:getXpBoostTime() > 0 and player:getStamina() > 840 then
-		local xpBoostPercent = player:getXpBoostPercent()
-		if xpBoostPercent > 0 then
-			exp = exp * (100 + xpBoostPercent) / 100
-		end
-	end
-
-	local bonusRate = player:getExperienceRate(ExperienceRateType.BONUS)
-	if bonusRate ~= 100 then exp = exp * bonusRate / 100 end
-
-	if PreySystem and source and source:isMonster() then
-		local bonusType, bonusValue = PreySystem.getBonus(player, source:getName())
-		if bonusType == PreySystem.BONUS_XP then
-			exp = exp + math.floor(exp * bonusValue / 100)
-		end
-	end
-
-	-- Influenced Monster Multiplier
-	if source and source:isMonster() and source:isInfluenced() then
-		local level = source:getInfluencedLevel()
-		local multipliers = {2, 4, 6, 8, 10}
-		local mult = multipliers[level] or 1
-		exp = exp * mult
-	end
-
-	return exp
+	return exp * staminaRate / 100
 end
 
 event:register()
@@ -127,30 +94,18 @@ function message.onGainExperience(self, source, exp, rawExp, sendText)
 		local monsterName = source and source:getName() or "Unknown"
 		local playerId = self:getId()
 		local playerGuid = self:getGuid()
-		local preyXpBonus = 0
-		if PreySystem and source and source:isMonster() then
-			local bonusType, bonusValue = PreySystem.getBonus(self, monsterName)
-			if bonusType == PreySystem.BONUS_XP then
-				preyXpBonus = bonusValue or 0
-			end
-		end
-
 		if not expTracker[playerGuid] then
 			expTracker[playerGuid] = { monsters = {}, eventId = nil }
 		end
 
 		local playerTracker = expTracker[playerGuid]
 		if not playerTracker.monsters[monsterName] then
-			playerTracker.monsters[monsterName] = { totalExp = 0, count = 0, preyXpBonus = 0 }
+			playerTracker.monsters[monsterName] = { totalExp = 0, count = 0 }
 		end
 
 		local trackerState = playerTracker.monsters[monsterName]
 		trackerState.totalExp = trackerState.totalExp + exp
 		trackerState.count = trackerState.count + 1
-		if preyXpBonus > 0 then
-			trackerState.preyXpBonus = preyXpBonus
-		end
-
 		if playerTracker.eventId then
 			return exp
 		end
@@ -170,20 +125,15 @@ function message.onGainExperience(self, source, exp, rawExp, sendText)
 
 			local expValue = 0
 			local count = 0
-			local preyBonus = 0
 			for _, monsterTracker in pairs(monsters) do
 				expValue = expValue + (monsterTracker.totalExp or 0)
 				count = count + (monsterTracker.count or 0)
-				preyBonus = math.max(preyBonus, monsterTracker.preyXpBonus or 0)
 			end
 			expValue = math.floor(expValue)
 
 			if expValue > 0 then
 				local expString = getExperienceText(expValue)
-				local preySuffix = ""
-				if preyBonus > 0 then
-					preySuffix = string.format(" (Prey Bonus XP +%d%%)", preyBonus)
-				end
+				local message = "You gained " .. expString .. " for killing " .. killText .. "."
 
 				local killText = getKillText(monsters, count)
 				local message = "You gained " .. expString .. " for killing " .. killText .. preySuffix .. "."

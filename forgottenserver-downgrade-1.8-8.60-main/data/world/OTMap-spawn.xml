@@ -92204,4 +92204,13 @@
 		<monster name="Mahrdis" x="1" y="1" z="15" spawntime="240" />
 	</spawn>
 	<spawn centerx="33191" centery="32957" centerz="15" radius="1" />
+	<spawn centerx="32032" centery="32273" centerz="6" radius="1">
+		<npc name="Santiago" x="0" y="0" z="6" spawntime="60" direction="2" />
+	</spawn>
+	<spawn centerx="32059" centery="32270" centerz="7" radius="1">
+		<npc name="Zirella" x="0" y="0" z="7" spawntime="60" direction="2" />
+	</spawn>
+	<spawn centerx="32082" centery="32267" centerz="7" radius="1">
+		<npc name="Carlos" x="0" y="0" z="7" spawntime="60" direction="2" />
+	</spawn>
 </spawns>

@@ -59,63 +59,67 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
+local showTutorialHint = dofile("data/lib/rookgaard_tutorial_hints.lua")
 local storeTalkCid = {}
 local function greetCallback(npc, creature)
 	local player = Player(creature)
 	local playerId = player:getId()
+	local progress = player:questKV("the-beginning"):scoped("santiago")
 
-	if player:getStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoNpcGreetStorage) < 1 then
-		player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoNpcGreetStorage, 1)
-		player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoQuestLog, 1)
+	local stage = progress:get("greeting") or 0
+	if stage < 1 then
+		showTutorialHint(player, "welcome")
+		progress:set("greeting", 1)
+		progress:set("journal", 1)
 		npcHandler:setMessage(MESSAGE_GREET, "Hello |PLAYERNAME|, nice to see you on Rookgaard! I saw you walking by and wondered if you could help me. Could you? Please, say {yes}!")
 		storeTalkCid[playerId] = 0
-	elseif player:getStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoNpcGreetStorage) == 1 then
+	elseif stage == 1 then
 		npcHandler:setMessage(MESSAGE_GREET, "Oh, |PLAYERNAME|, it's you again! It's probably impolite to disturb a busy adventurer like you, but I really need help. Please, say {yes}!")
 		storeTalkCid[playerId] = 0
-	elseif player:getStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoNpcGreetStorage) == 2 then
+	elseif stage == 2 then
 		npcHandler:say("Oh, what's wrong? As I said, simply go to my house south of here and go upstairs. Then come back and we'll continue our chat.", npc, creature)
 		Position(32033, 32277, 6):sendMagicEffect(CONST_ME_TUTORIALARROW)
 		return false
-	elseif player:getStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoNpcGreetStorage) == 3 then
+	elseif stage == 3 then
 		npcHandler:setMessage(MESSAGE_GREET, "Welcome back, |PLAYERNAME|! Ahh, you found my chest. Let me take a look at you. You put on that coat, {yes}?")
 		storeTalkCid[playerId] = 2
-	elseif player:getStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoNpcGreetStorage) == 4 then
+	elseif stage == 4 then
 		npcHandler:setMessage(MESSAGE_GREET, "Hey, I want to give you a weapon for free! You should not refuse that, in fact you should say '{yes}'!")
 		storeTalkCid[playerId] = 2
-	elseif player:getStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoNpcGreetStorage) == 5 then
+	elseif stage == 5 then
 		npcHandler:say("I've forgotten to tell you something. Of course I need proof that you killed cockroaches. Please bring me at least 3 of their legs. Good luck!", npc, creature)
 		return false
-	elseif player:getStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoNpcGreetStorage) == 6 then
+	elseif stage == 6 then
 		if player:removeItem(7882, 3) then
 			npcHandler:setMessage(MESSAGE_GREET, "Good job! For that, I'll grant you 100 experience points! Oh - what was that? I think you advanced a level, {right}?")
 			player:addExperience(100, true)
 			player:getPosition():sendMagicEffect(CONST_ME_GIFT_WRAPS)
-			player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoQuestLog, 5)
-			player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoNpcGreetStorage, 7)
+			progress:set("journal", 5)
+			progress:set("greeting", 7)
 			storeTalkCid[playerId] = 4
 		else
 			npcHandler:say("I've forgotten to tell you something. Of course I need proof that you killed cockroaches. Please bring me at least 3 of their legs. Good luck!", npc, creature)
 			return false
 		end
-	elseif player:getStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoNpcGreetStorage) == 7 then
+	elseif stage == 7 then
 		npcHandler:setMessage(MESSAGE_GREET, "Welcome back! Where were we... ? Ah, right, I asked you if you saw your 'level up'! You did, {right}?")
 		storeTalkCid[playerId] = 4
-	elseif player:getStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoNpcGreetStorage) == 8 then
+	elseif stage == 8 then
 		npcHandler:setMessage(MESSAGE_GREET, "Welcome back! Where were we... ? Ah, right, I asked you if those nasty cockroaches {hurt} you! Did they?")
 		storeTalkCid[playerId] = 5
-	elseif player:getStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoNpcGreetStorage) == 9 then
+	elseif stage == 9 then
 		npcHandler:setMessage(MESSAGE_GREET, "Welcome back! Where were we... ? Ah, right, I asked you if I should demonstrate some damage on you. Let's do it, {okay}?")
 		storeTalkCid[playerId] = 6
-	elseif player:getStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoNpcGreetStorage) == 10 then
+	elseif stage == 10 then
 		npcHandler:setMessage(MESSAGE_GREET, "Welcome back! Where were we... ? Ah, right, I was about to show you how you regain health, right?")
 		storeTalkCid[playerId] = 7
-	elseif player:getStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoNpcGreetStorage) == 11 then
+	elseif stage == 11 then
 		npcHandler:setMessage(MESSAGE_GREET, "Welcome back! Where were we... ? Ah, right, I gave you a fish to eat?")
 		storeTalkCid[playerId] = 8
-	elseif player:getStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoNpcGreetStorage) == 12 then
+	elseif stage == 12 then
 		npcHandler:setMessage(MESSAGE_GREET, "Welcome back! Where were we... ? Ah, right, I asked you if you saw Zirella! Did you?")
 		storeTalkCid[playerId] = 9
-	elseif player:getStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoNpcGreetStorage) == 13 then
+	elseif stage == 13 then
 		npcHandler:setMessage(MESSAGE_GREET, "Hello again, |PLAYERNAME|! It's great to see you. If you like, we can chat a little. Just use the highlighted {keywords} again to choose a {topic}.")
 	end
 	return true
@@ -124,6 +128,7 @@ end
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
+	local progress = player:questKV("the-beginning"):scoped("santiago")
 
 	if not npcHandler:checkInteraction(npc, creature) then
 		return false
@@ -133,11 +138,12 @@ local function creatureSayCallback(npc, creature, type, message)
 		if storeTalkCid[playerId] == 0 then
 			npcHandler:say("Great, please go to my house, just a few steps south of here. Upstairs in my room, you'll find a chest. You can keep what you find inside of it! Come back after you got it and greet me to talk to me again. {Yes}?", npc, creature)
 			Position(32033, 32277, 6):sendMagicEffect(CONST_ME_TUTORIALARROW)
+			showTutorialHint(player, "coat")
 			storeTalkCid[playerId] = 1
 		elseif storeTalkCid[playerId] == 1 then
 			npcHandler:say("Alright! Do you see the button called 'Quest Log'? There you can check the status of quests, like this one. {Bye} for now!", npc, creature)
-			player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoNpcGreetStorage, 2)
-			player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoQuestLog, 2)
+			progress:set("greeting", 2)
+			progress:set("journal", 2)
 			player:sendTutorial(3)
 			npcHandler:removeInteraction(npc, creature)
 			npcHandler:resetNpc(creature)
@@ -146,7 +152,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				local coatSlot = player:getSlotItem(CONST_SLOT_ARMOR)
 				if coatSlot then
 					npcHandler:say("Ah, no need to say anything, I can see it suits you perfectly. Now we're getting to the fun part, let's get you armed! Are you ready for some {action}?", npc, creature)
-					player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoNpcGreetStorage, 4)
+					progress:set("greeting", 4)
 					storeTalkCid[playerId] = 3
 				else
 					npcHandler:say("Oh, you don't wear it properly yet. You need to drag and drop it from your bag to your armor slot. Here, let me show you again. Is it a little {clearer} now?", npc, creature)
@@ -160,30 +166,31 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 		elseif storeTalkCid[playerId] == 3 then
 			npcHandler:say("I knew I could count on you. Here, take this good and sturdy weapon in your hand. Then go back to my house and down the ladder. Good luck, and {bye} for now!", npc, creature)
-			player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoQuestLog, 4)
-			player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoNpcGreetStorage, 5)
+			progress:set("journal", 4)
+			progress:set("greeting", 5)
 			Position(32036, 32277, 6):sendMagicEffect(CONST_ME_TUTORIALARROW)
+			showTutorialHint(player, "cellar")
 			player:addItem(3270, 1)
 			npcHandler:removeInteraction(npc, creature)
 			npcHandler:resetNpc(creature)
 		elseif storeTalkCid[playerId] == 4 then
 			npcHandler:say("That's just great! Now you have more health points, can carry more stuff and walk faster. Talking about health, did you get {hurt} by those cockroaches?", npc, creature)
-			player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoNpcGreetStorage, 8)
-			player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoQuestLog, 6)
+			progress:set("greeting", 8)
+			progress:set("journal", 6)
 			storeTalkCid[playerId] = 5
 		elseif storeTalkCid[playerId] == 5 then
 			npcHandler:say("Really? You look fine to me, must have been just a scratch. Well, there are much more dangerous monsters than cockroaches out there. Take a look at your status bar. You have 155 Health right now. I'll show you something, {yes}?", npc, creature)
 			player:sendTutorial(19)
-			player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoNpcGreetStorage, 9)
-			player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoQuestLog, 7)
+			progress:set("greeting", 9)
+			progress:set("journal", 7)
 			storeTalkCid[playerId] = 6
 		elseif storeTalkCid[playerId] == 6 then
 			npcHandler:say("This is an important lesson from me - an experienced veteran fighter. Take this! Look at your status bar again. As you can see, you've lost health. Now I'll tell you how to heal that, {yes}?", npc, creature)
 			player:getPosition():sendMagicEffect(CONST_ME_MORTAREA)
 			npc:getPosition():sendMagicEffect(CONST_ME_MORTAREA)
 			player:addHealth(-20, COMBAT_PHYSICALDAMAGE)
-			player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoNpcGreetStorage, 10)
-			player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoQuestLog, 8)
+			progress:set("greeting", 10)
+			progress:set("journal", 8)
 			player:sendTutorial(19)
 			storeTalkCid[playerId] = 7
 		elseif storeTalkCid[playerId] == 7 then
@@ -191,19 +198,19 @@ local function creatureSayCallback(npc, creature, type, message)
 				"Here, take this fish which I've caught myself. Find it in your inventory, then 'Use' it to eat it. This will slowly refill your health. ...",
 				"By the way: If your hitpoints are below 150, you will regenerate back to 150 hitpoints after few seconds as long as you are not hungry, outside a protection zone and do not have a battle sign. {Easy}, yes?",
 			}, npc, creature)
-			player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoQuestLog, 9)
+			progress:set("journal", 9)
 			player:addItem(3578, 1)
-			player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoNpcGreetStorage, 11)
+			progress:set("greeting", 11)
 			storeTalkCid[playerId] = 8
 		elseif storeTalkCid[playerId] == 8 then
 			npcHandler:say("I knew you'd get it right away. You can loot food from many creatures, such as deer and rabbits. You can find them in the forest nearby. By the way... have you seen {Zirella}?", npc, creature)
-			player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoNpcGreetStorage, 12)
-			player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoQuestLog, 10)
+			progress:set("greeting", 12)
+			progress:set("journal", 10)
 			storeTalkCid[playerId] = 9
 		elseif storeTalkCid[playerId] == 9 then
 			npcHandler:say("Really?? She was looking for someone to help her. Maybe you could go and see her. She lives just to the east and down the mountain. So, thank you again and {bye} for now!", npc, creature)
-			player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoNpcGreetStorage, 13)
-			player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoQuestLog, 11)
+			progress:set("greeting", 13)
+			progress:set("journal", 11)
 			player:addMapMark(Position(32045, 32270, 6), MAPMARK_GREENSOUTH, "To Zirella")
 			npcHandler:removeInteraction(npc, creature)
 			npcHandler:resetNpc(creature)
@@ -214,15 +221,15 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:getPosition():sendMagicEffect(CONST_ME_MORTAREA)
 			npc:getPosition():sendMagicEffect(CONST_ME_MORTAREA)
 			player:addHealth(-20, COMBAT_PHYSICALDAMAGE)
-			player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoNpcGreetStorage, 8)
+			progress:set("greeting", 8)
 			player:sendTutorial(19)
 			storeTalkCid[playerId] = 7
 		end
 	elseif MsgContains(message, "action") then
 		if storeTalkCid[playerId] == 3 then
 			npcHandler:say("I knew I could count on you. Here, take this good and sturdy weapon in your hand. Then go back to my house and down the ladder. Good luck, and {bye} for now!", npc, creature)
-			player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoQuestLog, 4)
-			player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoNpcGreetStorage, 5)
+			progress:set("journal", 4)
+			progress:set("greeting", 5)
 			Position(32036, 32277, 6):sendMagicEffect(CONST_ME_TUTORIALARROW)
 			player:addItem(3270, 1)
 			npcHandler:removeInteraction(npc, creature)
@@ -231,8 +238,8 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif MsgContains(message, "easy") then
 		if storeTalkCid[playerId] == 8 then
 			npcHandler:say("I knew you'd get it right away. You can loot food from many creatures, such as deer and rabbits. You can find them in the forest nearby. By the way... have you seen {Zirella}?", npc, creature)
-			player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoNpcGreetStorage, 11)
-			player:setStorageValue(Storage.Quest.U8_2.TheBeginningQuest.SantiagoQuestLog, 10)
+			progress:set("greeting", 11)
+			progress:set("journal", 10)
 			storeTalkCid[playerId] = 9
 		end
 	end

@@ -35,6 +35,30 @@ if Modules == nil then
     -- Notice: The members of StdModule have not yet been tested. If you find any bugs, please report them to me.
     -- Usage:
     -- keywordHandler:addKeyword({"offer"}, StdModule.say, {npcHandler = npcHandler, text = "I sell many powerful melee weapons."})
+    function StdModule.exchangeItem(cid, message, keywords, parameters, node)
+        local npcHandler = parameters.npcHandler
+        local player = Player(cid)
+        if not player or not npcHandler:isFocused(cid) or player:getItemCount(parameters.requiredItem) == 0 then
+            return false
+        end
+
+        local reward = Game.createItem(parameters.rewardItem, 1)
+        if not reward then return true end
+
+        local result = player:addItemEx(reward, false)
+        if result ~= RETURNVALUE_NOERROR then
+            player:sendCancelMessage(Game.getReturnMessage(result))
+            return true
+        end
+
+        if not player:removeItem(parameters.requiredItem, 1) then
+            reward:remove()
+            return true
+        end
+
+        return StdModule.say(cid, message, keywords, parameters, node)
+    end
+
     function StdModule.say(cid, message, keywords, parameters, node)
         local npcHandler = parameters.npcHandler
         if npcHandler == nil then

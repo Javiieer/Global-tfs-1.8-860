@@ -17,9 +17,19 @@ slots equipados además de la mochila. La [segunda ronda](resultados/prueba-will
 confirmó que la palmera seguía bloqueada y que Willie cambió la banana
 por el Studded Shield. El escudo quedó guardado en el inventario.
 
-La búsqueda del objeto Honey Flower es otra quest. El AID 5640 del
-pack de referencia no aparece en el mapa convertido, por lo que
-queda pendiente localizar el punto correcto en Nexa.
+Wasp Tower tiene como entrada de referencia `32000,32139,7`. Tras subir con
+cuerda, Mateuz conserva la Honey Flower (2984) dentro del cofre UID 64131,
+AID 2000, en `32005,32139,3`. El cofre ya está registrado para cobro único.
+La guía clásica describe una planta en el último piso. Queda pendiente
+validar el aspecto de ese punto en Nexa si se quiere recuperar la planta.
+
+Lee’Delle (`32024,32196,7`) ya tiene el canje de Honey Flower (2984) por Studded Legs (3362).
+El canje conserva la flor cuando el premio no cabe y admite una entrega
+por cada flor. En Astra queda probar la subida, la recogida, el canje con
+espacio y sin espacio, y un segundo canje con otra flor.
+
+[Wasp Tower](https://www.tibiawiki.com.br/wiki/Wasp_Tower)
+· [Studded Legs 8.60](https://tibia-wiki.com/8.60/en/quests/Studded_Legs_Quest)
 
 [Doublet 8.60](https://tibia-wiki.com/8.60/en/quests/Doublet_Quest)
 · [Studded Shield 8.60](https://tibia-wiki.com/8.60/en/quests/Studded_Shield_Quest)
