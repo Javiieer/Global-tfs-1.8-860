@@ -2,7 +2,7 @@
 
 El corte histórico es la actualización 8.60 del 30 de junio de 2010. El estado de Mateuz corresponde al 25 de noviembre de 2026.
 
-**203 fichas en el inventario.** 17 con su mecánica central comprobada, 9 con avance comprobado, 52 con referencia local pendiente y 125 por ubicar en el servidor. El apéndice incluye eventos y grupos adicionales fuera de ese conteo.
+**203 fichas en el inventario.** 17 con su mecánica central comprobada, 10 con avance comprobado, 51 con referencia local pendiente y 125 por ubicar en el servidor. El apéndice incluye eventos y grupos adicionales fuera de ese conteo.
 
 Una casilla ☑ marca una mecánica terminada según la evidencia disponible. Para cadenas, la casilla se marca tras probar entrada, requisitos, estado, premio y salida. Los recorridos con teletransporte directo solo acreditan los pasos observados. Un storage de Alkurius es una referencia de investigación; el estado persistente definitivo se verifica en Mateuz.
 
@@ -63,7 +63,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☑ | Katana Quest | Tumba 32151,32150,7 y cuerpos UID 64110–64112. [Prueba en Astra](../quest-research/katana.md#recorrido-completo-y-persistencia) | Astra confirmó pala, cuerda, llave 4603, palanca 5637, Katana, Viking Helmet, retorno a la superficie y cobro único tras reiniciar. |
 | ☑ | Minotaur Hell Quest | UIDs 64125–64127. [Prueba en Astra](../quest-research/minotaur-hell-astra.md) | Astra recorrió el puente, Wolf Maze y la sala final, volvió vivo con los tres premios y comprobó el cobro único tras reiniciar. |
 
-### Parcial · 9
+### Parcial · 10
 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
@@ -76,8 +76,9 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | Parchment Room Quest | Grupo «Parchment Room» (Edron), 1 sitio. Punto: 33063,31624,15. [Ficha](../quest-research/edron.md) | Disparar la trampa en vivo, observar los cuatro monstruos y localizar/probar la puerta que consume la llave AID 6010. |
 | ☐ | Plate Armor Quest | Grupo «Plate Armor» (Venore), 1 sitio. Punto: 33327,32182,7. [Ficha](../quest-research/resultados/persistencia-quests/clasificacion.csv) | El cofre se cobró en Astra y persistió tras reinicio. Reprobar la llegada y salida desde la entrada normal. |
 | ☐ | Triangle Tower Quest | Grupo «Triangle Tower» (Desert), 1 sitio. Punto: 32573,32121,7. [Ficha](../quest-research/pasajes-clasicos.md) | Recorrer la entrada, accionar la palanca y subir hasta el cofre sin teletransporte. Verificar las tres piezas guardadas. |
+| ☐ | The White Raven Monastery Quest | Carlin y Ghostlands. Family Brooch UID 2286. [Prueba en Astra](../quest-research/white-raven-astra.md) | Acceso y vuelta verificados. Costello activa el encargo en Astra. Queda el recorrido a través de los muros, recoger el diario y canjearlo por el Blessed Ankh. |
 
-### Referenciada · 52
+### Referenciada · 51
 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
@@ -131,7 +132,6 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | Unnatural Selection Quest | Grupo «Unnatural Selection» (Farmine), storage de origen 12330, 21 sitios. Punto: 32236,31096,2 | Probar inicio con el NPC de misión, objetivos, marcas, retorno y diario. |
 | ☐ | Waterfall Quest | Grupo «waterfall», 4 sitios. Punto: 32966,32626,5 | Ubicar la entrada y destino de esta ruta; comprobar el acceso, los objetos de premio y la salida con un personaje normal. Referencia para la búsqueda: Dwarven Ring. |
 | ☐ | What a Foolish Quest | Grupo «What a foolish Quest» (Tibia), storage de origen 3900 | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. La referencia enumera 12 misiones. Referencia para la búsqueda: Jester Outfit. |
-| ☐ | The White Raven Monastery Quest | Grupo «The White Raven Monastery», storage de origen 50200 | Family Brooch UID 2286 y viaje de Dalbrect ya adaptados y probados en Lua. Falta recorrer la ida y vuelta, y adaptar la investigación de Fugio con Costello. |
 | ☐ | Wrath of the Emperor Quest | Grupo «Wrath of the Emperor» (Farmine), storage de origen 12350, 80 sitios. Punto: 32801,32641,15 | Probar la cadena de Zao desde prerrequisitos, misiones y accesos hasta jefes, cobro y cierre del diario. |
 
 ### Por localizar · 125
