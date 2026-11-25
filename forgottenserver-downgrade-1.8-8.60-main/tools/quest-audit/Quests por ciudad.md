@@ -10,7 +10,7 @@ El [inventario general](Inventario%20de%20quests%208.60.md) conserva el estado d
 | 2 | Katana | Recorrer la tumba a pie, comprobar la llave, la puerta y la salida. |
 | 3 | Present | Ir al cofre desde la entrada habitual y volver a la Academia a pie. Probar que Seymour conserva el regalo con inventario lleno y lo cambia por el casco al liberar espacio. |
 | 4 | Short Sword | Recorrer a pie el trayecto entre el cuaderno y Amber. Probar que el cuaderno se conserva con inventario lleno y que el siguiente intento entrega la espada. |
-| 5 | Studded Legs | Subir Wasp Tower con cuerda desde la entrada de referencia `32000,32139,7`. Probar el cofre UID 64131 (`32005,32139,3`) y el canje con Lee’Delle (`32024,32196,7`), también con inventario lleno. Cotejar en Nexa el aspecto de la planta clásica. |
+| 5 | Studded Legs | Astra confirmó las cuatro subidas con cuerda, el cobro único, la bajada y el canje de la flor con Lee’Delle. [Prueba en Astra](../quest-research/rookgaard.md#studded-legs) |
 | 6 | Dragon Corpse | Astra verificó el agujero con pala, el corredor norte con guadaña, el cobro único y el regreso por la escalera. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md) |
 | 7 | Captain Iglues Treasure | El cofre entregó 2 Salmon, se comprobó la reposición del cofre vecino y Amber enseñó `pixo`. Falta unir la ruta de la torre y el regreso a la Academia. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md) |
 | 8 | Minotaur Hell | Astra confirmó los tres cofres, el cobro único y ambos sentidos de la escalera final. Falta recorrer desde el puente de nivel 2 y salir con los premios en una misma sesión. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md) |
@@ -21,9 +21,9 @@ El [inventario general](Inventario%20de%20quests%208.60.md) conserva el estado d
 | 13 | Rat | Seymour en `32103,32195,7`: probar `dead rat` y `2 dead rats` con confirmación `yes`. Revisar pago de 2 gp por cadáver fresco (3994), rechazo sin la cantidad pedida o con cadáver descompuesto, y repetición. Tom y Billy ya ofrecen 2 gp vía `trade`. |
 | 14 | The Beginning | Inicio en PreRook con nivel 1, 0 EXP, vocación 0 e inventario vacío. Se adaptaron los NPC, cofres de cobro único, leña, pala y cuerda. Validar en Astra el recorrido completo, las dos entregas de EXP, la salida por el puente y el flujo del Oráculo a nivel 8. [Ficha](../quest-research/the-beginning.md) |
 
-Completadas en esta lista: Combat Knife, Doublet, Pick, Rapier, Studded Shield, Dragon Corpse, Torch, Student Book, Small Health Potion y Goblin Temple.
+Completadas en esta lista: Combat Knife, Doublet, Pick, Rapier, Studded Shield, Dragon Corpse, Torch, Student Book, Small Health Potion, Goblin Temple y Studded Legs.
 
-Balance de Rookgaard: 10 de 19 completas (52,6 %) y 9 con pruebas parciales.
+Balance de Rookgaard: 11 de 19 completas (57,9 %) y 8 con pruebas parciales.
 Sword of Fury se sigue como plan aparte.
 
 El cofre diario de Captain Iglues recuperó 12 Salmon y una Stamped Letter. Amber enseñó `pixo` y descontó un salmón al confirmar con `yes`. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md)
@@ -48,7 +48,6 @@ objeto. Pendientes los recorridos y los canjes dentro de Astra.
 - **Astra, recorrido compartido.** Bear Room y Present pueden probarse desde
   las mismas ruinas. Llevar pico y cuerda, registrar apertura y salida,
   y seguir a la Academia para el canje con Seymour.
-- **Astra, Wasp Tower.** Subir la torre y canjear la flor con Lee’Delle. Probar que conserva la flor con inventario lleno y que entrega las piernas al liberar espacio.
 - **Astra, rutas restantes.** Katana, Short Sword,
   Minotaur Hell y Captain Iglues requieren el recorrido a pie con un
   personaje normal. Para Rat, comprobar el pago de una y varias ratas
@@ -70,8 +69,7 @@ encima. La caja queda al norte en `32097,32187,8`. Astra comprobó la ruta de id
 1. Con un personaje nuevo, recorrer The Beginning hasta cruzar el puente.
 2. Pasar por la Academia para revisar Student Book, el canje de Amber y las ratas de Seymour.
 3. Hacer Bear Room y Present en la misma salida. Reservar espacio para los premios y volver a Seymour con la caja.
-4. Probar Wasp Tower y Lee’Delle en el sector Premium.
-5. Completar las rutas de Katana, Dragon Corpse, Minotaur Hell y Captain Iglues Treasure. Dejar la salida por el Oráculo para el final.
+4. Completar las rutas de Katana, Dragon Corpse, Minotaur Hell y Captain Iglues Treasure. Dejar la salida por el Oráculo para el final.
 
 ### Salida por Island of Destiny
 

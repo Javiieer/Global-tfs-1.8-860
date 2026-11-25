@@ -2,7 +2,7 @@
 
 El corte histórico es la actualización 8.60 del 30 de junio de 2010. El estado de Mateuz corresponde al 25 de noviembre de 2026.
 
-**202 entradas históricas conciliadas.** 9 con su mecánica central comprobada, 15 con avance comprobado, 53 con referencia local pendiente y 125 por ubicar en el servidor. El apéndice incluye eventos y grupos adicionales, fuera de ese conteo.
+**202 entradas históricas conciliadas.** 10 con su mecánica central comprobada, 15 con avance comprobado, 52 con referencia local pendiente y 125 por ubicar en el servidor. El apéndice incluye eventos y grupos adicionales, fuera de ese conteo.
 
 Una casilla ☑ marca una mecánica terminada según la evidencia disponible. Para cadenas, la casilla se marca tras probar entrada, requisitos, estado, premio y salida. Los recorridos con teletransporte directo solo acreditan los pasos observados. Un storage de Alkurius es una referencia de investigación; el estado persistente definitivo se verifica en Mateuz.
 
@@ -25,7 +25,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 
 ## Lista por quest
 
-### Completada · 9
+### Completada · 10
 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
@@ -38,6 +38,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☑ | Studded Shield Quest | Grupo «banana» (Rookgaard), 1 sitio. Punto: 32172,32169,7. [Ficha](../quest-research/rookgaard.md) | Mecánica cerrada en Astra: la palmera entrega banana una vez y Willie la acepta a cambio del escudo. |
 | ☑ | Small Health Potion Quest | Billy en `32040,32205,7`. [Registro de Astra](../quest-research/goblin-temple-y-billy.md) | Astra comprobó el canje de la Pan de Goblin Temple, la conservación sin capacidad, el reintento, la segunda sartén y el rechazo sin sartén. |
 | ☑ | Goblin Temple Quest | UIDs 64123 y 64124 en `31973,32209,12` y `31977,32209,12`. [Registro de Astra](../quest-research/goblin-temple-y-billy.md) | Astra verificó la ida y vuelta, la pala, la cuerda y el cobro único de ambas bolsas. |
+| ☑ | Studded Legs Quest | Wasp Tower, UID 64131 en `32005,32139,3`, y Lee’Delle en `32024,32196,7`. [Prueba en Astra](../quest-research/rookgaard.md#studded-legs) | Astra verificó cuatro subidas con cuerda, el regreso, la entrega única de Honey Flower y su canje por Studded Legs, con rechazo y reintento tras falta de capacidad. |
 
 ### Parcial · 15
 
@@ -59,7 +60,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | Captain Iglues Treasure Quest | UID 64118 en `32039,32121,13` y cofre diario en `32038,32121,13`. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md) | Astra comprobó el cobro único de 2 Salmon, el cofre diario y el canje que enseña `pixo`. La reposición pasó en TFS. Falta recorrer las cuevas desde la torre y volver a Amber. |
 | ☐ | Minotaur Hell Quest | UID 64125 en `32124,32064,12`, UID 64126 en `32127,32065,12` y UID 64127 en `32130,32066,12`. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md) | Astra confirmó los tres premios, el cobro único y el acceso en ambos sentidos por la escalera final. Falta recorrer desde el puente de nivel 2 y salir con los premios. |
 
-### Referenciada · 53
+### Referenciada · 52
 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
@@ -106,7 +107,6 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | Secret Service Quest | Grupo «Secret Service» (Tibia), storage de origen 12550, 2 sitios. Punto: 32576,31862,14 | Probar el inicio y cierre de cada organización, exclusiones, pruebas, paquete final y repetición. |
 | ☐ | The Shattered Isles Quest | Grupo «The Shattered Isles», storage de origen 12700, 1 sitio. Punto: 31919,32600,10 | Probar permisos de viaje, misiones de Liberty Bay, acceso a islas y entrega del anillo a Eleonore. |
 | ☐ | Steal From Thieves Quest | Grupo «Steal From Thieves» (Ankrahmun), 1 sitio. Punto: 33131,32661,7 | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Brown Mushroom. |
-| ☐ | Studded Legs Quest | Honey Flower en cofre UID 64131, `32005,32139,3`, registrado para cobro único. Lee’Delle en `32024,32196,7`. [Ficha](../quest-research/rookgaard.md) | Probar en Astra la subida con cuerda, el cobro único y el canje con y sin espacio. Cotejar en Nexa el aspecto de la planta clásica. |
 | ☐ | Thais Lighthouse Quest | Grupo «Thais Lighthouse» (Thais), 2 sitios. Punto: 32225,32285,10 | Revisar acceso a la planta superior y al subsuelo, NPC relacionado, mecanismos y premio. |
 | ☐ | The Thieves Guild Quest | Grupo «The Thieves Guild» (Tibia), storage de origen 12501, 3 sitios. Punto: 32337,31814,6 | Validar inicio, robos en orden, puertas y objetos de misión; revisar entrega, diario y recompensas. |
 | ☐ | The Travelling Trader Quest | Grupo «The Travelling Trader Quest» (Tibia), storage de origen 51201, 1 sitio. Punto: 32660,32192,8 | Probar cada NPC y encargo de Rashid, calendario, acceso al comercio y cierre del diario. |

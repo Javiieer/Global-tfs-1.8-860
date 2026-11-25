@@ -1,0 +1,78 @@
+25 de noviembre de 2026. Astra y Mateuz TFS 1.8 con mapa ClientID 860.
+
+Subida, regreso y canje con dos flores preparadas.
+WASPQA Rook Wasp Buyer start 32026,32195,7
+WASPQA Rook Wasp Buyer OK open backpack position=32026,32195,7
+WASPQA Rook Wasp Buyer Lee'Delle at 32024,32195,7
+WASPQA Rook Wasp Buyer OK approach Lee'Delle position=32026,32195,7
+WASPQA Rook Wasp Buyer Lee'Delle: Nice to see you, Rook Wasp Buyer! Ask me for a {trade} if you like to see my exclusive offers.
+WASPQA Rook Wasp Buyer OK greet Lee'Delle position=32026,32195,7
+WASPQA Rook Wasp Buyer free capacity 1
+WASPQA Rook Wasp Buyer message There is not enough room.
+WASPQA Rook Wasp Buyer OK low capacity preserves both flowers position=32026,32195,7
+WASPQA Rook Wasp Buyer OK free space by dropping the shield position=32026,32195,7
+WASPQA Rook Wasp Buyer Lee'Delle: Oh, thank you so much! Please take this piece of armor as reward.
+WASPQA Rook Wasp Buyer OK exchange one flower for Studded Legs position=32026,32195,7
+WASPQA Rook Wasp Buyer Lee'Delle: Oh, thank you so much! Please take this piece of armor as reward.
+WASPQA Rook Wasp Buyer OK exchange one flower for Studded Legs position=32026,32195,7
+WASPQA Rook Wasp Buyer Lee'Delle: Honey flowers are my favourites <sighs>.
+WASPQA Rook Wasp Buyer OK no flower yields no extra Studded Legs position=32026,32195,7
+WASPQA Rook Wasp Buyer PASS position=32026,32195,7 health=185
+WASPQA Rook Wasp Climber start 32000,32140,7
+WASPQA Rook Wasp Climber OK open backpack position=32000,32140,7
+WASPQA Rook Wasp Climber message Using one of 2 ropes...
+WASPQA Rook Wasp Climber OK rope at 32000,32139,7 => 32000,32140,6 position=32000,32140,6
+WASPQA Rook Wasp Climber OK walk via 31999,32139,6 => 31999,32139,6 position=31999,32139,6
+WASPQA Rook Wasp Climber OK walk via 31999,32138,6 => 31999,32138,6 position=31999,32138,6
+WASPQA Rook Wasp Climber message Using one of 2 ropes...
+WASPQA Rook Wasp Climber OK rope at 32000,32137,6 => 32000,32138,5 position=32000,32138,5
+WASPQA Rook Wasp Climber message Dragons are attacking in Dragons Mountain!
+WASPQA Rook Wasp Climber message You advanced from Level 8 to Level 9.
+WASPQA Rook Wasp Climber OK walk via 32001,32139,5 => 32001,32139,5 position=32001,32139,5
+WASPQA Rook Wasp Climber message Using one of 2 ropes...
+WASPQA Rook Wasp Climber OK rope at 32002,32140,5 => 32002,32141,4 position=32002,32141,4
+WASPQA Rook Wasp Climber OK walk via 32001,32141,4 => 32001,32141,4 position=32001,32141,4
+WASPQA Rook Wasp Climber message Using one of 2 ropes...
+WASPQA Rook Wasp Climber OK rope at 32000,32140,4 => 32000,32141,3 position=32000,32141,3
+WASPQA Rook Wasp Climber message You advanced from Level 9 to Level 10.
+WASPQA Rook Wasp Climber OK walk via 32001,32141,3 => 32001,32141,3 position=32001,32141,3
+WASPQA Rook Wasp Climber OK walk via 32002,32141,3 => 32002,32141,3 position=32002,32141,3
+WASPQA Rook Wasp Climber OK walk via 32003,32141,3 => 32003,32141,3 position=32003,32141,3
+WASPQA Rook Wasp Climber OK walk via 32004,32140,3 => 32004,32140,3 position=32004,32140,3
+WASPQA Rook Wasp Climber message You have found honey flower.
+WASPQA Rook Wasp Climber OK reward 2984 at 32005,32139,3 position=32004,32140,3
+WASPQA Rook Wasp Climber message You have already claimed this reward.
+WASPQA Rook Wasp Climber OK repeat denied 2984 at 32005,32139,3 position=32004,32140,3
+WASPQA Rook Wasp Climber message You advanced from Level 10 to Level 11.
+WASPQA Rook Wasp Climber OK walk via 32003,32140,3 => 32003,32140,3 position=32003,32140,3
+WASPQA Rook Wasp Climber OK walk via 32002,32140,3 => 32002,32140,3 position=32002,32140,3
+WASPQA Rook Wasp Climber OK walk via 32001,32140,3 => 32001,32140,3 position=32001,32140,3
+WASPQA Rook Wasp Climber OK walk via 32000,32140,3 => 32000,32140,4 position=32000,32140,4
+WASPQA Rook Wasp Climber message You advanced from Level 11 to Level 12.
+WASPQA Rook Wasp Climber OK walk via 32001,32140,4 => 32001,32140,4 position=32001,32140,4
+WASPQA Rook Wasp Climber OK walk via 32002,32140,4 => 32002,32140,5 position=32002,32140,5
+WASPQA Rook Wasp Climber OK walk via 32002,32139,5 => 32002,32139,5 position=32002,32139,5
+WASPQA Rook Wasp Climber OK walk via 32001,32138,5 => 32001,32138,5 position=32001,32138,5
+WASPQA Rook Wasp Climber OK walk via 32000,32137,5 => 32000,32137,6 position=32000,32137,6
+WASPQA Rook Wasp Climber OK walk via 32000,32138,6 => 32000,32138,6 position=32000,32138,6
+WASPQA Rook Wasp Climber OK walk via 32000,32139,6 => 32000,32139,7 position=32000,32139,7
+WASPQA Rook Wasp Climber OK walk via 32000,32140,7 => 32000,32140,7 position=32000,32140,7
+WASPQA Rook Wasp Climber OK returned with the flower position=32000,32140,7
+WASPQA Rook Wasp Climber PASS position=32000,32140,7 health=192
+
+Canje de la flor obtenida del UID 64131.
+WASPQA Rook Wasp Climber start 32026,32195,7
+WASPQA Rook Wasp Climber OK open backpack position=32026,32195,7
+WASPQA Rook Wasp Climber Lee'Delle at 32024,32195,7
+WASPQA Rook Wasp Climber OK approach Lee'Delle position=32026,32195,7
+WASPQA Rook Wasp Climber Lee'Delle: Nice to see you, Rook Wasp Climber! Ask me for a {trade} if you like to see my exclusive offers.
+WASPQA Rook Wasp Climber message You lose 1 hitpoint.
+WASPQA Rook Wasp Climber OK greet Lee'Delle position=32026,32195,7
+WASPQA Rook Wasp Climber Lee'Delle: Oh, thank you so much! Please take this piece of armor as reward.
+WASPQA Rook Wasp Climber OK exchange one flower for Studded Legs position=32026,32195,7
+WASPQA Rook Wasp Climber Lee'Delle: Bye, bye, Rook Wasp Climber.
+WASPQA Rook Wasp Climber OK bye closes the dialogue position=32026,32195,7
+WASPQA Rook Wasp Climber PASS position=32026,32195,7 health=175
+
+Objeto fuente del mapa.
+[WASPQA] chest uid=64131 flower=1
