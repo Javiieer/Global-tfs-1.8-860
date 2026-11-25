@@ -1,0 +1,328 @@
+Mateuz TFS 1.8 / protocolo 8.60 · instancia aislada · 25 de noviembre de 2026
+OTMap-ClientID.otbm SHA256 B60AE639EC11A4339D12A1FBADA6FEBF118B7B00A3EE9F4932B0E48334B1C91A
+
+Primera ronda · el personaje vuelve a pisar el barro que ya abrió con el pico
+QUESTQA Rook Bear Walker OK pick opens the mud above the Copper Key position=32149,32111,11
+QUESTQA Rook Bear Walker FAIL walk via 32149,32110,11 => 32149,32110,11 timeout position=32149,32110,12 health=200
+
+Seymour con 10 oz y acceso desde las ruinas
+QUESTQA Rook Gift Cargo start 32103,32196,7
+QUESTQA Rook Gift Cargo OK open backpack position=32103,32196,7
+QUESTQA Rook Gift Cargo OK approach Seymour position=32103,32196,7
+QUESTQA Rook Gift Cargo Seymour: Hello, Rook Gift Cargo. Welcome to the Academy of Rookgaard. May I sign you up as a {student}?
+QUESTQA Rook Gift Cargo OK greet Seymour position=32103,32196,7
+QUESTQA Rook Gift Cargo Seymour: Brilliant! We need fine adventurers like you! If you are ready to learn, just ask me for a lesson. You can always ask for the differently coloured words - such as this one - to continue the lesson.
+QUESTQA Rook Gift Cargo OK finish the welcome topic position=32103,32196,7
+QUESTQA Rook Gift Cargo Seymour: Do you have a suitable present box for me?
+QUESTQA Rook Gift Cargo OK offer the present with limited capacity position=32103,32196,7
+QUESTQA Rook Gift Cargo free capacity 10
+QUESTQA Rook Gift Cargo OK failed delivery keeps the gift position=32103,32196,7
+QUESTQA Rook Gift Cargo OK free capacity by dropping the shield position=32103,32196,7
+QUESTQA Rook Gift Cargo Seymour: THANK YOU! Here is a helmet that will serve you well.
+QUESTQA Rook Gift Cargo OK retry exchanges the preserved present position=32103,32196,7
+QUESTQA Rook Gift Cargo PASS position=32103,32196,7 health=185
+QUESTQA Rook Bear Walker start 32095,32138,7
+QUESTQA Rook Bear Walker OK open backpack position=32095,32138,7
+QUESTQA Rook Bear Walker OK walk via 32094,32137,7 => 32094,32138,8 position=32094,32138,8
+QUESTQA Rook Bear Walker OK walk via 32093,32137,8 => 32093,32137,8 position=32093,32137,8
+QUESTQA Rook Bear Walker OK walk via 32093,32135,8 => 32093,32135,8 position=32093,32135,8
+QUESTQA Rook Bear Walker OK walk via 32092,32134,8 => 32092,32134,8 position=32092,32134,8
+QUESTQA Rook Bear Walker OK walk via 32092,32133,8 => 32092,32133,8 position=32092,32133,8
+QUESTQA Rook Bear Walker OK walk via 32096,32129,8 => 32096,32129,8 position=32096,32129,8
+QUESTQA Rook Bear Walker OK walk via 32100,32125,8 => 32100,32125,8 position=32100,32125,8
+QUESTQA Rook Bear Walker OK walk via 32101,32124,8 => 32101,32124,8 position=32101,32124,8
+QUESTQA Rook Bear Walker OK walk via 32105,32124,8 => 32105,32124,8 position=32105,32124,8
+QUESTQA Rook Bear Walker OK walk via 32109,32124,8 => 32109,32124,8 position=32109,32124,8
+QUESTQA Rook Bear Walker OK walk via 32112,32127,8 => 32112,32127,8 position=32112,32127,8
+QUESTQA Rook Bear Walker OK walk via 32116,32127,8 => 32116,32127,8 position=32116,32127,8
+QUESTQA Rook Bear Walker OK walk via 32117,32128,8 => 32117,32128,8 position=32117,32128,8
+QUESTQA Rook Bear Walker OK walk via 32121,32128,8 => 32121,32128,8 position=32121,32128,8
+QUESTQA Rook Bear Walker OK walk via 32122,32128,8 => 32122,32128,8 position=32122,32128,8
+QUESTQA Rook Bear Walker OK walk via 32125,32125,8 => 32125,32125,8 position=32125,32125,8
+QUESTQA Rook Bear Walker OK walk via 32126,32124,8 => 32126,32124,9 position=32126,32124,9
+QUESTQA Rook Bear Walker OK walk via 32126,32122,9 => 32126,32122,9 position=32126,32122,9
+QUESTQA Rook Bear Walker OK walk via 32122,32118,9 => 32122,32118,9 position=32122,32118,9
+QUESTQA Rook Bear Walker OK walk via 32122,32117,9 => 32122,32117,9 position=32122,32117,9
+QUESTQA Rook Bear Walker OK walk via 32121,32116,9 => 32121,32116,9 position=32121,32116,9
+QUESTQA Rook Bear Walker message You advanced from Level 8 to Level 9.
+QUESTQA Rook Bear Walker OK walk via 32121,32115,9 => 32121,32115,9 position=32121,32115,9
+QUESTQA Rook Bear Walker OK walk via 32120,32114,9 => 32120,32114,9 position=32120,32114,9
+QUESTQA Rook Bear Walker OK walk via 32120,32111,9 => 32120,32111,9 position=32120,32111,9
+QUESTQA Rook Bear Walker OK walk via 32124,32107,9 => 32124,32107,9 position=32124,32107,9
+QUESTQA Rook Bear Walker OK walk via 32128,32107,9 => 32128,32107,9 position=32128,32107,9
+QUESTQA Rook Bear Walker OK walk via 32130,32107,9 => 32130,32107,9 position=32130,32107,9
+QUESTQA Rook Bear Walker OK walk via 32134,32111,9 => 32134,32111,9 position=32134,32111,9
+QUESTQA Rook Bear Walker OK walk via 32135,32112,9 => 32135,32112,9 position=32135,32112,9
+QUESTQA Rook Bear Walker OK walk via 32135,32113,9 => 32135,32113,9 position=32135,32113,9
+QUESTQA Rook Bear Walker OK walk via 32136,32114,9 => 32136,32114,10 position=32136,32114,10
+QUESTQA Rook Bear Walker OK walk via 32133,32111,10 => 32133,32111,10 position=32133,32111,10
+QUESTQA Rook Bear Walker OK walk via 32130,32111,10 => 32130,32111,10 position=32130,32111,10
+QUESTQA Rook Bear Walker OK walk via 32128,32109,10 => 32128,32109,10 position=32128,32109,10
+QUESTQA Rook Bear Walker OK walk via 32126,32109,10 => 32126,32109,10 position=32126,32109,10
+QUESTQA Rook Bear Walker OK walk via 32125,32108,10 => 32125,32108,10 position=32125,32108,10
+QUESTQA Rook Bear Walker message You advanced from Level 9 to Level 10.
+QUESTQA Rook Bear Walker OK walk via 32122,32108,10 => 32122,32108,10 position=32122,32108,10
+QUESTQA Rook Bear Walker OK walk via 32118,32112,10 => 32118,32112,10 position=32118,32112,10
+QUESTQA Rook Bear Walker OK walk via 32118,32113,10 => 32118,32113,10 position=32118,32113,10
+QUESTQA Rook Bear Walker OK walk via 32120,32115,10 => 32120,32115,10 position=32120,32115,10
+QUESTQA Rook Bear Walker OK walk via 32122,32115,10 => 32122,32115,10 position=32122,32115,10
+QUESTQA Rook Bear Walker OK walk via 32123,32116,10 => 32123,32116,10 position=32123,32116,10
+QUESTQA Rook Bear Walker OK walk via 32124,32116,10 => 32124,32116,10 position=32124,32116,10
+QUESTQA Rook Bear Walker OK walk via 32125,32117,10 => 32125,32117,10 position=32125,32117,10
+QUESTQA Rook Bear Walker OK walk via 32126,32118,10 => 32126,32118,11 position=32126,32118,11
+QUESTQA Rook Bear Walker OK walk via 32126,32117,11 => 32126,32117,11 position=32126,32117,11
+QUESTQA Rook Bear Walker OK walk via 32124,32115,11 => 32124,32115,11 position=32124,32115,11
+QUESTQA Rook Bear Walker OK walk via 32124,32111,11 => 32124,32111,11 position=32124,32111,11
+QUESTQA Rook Bear Walker OK walk via 32124,32107,11 => 32124,32107,11 position=32124,32107,11
+QUESTQA Rook Bear Walker OK walk via 32123,32106,11 => 32123,32106,11 position=32123,32106,11
+QUESTQA Rook Bear Walker OK walk via 32123,32105,11 => 32123,32105,11 position=32123,32105,11
+QUESTQA Rook Bear Walker message You advanced from Level 10 to Level 11.
+QUESTQA Rook Bear Walker OK walk via 32124,32104,11 => 32124,32104,11 position=32124,32104,11
+QUESTQA Rook Bear Walker OK walk via 32126,32104,11 => 32126,32104,11 position=32126,32104,11
+QUESTQA Rook Bear Walker OK walk via 32127,32103,11 => 32127,32103,11 position=32127,32103,11
+QUESTQA Rook Bear Walker OK walk via 32131,32103,11 => 32131,32103,11 position=32131,32103,11
+QUESTQA Rook Bear Walker OK walk via 32135,32103,11 => 32135,32103,11 position=32135,32103,11
+QUESTQA Rook Bear Walker OK walk via 32138,32103,11 => 32138,32103,11 position=32138,32103,11
+QUESTQA Rook Bear Walker OK walk via 32139,32104,11 => 32139,32104,11 position=32139,32104,11
+QUESTQA Rook Bear Walker OK walk via 32140,32104,11 => 32140,32104,11 position=32140,32104,11
+QUESTQA Rook Bear Walker OK walk via 32141,32105,11 => 32141,32105,11 position=32141,32105,11
+QUESTQA Rook Bear Walker OK walk via 32142,32105,11 => 32142,32105,11 position=32142,32105,11
+QUESTQA Rook Bear Walker message You advanced from Level 11 to Level 12.
+QUESTQA Rook Bear Walker OK walk via 32144,32107,11 => 32144,32107,11 position=32144,32107,11
+QUESTQA Rook Bear Walker OK walk via 32145,32107,11 => 32145,32107,11 position=32145,32107,11
+QUESTQA Rook Bear Walker OK walk via 32149,32111,11 => 32149,32111,11 position=32149,32111,11
+QUESTQA Rook Bear Walker FAIL pick opens the mud above the Copper Key /modules/client_entergame/entergame.lua:1667: mud missing position=32149,32111,11 health=170
+
+Recorrido desde la casilla registrada · llave, cofres, salidas y Academia
+QUESTQA Rook Bear Walker start 32149,32111,11
+QUESTQA Rook Bear Walker OK open backpack position=32149,32111,11
+QUESTQA Rook Bear Walker OK resume at the recorded mud checkpoint position=32149,32111,11
+QUESTQA Rook Bear Walker OK pick opens the mud above the Copper Key position=32149,32111,11
+QUESTQA Rook Bear Walker OK walk via 32149,32110,11 => 32149,32110,12 position=32149,32110,12
+QUESTQA Rook Bear Walker OK walk via 32150,32111,12 => 32150,32111,12 position=32150,32111,12
+QUESTQA Rook Bear Walker message You have found copper key.
+QUESTQA Rook Bear Walker OK reward 2970 at 32150,32112,12 position=32150,32111,12
+QUESTQA Rook Bear Walker message You have already claimed this reward.
+QUESTQA Rook Bear Walker OK repeat denied 2970 at 32150,32112,12 position=32150,32111,12
+QUESTQA Rook Bear Walker OK use at 32149,32110,12 => 32149,32111,11 position=32149,32111,11
+QUESTQA Rook Bear Walker OK walk via 32148,32110,11 => 32148,32110,11 position=32148,32110,11
+QUESTQA Rook Bear Walker OK walk via 32147,32109,11 => 32147,32109,11 position=32147,32109,11
+QUESTQA Rook Bear Walker OK walk via 32147,32108,11 => 32147,32108,11 position=32147,32108,11
+QUESTQA Rook Bear Walker OK walk via 32147,32107,11 => 32147,32107,11 position=32147,32107,11
+QUESTQA Rook Bear Walker OK walk via 32148,32106,11 => 32148,32106,11 position=32148,32106,11
+QUESTQA Rook Bear Walker message You have found backpack.
+QUESTQA Rook Bear Walker OK collect the Present backpack position=32148,32106,11
+QUESTQA Rook Bear Walker OK inspect Present, cup, plate and jug position=32148,32106,11
+QUESTQA Rook Bear Walker message You have already claimed this reward.
+QUESTQA Rook Bear Walker OK Present chest rejects a second claim position=32148,32106,11
+QUESTQA Rook Bear Walker OK lever removes the blocking rock position=32148,32106,11
+QUESTQA Rook Bear Walker OK walk via 32147,32106,11 => 32147,32106,11 position=32147,32106,11
+QUESTQA Rook Bear Walker OK walk via 32146,32107,11 => 32146,32107,11 position=32146,32107,11
+QUESTQA Rook Bear Walker OK walk via 32144,32107,11 => 32144,32107,11 position=32144,32107,11
+QUESTQA Rook Bear Walker OK walk via 32143,32106,11 => 32143,32106,11 position=32143,32106,11
+QUESTQA Rook Bear Walker OK walk via 32143,32104,11 => 32143,32104,11 position=32143,32104,11
+QUESTQA Rook Bear Walker OK walk via 32145,32102,11 => 32145,32102,11 position=32145,32102,11
+QUESTQA Rook Bear Walker OK walk via 32145,32101,11 => 32145,32101,11 position=32145,32101,11
+QUESTQA Rook Bear Walker message It is locked.
+QUESTQA Rook Bear Walker OK door remains locked until the key is used position=32145,32101,11
+QUESTQA Rook Bear Walker OK Copper Key 4601 unlocks the door position=32145,32101,11
+QUESTQA Rook Bear Walker OK open the unlocked door position=32145,32101,11
+QUESTQA Rook Bear Walker OK walk via 32145,32100,11 => 32145,32100,11 position=32145,32100,11
+QUESTQA Rook Bear Walker OK walk via 32145,32099,11 => 32145,32099,11 position=32145,32099,11
+QUESTQA Rook Bear Walker OK walk via 32143,32099,11 => 32143,32099,11 position=32143,32099,11
+QUESTQA Rook Bear Walker OK walk via 32142,32098,11 => 32142,32098,11 position=32142,32098,11
+QUESTQA Rook Bear Walker OK walk via 32141,32098,11 => 32141,32098,11 position=32141,32098,11
+QUESTQA Rook Bear Walker message You have found chain armor.
+QUESTQA Rook Bear Walker OK reward 3358 at 32141,32097,11 position=32141,32098,11
+QUESTQA Rook Bear Walker message You have already claimed this reward.
+QUESTQA Rook Bear Walker OK repeat denied 3358 at 32141,32097,11 position=32141,32098,11
+QUESTQA Rook Bear Walker OK walk via 32143,32098,11 => 32143,32098,11 position=32143,32098,11
+QUESTQA Rook Bear Walker OK walk via 32144,32097,11 => 32144,32097,11 position=32144,32097,11
+QUESTQA Rook Bear Walker message You have found brass helmet.
+QUESTQA Rook Bear Walker OK reward 3354 at 32144,32096,11 position=32144,32097,11
+QUESTQA Rook Bear Walker message You have already claimed this reward.
+QUESTQA Rook Bear Walker OK repeat denied 3354 at 32144,32096,11 position=32144,32097,11
+QUESTQA Rook Bear Walker OK walk via 32145,32097,11 => 32145,32097,11 position=32145,32097,11
+QUESTQA Rook Bear Walker OK walk via 32146,32098,11 => 32146,32098,11 position=32146,32098,11
+QUESTQA Rook Bear Walker message You have found bag.
+QUESTQA Rook Bear Walker OK reward 2853 at 32146,32097,11 position=32146,32098,11
+QUESTQA Rook Bear Walker container 3031 x40
+QUESTQA Rook Bear Walker container 3447 x12
+QUESTQA Rook Bear Walker OK reward contents 2853 position=32146,32098,11
+QUESTQA Rook Bear Walker message You have already claimed this reward.
+QUESTQA Rook Bear Walker OK repeat denied 2853 at 32146,32097,11 position=32146,32098,11
+QUESTQA Rook Bear Walker OK walk via 32145,32099,11 => 32145,32099,11 position=32145,32099,11
+QUESTQA Rook Bear Walker OK walk via 32145,32100,11 => 32145,32100,11 position=32145,32100,11
+QUESTQA Rook Bear Walker OK walk via 32145,32101,11 => 32145,32101,11 position=32145,32101,11
+QUESTQA Rook Bear Walker message A bear loses 32 hitpoints due to your attack.
+QUESTQA Rook Bear Walker message A bear loses 3 hitpoints due to your attack.
+QUESTQA Rook Bear Walker message A bear loses 23 hitpoints due to your attack.
+QUESTQA Rook Bear Walker message A bear loses 22 hitpoints due to your attack.
+QUESTQA Rook Bear Walker OK walk via 32145,32100,11 => 32145,32100,11 position=32145,32100,11
+QUESTQA Rook Bear Walker OK walk via 32145,32099,11 => 32145,32099,11 position=32145,32099,11
+QUESTQA Rook Bear Walker OK walk via 32144,32099,11 => 32144,32099,11 position=32144,32099,11
+QUESTQA Rook Bear Walker OK walk via 32143,32098,11 => 32143,32098,11 position=32143,32098,11
+QUESTQA Rook Bear Walker OK walk via 32142,32097,11 => 32142,32097,11 position=32142,32097,11
+QUESTQA Rook Bear Walker OK use at 32141,32096,11 => 32141,32096,12 position=32141,32096,12
+QUESTQA Rook Bear Walker OK walk via 32139,32098,12 => 32139,32098,12 position=32139,32098,12
+QUESTQA Rook Bear Walker OK walk via 32137,32100,12 => 32137,32100,12 position=32137,32100,12
+QUESTQA Rook Bear Walker OK walk via 32136,32101,12 => 32136,32101,12 position=32136,32101,12
+QUESTQA Rook Bear Walker OK use at 32135,32102,12 => 32135,32103,11 position=32135,32103,11
+QUESTQA Rook Bear Walker OK walk via 32137,32103,11 => 32137,32103,11 position=32137,32103,11
+QUESTQA Rook Bear Walker OK walk via 32138,32103,11 => 32138,32103,11 position=32138,32103,11
+QUESTQA Rook Bear Walker OK walk via 32139,32104,11 => 32139,32104,11 position=32139,32104,11
+QUESTQA Rook Bear Walker OK walk via 32140,32104,11 => 32140,32104,11 position=32140,32104,11
+QUESTQA Rook Bear Walker OK walk via 32141,32105,11 => 32141,32105,11 position=32141,32105,11
+QUESTQA Rook Bear Walker OK walk via 32142,32105,11 => 32142,32105,11 position=32142,32105,11
+QUESTQA Rook Bear Walker OK walk via 32144,32107,11 => 32144,32107,11 position=32144,32107,11
+QUESTQA Rook Bear Walker OK walk via 32146,32107,11 => 32146,32107,11 position=32146,32107,11
+QUESTQA Rook Bear Walker OK walk via 32147,32107,11 => 32147,32107,11 position=32147,32107,11
+QUESTQA Rook Bear Walker OK walk via 32148,32106,11 => 32148,32106,11 position=32148,32106,11
+QUESTQA Rook Bear Walker OK lever replaces the rock after exiting position=32148,32106,11
+QUESTQA Rook Bear Walker OK walk via 32147,32106,11 => 32147,32106,11 position=32147,32106,11
+QUESTQA Rook Bear Walker OK walk via 32146,32107,11 => 32146,32107,11 position=32146,32107,11
+QUESTQA Rook Bear Walker OK walk via 32142,32107,11 => 32142,32107,11 position=32142,32107,11
+QUESTQA Rook Bear Walker OK walk via 32139,32107,11 => 32139,32107,11 position=32139,32107,11
+QUESTQA Rook Bear Walker OK walk via 32137,32109,11 => 32137,32109,11 position=32137,32109,11
+QUESTQA Rook Bear Walker OK walk via 32135,32109,11 => 32135,32109,11 position=32135,32109,11
+QUESTQA Rook Bear Walker OK walk via 32131,32105,11 => 32131,32105,11 position=32131,32105,11
+QUESTQA Rook Bear Walker OK walk via 32129,32103,11 => 32129,32103,11 position=32129,32103,11
+QUESTQA Rook Bear Walker OK walk via 32125,32103,11 => 32125,32103,11 position=32125,32103,11
+QUESTQA Rook Bear Walker OK walk via 32123,32105,11 => 32123,32105,11 position=32123,32105,11
+QUESTQA Rook Bear Walker OK walk via 32123,32109,11 => 32123,32109,11 position=32123,32109,11
+QUESTQA Rook Bear Walker OK walk via 32123,32113,11 => 32123,32113,11 position=32123,32113,11
+QUESTQA Rook Bear Walker OK walk via 32123,32115,11 => 32123,32115,11 position=32123,32115,11
+QUESTQA Rook Bear Walker OK walk via 32125,32117,11 => 32125,32117,11 position=32125,32117,11
+QUESTQA Rook Bear Walker OK use at 32126,32118,11 => 32126,32119,10 position=32126,32119,10
+QUESTQA Rook Bear Walker OK walk via 32125,32119,10 => 32125,32119,10 position=32125,32119,10
+QUESTQA Rook Bear Walker OK walk via 32123,32117,10 => 32123,32117,10 position=32123,32117,10
+QUESTQA Rook Bear Walker OK walk via 32122,32117,10 => 32122,32117,10 position=32122,32117,10
+QUESTQA Rook Bear Walker OK walk via 32118,32113,10 => 32118,32113,10 position=32118,32113,10
+QUESTQA Rook Bear Walker OK walk via 32118,32112,10 => 32118,32112,10 position=32118,32112,10
+QUESTQA Rook Bear Walker OK walk via 32122,32108,10 => 32122,32108,10 position=32122,32108,10
+QUESTQA Rook Bear Walker OK walk via 32126,32108,10 => 32126,32108,10 position=32126,32108,10
+QUESTQA Rook Bear Walker OK walk via 32130,32108,10 => 32130,32108,10 position=32130,32108,10
+QUESTQA Rook Bear Walker OK walk via 32134,32112,10 => 32134,32112,10 position=32134,32112,10
+QUESTQA Rook Bear Walker OK walk via 32135,32113,10 => 32135,32113,10 position=32135,32113,10
+QUESTQA Rook Bear Walker OK use at 32136,32114,10 => 32136,32115,9 position=32136,32115,9
+QUESTQA Rook Bear Walker OK walk via 32135,32114,9 => 32135,32114,9 position=32135,32114,9
+QUESTQA Rook Bear Walker OK walk via 32135,32112,9 => 32135,32112,9 position=32135,32112,9
+QUESTQA Rook Bear Walker OK walk via 32132,32109,9 => 32132,32109,9 position=32132,32109,9
+QUESTQA Rook Bear Walker OK walk via 32131,32109,9 => 32131,32109,9 position=32131,32109,9
+QUESTQA Rook Bear Walker OK walk via 32129,32107,9 => 32129,32107,9 position=32129,32107,9
+QUESTQA Rook Bear Walker OK walk via 32125,32107,9 => 32125,32107,9 position=32125,32107,9
+QUESTQA Rook Bear Walker OK walk via 32124,32107,9 => 32124,32107,9 position=32124,32107,9
+QUESTQA Rook Bear Walker OK walk via 32123,32108,9 => 32123,32108,9 position=32123,32108,9
+QUESTQA Rook Bear Walker OK walk via 32123,32109,9 => 32123,32109,9 position=32123,32109,9
+QUESTQA Rook Bear Walker OK walk via 32121,32111,9 => 32121,32111,9 position=32121,32111,9
+QUESTQA Rook Bear Walker OK walk via 32121,32112,9 => 32121,32112,9 position=32121,32112,9
+QUESTQA Rook Bear Walker OK walk via 32120,32113,9 => 32120,32113,9 position=32120,32113,9
+QUESTQA Rook Bear Walker OK walk via 32120,32117,9 => 32120,32117,9 position=32120,32117,9
+QUESTQA Rook Bear Walker OK walk via 32121,32118,9 => 32121,32118,9 position=32121,32118,9
+QUESTQA Rook Bear Walker OK walk via 32121,32119,9 => 32121,32119,9 position=32121,32119,9
+QUESTQA Rook Bear Walker OK walk via 32125,32123,9 => 32125,32123,9 position=32125,32123,9
+QUESTQA Rook Bear Walker OK use at 32126,32124,9 => 32126,32125,8 position=32126,32125,8
+QUESTQA Rook Bear Walker OK walk via 32123,32125,8 => 32123,32125,8 position=32123,32125,8
+QUESTQA Rook Bear Walker OK walk via 32120,32128,8 => 32120,32128,8 position=32120,32128,8
+QUESTQA Rook Bear Walker OK walk via 32116,32128,8 => 32116,32128,8 position=32116,32128,8
+QUESTQA Rook Bear Walker OK walk via 32112,32128,8 => 32112,32128,8 position=32112,32128,8
+QUESTQA Rook Bear Walker OK walk via 32111,32128,8 => 32111,32128,8 position=32111,32128,8
+QUESTQA Rook Bear Walker OK walk via 32109,32126,8 => 32109,32126,8 position=32109,32126,8
+QUESTQA Rook Bear Walker OK walk via 32108,32126,8 => 32108,32126,8 position=32108,32126,8
+QUESTQA Rook Bear Walker OK walk via 32106,32124,8 => 32106,32124,8 position=32106,32124,8
+QUESTQA Rook Bear Walker OK walk via 32102,32124,8 => 32102,32124,8 position=32102,32124,8
+QUESTQA Rook Bear Walker OK walk via 32101,32124,8 => 32101,32124,8 position=32101,32124,8
+QUESTQA Rook Bear Walker OK walk via 32097,32128,8 => 32097,32128,8 position=32097,32128,8
+QUESTQA Rook Bear Walker OK walk via 32093,32132,8 => 32093,32132,8 position=32093,32132,8
+QUESTQA Rook Bear Walker OK walk via 32093,32133,8 => 32093,32133,8 position=32093,32133,8
+QUESTQA Rook Bear Walker OK walk via 32092,32134,8 => 32092,32134,8 position=32092,32134,8
+QUESTQA Rook Bear Walker OK walk via 32092,32135,8 => 32092,32135,8 position=32092,32135,8
+QUESTQA Rook Bear Walker OK walk via 32093,32136,8 => 32093,32136,8 position=32093,32136,8
+QUESTQA Rook Bear Walker OK walk via 32094,32137,8 => 32094,32136,7 position=32094,32136,7
+QUESTQA Rook Bear Walker OK walk via 32093,32137,7 => 32093,32137,7 position=32093,32137,7
+QUESTQA Rook Bear Walker OK walk via 32093,32138,7 => 32093,32138,7 position=32093,32138,7
+QUESTQA Rook Bear Walker OK walk via 32094,32139,7 => 32094,32139,7 position=32094,32139,7
+QUESTQA Rook Bear Walker OK walk via 32094,32143,7 => 32094,32143,7 position=32094,32143,7
+QUESTQA Rook Bear Walker OK walk via 32094,32147,7 => 32094,32147,7 position=32094,32147,7
+QUESTQA Rook Bear Walker OK walk via 32094,32151,7 => 32094,32151,7 position=32094,32151,7
+QUESTQA Rook Bear Walker OK walk via 32094,32154,7 => 32094,32154,7 position=32094,32154,7
+QUESTQA Rook Bear Walker OK walk via 32096,32156,7 => 32096,32156,7 position=32096,32156,7
+QUESTQA Rook Bear Walker OK walk via 32096,32157,7 => 32096,32157,7 position=32096,32157,7
+QUESTQA Rook Bear Walker OK walk via 32097,32158,7 => 32097,32158,7 position=32097,32158,7
+QUESTQA Rook Bear Walker OK walk via 32097,32161,7 => 32097,32161,7 position=32097,32161,7
+QUESTQA Rook Bear Walker OK walk via 32093,32165,7 => 32093,32165,7 position=32093,32165,7
+QUESTQA Rook Bear Walker OK walk via 32092,32166,7 => 32092,32166,7 position=32092,32166,7
+QUESTQA Rook Bear Walker OK walk via 32092,32167,7 => 32092,32167,7 position=32092,32167,7
+QUESTQA Rook Bear Walker OK walk via 32091,32168,7 => 32091,32167,6 position=32091,32167,6
+QUESTQA Rook Bear Walker OK walk via 32090,32168,6 => 32090,32168,6 position=32090,32168,6
+QUESTQA Rook Bear Walker OK walk via 32090,32169,6 => 32090,32169,6 position=32090,32169,6
+QUESTQA Rook Bear Walker OK walk via 32091,32170,6 => 32091,32170,6 position=32091,32170,6
+QUESTQA Rook Bear Walker OK walk via 32091,32174,6 => 32091,32174,6 position=32091,32174,6
+QUESTQA Rook Bear Walker OK walk via 32091,32177,6 => 32091,32177,6 position=32091,32177,6
+QUESTQA Rook Bear Walker OK walk via 32091,32178,6 => 32091,32179,7 position=32091,32179,7
+QUESTQA Rook Bear Walker OK walk via 32091,32183,7 => 32091,32183,7 position=32091,32183,7
+QUESTQA Rook Bear Walker OK walk via 32091,32187,7 => 32091,32187,7 position=32091,32187,7
+QUESTQA Rook Bear Walker OK walk via 32091,32191,7 => 32091,32191,7 position=32091,32191,7
+QUESTQA Rook Bear Walker OK walk via 32091,32195,7 => 32091,32195,7 position=32091,32195,7
+QUESTQA Rook Bear Walker OK walk via 32091,32198,7 => 32091,32198,7 position=32091,32198,7
+QUESTQA Rook Bear Walker OK walk via 32094,32201,7 => 32094,32201,7 position=32094,32201,7
+QUESTQA Rook Bear Walker OK walk via 32096,32201,7 => 32096,32201,7 position=32096,32201,7
+QUESTQA Rook Bear Walker OK walk via 32100,32197,7 => 32100,32197,7 position=32100,32197,7
+QUESTQA Rook Bear Walker OK walk via 32102,32197,7 => 32102,32197,7 position=32102,32197,7
+QUESTQA Rook Bear Walker OK walk via 32103,32196,7 => 32103,32196,7 position=32103,32196,7
+QUESTQA Rook Bear Walker OK approach Seymour position=32103,32196,7
+QUESTQA Rook Bear Walker Seymour: Hello, Rook Bear Walker. Welcome to the Academy of Rookgaard. May I sign you up as a {student}?
+QUESTQA Rook Bear Walker OK greet Seymour position=32103,32196,7
+QUESTQA Rook Bear Walker Seymour: Brilliant! We need fine adventurers like you! If you are ready to learn, just ask me for a lesson. You can always ask for the differently coloured words - such as this one - to continue the lesson.
+QUESTQA Rook Bear Walker OK finish the welcome topic position=32103,32196,7
+QUESTQA Rook Bear Walker Seymour: Do you have a suitable present box for me?
+QUESTQA Rook Bear Walker OK offer the present position=32103,32196,7
+QUESTQA Rook Bear Walker Seymour: THANK YOU! Here is a helmet that will serve you well.
+QUESTQA Rook Bear Walker OK exchange present for a Legion Helmet position=32103,32196,7
+QUESTQA Rook Bear Walker PASS position=32103,32196,7 health=220
+QUESTQA client FINISHED
+
+Reinicio posterior · nuevo proceso de TFS, mismo personaje y cinco cobros guardados
+QUESTQA Rook Bear Walker start 32149,32111,11
+QUESTQA Rook Bear Walker OK start next session outside the mud position=32149,32111,11
+QUESTQA Rook Bear Walker OK open backpack position=32149,32111,11
+QUESTQA Rook Bear Walker OK open reset mud position=32149,32111,11
+QUESTQA Rook Bear Walker OK walk via 32149,32110,11 => 32149,32110,12 position=32149,32110,12
+QUESTQA Rook Bear Walker OK walk via 32150,32111,12 => 32150,32111,12 position=32150,32111,12
+QUESTQA Rook Bear Walker message You have already claimed this reward.
+QUESTQA Rook Bear Walker OK saved claim rejects another reward at 32150,32112,12 position=32150,32111,12
+QUESTQA Rook Bear Walker OK use at 32149,32110,12 => 32149,32111,11 position=32149,32111,11
+QUESTQA Rook Bear Walker OK walk via 32148,32110,11 => 32148,32110,11 position=32148,32110,11
+QUESTQA Rook Bear Walker OK walk via 32147,32109,11 => 32147,32109,11 position=32147,32109,11
+QUESTQA Rook Bear Walker OK walk via 32147,32108,11 => 32147,32108,11 position=32147,32108,11
+QUESTQA Rook Bear Walker OK walk via 32147,32107,11 => 32147,32107,11 position=32147,32107,11
+QUESTQA Rook Bear Walker OK walk via 32148,32106,11 => 32148,32106,11 position=32148,32106,11
+QUESTQA Rook Bear Walker message You have already claimed this reward.
+QUESTQA Rook Bear Walker OK saved claim rejects another reward at 32149,32105,11 position=32148,32106,11
+QUESTQA Rook Bear Walker OK open reset passage position=32148,32106,11
+QUESTQA Rook Bear Walker OK walk via 32147,32106,11 => 32147,32106,11 position=32147,32106,11
+QUESTQA Rook Bear Walker OK walk via 32146,32107,11 => 32146,32107,11 position=32146,32107,11
+QUESTQA Rook Bear Walker OK walk via 32144,32107,11 => 32144,32107,11 position=32144,32107,11
+QUESTQA Rook Bear Walker OK walk via 32143,32106,11 => 32143,32106,11 position=32143,32106,11
+QUESTQA Rook Bear Walker OK walk via 32143,32104,11 => 32143,32104,11 position=32143,32104,11
+QUESTQA Rook Bear Walker OK walk via 32145,32102,11 => 32145,32102,11 position=32145,32102,11
+QUESTQA Rook Bear Walker OK walk via 32145,32101,11 => 32145,32101,11 position=32145,32101,11
+QUESTQA Rook Bear Walker OK use the retained Copper Key position=32145,32101,11
+QUESTQA Rook Bear Walker OK open the unlocked door position=32145,32101,11
+QUESTQA Rook Bear Walker OK walk via 32145,32100,11 => 32145,32100,11 position=32145,32100,11
+QUESTQA Rook Bear Walker OK walk via 32145,32099,11 => 32145,32099,11 position=32145,32099,11
+QUESTQA Rook Bear Walker OK walk via 32143,32099,11 => 32143,32099,11 position=32143,32099,11
+QUESTQA Rook Bear Walker OK walk via 32142,32098,11 => 32142,32098,11 position=32142,32098,11
+QUESTQA Rook Bear Walker OK walk via 32141,32098,11 => 32141,32098,11 position=32141,32098,11
+QUESTQA Rook Bear Walker message You have already claimed this reward.
+QUESTQA Rook Bear Walker OK saved claim rejects another reward at 32141,32097,11 position=32141,32098,11
+QUESTQA Rook Bear Walker OK walk via 32143,32098,11 => 32143,32098,11 position=32143,32098,11
+QUESTQA Rook Bear Walker OK walk via 32144,32097,11 => 32144,32097,11 position=32144,32097,11
+QUESTQA Rook Bear Walker message You have already claimed this reward.
+QUESTQA Rook Bear Walker OK saved claim rejects another reward at 32144,32096,11 position=32144,32097,11
+QUESTQA Rook Bear Walker OK walk via 32145,32097,11 => 32145,32097,11 position=32145,32097,11
+QUESTQA Rook Bear Walker OK walk via 32146,32098,11 => 32146,32098,11 position=32146,32098,11
+QUESTQA Rook Bear Walker message You have already claimed this reward.
+QUESTQA Rook Bear Walker OK saved claim rejects another reward at 32146,32097,11 position=32146,32098,11
+QUESTQA Rook Bear Walker PASS position=32146,32098,11 health=201
+QUESTQA client FINISHED
