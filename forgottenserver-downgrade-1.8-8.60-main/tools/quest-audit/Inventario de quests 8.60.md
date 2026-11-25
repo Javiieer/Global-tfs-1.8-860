@@ -76,7 +76,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | Parchment Room Quest | Grupo «Parchment Room» (Edron), 1 sitio. Punto: 33063,31624,15. [Ficha](../quest-research/edron.md) | Disparar la trampa en vivo, observar los cuatro monstruos y localizar/probar la puerta que consume la llave AID 6010. |
 | ☐ | Plate Armor Quest | Grupo «Plate Armor» (Venore), 1 sitio. Punto: 33327,32182,7. [Ficha](../quest-research/resultados/persistencia-quests/clasificacion.csv) | El cofre se cobró en Astra y persistió tras reinicio. Reprobar la llegada y salida desde la entrada normal. |
 | ☐ | Triangle Tower Quest | Grupo «Triangle Tower» (Desert), 1 sitio. Punto: 32573,32121,7. [Ficha](../quest-research/pasajes-clasicos.md) | Recorrer la entrada, accionar la palanca y subir hasta el cofre sin teletransporte. Verificar las tres piezas guardadas. |
-| ☐ | The White Raven Monastery Quest | Carlin y Ghostlands. Family Brooch UID 2286. [Prueba en Astra](../quest-research/white-raven-astra.md) | Acceso y vuelta verificados. Costello activa el encargo en Astra. Queda el recorrido a través de los muros, recoger el diario y canjearlo por el Blessed Ankh. |
+| ☐ | The White Raven Monastery Quest | Carlin y Ghostlands. Family Brooch UID 2286 y cadáver de Fugio UID 51003. [Pruebas en Astra](../quest-research/white-raven-astra.md) | Acceso, cruce asistido de los muros, mochila de cobro único, Blessed Ankh y regreso a Carlin verificados por etapas. Queda comprobar las puertas consagradas de la isla. |
 
 ### Referenciada · 51
 

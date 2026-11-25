@@ -19,19 +19,43 @@ para comprobar que todavía lo llevaba antes de entregarlo.
 
 ## Investigación del diario
 
-La entrada de la cueva está en `32223,31860,7`. El OTBM de Mateuz
-contiene el diario Client ID 3212, con su texto, dentro del cadáver
-UID 51003 en `32262,31861,11`. El análisis de terreno ubica los dos
-muros Client ID 2128 en `32259,31890,10` y `32259,31891,10`, en el
-paso hacia el descenso de `32262,31887,10`. El mapa conserva las palancas
-UID 49999 en `32210,31888,12` y UID 49998 en `32313,31908,12`.
-Queda adaptar y probar su efecto, el cierre del paso, el cobro del diario
-y su entrega en Astra. La guía de 8.60 indica una mochila con el diario
-y un Blessed Ankh al entregarlo a Costello. [Guía de 8.60](https://tibia-wiki.com/8.60/en/quests/The_White_Raven_Monastery_Quest)
+La prueba usó el mismo explorador del broche y del pasaje, de grupo 1.
+Cruzó Ghostlands con pala y cuerda, bajó al piso 13 entre las palancas y
+peleó contra los monstruos que bloqueaban el camino. Las dos palancas
+abren sus muros durante 100 segundos. Cada una rechazó un segundo uso
+mientras estaba activa.
+
+| Paso | Posición en Mateuz | Resultado |
+| --- | --- | --- |
+| Entrar a la cueva | `32223,31860,7` | El explorador caminó desde Carlin y descendió por Ghostlands. |
+| Primera palanca | `32210,31888,12`, UID 49999 | Abre el muro de `32259,31890,10`. |
+| Segunda palanca | `32313,31908,12`, UID 49998 | Abre el muro de `32259,31891,10`. La vuelta al muro usa cuerda desde el piso 13. |
+| Cruce | `32259,31892,10` → `32262,31887,11` | En solitario el explorador llegó tras 146 segundos, fuera de la ventana de la primera palanca. En el reintento, el apoyo caminó desde `32211,31899,12` y accionó la primera palanca mientras el explorador operó la segunda y cruzó. |
+| Cadáver de Fugio | `32262,31861,11`, UID 51003 | Entregó una mochila de cobro único. Astra comprobó el diario Client ID 3212, su texto original, el Torn Book, la Dirty Cape y las Worn Leather Boots. |
+| Salida de la cámara | `32262,31887,11` → `32262,31889,10` → `32259,31892,10` | El bot subió con cuerda y usó el portal para salir por el lado exterior, con ambos muros cerrados. |
+| Entrega a Costello | `32177,31937,7` | Después de volver a Carlin a pie y viajar otra vez con Dalbrect por 10 gp, hizo `hi → diary → yes`. Recibió un Blessed Ankh Client ID 3214. Al decir `diary` otra vez, Costello confirmó la entrega anterior. |
+| Regreso final | `32204,31756,6` | Captain Jack lo llevó de vuelta gratis. El bot conservó un Blessed Ankh. |
+
+El primer cobro en Astra detectó que el diario estaba anidado dentro de
+una mochila del OTBM. Se corrigió el script para clonar esa mochila con
+su contenido y sin perder atributos. El explorador murió durante la
+desconexión en combate. Tras reiniciar la instancia aislada, el recorrido
+se retomó en el punto ya alcanzado junto al cadáver, con el mismo personaje
+y el equipo de pruebas repuesto. La prueba Lua comprobó el reintento con
+inventario lleno, el cierre por temporizador, la espera si el muro está
+ocupado y el cierre al bajar a la cámara.
+
+La guía histórica también menciona el acceso a las puertas consagradas de
+la isla al aceptar el encargo. Queda comprobar ese paso por separado.
+[Guía de 8.60](https://tibia-wiki.com/8.60/en/quests/The_White_Raven_Monastery_Quest)
 
 ## Evidencia
 
 - Family Brooch, ejecución `4f32ffa5f5b14bcd88c5c1a6b8753f7b`.
 - Pasaje, ejecución `19d60c61781b4cbbbb25a74203158929`.
+- Nueva ronda de acceso, ejecuciones `c0338376b3ea4e2eadd236a47beac053` y `50dbed28fb0749f4a01a4ec9f21c7ae9`.
+- Investigación en solitario, ejecución `52d8eed57a484c7e8a62a2eb69ca6272`.
+- Cruce asistido, ejecución `3cd0fdb18d4f4ee09d46b2babb8a56da`. Apoyo, ejecución `58206cf10ea741c19ab8daa8fe452f77`.
+- Cobro del diario, salida, canje y regreso, ejecución `f0101c79ab6f4a85862b029826b4f11d`.
 - Mapa Client ID `b60ae639ec11a4339d12a1fbada6febf118b7b00a3ee9f4932b0e48334b1c91a`.
-- TSV `eab1a0e9ae2403aa753949c7e3407b629c44adb2d5d61edbe9f6246386917afb`.
+- TSV de investigación hasta el piso 15 `edf1a12eb4be35b31effea25617e87d5e1c434be94122495ff4889fe5d811e4e`.

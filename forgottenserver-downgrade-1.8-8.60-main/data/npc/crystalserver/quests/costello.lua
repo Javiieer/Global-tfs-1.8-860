@@ -60,7 +60,9 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:setTopic(playerId, 1)
 		end
 	elseif message == "diary" then
-		if quest:get("investigation") and not quest:get("diary-returned") then
+		if quest:get("diary-returned") then
+			npcHandler:say("You have already brought me Brother Fugio's diary.", npc, creature)
+		elseif quest:get("investigation") then
 			npcHandler:say("Do you want me to inspect a diary?", npc, creature)
 			npcHandler:setTopic(playerId, 2)
 		end
