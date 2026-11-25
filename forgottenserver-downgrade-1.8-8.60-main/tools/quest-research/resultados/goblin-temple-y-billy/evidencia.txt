@@ -1,0 +1,376 @@
+Registro de Astra y Mateuz TFS 1.8 con el mapa ClientID 860.
+
+Billy con dos sartenes y primer cofre
+GOBLINQA Rook Goblin Cook start 32039,32205,7
+GOBLINQA Rook Goblin Cook OK open backpack position=32039,32205,7
+GOBLINQA Rook Goblin Cook Billy spotted 32039,32203,7
+GOBLINQA Rook Goblin Cook OK approach Billy position=32039,32205,7
+GOBLINQA Rook Goblin Cook Billy: Howdy Rook Goblin Cook. I'm a farmer and cook, maybe I can interest you in a {trade} with food? You can also ask me for general {hints} about the game.
+GOBLINQA Rook Goblin Cook OK greet Billy position=32039,32205,7
+GOBLINQA Rook Goblin Cook Billy: Have you found a pan for me?
+GOBLINQA Rook Goblin Cook OK offer a pan position=32039,32205,7
+GOBLINQA Rook Goblin Cook Billy: Then go and look for one!
+GOBLINQA Rook Goblin Cook OK partial yes was rejected position=32039,32205,7
+GOBLINQA Rook Goblin Cook OK partial answer preserved both pans position=32039,32205,7
+GOBLINQA Rook Goblin Cook Billy: Have you found a pan for me?
+GOBLINQA Rook Goblin Cook OK offer the pan again position=32039,32205,7
+GOBLINQA Rook Goblin Cook free capacity 1
+GOBLINQA Rook Goblin Cook message There is not enough room.
+GOBLINQA Rook Goblin Cook OK reward rejected for lack of capacity position=32039,32205,7
+GOBLINQA Rook Goblin Cook OK make room by dropping the shield position=32039,32205,7
+GOBLINQA Rook Goblin Cook Billy: A pan! At last! Take this in case you eat something my cousin has cooked.
+GOBLINQA Rook Goblin Cook OK confirm after making room position=32039,32205,7
+GOBLINQA Rook Goblin Cook OK first pan traded for one potion position=32039,32205,7
+GOBLINQA Rook Goblin Cook Billy: Have you found a pan for me?
+GOBLINQA Rook Goblin Cook OK offer the second pan position=32039,32205,7
+GOBLINQA Rook Goblin Cook Billy: A pan! At last! Take this in case you eat something my cousin has cooked.
+GOBLINQA Rook Goblin Cook OK second exchange accepted position=32039,32205,7
+GOBLINQA Rook Goblin Cook OK second pan traded for another potion position=32039,32205,7
+GOBLINQA Rook Goblin Cook Billy: Have you found a pan for me?
+GOBLINQA Rook Goblin Cook OK offer without a pan position=32039,32205,7
+GOBLINQA Rook Goblin Cook Billy: Hey! You do not have one!
+GOBLINQA Rook Goblin Cook OK Billy rejects missing pan position=32039,32205,7
+GOBLINQA Rook Goblin Cook OK no extra potion position=32039,32205,7
+GOBLINQA Rook Goblin Cook PASS position=32039,32205,7 health=185
+GOBLINQA Rook Goblin Cache start 31974,32210,12
+GOBLINQA Rook Goblin Cache OK open backpack position=31974,32210,12
+GOBLINQA Rook Goblin Cache message You have found bag.
+GOBLINQA Rook Goblin Cache OK claim 31973,32209,12 position=31974,32210,12
+GOBLINQA Rook Goblin Cache reward bag item 1781 count 5
+GOBLINQA Rook Goblin Cache reward bag item 3031 count 50
+GOBLINQA Rook Goblin Cache reward bag item 3551 count 1
+GOBLINQA Rook Goblin Cache OK check reward bag 31973,32209,12 position=31974,32210,12
+GOBLINQA Rook Goblin Cache message You have already claimed this reward.
+GOBLINQA Rook Goblin Cache OK repeat denied 31973,32209,12 position=31974,32210,12
+GOBLINQA Rook Goblin Cache message Sorry, not possible.
+GOBLINQA Rook Goblin Cache message Sorry, not possible.
+GOBLINQA Rook Goblin Cache message Sorry, not possible.
+GOBLINQA Rook Goblin Cache message Sorry, not possible.
+GOBLINQA Rook Goblin Cache message Sorry, not possible.
+GOBLINQA Rook Goblin Cache FAIL walk via 31976,32210,12 => 31976,32210,12 timeout position=31975,32210,12 health=162
+
+Segundo cofre y recorrido de entrada
+GOBLINQA Rook Goblin Pan start 31977,32210,12
+GOBLINQA Rook Goblin Pan OK open backpack position=31977,32210,12
+GOBLINQA Rook Goblin Pan message You have found bag.
+GOBLINQA Rook Goblin Pan OK claim 31977,32209,12 position=31977,32210,12
+GOBLINQA Rook Goblin Pan fluid vial 2874 subtype 9
+GOBLINQA Rook Goblin Pan reward bag item 3466 count 1
+GOBLINQA Rook Goblin Pan reward bag item 2874 count 1
+GOBLINQA Rook Goblin Pan reward bag item 2992 count 4
+GOBLINQA Rook Goblin Pan OK check reward bag 31977,32209,12 position=31977,32210,12
+GOBLINQA Rook Goblin Pan message You have already claimed this reward.
+GOBLINQA Rook Goblin Pan OK repeat denied 31977,32209,12 position=31977,32210,12
+GOBLINQA Rook Goblin Pan message You see a vial of milk.
+GOBLINQA Rook Goblin Pan OK look at the vial position=31977,32210,12
+GOBLINQA Rook Goblin Pan PASS position=31977,32210,12 health=136
+GOBLINQA Rook Goblin Trail start 32002,32213,7
+GOBLINQA Rook Goblin Trail OK open backpack position=32002,32213,7
+GOBLINQA Rook Goblin Trail message Using one of 2 shovels...
+GOBLINQA Rook Goblin Trail OK shovel opens Troll Cave position=32002,32213,7
+GOBLINQA Rook Goblin Trail OK walk via 32002,32212,7 => 32002,32212,8 position=32002,32212,8
+GOBLINQA Rook Goblin Trail OK walk via 32002,32211,8 => 32002,32211,8 position=32002,32211,8
+GOBLINQA Rook Goblin Trail OK walk via 32002,32210,8 => 32002,32210,8 position=32002,32210,8
+GOBLINQA Rook Goblin Trail OK walk via 32002,32209,8 => 32002,32209,8 position=32002,32209,8
+GOBLINQA Rook Goblin Trail OK walk via 32002,32208,8 => 32002,32208,8 position=32002,32208,8
+GOBLINQA Rook Goblin Trail OK walk via 32001,32207,8 => 32001,32207,8 position=32001,32207,8
+GOBLINQA Rook Goblin Trail OK walk via 32000,32206,8 => 32000,32206,8 position=32000,32206,8
+GOBLINQA Rook Goblin Trail OK walk via 31999,32205,8 => 31999,32205,8 position=31999,32205,8
+GOBLINQA Rook Goblin Trail OK walk via 31998,32204,8 => 31997,32204,9 position=31997,32204,9
+GOBLINQA Rook Goblin Trail OK walk via 31997,32205,9 => 31997,32205,9 position=31997,32205,9
+GOBLINQA Rook Goblin Trail OK walk via 31996,32206,9 => 31996,32206,9 position=31996,32206,9
+GOBLINQA Rook Goblin Trail OK walk via 31995,32207,9 => 31995,32208,10 position=31995,32208,10
+GOBLINQA Rook Goblin Trail OK walk via 31996,32208,10 => 31996,32208,10 position=31996,32208,10
+GOBLINQA Rook Goblin Trail OK walk via 31997,32208,10 => 31997,32208,10 position=31997,32208,10
+GOBLINQA Rook Goblin Trail message You advanced from Level 8 to Level 9.
+GOBLINQA Rook Goblin Trail OK walk via 31998,32208,10 => 31998,32208,10 position=31998,32208,10
+GOBLINQA Rook Goblin Trail OK walk via 31999,32208,10 => 31999,32208,10 position=31999,32208,10
+GOBLINQA Rook Goblin Trail message Using one of 2 ropes...
+GOBLINQA Rook Goblin Trail OK rope at 32000,32208,10 => 32000,32209,9 position=32000,32209,9
+GOBLINQA Rook Goblin Trail OK walk via 32001,32208,9 => 32001,32208,9 position=32001,32208,9
+GOBLINQA Rook Goblin Trail OK walk via 32002,32207,9 => 32002,32207,9 position=32002,32207,9
+GOBLINQA Rook Goblin Trail OK walk via 32002,32206,9 => 32002,32206,9 position=32002,32206,9
+GOBLINQA Rook Goblin Trail OK walk via 32002,32205,9 => 32002,32205,9 position=32002,32205,9
+GOBLINQA Rook Goblin Trail OK walk via 32002,32204,9 => 32002,32204,9 position=32002,32204,9
+GOBLINQA Rook Goblin Trail OK walk via 32002,32203,9 => 32002,32203,9 position=32002,32203,9
+GOBLINQA Rook Goblin Trail OK walk via 32003,32202,9 => 32003,32202,9 position=32003,32202,9
+GOBLINQA Rook Goblin Trail OK walk via 32003,32201,9 => 32003,32201,9 position=32003,32201,9
+GOBLINQA Rook Goblin Trail OK walk via 32003,32200,9 => 32003,32200,9 position=32003,32200,9
+GOBLINQA Rook Goblin Trail OK walk via 32003,32199,9 => 32003,32199,9 position=32003,32199,9
+GOBLINQA Rook Goblin Trail OK walk via 32003,32198,9 => 32003,32198,9 position=32003,32198,9
+GOBLINQA Rook Goblin Trail OK walk via 32003,32197,9 => 32003,32197,9 position=32003,32197,9
+GOBLINQA Rook Goblin Trail OK walk via 32003,32196,9 => 32003,32196,9 position=32003,32196,9
+GOBLINQA Rook Goblin Trail OK walk via 32003,32195,9 => 32003,32195,9 position=32003,32195,9
+GOBLINQA Rook Goblin Trail message Target lost.
+GOBLINQA Rook Goblin Trail OK walk via 32002,32194,9 => 32002,32194,10 position=32002,32194,10
+GOBLINQA Rook Goblin Trail OK walk via 32001,32194,10 => 32001,32194,10 position=32001,32194,10
+GOBLINQA Rook Goblin Trail OK walk via 32000,32195,10 => 32000,32195,10 position=32000,32195,10
+GOBLINQA Rook Goblin Trail OK walk via 31999,32196,10 => 31999,32196,11 position=31999,32196,11
+GOBLINQA Rook Goblin Trail OK walk via 31999,32197,11 => 31999,32197,11 position=31999,32197,11
+GOBLINQA Rook Goblin Trail OK walk via 31999,32198,11 => 31999,32198,11 position=31999,32198,11
+GOBLINQA Rook Goblin Trail OK walk via 31999,32199,11 => 31999,32199,11 position=31999,32199,11
+GOBLINQA Rook Goblin Trail OK walk via 31999,32200,11 => 31999,32200,11 position=31999,32200,11
+GOBLINQA Rook Goblin Trail OK walk via 31999,32201,11 => 31999,32201,11 position=31999,32201,11
+GOBLINQA Rook Goblin Trail OK walk via 31999,32202,11 => 31999,32202,11 position=31999,32202,11
+GOBLINQA Rook Goblin Trail OK walk via 31999,32203,11 => 31999,32203,11 position=31999,32203,11
+GOBLINQA Rook Goblin Trail OK walk via 31999,32204,11 => 31999,32204,11 position=31999,32204,11
+GOBLINQA Rook Goblin Trail OK walk via 31999,32205,11 => 31999,32205,11 position=31999,32205,11
+GOBLINQA Rook Goblin Trail OK walk via 31999,32206,11 => 31999,32206,11 position=31999,32206,11
+GOBLINQA Rook Goblin Trail OK walk via 31999,32207,11 => 31999,32207,11 position=31999,32207,11
+GOBLINQA Rook Goblin Trail OK walk via 31999,32208,11 => 31999,32208,11 position=31999,32208,11
+GOBLINQA Rook Goblin Trail OK walk via 31999,32209,11 => 31999,32209,11 position=31999,32209,11
+GOBLINQA Rook Goblin Trail OK walk via 31999,32210,11 => 31999,32210,11 position=31999,32210,11
+GOBLINQA Rook Goblin Trail OK walk via 31999,32211,11 => 31999,32211,11 position=31999,32211,11
+GOBLINQA Rook Goblin Trail OK walk via 31999,32212,11 => 31999,32212,11 position=31999,32212,11
+GOBLINQA Rook Goblin Trail message You advanced from Level 9 to Level 10.
+GOBLINQA Rook Goblin Trail OK walk via 31999,32213,11 => 31999,32213,11 position=31999,32213,11
+GOBLINQA Rook Goblin Trail OK walk via 31998,32214,11 => 31998,32214,11 position=31998,32214,11
+GOBLINQA Rook Goblin Trail OK walk via 31998,32215,11 => 31998,32215,11 position=31998,32215,11
+GOBLINQA Rook Goblin Trail OK walk via 31998,32216,11 => 31998,32216,11 position=31998,32216,11
+GOBLINQA Rook Goblin Trail OK walk via 31997,32217,11 => 31997,32217,11 position=31997,32217,11
+GOBLINQA Rook Goblin Trail OK walk via 31997,32218,11 => 31997,32218,11 position=31997,32218,11
+GOBLINQA Rook Goblin Trail OK walk via 31997,32219,11 => 31997,32219,11 position=31997,32219,11
+GOBLINQA Rook Goblin Trail OK walk via 31996,32220,11 => 31996,32220,11 position=31996,32220,11
+GOBLINQA Rook Goblin Trail OK walk via 31995,32221,11 => 31995,32221,11 position=31995,32221,11
+GOBLINQA Rook Goblin Trail OK walk via 31994,32222,11 => 31994,32222,11 position=31994,32222,11
+GOBLINQA Rook Goblin Trail OK walk via 31994,32223,11 => 31994,32223,11 position=31994,32223,11
+GOBLINQA Rook Goblin Trail OK walk via 31993,32224,11 => 31993,32224,11 position=31993,32224,11
+GOBLINQA Rook Goblin Trail OK walk via 31993,32225,11 => 31993,32225,11 position=31993,32225,11
+GOBLINQA Rook Goblin Trail OK walk via 31993,32226,11 => 31993,32226,11 position=31993,32226,11
+GOBLINQA Rook Goblin Trail OK walk via 31993,32227,11 => 31993,32227,11 position=31993,32227,11
+GOBLINQA Rook Goblin Trail OK walk via 31993,32228,11 => 31993,32228,11 position=31993,32228,11
+GOBLINQA Rook Goblin Trail OK walk via 31993,32229,11 => 31993,32229,11 position=31993,32229,11
+GOBLINQA Rook Goblin Trail OK walk via 31993,32230,11 => 31993,32230,11 position=31993,32230,11
+GOBLINQA Rook Goblin Trail OK walk via 31993,32231,11 => 31993,32231,11 position=31993,32231,11
+GOBLINQA Rook Goblin Trail OK walk via 31993,32232,11 => 31993,32232,11 position=31993,32232,11
+GOBLINQA Rook Goblin Trail OK walk via 31993,32233,11 => 31993,32233,11 position=31993,32233,11
+GOBLINQA Rook Goblin Trail OK walk via 31993,32234,11 => 31993,32234,11 position=31993,32234,11
+GOBLINQA Rook Goblin Trail OK walk via 31993,32235,11 => 31993,32235,11 position=31993,32235,11
+GOBLINQA Rook Goblin Trail OK walk via 31993,32236,11 => 31993,32236,12 position=31993,32236,12
+GOBLINQA Rook Goblin Trail OK walk via 31993,32237,12 => 31993,32237,12 position=31993,32237,12
+GOBLINQA Rook Goblin Trail OK walk via 31993,32238,12 => 31993,32238,12 position=31993,32238,12
+GOBLINQA Rook Goblin Trail OK walk via 31993,32239,12 => 31993,32239,12 position=31993,32239,12
+GOBLINQA Rook Goblin Trail OK walk via 31992,32240,12 => 31992,32240,12 position=31992,32240,12
+GOBLINQA Rook Goblin Trail OK walk via 31991,32241,12 => 31991,32241,12 position=31991,32241,12
+GOBLINQA Rook Goblin Trail OK walk via 31990,32242,12 => 31990,32242,12 position=31990,32242,12
+GOBLINQA Rook Goblin Trail OK walk via 31989,32242,12 => 31989,32242,12 position=31989,32242,12
+GOBLINQA Rook Goblin Trail message You advanced from Level 10 to Level 11.
+GOBLINQA Rook Goblin Trail OK walk via 31988,32242,12 => 31988,32242,12 position=31988,32242,12
+GOBLINQA Rook Goblin Trail OK walk via 31987,32242,12 => 31987,32242,12 position=31987,32242,12
+GOBLINQA Rook Goblin Trail OK walk via 31986,32242,12 => 31986,32242,12 position=31986,32242,12
+GOBLINQA Rook Goblin Trail OK walk via 31985,32242,12 => 31985,32242,12 position=31985,32242,12
+GOBLINQA Rook Goblin Trail OK walk via 31984,32241,12 => 31984,32241,12 position=31984,32241,12
+GOBLINQA Rook Goblin Trail OK walk via 31983,32240,12 => 31983,32240,12 position=31983,32240,12
+GOBLINQA Rook Goblin Trail OK walk via 31982,32239,12 => 31982,32239,12 position=31982,32239,12
+GOBLINQA Rook Goblin Trail OK walk via 31981,32238,12 => 31981,32238,12 position=31981,32238,12
+GOBLINQA Rook Goblin Trail OK walk via 31980,32237,12 => 31980,32237,12 position=31980,32237,12
+GOBLINQA Rook Goblin Trail OK walk via 31979,32236,12 => 31979,32236,12 position=31979,32236,12
+GOBLINQA Rook Goblin Trail OK walk via 31978,32235,12 => 31977,32235,13 position=31977,32235,13
+GOBLINQA Rook Goblin Trail OK walk via 31977,32234,13 => 31977,32234,13 position=31977,32234,13
+GOBLINQA Rook Goblin Trail OK walk via 31977,32233,13 => 31977,32233,13 position=31977,32233,13
+GOBLINQA Rook Goblin Trail OK walk via 31977,32232,13 => 31977,32232,13 position=31977,32232,13
+GOBLINQA Rook Goblin Trail OK walk via 31977,32231,13 => 31977,32231,13 position=31977,32231,13
+GOBLINQA Rook Goblin Trail OK walk via 31977,32230,13 => 31977,32230,13 position=31977,32230,13
+GOBLINQA Rook Goblin Trail OK walk via 31977,32229,13 => 31977,32229,13 position=31977,32229,13
+GOBLINQA Rook Goblin Trail OK walk via 31977,32228,13 => 31977,32228,13 position=31977,32228,13
+GOBLINQA Rook Goblin Trail OK walk via 31976,32227,13 => 31976,32227,13 position=31976,32227,13
+GOBLINQA Rook Goblin Trail OK walk via 31976,32226,13 => 31976,32226,13 position=31976,32226,13
+GOBLINQA Rook Goblin Trail OK walk via 31976,32225,13 => 31976,32225,13 position=31976,32225,13
+GOBLINQA Rook Goblin Trail OK walk via 31976,32224,13 => 31976,32224,13 position=31976,32224,13
+GOBLINQA Rook Goblin Trail OK walk via 31976,32223,13 => 31976,32223,13 position=31976,32223,13
+GOBLINQA Rook Goblin Trail OK walk via 31976,32222,13 => 31976,32222,13 position=31976,32222,13
+GOBLINQA Rook Goblin Trail OK walk via 31976,32221,13 => 31976,32221,13 position=31976,32221,13
+GOBLINQA Rook Goblin Trail OK walk via 31975,32220,13 => 31975,32220,13 position=31975,32220,13
+GOBLINQA Rook Goblin Trail OK walk via 31975,32219,13 => 31975,32219,13 position=31975,32219,13
+GOBLINQA Rook Goblin Trail OK walk via 31975,32218,13 => 31975,32217,12 position=31975,32217,12
+GOBLINQA Rook Goblin Trail OK walk via 31975,32216,12 => 31975,32216,12 position=31975,32216,12
+GOBLINQA Rook Goblin Trail OK walk via 31975,32215,12 => 31975,32215,12 position=31975,32215,12
+GOBLINQA Rook Goblin Trail OK walk via 31975,32214,12 => 31975,32214,12 position=31975,32214,12
+GOBLINQA Rook Goblin Trail message Using one of 20 small health potions...
+GOBLINQA Rook Goblin Trail message You gained 73 hitpoints.
+GOBLINQA Rook Goblin Trail message Using one of 19 small health potions...
+GOBLINQA Rook Goblin Trail message You gained 69 hitpoints.
+GOBLINQA Rook Goblin Trail FAIL walk via 31975,32213,12 => 31975,32213,12 timeout position=31975,32214,12 health=163
+
+Canje de la sartén del UID 64124
+GOBLINQA Rook Goblin Pan start 32039,32205,7
+GOBLINQA Rook Goblin Pan OK open backpack position=32039,32205,7
+GOBLINQA Rook Goblin Pan OK open the actual reward bag from the temple position=32039,32205,7
+GOBLINQA Rook Goblin Pan Billy spotted 32039,32203,7
+GOBLINQA Rook Goblin Pan OK approach Billy position=32039,32205,7
+GOBLINQA Rook Goblin Pan Billy: Howdy Rook Goblin Pan. I'm a farmer and cook, maybe I can interest you in a {trade} with food? You can also ask me for general {hints} about the game.
+GOBLINQA Rook Goblin Pan OK greet Billy position=32039,32205,7
+GOBLINQA Rook Goblin Pan Billy: Have you found a pan for me?
+GOBLINQA Rook Goblin Pan OK offer the Pan from UID 64124 position=32039,32205,7
+GOBLINQA Rook Goblin Pan Billy: A pan! At last! Take this in case you eat something my cousin has cooked.
+GOBLINQA Rook Goblin Pan OK accept the trade for the temple Pan position=32039,32205,7
+GOBLINQA Rook Goblin Pan PASS position=32039,32205,7 health=180
+
+Cofres y regreso a la superficie
+GOBLINQA Rook Goblin Trail start 31975,32214,12
+GOBLINQA Rook Goblin Trail OK open backpack position=31975,32214,12
+GOBLINQA Rook Goblin Trail OK walk via 31974,32210,12 => 31974,32210,12 position=31974,32210,12
+GOBLINQA Rook Goblin Trail message You have found bag.
+GOBLINQA Rook Goblin Trail OK claim 31973,32209,12 position=31974,32210,12
+GOBLINQA Rook Goblin Trail reward bag item 1781 count 5
+GOBLINQA Rook Goblin Trail reward bag item 3031 count 50
+GOBLINQA Rook Goblin Trail reward bag item 3551 count 1
+GOBLINQA Rook Goblin Trail OK check reward bag 31973,32209,12 position=31974,32210,12
+GOBLINQA Rook Goblin Trail message You have already claimed this reward.
+GOBLINQA Rook Goblin Trail OK repeat denied 31973,32209,12 position=31974,32210,12
+GOBLINQA Rook Goblin Trail OK walk via 31975,32210,12 => 31975,32210,12 position=31975,32210,12
+GOBLINQA Rook Goblin Trail message Using one of 18 small health potions...
+GOBLINQA Rook Goblin Trail message You gained 75 hitpoints.
+GOBLINQA Rook Goblin Trail OK walk via 31976,32210,12 => 31976,32210,12 position=31976,32210,12
+GOBLINQA Rook Goblin Trail message You have found bag.
+GOBLINQA Rook Goblin Trail OK claim 31977,32209,12 position=31976,32210,12
+GOBLINQA Rook Goblin Trail fluid vial 2874 subtype 9
+GOBLINQA Rook Goblin Trail reward bag item 3466 count 1
+GOBLINQA Rook Goblin Trail reward bag item 2874 count 1
+GOBLINQA Rook Goblin Trail reward bag item 2992 count 4
+GOBLINQA Rook Goblin Trail OK check reward bag 31977,32209,12 position=31976,32210,12
+GOBLINQA Rook Goblin Trail message You have already claimed this reward.
+GOBLINQA Rook Goblin Trail OK repeat denied 31977,32209,12 position=31976,32210,12
+GOBLINQA Rook Goblin Trail message You see a vial of milk.
+GOBLINQA Rook Goblin Trail OK look at the vial position=31976,32210,12
+GOBLINQA Rook Goblin Trail message Using one of 17 small health potions...
+GOBLINQA Rook Goblin Trail message You gained 77 hitpoints.
+GOBLINQA Rook Goblin Trail OK walk via 31976,32211,12 => 31976,32211,12 position=31976,32211,12
+GOBLINQA Rook Goblin Trail OK walk via 31976,32212,12 => 31976,32212,12 position=31976,32212,12
+GOBLINQA Rook Goblin Trail OK walk via 31976,32213,12 => 31976,32213,12 position=31976,32213,12
+GOBLINQA Rook Goblin Trail OK walk via 31976,32214,12 => 31976,32214,12 position=31976,32214,12
+GOBLINQA Rook Goblin Trail OK walk via 31976,32215,12 => 31976,32215,12 position=31976,32215,12
+GOBLINQA Rook Goblin Trail OK walk via 31976,32216,12 => 31976,32216,12 position=31976,32216,12
+GOBLINQA Rook Goblin Trail OK walk via 31976,32217,12 => 31976,32217,12 position=31976,32217,12
+GOBLINQA Rook Goblin Trail OK walk via 31975,32218,12 => 31975,32219,13 position=31975,32219,13
+GOBLINQA Rook Goblin Trail OK walk via 31975,32220,13 => 31975,32220,13 position=31975,32220,13
+GOBLINQA Rook Goblin Trail OK walk via 31975,32221,13 => 31975,32221,13 position=31975,32221,13
+GOBLINQA Rook Goblin Trail OK walk via 31975,32222,13 => 31975,32222,13 position=31975,32222,13
+GOBLINQA Rook Goblin Trail message You advanced from Level 11 to Level 12.
+GOBLINQA Rook Goblin Trail OK walk via 31975,32223,13 => 31975,32223,13 position=31975,32223,13
+GOBLINQA Rook Goblin Trail OK walk via 31975,32224,13 => 31975,32224,13 position=31975,32224,13
+GOBLINQA Rook Goblin Trail OK walk via 31975,32225,13 => 31975,32225,13 position=31975,32225,13
+GOBLINQA Rook Goblin Trail OK walk via 31975,32226,13 => 31975,32226,13 position=31975,32226,13
+GOBLINQA Rook Goblin Trail OK walk via 31975,32227,13 => 31975,32227,13 position=31975,32227,13
+GOBLINQA Rook Goblin Trail OK walk via 31975,32228,13 => 31975,32228,13 position=31975,32228,13
+GOBLINQA Rook Goblin Trail OK walk via 31976,32229,13 => 31976,32229,13 position=31976,32229,13
+GOBLINQA Rook Goblin Trail OK walk via 31977,32230,13 => 31977,32230,13 position=31977,32230,13
+GOBLINQA Rook Goblin Trail OK walk via 31977,32231,13 => 31977,32231,13 position=31977,32231,13
+GOBLINQA Rook Goblin Trail OK walk via 31977,32232,13 => 31977,32232,13 position=31977,32232,13
+GOBLINQA Rook Goblin Trail OK walk via 31977,32233,13 => 31977,32233,13 position=31977,32233,13
+GOBLINQA Rook Goblin Trail OK walk via 31977,32234,13 => 31977,32234,13 position=31977,32234,13
+GOBLINQA Rook Goblin Trail OK walk via 31978,32235,13 => 31979,32235,12 position=31979,32235,12
+GOBLINQA Rook Goblin Trail OK walk via 31980,32235,12 => 31980,32235,12 position=31980,32235,12
+GOBLINQA Rook Goblin Trail OK walk via 31981,32236,12 => 31981,32236,12 position=31981,32236,12
+GOBLINQA Rook Goblin Trail OK walk via 31982,32237,12 => 31982,32237,12 position=31982,32237,12
+GOBLINQA Rook Goblin Trail OK walk via 31983,32238,12 => 31983,32238,12 position=31983,32238,12
+GOBLINQA Rook Goblin Trail OK walk via 31984,32238,12 => 31984,32238,12 position=31984,32238,12
+GOBLINQA Rook Goblin Trail OK walk via 31985,32239,12 => 31985,32239,12 position=31985,32239,12
+GOBLINQA Rook Goblin Trail OK walk via 31986,32240,12 => 31986,32240,12 position=31986,32240,12
+GOBLINQA Rook Goblin Trail OK walk via 31987,32241,12 => 31987,32241,12 position=31987,32241,12
+GOBLINQA Rook Goblin Trail OK walk via 31988,32242,12 => 31988,32242,12 position=31988,32242,12
+GOBLINQA Rook Goblin Trail OK walk via 31989,32242,12 => 31989,32242,12 position=31989,32242,12
+GOBLINQA Rook Goblin Trail OK walk via 31990,32242,12 => 31990,32242,12 position=31990,32242,12
+GOBLINQA Rook Goblin Trail OK walk via 31991,32241,12 => 31991,32241,12 position=31991,32241,12
+GOBLINQA Rook Goblin Trail OK walk via 31991,32240,12 => 31991,32240,12 position=31991,32240,12
+GOBLINQA Rook Goblin Trail OK walk via 31991,32239,12 => 31991,32239,12 position=31991,32239,12
+GOBLINQA Rook Goblin Trail OK walk via 31991,32238,12 => 31991,32238,12 position=31991,32238,12
+GOBLINQA Rook Goblin Trail OK walk via 31992,32237,12 => 31992,32237,12 position=31992,32237,12
+GOBLINQA Rook Goblin Trail OK use at 31993,32236,12 => 31993,32237,11 position=31993,32237,11
+GOBLINQA Rook Goblin Trail OK walk via 31992,32236,11 => 31992,32236,11 position=31992,32236,11
+GOBLINQA Rook Goblin Trail OK walk via 31992,32235,11 => 31992,32235,11 position=31992,32235,11
+GOBLINQA Rook Goblin Trail OK walk via 31992,32234,11 => 31992,32234,11 position=31992,32234,11
+GOBLINQA Rook Goblin Trail OK walk via 31993,32233,11 => 31993,32233,11 position=31993,32233,11
+GOBLINQA Rook Goblin Trail OK walk via 31993,32232,11 => 31993,32232,11 position=31993,32232,11
+GOBLINQA Rook Goblin Trail OK walk via 31993,32231,11 => 31993,32231,11 position=31993,32231,11
+GOBLINQA Rook Goblin Trail OK walk via 31993,32230,11 => 31993,32230,11 position=31993,32230,11
+GOBLINQA Rook Goblin Trail OK walk via 31993,32229,11 => 31993,32229,11 position=31993,32229,11
+GOBLINQA Rook Goblin Trail OK walk via 31993,32228,11 => 31993,32228,11 position=31993,32228,11
+GOBLINQA Rook Goblin Trail OK walk via 31993,32227,11 => 31993,32227,11 position=31993,32227,11
+GOBLINQA Rook Goblin Trail OK walk via 31993,32226,11 => 31993,32226,11 position=31993,32226,11
+GOBLINQA Rook Goblin Trail OK walk via 31993,32225,11 => 31993,32225,11 position=31993,32225,11
+GOBLINQA Rook Goblin Trail message Using one of 16 small health potions...
+GOBLINQA Rook Goblin Trail message You gained 73 hitpoints.
+GOBLINQA Rook Goblin Trail OK walk via 31993,32224,11 => 31993,32224,11 position=31993,32224,11
+GOBLINQA Rook Goblin Trail OK walk via 31993,32223,11 => 31993,32223,11 position=31993,32223,11
+GOBLINQA Rook Goblin Trail OK walk via 31993,32222,11 => 31993,32222,11 position=31993,32222,11
+GOBLINQA Rook Goblin Trail OK walk via 31993,32221,11 => 31993,32221,11 position=31993,32221,11
+GOBLINQA Rook Goblin Trail OK walk via 31993,32220,11 => 31993,32220,11 position=31993,32220,11
+GOBLINQA Rook Goblin Trail message You advanced from Level 12 to Level 13.
+GOBLINQA Rook Goblin Trail OK walk via 31993,32219,11 => 31993,32219,11 position=31993,32219,11
+GOBLINQA Rook Goblin Trail OK walk via 31993,32218,11 => 31993,32218,11 position=31993,32218,11
+GOBLINQA Rook Goblin Trail OK walk via 31994,32217,11 => 31994,32217,11 position=31994,32217,11
+GOBLINQA Rook Goblin Trail OK walk via 31995,32216,11 => 31995,32216,11 position=31995,32216,11
+GOBLINQA Rook Goblin Trail OK walk via 31995,32215,11 => 31995,32215,11 position=31995,32215,11
+GOBLINQA Rook Goblin Trail OK walk via 31995,32214,11 => 31995,32214,11 position=31995,32214,11
+GOBLINQA Rook Goblin Trail OK walk via 31995,32213,11 => 31995,32213,11 position=31995,32213,11
+GOBLINQA Rook Goblin Trail OK walk via 31995,32212,11 => 31995,32212,11 position=31995,32212,11
+GOBLINQA Rook Goblin Trail OK walk via 31996,32211,11 => 31996,32211,11 position=31996,32211,11
+GOBLINQA Rook Goblin Trail OK walk via 31996,32210,11 => 31996,32210,11 position=31996,32210,11
+GOBLINQA Rook Goblin Trail OK walk via 31996,32209,11 => 31996,32209,11 position=31996,32209,11
+GOBLINQA Rook Goblin Trail OK walk via 31996,32208,11 => 31996,32208,11 position=31996,32208,11
+GOBLINQA Rook Goblin Trail OK walk via 31996,32207,11 => 31996,32207,11 position=31996,32207,11
+GOBLINQA Rook Goblin Trail OK walk via 31996,32206,11 => 31996,32206,11 position=31996,32206,11
+GOBLINQA Rook Goblin Trail OK walk via 31997,32205,11 => 31997,32205,11 position=31997,32205,11
+GOBLINQA Rook Goblin Trail OK walk via 31997,32204,11 => 31997,32204,11 position=31997,32204,11
+GOBLINQA Rook Goblin Trail OK walk via 31997,32203,11 => 31997,32203,11 position=31997,32203,11
+GOBLINQA Rook Goblin Trail OK walk via 31997,32202,11 => 31997,32202,11 position=31997,32202,11
+GOBLINQA Rook Goblin Trail OK walk via 31997,32201,11 => 31997,32201,11 position=31997,32201,11
+GOBLINQA Rook Goblin Trail OK walk via 31997,32200,11 => 31997,32200,11 position=31997,32200,11
+GOBLINQA Rook Goblin Trail OK walk via 31998,32199,11 => 31998,32199,11 position=31998,32199,11
+GOBLINQA Rook Goblin Trail OK walk via 31998,32198,11 => 31998,32198,11 position=31998,32198,11
+GOBLINQA Rook Goblin Trail OK walk via 31998,32197,11 => 31998,32197,11 position=31998,32197,11
+GOBLINQA Rook Goblin Trail message Using one of 2 ropes...
+GOBLINQA Rook Goblin Trail OK rope at 31999,32196,11 => 31999,32197,10 position=31999,32197,10
+GOBLINQA Rook Goblin Trail OK walk via 32000,32197,10 => 32000,32197,10 position=32000,32197,10
+GOBLINQA Rook Goblin Trail OK walk via 32001,32196,10 => 32001,32196,10 position=32001,32196,10
+GOBLINQA Rook Goblin Trail OK walk via 32002,32195,10 => 32002,32195,10 position=32002,32195,10
+GOBLINQA Rook Goblin Trail message Using one of 2 ropes...
+GOBLINQA Rook Goblin Trail message Target lost.
+GOBLINQA Rook Goblin Trail OK rope at 32002,32194,10 => 32002,32195,9 position=32002,32195,9
+GOBLINQA Rook Goblin Trail message You advanced from Level 13 to Level 14.
+GOBLINQA Rook Goblin Trail OK walk via 32002,32196,9 => 32002,32196,9 position=32002,32196,9
+GOBLINQA Rook Goblin Trail OK walk via 32002,32197,9 => 32002,32197,9 position=32002,32197,9
+GOBLINQA Rook Goblin Trail OK walk via 32002,32198,9 => 32002,32198,9 position=32002,32198,9
+GOBLINQA Rook Goblin Trail OK walk via 32003,32199,9 => 32003,32199,9 position=32003,32199,9
+GOBLINQA Rook Goblin Trail OK walk via 32003,32200,9 => 32003,32200,9 position=32003,32200,9
+GOBLINQA Rook Goblin Trail OK walk via 32003,32201,9 => 32003,32201,9 position=32003,32201,9
+GOBLINQA Rook Goblin Trail OK walk via 32003,32202,9 => 32003,32202,9 position=32003,32202,9
+GOBLINQA Rook Goblin Trail OK walk via 32003,32203,9 => 32003,32203,9 position=32003,32203,9
+GOBLINQA Rook Goblin Trail OK walk via 32003,32204,9 => 32003,32204,9 position=32003,32204,9
+GOBLINQA Rook Goblin Trail OK walk via 32003,32205,9 => 32003,32205,9 position=32003,32205,9
+GOBLINQA Rook Goblin Trail OK walk via 32003,32206,9 => 32003,32206,9 position=32003,32206,9
+GOBLINQA Rook Goblin Trail OK walk via 32002,32207,9 => 32002,32207,9 position=32002,32207,9
+GOBLINQA Rook Goblin Trail OK walk via 32001,32208,9 => 32001,32208,9 position=32001,32208,9
+GOBLINQA Rook Goblin Trail OK walk via 32000,32208,9 => 32000,32208,10 position=32000,32208,10
+GOBLINQA Rook Goblin Trail OK walk via 31999,32208,10 => 31999,32208,10 position=31999,32208,10
+GOBLINQA Rook Goblin Trail OK walk via 31998,32208,10 => 31998,32208,10 position=31998,32208,10
+GOBLINQA Rook Goblin Trail OK walk via 31997,32208,10 => 31997,32208,10 position=31997,32208,10
+GOBLINQA Rook Goblin Trail OK walk via 31996,32208,10 => 31996,32208,10 position=31996,32208,10
+GOBLINQA Rook Goblin Trail OK walk via 31995,32207,10 => 31995,32206,9 position=31995,32206,9
+GOBLINQA Rook Goblin Trail OK walk via 31996,32206,9 => 31996,32206,9 position=31996,32206,9
+GOBLINQA Rook Goblin Trail OK walk via 31997,32205,9 => 31997,32205,9 position=31997,32205,9
+GOBLINQA Rook Goblin Trail OK walk via 31998,32204,9 => 31999,32204,8 position=31999,32204,8
+GOBLINQA Rook Goblin Trail OK walk via 31999,32205,8 => 31999,32205,8 position=31999,32205,8
+GOBLINQA Rook Goblin Trail OK walk via 32000,32206,8 => 32000,32206,8 position=32000,32206,8
+GOBLINQA Rook Goblin Trail OK walk via 32001,32207,8 => 32001,32207,8 position=32001,32207,8
+GOBLINQA Rook Goblin Trail OK walk via 32001,32208,8 => 32001,32208,8 position=32001,32208,8
+GOBLINQA Rook Goblin Trail OK walk via 32001,32209,8 => 32001,32209,8 position=32001,32209,8
+GOBLINQA Rook Goblin Trail OK walk via 32001,32210,8 => 32001,32210,8 position=32001,32210,8
+GOBLINQA Rook Goblin Trail OK walk via 32001,32211,8 => 32001,32211,8 position=32001,32211,8
+GOBLINQA Rook Goblin Trail message Target lost.
+GOBLINQA Rook Goblin Trail OK use at 32002,32212,8 => 32002,32213,7 position=32002,32213,7
+GOBLINQA Rook Goblin Trail OK arrived on the surface carrying the temple pan position=32002,32213,7
+GOBLINQA Rook Goblin Trail PASS position=32002,32213,7 health=215
+
+Plantillas de los cofres en el mapa, antes del canje.
+[GOBLINQA] chest 31973 32209 12 id=2472 uid=64123
+[GOBLINQA] bag 2853
+[GOBLINQA] item 3031 quantity/subtype 50
+[GOBLINQA] item 1781 quantity/subtype 5
+[GOBLINQA] item 3551 quantity/subtype 1
+[GOBLINQA] chest 31977 32209 12 id=2472 uid=64124
+[GOBLINQA] bag 2853
+[GOBLINQA] item 110 quantity/subtype 1
+[GOBLINQA] item 2992 quantity/subtype 4
+[GOBLINQA] item 3466 quantity/subtype 1

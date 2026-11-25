@@ -14,16 +14,16 @@ El [inventario general](Inventario%20de%20quests%208.60.md) conserva el estado d
 | 6 | Dragon Corpse | Astra verificó el agujero con pala, el corredor norte con guadaña, el cobro único y el regreso por la escalera. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md) |
 | 7 | Captain Iglues Treasure | El cofre entregó 2 Salmon, se comprobó la reposición del cofre vecino y Amber enseñó `pixo`. Falta unir la ruta de la torre y el regreso a la Academia. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md) |
 | 8 | Minotaur Hell | Astra confirmó los tres cofres, el cobro único y ambos sentidos de la escalera final. Falta recorrer desde el puente de nivel 2 y salir con los premios en una misma sesión. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md) |
-| 9 | Goblin Temple | Abrir el suelo 593 con pala en `32002,32212,7` y seguir la ruta por el puente con cuerda. La entrada y el piso inferior están cotejados en el OTBM. Los dos cofres superaron pruebas Lua de contenido, reintento y cobro único. Falta probar el recorrido y llevar a Billy la sartén del UID 64124 (`31977,32209,12`). |
-| 10 | Small Health Potion | Llevar la sartén de Goblin Temple a Billy (`32040,32205,7`, spawn Mateuz). Probar `hi → pan → yes` con espacio, sin espacio, sin sartén y con una segunda sartén. |
+| 9 | Goblin Temple | Astra verificó la ida y vuelta, la pala, la cuerda y el cobro único de ambas bolsas. [Registro de Astra](../quest-research/goblin-temple-y-billy.md) |
+| 10 | Small Health Potion | Billy cambió la Pan del cofre UID 64124 por una poción. Pasaron los casos sin capacidad, reintento, segunda sartén y sin sartén. [Registro de Astra](../quest-research/goblin-temple-y-billy.md) |
 | 11 | Torch | Astra confirmó el muro, la palanca AID 5642, el cobro único en el UID 64100 y el regreso a la Academia. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md) |
 | 12 | Student Book | Astra confirmó la entrada y salida, la entrega del libro UID 64135, el rechazo sin capacidad y el reintento posterior. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md) |
 | 13 | Rat | Seymour en `32103,32195,7`: probar `dead rat` y `2 dead rats` con confirmación `yes`. Revisar pago de 2 gp por cadáver fresco (3994), rechazo sin la cantidad pedida o con cadáver descompuesto, y repetición. Tom y Billy ya ofrecen 2 gp vía `trade`. |
 | 14 | The Beginning | Inicio en PreRook con nivel 1, 0 EXP, vocación 0 e inventario vacío. Se adaptaron los NPC, cofres de cobro único, leña, pala y cuerda. Validar en Astra el recorrido completo, las dos entregas de EXP, la salida por el puente y el flujo del Oráculo a nivel 8. [Ficha](../quest-research/the-beginning.md) |
 
-Completadas en esta lista: Combat Knife, Doublet, Pick, Rapier, Studded Shield, Dragon Corpse, Torch y Student Book.
+Completadas en esta lista: Combat Knife, Doublet, Pick, Rapier, Studded Shield, Dragon Corpse, Torch, Student Book, Small Health Potion y Goblin Temple.
 
-Balance de Rookgaard: 8 de 19 completas (42,1 %) y 11 con pruebas parciales.
+Balance de Rookgaard: 10 de 19 completas (52,6 %) y 9 con pruebas parciales.
 Sword of Fury se sigue como plan aparte.
 
 El cofre diario de Captain Iglues recuperó 12 Salmon y una Stamped Letter. Amber enseñó `pixo` y descontó un salmón al confirmar con `yes`. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md)
@@ -32,7 +32,7 @@ El enrutador de diálogos de Mateuz pasó pruebas Lua con dos jugadores
 simulados. Seymour pagó 2 gp por rata fresca, aceptó lotes y rechazó
 cadáveres descompuestos. Falta repetir el pago de Seymour con un jugador en Astra.
 
-Los canjes de Billy (Small Health Potion), Amber (Short Sword) y Seymour
+Los canjes de Amber (Short Sword) y Seymour
 (Present) requieren una confirmación completa con `yes`. El enrutador Lua
 pasó pruebas de confirmación parcial rechazada, inventario lleno,
 reintento tras liberar espacio, falta del objeto y canje con un segundo
@@ -48,10 +48,7 @@ objeto. Pendientes los recorridos y los canjes dentro de Astra.
 - **Astra, recorrido compartido.** Bear Room y Present pueden probarse desde
   las mismas ruinas. Llevar pico y cuerda, registrar apertura y salida,
   y seguir a la Academia para el canje con Seymour.
-- **Astra, dos cadenas.** Recorrer Goblin Temple hasta la sartén y canjearla
-  con Billy. Subir Wasp Tower y canjear la flor con Lee’Delle. En ambas
-  pruebas llenar el inventario primero y confirmar que el objeto de canje
-  se conserva. Liberar espacio y repetir la entrega.
+- **Astra, Wasp Tower.** Subir la torre y canjear la flor con Lee’Delle. Probar que conserva la flor con inventario lleno y que entrega las piernas al liberar espacio.
 - **Astra, rutas restantes.** Katana, Short Sword,
   Minotaur Hell y Captain Iglues requieren el recorrido a pie con un
   personaje normal. Para Rat, comprobar el pago de una y varias ratas
@@ -73,7 +70,7 @@ encima. La caja queda al norte en `32097,32187,8`. Astra comprobó la ruta de id
 1. Con un personaje nuevo, recorrer The Beginning hasta cruzar el puente.
 2. Pasar por la Academia para revisar Student Book, el canje de Amber y las ratas de Seymour.
 3. Hacer Bear Room y Present en la misma salida. Reservar espacio para los premios y volver a Seymour con la caja.
-4. Hacer Goblin Temple y el canje de Billy en una segunda salida. Probar Wasp Tower y Lee’Delle en el sector Premium.
+4. Probar Wasp Tower y Lee’Delle en el sector Premium.
 5. Completar las rutas de Katana, Dragon Corpse, Minotaur Hell y Captain Iglues Treasure. Dejar la salida por el Oráculo para el final.
 
 ### Salida por Island of Destiny

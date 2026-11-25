@@ -2,7 +2,7 @@
 
 El corte histórico es la actualización 8.60 del 30 de junio de 2010. El estado de Mateuz corresponde al 25 de noviembre de 2026.
 
-**202 entradas históricas conciliadas.** 7 con su mecánica central comprobada, 15 con avance comprobado, 53 con referencia local pendiente y 127 por ubicar en el servidor. El apéndice incluye eventos y grupos adicionales, fuera de ese conteo.
+**202 entradas históricas conciliadas.** 9 con su mecánica central comprobada, 15 con avance comprobado, 53 con referencia local pendiente y 125 por ubicar en el servidor. El apéndice incluye eventos y grupos adicionales, fuera de ese conteo.
 
 Una casilla ☑ marca una mecánica terminada según la evidencia disponible. Para cadenas, la casilla se marca tras probar entrada, requisitos, estado, premio y salida. Los recorridos con teletransporte directo solo acreditan los pasos observados. Un storage de Alkurius es una referencia de investigación; el estado persistente definitivo se verifica en Mateuz.
 
@@ -25,7 +25,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 
 ## Lista por quest
 
-### Completada · 7
+### Completada · 9
 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
@@ -36,6 +36,8 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☑ | Dragon Corpse Quest | Cuerpo UID 64122 en `32179,32224,9`. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md) | Astra confirmó pala, guadaña en el corredor norte, viaje desde el agujero de Bear Cave al cuerpo y regreso. La bolsa tenía Copper Shield y Legion Helmet y el segundo cobro se rechazó. |
 | ☑ | Student Book Quest | Caja 2473 UID 64135 y libro 7879 en `32097,32187,8`. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md) | Astra confirmó ida y vuelta, entrega única, rechazo con 6 oz y reintento exitoso al recuperar capacidad. |
 | ☑ | Studded Shield Quest | Grupo «banana» (Rookgaard), 1 sitio. Punto: 32172,32169,7. [Ficha](../quest-research/rookgaard.md) | Mecánica cerrada en Astra: la palmera entrega banana una vez y Willie la acepta a cambio del escudo. |
+| ☑ | Small Health Potion Quest | Billy en `32040,32205,7`. [Registro de Astra](../quest-research/goblin-temple-y-billy.md) | Astra comprobó el canje de la Pan de Goblin Temple, la conservación sin capacidad, el reintento, la segunda sartén y el rechazo sin sartén. |
+| ☑ | Goblin Temple Quest | UIDs 64123 y 64124 en `31973,32209,12` y `31977,32209,12`. [Registro de Astra](../quest-research/goblin-temple-y-billy.md) | Astra verificó la ida y vuelta, la pala, la cuerda y el cobro único de ambas bolsas. |
 
 ### Parcial · 15
 
@@ -115,7 +117,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | The White Raven Monastery Quest | Grupo «The White Raven Monastery», storage de origen 50200 | Probar la cadena de acceso y el permiso de viaje a Isle of the Kings, puertas y regreso. |
 | ☐ | Wrath of the Emperor Quest | Grupo «Wrath of the Emperor» (Farmine), storage de origen 12350, 80 sitios. Punto: 32801,32641,15 | Probar la cadena de Zao desde prerrequisitos, misiones y accesos hasta jefes, cobro y cierre del diario. |
 
-### Por localizar · 127
+### Por localizar · 125
 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
@@ -161,7 +163,6 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | Geomancer Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Dwarven Ring. |
 | ☐ | Ghoul Room Quest | Sin cruce en el inventario actual | Ubicar la entrada y destino de esta ruta; comprobar el acceso, los objetos de premio y la salida con un personaje normal. Referencia para la búsqueda: Club Ring. |
 | ☐ | Giant Smithhammer Quest | Sin cruce en el inventario actual | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Giant Smithhammer. |
-| ☐ | Goblin Temple Quest | Entrada `32002,32212,7` con suelo 593 y descenso cotejado en el OTBM. UID 64123 en `31973,32209,12` y UID 64124 en `31977,32209,12`. Los premios, el vial de leche y el reintento pasaron pruebas Lua con objetos simulados. [Guía 8.60](https://tibia-wiki.com/8.60/en/quests/Goblin_Temple_Quest) | Recorrer desde la cueva premium con pala y cuerda, comprobar ambos cobros únicos en Astra y llevar la sartén a Billy. |
 | ☐ | Griffin Shield Quest | Sin cruce en el inventario actual | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Dwarven Axe. |
 | ☐ | Heaven Blossom Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Heaven Blossom. |
 | ☐ | The Hunt for the Sea Serpent Quest | Sin cruce en el inventario actual | Probar el acceso con el NPC, preparativos de la expedición y entrada/salida del área de caza. |
@@ -216,7 +217,6 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | Six Rubies Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Small Ruby. |
 | ☐ | Skeleton Decoration Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Shard. |
 | ☐ | Skull of Ratha Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Black Pearl. |
-| ☐ | Small Health Potion Quest | Billy (`32040,32205,7`) canjea Pan (3466) del cofre UID 64124 de Goblin Temple por Small Health Potion (7876) con `hi → pan → yes`. [Guía 8.60](https://tibia-wiki.com/8.60/en/quests/Small_Health_Potion_Quest) | Lua confirma que solo un `yes` completo autoriza el canje. Pasaron los casos sin sartén, inventario lleno, reintento y segunda sartén. Falta caminar desde el templo y repetir los casos en Astra. |
 | ☐ | Small Ruby Quest | Sin cruce en el inventario actual | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Small Ruby. |
 | ☐ | Spike Sword Quest | Sin cruce en el inventario actual | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Spike Sword. |
 | ☐ | The Spirit Will Get You Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. |
