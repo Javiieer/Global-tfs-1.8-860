@@ -19,11 +19,11 @@ El [inventario general](Inventario%20de%20quests%208.60.md) conserva el estado d
 | 11 | Torch | Astra confirmó el muro, la palanca AID 5642, el cobro único en el UID 64100 y el regreso a la Academia. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md) |
 | 12 | Student Book | Astra confirmó la entrada y salida, la entrega del libro UID 64135, el rechazo sin capacidad y el reintento posterior. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md) |
 | 13 | Rat | Seymour pagó 2 gp por una rata cazada en el sótano y 4 gp por dos frescas. Rechazó cadáveres descompuestos, lotes incompletos y confirmaciones parciales. [Prueba en Astra](../quest-research/academia-rat-y-short-sword.md#rat-quest) |
-| 14 | The Beginning | Inicio en PreRook con nivel 1, 0 EXP, vocación 0 e inventario vacío. Se adaptaron los NPC, cofres de cobro único, leña, pala y cuerda. Validar en Astra el recorrido completo, las dos entregas de EXP, la salida por el puente y el flujo del Oráculo a nivel 8. [Ficha](../quest-research/the-beginning.md) · [Tramos preparados](../quest-research/the-beginning-recorridos.md) |
+| 14 | The Beginning | Astra verificó el tutorial desde la playa, las entregas de 100 y 50 EXP, el comercio con Carlos y el cruce al pueblo. Quedó guardada la residencia Rookgaard. [Prueba en Astra](../quest-research/the-beginning-astra.md) · [Tramos del bot](../quest-research/the-beginning-recorridos.md) |
 
-Completadas en esta lista: Combat Knife, Doublet, Pick, Rapier, Studded Shield, Dragon Corpse, Torch, Student Book, Small Health Potion, Goblin Temple, Studded Legs, Rat, Short Sword, Bear Room, Present, Katana, Minotaur Hell y Captain Iglues Treasure.
+Completadas en esta lista: Combat Knife, Doublet, Pick, Rapier, Studded Shield, Dragon Corpse, Torch, Student Book, Small Health Potion, Goblin Temple, Studded Legs, Rat, Short Sword, Bear Room, Present, Katana, Minotaur Hell, Captain Iglues Treasure y The Beginning.
 
-Balance de Rookgaard: 18 de 19 completas (94,7 %). The Beginning sigue con pruebas parciales.
+Balance de Rookgaard: 19 de 19 completas (100 %).
 Sword of Fury se sigue como plan aparte.
 
 El cofre diario de Captain Iglues recuperó 12 Salmon y una Stamped Letter. Amber enseñó `pixo` y descontó un salmón al confirmar con `yes`. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md)
@@ -37,8 +37,7 @@ El recorrido de Bear Room a la Academia y el canje del Present quedaron comproba
 - **Nexa, Torch.** Ubicar la palanca y la sala de la rata antes de
   colocar la caja. El sótano del mapa convertido ya conserva la casilla
   histórica de Student Book y su nueva caja pasó la auditoría de UID.
-- **Astra, inicio.** Probar la bienvenida, las flechas, el bloqueo del
-  puente y el cambio de residencia al completar las lecciones.
+- **Astra, ayudas visuales.** Revisar la presentación de la bienvenida y las flechas en distintas resoluciones.
 
 La escalera de la sala final de Minotaur Hell se probó en los dos sentidos.
 

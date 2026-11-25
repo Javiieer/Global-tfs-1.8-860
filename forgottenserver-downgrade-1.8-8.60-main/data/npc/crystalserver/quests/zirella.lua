@@ -97,6 +97,7 @@ local function greetCallback(npc, creature)
 end
 
 local function creatureSayCallback(npc, creature, type, message)
+	message = message:lower():match("^%s*(.-)%s*$")
 	local player = Player(creature)
 	local playerId = player:getId()
 	local progress = player:questKV("the-beginning"):scoped("zirella")
@@ -135,12 +136,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			progress:set("greeting", 5)
 			storeTalkCid[playerId] = 6
 		elseif storeTalkCid[playerId] == 6 then
-			npcHandler:say({
-				"Thank you darling! My cart is right beside me. It's a little complicated: I need some firewood, but it's very difficult for my slightly advanced age. ...",
-				"Please go into the the forest southeast of here. You will find fine old rotten brown trees. Please RIGHT-CLICK in the lower right corner of that tree and choose 'USE'. That way, a branch should appear on the map. ...",
-				"Don't put it in your inventory like before, but instead DRAG it over the map by LEFT-CLICKING the loose branch, HOLDING the LEFT MOUSE BUTTON and moving it over the map. ...",
-				"When you are close to my cart, USE the branch WITH the cart: RIGHT-CLICK the branch on the floor and select 'USE WITH', Then LEFT-CLICK on the cart. Don't worry, you will see what I mean on the way. Thanks and {bye} for now!",
-			}, npc, creature)
+			npcHandler:say("Thank you, darling! My cart is right beside me. Use a dead tree southeast of here, drag the branch along the ground to my cart, then use the branch on it. Thanks and {bye} for now!", npc, creature)
 			progress:set("journal", 6)
 			progress:set("greeting", 6)
 			Position(32064, 32273, 7):sendMagicEffect(CONST_ME_TUTORIALARROW)

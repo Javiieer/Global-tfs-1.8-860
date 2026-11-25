@@ -144,6 +144,7 @@ local function releasePlayer(npc, creature)
 end
 
 local function creatureSayCallback(npc, creature, type, message)
+	message = message:lower():match("^%s*(.-)%s*$")
 	local player = Player(creature)
 	local playerId = player:getId()
 	local progress = player:questKV("the-beginning"):scoped("carlos")

@@ -64,9 +64,15 @@ local storeTalkCid = {}
 local function greetCallback(npc, creature)
 	local player = Player(creature)
 	local playerId = player:getId()
-	local progress = player:questKV("the-beginning"):scoped("santiago")
+	local tutorial = player:questKV("the-beginning")
+	local progress = tutorial:scoped("santiago")
 
 	local stage = progress:get("greeting") or 0
+	if stage < 3 and tutorial:scoped("chests"):get("50080") then
+		stage = 3
+		progress:set("greeting", stage)
+		progress:set("journal", 3)
+	end
 	if stage < 1 then
 		showTutorialHint(player, "welcome")
 		progress:set("greeting", 1)
@@ -86,10 +92,7 @@ local function greetCallback(npc, creature)
 	elseif stage == 4 then
 		npcHandler:setMessage(MESSAGE_GREET, "Hey, I want to give you a weapon for free! You should not refuse that, in fact you should say '{yes}'!")
 		storeTalkCid[playerId] = 2
-	elseif stage == 5 then
-		npcHandler:say("I've forgotten to tell you something. Of course I need proof that you killed cockroaches. Please bring me at least 3 of their legs. Good luck!", npc, creature)
-		return false
-	elseif stage == 6 then
+	elseif stage == 5 or stage == 6 then
 		if player:removeItem(7882, 3) then
 			npcHandler:setMessage(MESSAGE_GREET, "Good job! For that, I'll grant you 100 experience points! Oh - what was that? I think you advanced a level, {right}?")
 			player:addExperience(100, true)
@@ -126,6 +129,7 @@ local function greetCallback(npc, creature)
 end
 
 local function creatureSayCallback(npc, creature, type, message)
+	message = message:lower():match("^%s*(.-)%s*$")
 	local player = Player(creature)
 	local playerId = player:getId()
 	local progress = player:questKV("the-beginning"):scoped("santiago")
@@ -134,7 +138,11 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
-	if table.contains({ "yes", "right", "ok" }, message) then
+	local topic = storeTalkCid[playerId]
+	if table.contains({ "yes", "right", "ok", "okay" }, message)
+		or (topic == 5 and table.contains({ "hurt", "no" }, message))
+		or (topic == 8 and message == "easy")
+		or (topic == 9 and message == "zirella") then
 		if storeTalkCid[playerId] == 0 then
 			npcHandler:say("Great, please go to my house, just a few steps south of here. Upstairs in my room, you'll find a chest. You can keep what you find inside of it! Come back after you got it and greet me to talk to me again. {Yes}?", npc, creature)
 			Position(32033, 32277, 6):sendMagicEffect(CONST_ME_TUTORIALARROW)
@@ -150,7 +158,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		elseif storeTalkCid[playerId] == 2 then
 			if player:getItemCount(3562) > 0 then
 				local coatSlot = player:getSlotItem(CONST_SLOT_ARMOR)
-				if coatSlot then
+				if coatSlot and coatSlot:getId() == 3562 then
 					npcHandler:say("Ah, no need to say anything, I can see it suits you perfectly. Now we're getting to the fun part, let's get you armed! Are you ready for some {action}?", npc, creature)
 					progress:set("greeting", 4)
 					storeTalkCid[playerId] = 3
@@ -215,16 +223,6 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:removeInteraction(npc, creature)
 			npcHandler:resetNpc(creature)
 		end
-	elseif MsgContains(message, "hurt") then
-		if storeTalkCid[playerId] == 6 then
-			npcHandler:say("This is an important lesson from me - an experienced veteran fighter. Take this! Look at your status bar again. As you can see, you've lost health. Now I'll tell you how to heal that, {yes}?", npc, creature)
-			player:getPosition():sendMagicEffect(CONST_ME_MORTAREA)
-			npc:getPosition():sendMagicEffect(CONST_ME_MORTAREA)
-			player:addHealth(-20, COMBAT_PHYSICALDAMAGE)
-			progress:set("greeting", 8)
-			player:sendTutorial(19)
-			storeTalkCid[playerId] = 7
-		end
 	elseif MsgContains(message, "action") then
 		if storeTalkCid[playerId] == 3 then
 			npcHandler:say("I knew I could count on you. Here, take this good and sturdy weapon in your hand. Then go back to my house and down the ladder. Good luck, and {bye} for now!", npc, creature)
@@ -234,13 +232,6 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:addItem(3270, 1)
 			npcHandler:removeInteraction(npc, creature)
 			npcHandler:resetNpc(creature)
-		end
-	elseif MsgContains(message, "easy") then
-		if storeTalkCid[playerId] == 8 then
-			npcHandler:say("I knew you'd get it right away. You can loot food from many creatures, such as deer and rabbits. You can find them in the forest nearby. By the way... have you seen {Zirella}?", npc, creature)
-			progress:set("greeting", 11)
-			progress:set("journal", 10)
-			storeTalkCid[playerId] = 9
 		end
 	end
 	return true

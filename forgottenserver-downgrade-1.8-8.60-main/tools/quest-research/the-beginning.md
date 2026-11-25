@@ -1,5 +1,7 @@
 # The Beginning · Ayudas del tutorial
 
+La pasada de punta a punta ya cubre Santiago, Zirella, Carlos y el cruce a Rookgaard. Los resultados por paso y la residencia guardada constan en el [registro de Astra](the-beginning-astra.md).
+
 En Astra, `!tutorial` abre la última indicación automática que recibió el
 personaje. Si aún no recibió ninguna, muestra cómo iniciar con Santiago.
 Santiago y Zirella conservan las flechas del mapa y añaden un texto breve

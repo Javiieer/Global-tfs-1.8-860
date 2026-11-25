@@ -274,6 +274,6 @@ Estos nombres pueden ser submisiones, utilidades, agrupaciones de diario o conte
 | holyWater | Confirmar equivalencia con la referencia quest/ToolQuest/holyWater.lua y verificar el corte 8.60. |
 | Outfit and Addon Quests | Confirmar equivalencia con la referencia del diario local y verificar el corte 8.60. |
 | SewerLever | Confirmar equivalencia con la referencia quest/Rookgaard/SewerLever.lua y verificar el corte 8.60. |
-| The Beginning | Confirmar equivalencia con la referencia del diario local y verificar el corte 8.60. |
+| The Beginning | Tutorial completo comprobado en Astra, incluida la residencia Rookgaard. [Registro de la prueba](../quest-research/the-beginning-astra.md) |
 | Tibia Tales | Confirmar equivalencia con la referencia del diario local y verificar el corte 8.60. |
 | White Pearl | Confirmar equivalencia con la referencia quest/Ankrahmun/White Pearl/serpentineTowerLever.lua \| quest/Ankrahmun/White Pearl/serpentineTowerTorch.lua y verificar el corte 8.60. |
