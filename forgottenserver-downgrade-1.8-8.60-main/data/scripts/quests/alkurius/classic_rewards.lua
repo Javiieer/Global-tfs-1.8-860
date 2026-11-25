@@ -26,10 +26,19 @@ local rewards = {
     },
 }
 
+local uniqueRewards = {
+    [2286] = {
+        position = Position(32248, 31866, 8),
+        quest = "white-raven-monastery",
+        itemId = 3205,
+        count = 1,
+    },
+}
+
 local action = Action()
 
 function action.onUse(player, source)
-    local reward = rewards[source:getActionId()]
+    local reward = uniqueRewards[source:getUniqueId()] or rewards[source:getActionId()]
     if not reward or source:getPosition() ~= reward.position then
         return false
     end
@@ -64,5 +73,8 @@ end
 
 for aid in pairs(rewards) do
     action:aid(aid)
+end
+for uid in pairs(uniqueRewards) do
+    action:uid(uid)
 end
 action:register()

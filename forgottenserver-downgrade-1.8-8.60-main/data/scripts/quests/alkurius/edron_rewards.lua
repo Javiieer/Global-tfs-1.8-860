@@ -29,7 +29,10 @@ local chests = {
     [64110] = {quest = "katana", item = 2969, itemAction = 4603, position = Position(32176, 32132, 9)},
     [64111] = {quest = "katana", item = 3300, position = Position(32174, 32149, 11)},
     [64112] = {quest = "katana", item = 3367, position = Position(32175, 32145, 11)},
-    [9197] = {quest = "triangle-tower", contents = {3083, 3029, 3097}, position = Position(32565, 32119, 3)},
+    [9197] = {quest = "triangle-tower", contents = {3083, 3029, 3097}, stackCounts = {[3029] = 2}, position = Position(32565, 32119, 3)},
+    [9211] = {quest = "alawar-vault", item = 2853, position = Position(32201, 31571, 10)},
+    [9214] = {quest = "alawar-vault", item = 2970, itemAction = 4503, position = Position(32030, 31688, 8)},
+    [9230] = {quest = "alawar-vault", item = 2970, itemAction = 4501, position = Position(32172, 31602, 10)},
     [50031] = {quest = "fanfare", item = 2973, itemAction = 3520, position = Position(32376, 31802, 7)},
     [2282] = {quest = "fanfare", item = 2955, position = Position(32390, 31769, 9)},
     [9212] = {quest = "alawar-vault", item = 3026, position = Position(32105, 31567, 9)},
@@ -68,6 +71,8 @@ local function cloneReward(chest, reward)
         local template = chest:getItem(index)
         local id = template and template:getId()
         if not id or (expected[id] or 0) == 0 then return nil end
+        local count = reward.stackCounts and reward.stackCounts[id]
+        if count and template:getCount() ~= count then return nil end
         expected[id] = expected[id] - 1
         local item = template:clone()
         if not item or bag:addItemEx(item) ~= RETURNVALUE_NOERROR then return nil end

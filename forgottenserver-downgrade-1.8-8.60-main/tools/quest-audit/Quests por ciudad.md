@@ -34,12 +34,11 @@ El recorrido de Bear Room a la Academia y el canje del Present quedaron comproba
 
 ### Revisiones que requieren intervención en Astra o Nexa
 
-- **Nexa, Torch.** Ubicar la palanca y la sala de la rata antes de
-  colocar la caja. El sótano del mapa convertido ya conserva la casilla
-  histórica de Student Book y su nueva caja pasó la auditoría de UID.
 - **Astra, ayudas visuales.** Revisar la presentación de la bienvenida y las flechas en distintas resoluciones.
 
 La escalera de la sala final de Minotaur Hell se probó en los dos sentidos.
+
+
 
 ### Acceso a Student Book
 
@@ -53,7 +52,7 @@ encima. La caja queda al norte en `32097,32187,8`. Astra comprobó la ruta de id
 ### Orden para el repaso con jugador
 
 1. Con un personaje nuevo, recorrer The Beginning hasta cruzar el puente.
-2. Pasar por la Academia para revisar Student Book, el canje de Amber y las ratas de Seymour.
+2. Pasar por la Academia para revisar Student Book, Torch, el canje de Amber y las ratas de Seymour.
 3. Hacer Bear Room y Present en la misma salida. Reservar espacio para los premios y volver a Seymour con la caja.
 4. Repasar Katana, Dragon Corpse y Minotaur Hell. Repasar Captain Iglues Treasure desde la torre. Dejar la salida por el Oráculo para el final.
 
@@ -111,9 +110,19 @@ Fuentes: [secuencia clásica y coordenadas](https://www.tibiawiki.com.br/index.p
 
 ## Carlin
 
-| Quest | Estado | Recorrido |
+| Quest | Estado | Prueba con jugador |
 | --- | --- | --- |
 | Fanfare | Astra confirmó ambos cobros únicos, el uso de Bone Key 3520 y el regreso con cuerda. [Prueba en Astra](../quest-research/fanfare-astra.md) | Del puerto al cofre de la llave en `32376,31802,7` y a la cripta por `32404,31790,7`. La Fanfare está en `32390,31769,9`. |
+| White Raven Monastery · acceso | Family Brooch y permiso de viaje pasan pruebas Lua. | Entrar a Ghostlands por `32218,31767,7`. Bajar por la casa abandonada de `32246,31837,7`, seguir hasta el ataúd UID 2286 en `32248,31866,8` y cobrar el broche. Entregarlo a Dalbrect (`32206,31756,6`) con `hi → brooch → yes → yes`. Pedir `passage → yes` con 10 gp. Llegada `32190,31957,6`. Regreso con Captain Jack mediante `hi → tibia → yes`. |
+| White Raven Monastery · investigación | Costello acepta `hi → fugio → yes` tras conseguir el permiso de Dalbrect. El canje `diary → yes` conserva el diario con inventario lleno y entrega un Blessed Ankh una vez. Probado en Lua. | Ubicar el cuerpo de Fugio en Ghostlands, identificar las puertas, palancas y muros, y comprobar la recuperación real del diario. El ataúd de Alkurius con Spectral Cloth queda fuera de este recorrido. |
+
+La inspección de Fanfare con los flags de colisión de Mateuz encontró
+una segunda ruta que pasa por la puerta `32398,31804,8` y el agujero
+`32389,31802,8`. Ambas rutas necesitan abrir una puerta con la llave
+3520 cuando todas están cerradas. El regreso con cuerda por la ruta
+principal lleva a `32392,31788,8`. Queda por repetir esa ruta alternativa en Astra.
+
+[White Raven Monastery 8.60](https://tibia-wiki.com/8.60/en/quests/The_White_Raven_Monastery_Quest)
 
 ## Después de Rookgaard
 

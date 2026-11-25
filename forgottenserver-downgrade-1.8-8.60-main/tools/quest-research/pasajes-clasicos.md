@@ -5,7 +5,7 @@ Pruebas del 23 de noviembre de 2026 en la instancia aislada de Mateuz TFS 1.8 co
 | Quest | Palanca | Obstáculo | Cofres de recompensa |
 | --- | --- | --- | --- |
 | Bear Room | AID 5638 en `32148,32105,11` | Roca en `32145,32101,11` | Chain Armor en `32141,32097,11`, Brass Helmet en `32144,32096,11` y bolsa con oro y flechas en `32146,32097,11` |
-| Triangle Tower | UID 50023 en `32573,32121,7` | Muro en `32566,32119,7` | Bolsa con Garlic Necklace, Small Sapphire y Dwarven Ring en `32565,32119,3` |
+| Triangle Tower | UID 50023 en `32573,32121,7` | Muro en `32566,32119,7` | Bolsa con Garlic Necklace, 2 Small Sapphire y Dwarven Ring en `32565,32119,3` |
 
 El motor comprobó que cada palanca retira y restaura su obstáculo. Cuatro personajes de prueba abrieron los cofres desde Astra y recibieron una recompensa. Cada cofre rechazó el segundo intento del mismo personaje. El perfil probó el mensaje de entrega para las bolsas. Su contenido se contrastó con los objetos de recompensa del mapa y la implementación del servidor.
 
@@ -42,3 +42,16 @@ el recorrido desde ese punto:
 
 La prueba usó un personaje administrador. Quedan pendientes el acceso
 desde las ruinas, el combate con un personaje normal y las dos salidas.
+
+## Triangle Tower · premio y salida alternativa
+
+La torre se encuentra en Jakundaf Desert. La palanca está en
+`32573,32121,7`. Una vez abierta la entrada, subir al cofre UID 9197
+en `32565,32119,3`. El OTBM tiene dos Small Sapphire en la misma pila.
+La acción valida esa cantidad, y la prueba Lua comprobó el premio
+completo, el reintento con espacio y el bloqueo de un segundo cobro.
+
+Si el muro vuelve a cerrar mientras hay un jugador dentro, bajar al
+sótano. El OTBM enlaza el portal de `32566,32120,8` con la salida
+`32569,32110,7`. Para la revisión humana, probar el recorrido a pie
+con dos personajes, uno dentro y otro que cierre la palanca desde fuera.

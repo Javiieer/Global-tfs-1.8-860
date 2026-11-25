@@ -118,6 +118,9 @@ function classicQuestKeyDoors.onStartup()
     for _, entry in ipairs({
         {position = Position(32145, 32100, 11), aid = 4601, closed = 1632, locked = 1631},
         {position = Position(32179, 32149, 10), aid = 4603, closed = 5107, locked = 5106},
+        {position = Position(32035, 31642, 8), aid = 4503, closed = 7043, locked = 7042},
+        {position = Position(32107, 31568, 9), aid = 4502, closed = 7034, locked = 7033},
+        {position = Position(32108, 31568, 9), aid = 4502, closed = 7034, locked = 7033},
         {position = Position(32400, 31788, 8), aid = 3520, closed = 6249, locked = 6248},
         {position = Position(32400, 31789, 8), aid = 3520, closed = 6249, locked = 6248},
         {position = Position(32398, 31804, 8), aid = 3520, closed = 6249, locked = 6248},

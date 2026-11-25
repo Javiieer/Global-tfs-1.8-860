@@ -47,21 +47,20 @@ end
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
+	if not player or not npcHandler:checkInteraction(npc, creature) then
+		return false
+	end
 	local playerId = player:getId()
+	message = message:lower():match("^%s*(.-)%s*$")
+	local quest = player:questKV("white-raven-monastery")
 
-	if MsgContains(message, "fugio") then
-		if player:getStorageValue(Storage.Quest.U7_24.FamilyBrooch.Brooch) == 1 then
-			npcHandler:say(
-				"To be honest, I fear the omen in my dreams may be true. \z
-					Perhaps Fugio is unable to see the danger down there. \z
-					Perhaps ... you are willing to investigate this matter?",
-				npc,
-				creature
-			)
+	if message == "fugio" or message == "brother fugio" then
+		if quest:get("passage") and not quest:get("investigation") then
+			npcHandler:say("Brother Fugio is missing. Will you search the Ghostlands for him?", npc, creature)
 			npcHandler:setTopic(playerId, 1)
 		end
-	elseif MsgContains(message, "diary") then
-		if player:getStorageValue(Storage.Quest.U7_24.TheWhiteRavenMonastery.Diary) == 1 then
+	elseif message == "diary" then
+		if quest:get("investigation") and not quest:get("diary-returned") then
 			npcHandler:say("Do you want me to inspect a diary?", npc, creature)
 			npcHandler:setTopic(playerId, 2)
 		end
@@ -77,20 +76,25 @@ local function creatureSayCallback(npc, creature, type, message)
 		if player:getStorageValue(Storage.Quest.U8_1.RestInHallowedGround.Questline) == 1 then
 			npcHandler:say("Ahh, Amanda from Edron sent you! I hope she's doing well. So why did she send you here?", npc, creature)
 		end
-	elseif MsgContains(message, "yes") then
-		if npcHandler:getTopic(playerId) == 1 then
-			npcHandler:say("Thank you very much! From now on you may open the warded doors to the catacombs.", npc, creature)
-			player:setStorageValue(Storage.Quest.U7_24.TheWhiteRavenMonastery.Diary, 1)
-			player:setStorageValue(Storage.Quest.U7_24.TheWhiteRavenMonastery.Door, 1)
-		elseif npcHandler:getTopic(playerId) == 2 then
-			if not player:removeItem(3212, 1) then
-				npcHandler:say("Uhm, as you wish.", npc, creature)
-				return true
+	elseif message == "yes" then
+		if npcHandler:getTopic(playerId) == 1 and quest:get("passage") then
+			quest:set("investigation", true)
+			npcHandler:setTopic(playerId, 0)
+			npcHandler:say("Thank you. Look for Fugio in the caves beneath the Ghostlands.", npc, creature)
+		elseif npcHandler:getTopic(playerId) == 2 and quest:get("investigation") and not quest:get("diary-returned") then
+			local diaryCount = player:getItemCount(3212)
+			local exchanged = StdModule.exchangeItem(playerId, message, nil, {
+				npcHandler = npcHandler,
+				requiredItem = 3212,
+				rewardItem = 3214,
+				text = "This is Fugio's handwriting. Thank you for bringing me his diary. Take this blessed ankh.",
+				reset = true,
+			})
+			if exchanged and player:getItemCount(3212) < diaryCount then
+				quest:set("diary-returned", true)
+			elseif not exchanged then
+				npcHandler:say("Please bring Fugio's diary.", npc, creature)
 			end
-
-			npcHandler:say("By the gods! This is brother Fugio's handwriting and what I read is horrible indeed! You have done our order a great favour by giving this diary to me! Take this blessed Ankh. May it protect you in even your darkest hours.", npc, creature)
-			player:addItem(3214, 1)
-			player:setStorageValue(Storage.Quest.U7_24.TheWhiteRavenMonastery.Diary, 2)
 		end
 	elseif npcHandler:getTopic(playerId) == 3 then
 		if not MsgContains(message, "amanda") then
@@ -103,7 +107,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		player:setStorageValue(Storage.Quest.U8_1.RestInHallowedGround.Questline, 2)
 		npcHandler:say("Ohh, why didn't you tell me before? Sure you get some holy water if it's for Amanda! Here you are.", npc, creature)
 		npcHandler:setTopic(playerId, 0)
-	elseif MsgContains(message, "no") and table.contains({ 1, 2 }, npcHandler:getTopic(playerId)) then
+	elseif message == "no" and table.contains({ 1, 2 }, npcHandler:getTopic(playerId)) then
 		npcHandler:say("Uhm, as you wish.", npc, creature)
 		npcHandler:setTopic(playerId, 0)
 	end

@@ -6,6 +6,7 @@ local jungleGrass = {
 
 local groundIds = {354, 355} -- pick usable ground
 local bearRoomKeyHole = Position(32149, 32110, 11)
+local foldaVaultHole = Position(32040, 31636, 8)
 local sandIds = {231} -- desert sand
 
 local holeId = {
@@ -114,13 +115,14 @@ function onUsePick(player, item, fromPosition, target, toPosition, isHotkey)
 	if not ground then return false end
 
 	local isBearRoomKeyHole = ground.actionid == 104 and toPosition == bearRoomKeyHole
-	local isPickHole = ground.actionid == actionIds.pickHole or isBearRoomKeyHole
+	local isFoldaVaultHole = ground.actionid == 131 and toPosition == foldaVaultHole
+	local isPickHole = ground.actionid == actionIds.pickHole or isBearRoomKeyHole or isFoldaVaultHole
 	if table.contains(groundIds, ground.itemid) and isPickHole then
-		ground:transform(isBearRoomKeyHole and 394 or 392)
+		ground:transform((isBearRoomKeyHole or isFoldaVaultHole) and 394 or 392)
 		ground:decay()
 		toPosition:sendMagicEffect(CONST_ME_POFF)
 
-		toPosition.z = toPosition.z + 1
+		toPosition.z = toPosition.z + (isFoldaVaultHole and 2 or 1)
 		tile:relocateTo(toPosition)
 		return true
 	end

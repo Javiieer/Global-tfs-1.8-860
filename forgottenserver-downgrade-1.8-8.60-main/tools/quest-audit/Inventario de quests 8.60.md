@@ -21,6 +21,20 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 - Black Knight y Parchment Room necesitan probar el uso de sus llaves. Annihilator requiere una ronda con cuatro jugadores normales.
 - Mantener Crocodiles pendiente hasta verificar el disparador del jefe, el contador y el flujo en Mateuz.
 
+## Resultado del repaso automatizado
+
+- El mapa coincidió con 63 enlaces de recompensa, palanca, gremio y
+  tutorial en la revisión previa a Fanfare. La adaptación de Fanfare
+  añade dos cofres con UID y posición cotejados en el OTBM.
+- Compilar 1.139 archivos Lua de NPC, acciones y quests adaptadas
+  no arrojó errores de sintaxis. La batería de recompensas comprobó
+  37 objetos en 18 grupos con inventario lleno, reintento, segundo
+  cobro y dos jugadores separados.
+- En la copia aislada de Mateuz se comprobó el arranque con las correcciones
+  publicadas, las palancas, los cierres de puertas y el cobro único de cinco
+  premios de Triangle Tower, Folda y White Raven Monastery. Los recorridos
+  pendientes con un personaje normal se detallan en las tablas.
+
 **Torch Quest.** Astra confirmó la ruta de ida y vuelta, el muro, la palanca y la recompensa de cobro único. Esta ficha adicional se sigue en la lista por ciudad. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md)
 
 **Rat Quest.** Seymour pagó 2 gp por el cadáver fresco cazado en Astra y 4 gp por un lote de dos. Es una ficha adicional del seguimiento por ciudad. [Prueba en Astra](../quest-research/academia-rat-y-short-sword.md#rat-quest)
@@ -53,7 +67,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
-| ☐ | Alawar's Vault Quest | Grupo «Alawar's Vault» (Carlin), 1 sitio. Punto: 32180,31633,8. [Ficha](../quest-research/alawar.md) | Probar Destroy Field, palanca y portal de ida y vuelta a pie. Completar Folda, llaves 4502/4503 y cofres interiores. |
+| ☐ | Alawar's Vault Quest | Grupo «Alawar's Vault» (Carlin), 1 sitio. Punto: 32180,31633,8. [Ficha](../quest-research/alawar.md) | Probar Destroy Field, palanca y portal de ida y vuelta a pie. Folda ya tiene pico, llaves 4501–4503 y cofres interiores, probados en Lua. Falta recorrer la ruta larga y cotejar el contenido de la bolsa. |
 | ☐ | Annihilator | Grupo «annihilator» (Edron), 2 sitios. Punto: 33216,31671,13. [Ficha](../quest-research/desert-y-persistencia.md) | Probar cuatro jugadores sin privilegios, requisitos, palanca, demonios, escape y elección excluyente entre los cuatro cofres. Existe evidencia del cobro de Magic Sword. |
 | ☐ | Behemoth Quest | Grupo «behemoth» (Edron), 1 sitio. Punto: 33290,31715,12. [Ficha](../quest-research/edron.md) | Verificar el recorrido de Edron, puerta de nivel 80, acceso a la sala y combate antes de los cuatro cofres. |
 | ☐ | Black Knight Quest | Grupo «Black Knight» (Venore), 1 sitio. Punto: 32813,31964,7. [Ficha](../quest-research/resultados/pruebas-recompensas/clasificacion.csv) | Obtener la llave en el recorrido normal, usarla en la puerta de la villa, entrar, combatir y cobrar los premios finales. |
@@ -117,7 +131,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | Unnatural Selection Quest | Grupo «Unnatural Selection» (Farmine), storage de origen 12330, 21 sitios. Punto: 32236,31096,2 | Probar inicio con el NPC de misión, objetivos, marcas, retorno y diario. |
 | ☐ | Waterfall Quest | Grupo «waterfall», 4 sitios. Punto: 32966,32626,5 | Ubicar la entrada y destino de esta ruta; comprobar el acceso, los objetos de premio y la salida con un personaje normal. Referencia para la búsqueda: Dwarven Ring. |
 | ☐ | What a Foolish Quest | Grupo «What a foolish Quest» (Tibia), storage de origen 3900 | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. La referencia enumera 12 misiones. Referencia para la búsqueda: Jester Outfit. |
-| ☐ | The White Raven Monastery Quest | Grupo «The White Raven Monastery», storage de origen 50200 | Probar la cadena de acceso y el permiso de viaje a Isle of the Kings, puertas y regreso. |
+| ☐ | The White Raven Monastery Quest | Grupo «The White Raven Monastery», storage de origen 50200 | Family Brooch UID 2286 y viaje de Dalbrect ya adaptados y probados en Lua. Falta recorrer la ida y vuelta, y adaptar la investigación de Fugio con Costello. |
 | ☐ | Wrath of the Emperor Quest | Grupo «Wrath of the Emperor» (Farmine), storage de origen 12350, 80 sitios. Punto: 32801,32641,15 | Probar la cadena de Zao desde prerrequisitos, misiones y accesos hasta jefes, cobro y cierre del diario. |
 
 ### Por localizar · 125

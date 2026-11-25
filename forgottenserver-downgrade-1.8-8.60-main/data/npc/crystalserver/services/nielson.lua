@@ -64,7 +64,7 @@ local function addTravelKeyword(keyword, cost, destination)
 		cost = cost,
 		discount = "postman",
 	})
-	travelKeyword:addChildKeyword({ "yes" }, StdModule.travel, {
+	travelKeyword:addChildKeyword({ "^%s*yes%s*$" }, StdModule.travel, {
 		npcHandler = npcHandler,
 		text = "Have a nice trip!",
 		premium = false,

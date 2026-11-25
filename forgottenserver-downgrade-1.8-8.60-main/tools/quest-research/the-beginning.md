@@ -19,7 +19,7 @@ y rampa, cofre, sótano, Zirella, pala y cuerda, Carlos y puente.
 | Bienvenida | Primer saludo a Santiago o `!tutorial` sin historial |
 | Abrigo | Santiago señala el cofre en `32033,32277,6` |
 | Cucarachas | Santiago señala el acceso en `32036,32277,6` |
-| Leña | Zirella señala el árbol en `32064,32273,7` |
+| Leña | Zirella señala el camino en `32064,32273,7`. Los árboles usables están en `32067,32281,7`, `32073,32276,7` y `32081,32276,7`. |
 | Camino a Carlos | Zirella termina su encargo y señala el cofre en `32058,32266,6` |
 
 En la instancia de prueba, abrir primero `!tutorial` en Astra. Confirmar
@@ -56,7 +56,56 @@ posición en Mateuz. El cruce hacia el norte pide terminar las lecciones
 de Santiago y Zirella y haber vendido carne o jamón a Carlos. Tras
 cruzar la segunda fila, el personaje pasa a residir en Rookgaard.
 
+## Pasada con Rook Ruta Prueba en Astra
+
+Personaje de prueba nuevo, grupo 1, nivel 1, vocación 0, 0 EXP y sin
+objetos iniciales. Apareció en la playa y mostró la tarjeta inglesa
+**Find Santiago**. Las flechas azules se vieron en el sendero, en el
+primer puente y junto a la escalera de la casa.
+
+Se llegó a Santiago a pie, se abrió su diálogo con `hi` y se aceptó
+la tarea. Se entró por el lado norte de la casa, se subió al cofre de
+`32032,32276,5` y se cobró la bolsa. El segundo intento devolvió
+`The chest is empty.`. Se abrió la bolsa y se equipó el Coat.
+La [pasada completa del bot](the-beginning-astra.md) cubrió después el
+regreso a Santiago, las cucarachas, Zirella, Carlos y el puente al pueblo.
+
+## Prueba de cofres y leña sin cliente
+
+En Lua se probaron los cinco cofres con dos personajes simulados. Pasaron
+el rechazo de la casilla incorrecta, el reintento con espacio, el cobro
+independiente por personaje y el bloqueo del cofre con objetos ajenos al
+tutorial. La pala queda cerrada hasta que Zirella confirma el encargo.
+
+La preparación del mapa repite el arranque sin duplicar el carro. Al
+usar los árboles, se confirmó que un jugador no puede entregar la rama
+de otro, usarla desde el inventario ni entregarla desde lejos. Si falla
+la retirada de la rama, el progreso se conserva y permite reintentar.
+La [pasada completa en Astra](the-beginning-astra.md) confirmó el
+arrastre de la rama, el descenso con la pala y el regreso con la cuerda.
+
 ## Requisitos de traslado a la ciudad elegida
+
+Para una beta limitada a Rookgaard, activar `rookgaardOnly = true` en
+`config.lua` y reiniciar el servidor. La opción controla el paso del
+Oráculo en el sistema Crystal y el texto del tutorial. Con `false`,
+el Oráculo permite el viaje a personajes elegibles.
+
+El mapa base es `mapName = "OTMap-ClientID"`. El sistema de NPC se
+elige con `npcSystem` y la creación nativa con los ajustes `newPlayer*`
+de `config.lua`. Para este recorrido, usar los NPC Crystal y los valores
+de PreRook indicados arriba.
+
+MyAAC crea personajes a partir de muestras de su base de datos. Para la
+VPS, verificar con una cuenta normal que la web usa solo la muestra sin
+vocación, nivel 1, inventario vacío y posición `31976,32277,7`, con
+residencia PreRook (22). Activar la beta no reubica personajes existentes.
+
+La revisión estática de teleports con destino explícito en el área de
+Rookgaard y PreRook encontró cuatro conexiones locales, entre ellas las
+de Katana. Las otras cinco entradas inspeccionadas apuntan a `0,0,0`.
+Queda comprobar en Astra los pasos que ejecutan scripts y la creación
+desde MyAAC en la instancia de la VPS.
 
 1. **PreRook → Rookgaard.** En Mateuz el puente pide completar The
    Beginning: Santiago (estado 13), Zirella (8) y Carlos (7 o más

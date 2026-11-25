@@ -47,8 +47,13 @@ end
 
 local MIN_LEVEL = 8
 local MAX_LEVEL = 9
+local rookgaardOnly = getConfigInfo("rookgaardOnly") == true
 
 local function getDepartureError(player)
+	if rookgaardOnly then
+		return "THE PASSAGE TO THE ISLAND OF DESTINY IS CLOSED DURING THE ROOKGAARD BETA."
+	end
+
 	local town = player:getTown()
 	if not town or town:getName() ~= "Rookgaard" then
 		return "ONLY RESIDENTS OF ROOKGAARD MAY LEAVE FROM HERE."
