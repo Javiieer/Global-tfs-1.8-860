@@ -9,7 +9,7 @@ El [inventario general](Inventario%20de%20quests%208.60.md) conserva el estado d
 | 1 | Bear Room | Entrar a pie, sacar la llave con el pico, abrir la puerta y verificar los tres cofres. |
 | 2 | Katana | Recorrer la tumba a pie, comprobar la llave, la puerta y la salida. |
 | 3 | Present | Ir al cofre desde la entrada habitual y volver a la Academia a pie. Probar que Seymour conserva el regalo con inventario lleno y lo cambia por el casco al liberar espacio. |
-| 4 | Short Sword | Recorrer a pie el trayecto entre el cuaderno y Amber. Probar que el cuaderno se conserva con inventario lleno y que el siguiente intento entrega la espada. |
+| 4 | Short Sword | Astra confirmó el cobro único y el traslado del cuaderno del muelle a Amber en una sesión. También pasó el reintento tras liberar espacio. [Prueba en Astra](../quest-research/academia-rat-y-short-sword.md#short-sword-quest) |
 | 5 | Studded Legs | Astra confirmó las cuatro subidas con cuerda, el cobro único, la bajada y el canje de la flor con Lee’Delle. [Prueba en Astra](../quest-research/rookgaard.md#studded-legs) |
 | 6 | Dragon Corpse | Astra verificó el agujero con pala, el corredor norte con guadaña, el cobro único y el regreso por la escalera. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md) |
 | 7 | Captain Iglues Treasure | El cofre entregó 2 Salmon, se comprobó la reposición del cofre vecino y Amber enseñó `pixo`. Falta unir la ruta de la torre y el regreso a la Academia. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md) |
@@ -18,25 +18,19 @@ El [inventario general](Inventario%20de%20quests%208.60.md) conserva el estado d
 | 10 | Small Health Potion | Billy cambió la Pan del cofre UID 64124 por una poción. Pasaron los casos sin capacidad, reintento, segunda sartén y sin sartén. [Registro de Astra](../quest-research/goblin-temple-y-billy.md) |
 | 11 | Torch | Astra confirmó el muro, la palanca AID 5642, el cobro único en el UID 64100 y el regreso a la Academia. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md) |
 | 12 | Student Book | Astra confirmó la entrada y salida, la entrega del libro UID 64135, el rechazo sin capacidad y el reintento posterior. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md) |
-| 13 | Rat | Seymour en `32103,32195,7`: probar `dead rat` y `2 dead rats` con confirmación `yes`. Revisar pago de 2 gp por cadáver fresco (3994), rechazo sin la cantidad pedida o con cadáver descompuesto, y repetición. Tom y Billy ya ofrecen 2 gp vía `trade`. |
+| 13 | Rat | Seymour pagó 2 gp por una rata cazada en el sótano y 4 gp por dos frescas. Rechazó cadáveres descompuestos, lotes incompletos y confirmaciones parciales. [Prueba en Astra](../quest-research/academia-rat-y-short-sword.md#rat-quest) |
 | 14 | The Beginning | Inicio en PreRook con nivel 1, 0 EXP, vocación 0 e inventario vacío. Se adaptaron los NPC, cofres de cobro único, leña, pala y cuerda. Validar en Astra el recorrido completo, las dos entregas de EXP, la salida por el puente y el flujo del Oráculo a nivel 8. [Ficha](../quest-research/the-beginning.md) |
 
-Completadas en esta lista: Combat Knife, Doublet, Pick, Rapier, Studded Shield, Dragon Corpse, Torch, Student Book, Small Health Potion, Goblin Temple y Studded Legs.
+Completadas en esta lista: Combat Knife, Doublet, Pick, Rapier, Studded Shield, Dragon Corpse, Torch, Student Book, Small Health Potion, Goblin Temple, Studded Legs, Rat y Short Sword.
 
-Balance de Rookgaard: 11 de 19 completas (57,9 %) y 8 con pruebas parciales.
+Balance de Rookgaard: 13 de 19 completas (68,4 %) y 6 con pruebas parciales.
 Sword of Fury se sigue como plan aparte.
 
 El cofre diario de Captain Iglues recuperó 12 Salmon y una Stamped Letter. Amber enseñó `pixo` y descontó un salmón al confirmar con `yes`. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md)
 
-El enrutador de diálogos de Mateuz pasó pruebas Lua con dos jugadores
-simulados. Seymour pagó 2 gp por rata fresca, aceptó lotes y rechazó
-cadáveres descompuestos. Falta repetir el pago de Seymour con un jugador en Astra.
+El pago de Seymour por ratas frescas se verificó en Astra. [Prueba en Astra](../quest-research/academia-rat-y-short-sword.md#rat-quest)
 
-Los canjes de Amber (Short Sword) y Seymour
-(Present) requieren una confirmación completa con `yes`. El enrutador Lua
-pasó pruebas de confirmación parcial rechazada, inventario lleno,
-reintento tras liberar espacio, falta del objeto y canje con un segundo
-objeto. Pendientes los recorridos y los canjes dentro de Astra.
+En Present queda recorrer el camino hasta Seymour y repetir el canje con falta de espacio en Astra.
 
 ### Revisiones que requieren intervención en Astra o Nexa
 
@@ -48,10 +42,7 @@ objeto. Pendientes los recorridos y los canjes dentro de Astra.
 - **Astra, recorrido compartido.** Bear Room y Present pueden probarse desde
   las mismas ruinas. Llevar pico y cuerda, registrar apertura y salida,
   y seguir a la Academia para el canje con Seymour.
-- **Astra, rutas restantes.** Katana, Short Sword,
-  Minotaur Hell y Captain Iglues requieren el recorrido a pie con un
-  personaje normal. Para Rat, comprobar el pago de una y varias ratas
-  y el rechazo de cadáveres descompuestos.
+- **Astra, rutas restantes.** Katana, Minotaur Hell y Captain Iglues requieren el recorrido completo a pie con un personaje normal.
 
 La torre de Captain Iglues sigue como referencia histórica. La escalera de la sala final de Minotaur Hell se probó en los dos sentidos.
 

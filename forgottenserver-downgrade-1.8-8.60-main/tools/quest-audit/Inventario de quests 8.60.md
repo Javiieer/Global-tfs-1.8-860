@@ -2,7 +2,7 @@
 
 El corte histórico es la actualización 8.60 del 30 de junio de 2010. El estado de Mateuz corresponde al 25 de noviembre de 2026.
 
-**202 entradas históricas conciliadas.** 10 con su mecánica central comprobada, 15 con avance comprobado, 52 con referencia local pendiente y 125 por ubicar en el servidor. El apéndice incluye eventos y grupos adicionales, fuera de ese conteo.
+**202 entradas históricas conciliadas.** 11 con su mecánica central comprobada, 14 con avance comprobado, 52 con referencia local pendiente y 125 por ubicar en el servidor. El apéndice incluye eventos y grupos adicionales, fuera de ese conteo.
 
 Una casilla ☑ marca una mecánica terminada según la evidencia disponible. Para cadenas, la casilla se marca tras probar entrada, requisitos, estado, premio y salida. Los recorridos con teletransporte directo solo acreditan los pasos observados. Un storage de Alkurius es una referencia de investigación; el estado persistente definitivo se verifica en Mateuz.
 
@@ -23,9 +23,11 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 
 **Torch Quest.** Astra confirmó la ruta de ida y vuelta, el muro, la palanca y la recompensa de cobro único. Esta ficha adicional se sigue en la lista por ciudad. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md)
 
+**Rat Quest.** Seymour pagó 2 gp por el cadáver fresco cazado en Astra y 4 gp por un lote de dos. Es una ficha adicional del seguimiento por ciudad. [Prueba en Astra](../quest-research/academia-rat-y-short-sword.md#rat-quest)
+
 ## Lista por quest
 
-### Completada · 10
+### Completada · 11
 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
@@ -39,8 +41,9 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☑ | Small Health Potion Quest | Billy en `32040,32205,7`. [Registro de Astra](../quest-research/goblin-temple-y-billy.md) | Astra comprobó el canje de la Pan de Goblin Temple, la conservación sin capacidad, el reintento, la segunda sartén y el rechazo sin sartén. |
 | ☑ | Goblin Temple Quest | UIDs 64123 y 64124 en `31973,32209,12` y `31977,32209,12`. [Registro de Astra](../quest-research/goblin-temple-y-billy.md) | Astra verificó la ida y vuelta, la pala, la cuerda y el cobro único de ambas bolsas. |
 | ☑ | Studded Legs Quest | Wasp Tower, UID 64131 en `32005,32139,3`, y Lee’Delle en `32024,32196,7`. [Prueba en Astra](../quest-research/rookgaard.md#studded-legs) | Astra verificó cuatro subidas con cuerda, el regreso, la entrega única de Honey Flower y su canje por Studded Legs, con rechazo y reintento tras falta de capacidad. |
+| ☑ | Short Sword Quest | Cofre UID 64130 en `32171,32197,7` y Amber en `32103,32182,8`. [Prueba en Astra](../quest-research/academia-rat-y-short-sword.md#short-sword-quest) | Astra confirmó el cobro único, el recorrido a pie del muelle a la Academia y el canje con el mismo personaje. Pasó el reintento tras liberar capacidad. |
 
-### Parcial · 15
+### Parcial · 14
 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
@@ -55,7 +58,6 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | Parchment Room Quest | Grupo «Parchment Room» (Edron), 1 sitio. Punto: 33063,31624,15. [Ficha](../quest-research/edron.md) | Disparar la trampa en vivo, observar los cuatro monstruos y localizar/probar la puerta que consume la llave AID 6010. |
 | ☐ | Plate Armor Quest | Grupo «Plate Armor» (Venore), 1 sitio. Punto: 33327,32182,7. [Ficha](../quest-research/resultados/persistencia-quests/clasificacion.csv) | El cofre se cobró en Astra y persistió tras reinicio. Reprobar la llegada y salida desde la entrada normal. |
 | ☐ | Present Quest | Cofre UID 64117 en `32149,32105,11` y Seymour en `32103,32195,7`. Canje con inventario lleno comprobado en Lua. [Ficha](../quest-research/present.md) | Astra confirmó el cobro único y el canje anterior. Recorrer a pie hasta el cofre y la Academia. Reprobar el canje con inventario lleno y después con espacio. |
-| ☐ | Short Sword Quest | Cofre UID 64130 en `32171,32197,7` y Amber en `32103,32182,8`. Canje con inventario lleno comprobado en Lua. [Ficha](../quest-research/tesoros-rookgaard.md) | Astra confirmó el cobro único y el canje anterior. Recorrer a pie entre el muelle y la Academia. Reprobar el canje con inventario lleno y después con espacio. |
 | ☐ | Triangle Tower Quest | Grupo «Triangle Tower» (Desert), 1 sitio. Punto: 32573,32121,7. [Ficha](../quest-research/pasajes-clasicos.md) | Recorrer la entrada, accionar la palanca y subir hasta el cofre sin teletransporte. Verificar las tres piezas guardadas. |
 | ☐ | Captain Iglues Treasure Quest | UID 64118 en `32039,32121,13` y cofre diario en `32038,32121,13`. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md) | Astra comprobó el cobro único de 2 Salmon, el cofre diario y el canje que enseña `pixo`. La reposición pasó en TFS. Falta recorrer las cuevas desde la torre y volver a Amber. |
 | ☐ | Minotaur Hell Quest | UID 64125 en `32124,32064,12`, UID 64126 en `32127,32065,12` y UID 64127 en `32130,32066,12`. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md) | Astra confirmó los tres premios, el cobro único y el acceso en ambos sentidos por la escalera final. Falta recorrer desde el puente de nivel 2 y salir con los premios. |

@@ -48,4 +48,7 @@ de la Academia para comprobar ambas interacciones.
   lo retiró del inventario y entregó una Short Sword (`3294`), visible
   en la mochila.
 
+El 25 de noviembre se verificó el trayecto a pie y el canje con el mismo
+personaje en una sesión. [Recorrido y registro de Astra](academia-rat-y-short-sword.md#short-sword-quest)
+
 [Combat Knife 8.60](https://tibia-wiki.com/8.60/en/quests/Combat_Knife_Quest) · [Rapier 8.60](https://tibia-wiki.com/8.60/en/quests/Rapier_Quest) · [Short Sword 8.60](https://tibia-wiki.com/8.60/en/quests/Short_Sword_Quest)

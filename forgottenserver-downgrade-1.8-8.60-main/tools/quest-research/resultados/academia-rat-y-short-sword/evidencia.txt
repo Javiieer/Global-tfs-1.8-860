@@ -1,0 +1,184 @@
+25 de noviembre de 2026. Astra y Mateuz TFS 1.8 con mapa ClientID 860.
+
+Rat Quest. Lotes y caza en el sótano de la Academia.
+ACADEMYQA Rook Rat Lots start 32103,32196,7
+ACADEMYQA Rook Rat Lots OK open backpack position=32103,32196,7
+ACADEMYQA Rook Rat Lots npc Seymour at 32104,32195,7
+ACADEMYQA Rook Rat Lots OK approach Seymour position=32103,32196,7
+ACADEMYQA Rook Rat Lots Seymour: Hello, Rook Rat Lots. Welcome to the Academy of Rookgaard. May I sign you up as a {student}?
+ACADEMYQA Rook Rat Lots OK greet Seymour position=32103,32196,7
+ACADEMYQA Rook Rat Lots Seymour: Brilliant! We need fine adventurers like you! If you are ready to learn, just ask me for a lesson. You can always ask for the differently coloured words - such as this one - to continue the lesson.
+ACADEMYQA Rook Rat Lots OK finish the welcome topic position=32103,32196,7
+ACADEMYQA Rook Rat Lots OK inventory: 2 fresh, 1 decomposed and 0 gold position=32103,32196,7
+ACADEMYQA Rook Rat Lots Seymour: Have you brought 3 dead rats to me to pick up your reward?
+ACADEMYQA Rook Rat Lots OK request three fresh rats with only two position=32103,32196,7
+ACADEMYQA Rook Rat Lots Seymour: HEY! You don't have that many fresh dead rats!
+ACADEMYQA Rook Rat Lots OK insufficient quantity refused position=32103,32196,7
+ACADEMYQA Rook Rat Lots OK inventory: 2 fresh, 1 decomposed and 0 gold position=32103,32196,7
+ACADEMYQA Rook Rat Lots Seymour: Have you brought 2 dead rats to me to pick up your reward?
+ACADEMYQA Rook Rat Lots OK request two rats position=32103,32196,7
+ACADEMYQA Rook Rat Lots Seymour: Go and find some rats to kill!
+ACADEMYQA Rook Rat Lots OK partial confirmation refused position=32103,32196,7
+ACADEMYQA Rook Rat Lots OK inventory: 2 fresh, 1 decomposed and 0 gold position=32103,32196,7
+ACADEMYQA Rook Rat Lots Seymour: Have you brought 2 dead rats to me to pick up your reward?
+ACADEMYQA Rook Rat Lots OK offer two fresh rats again position=32103,32196,7
+ACADEMYQA Rook Rat Lots Seymour: Thank you! Here is your reward.
+ACADEMYQA Rook Rat Lots OK two fresh rats accepted position=32103,32196,7
+ACADEMYQA Rook Rat Lots OK inventory: 0 fresh, 1 decomposed and 4 gold position=32103,32196,7
+ACADEMYQA Rook Rat Lots Seymour: Have you brought a dead rat to me to pick up your reward?
+ACADEMYQA Rook Rat Lots OK offer the decomposed rat position=32103,32196,7
+ACADEMYQA Rook Rat Lots Seymour: HEY! You don't have that many fresh dead rats!
+ACADEMYQA Rook Rat Lots OK decomposed rat rejected position=32103,32196,7
+ACADEMYQA Rook Rat Lots OK inventory: 0 fresh, 1 decomposed and 4 gold position=32103,32196,7
+ACADEMYQA Rook Rat Lots PASS position=32103,32196,7 health=160
+ACADEMYQA Rook Rat Hunter start 32096,32191,7
+ACADEMYQA Rook Rat Hunter OK open backpack position=32096,32191,7
+ACADEMYQA Rook Rat Hunter OK inventory: 0 fresh, 0 decomposed and 0 gold position=32096,32191,7
+ACADEMYQA Rook Rat Hunter OK walk via 32096,32190,7 => 32096,32191,8 position=32096,32191,8
+ACADEMYQA Rook Rat Hunter OK walk via 32095,32187,8 => 32095,32187,8 position=32095,32187,8
+ACADEMYQA Rook Rat Hunter OK walk via 32095,32186,8 => 32095,32186,8 position=32095,32186,8
+ACADEMYQA Rook Rat Hunter OK walk via 32095,32181,8 => 32095,32181,8 position=32095,32181,8
+ACADEMYQA Rook Rat Hunter OK walk via 32095,32180,8 => 32095,32180,8 position=32095,32180,8
+ACADEMYQA Rook Rat Hunter OK walk via 32095,32170,8 => 32095,32170,8 position=32095,32170,8
+ACADEMYQA Rook Rat Hunter OK open the way to the rat position=32095,32170,8
+ACADEMYQA Rook Rat Hunter OK walk via 32095,32169,8 => 32095,32169,8 position=32095,32169,8
+ACADEMYQA Rook Rat Hunter OK walk via 32095,32165,8 => 32095,32165,8 position=32095,32165,8
+ACADEMYQA Rook Rat Hunter message A rat loses 16 hitpoints due to your attack.
+ACADEMYQA Rook Rat Hunter OK walk via 32095,32164,8 => 32095,32164,8 position=32095,32164,8
+ACADEMYQA Rook Rat Hunter message A rat loses 4 hitpoints due to your attack.
+ACADEMYQA Rook Rat Hunter OK kill a rat and see its fresh corpse position=32095,32164,8
+ACADEMYQA Rook Rat Hunter fresh corpse picked up at 32096,32165,8
+ACADEMYQA Rook Rat Hunter OK move the fresh corpse to the backpack position=32095,32164,8
+ACADEMYQA Rook Rat Hunter OK walk via 32095,32165,8 => 32095,32165,8 position=32095,32165,8
+ACADEMYQA Rook Rat Hunter OK walk via 32095,32170,8 => 32095,32170,8 position=32095,32170,8
+ACADEMYQA Rook Rat Hunter OK walk via 32095,32181,8 => 32095,32181,8 position=32095,32181,8
+ACADEMYQA Rook Rat Hunter OK walk via 32095,32187,8 => 32095,32187,8 position=32095,32187,8
+ACADEMYQA Rook Rat Hunter message Dragons are attacking in Dragons Mountain!
+ACADEMYQA Rook Rat Hunter OK walk via 32096,32191,8 => 32096,32191,8 position=32096,32191,8
+ACADEMYQA Rook Rat Hunter OK walk via 32096,32190,8 => 32096,32189,7 position=32096,32189,7
+ACADEMYQA Rook Rat Hunter OK walk via 32103,32196,7 => 32103,32196,7 position=32103,32196,7
+ACADEMYQA Rook Rat Hunter npc Seymour at 32103,32195,7
+ACADEMYQA Rook Rat Hunter OK approach Seymour position=32103,32196,7
+ACADEMYQA Rook Rat Hunter Seymour: Hello, Rook Rat Hunter. Welcome to the Academy of Rookgaard. May I sign you up as a {student}?
+ACADEMYQA Rook Rat Hunter OK greet Seymour position=32103,32196,7
+ACADEMYQA Rook Rat Hunter Seymour: Brilliant! We need fine adventurers like you! If you are ready to learn, just ask me for a lesson. You can always ask for the differently coloured words - such as this one - to continue the lesson.
+ACADEMYQA Rook Rat Hunter OK finish the welcome topic position=32103,32196,7
+ACADEMYQA Rook Rat Hunter Seymour: Have you brought a dead rat to me to pick up your reward?
+ACADEMYQA Rook Rat Hunter OK offer the freshly hunted rat position=32103,32196,7
+ACADEMYQA Rook Rat Hunter Seymour: Thank you! Here is your reward.
+ACADEMYQA Rook Rat Hunter OK single rat accepted position=32103,32196,7
+ACADEMYQA Rook Rat Hunter OK inventory: 0 fresh, 0 decomposed and 2 gold position=32103,32196,7
+ACADEMYQA Rook Rat Hunter PASS position=32103,32196,7 health=185
+
+Short Sword. Primer intento con poca capacidad en el muelle.
+ACADEMYQA Rook Dock Reader start 32170,32197,7
+ACADEMYQA Rook Dock Reader OK open backpack position=32170,32197,7
+ACADEMYQA Rook Dock Reader message There is not enough room.
+ACADEMYQA Rook Dock Reader FAIL reward 2821 at 32171,32197,7 timeout position=32170,32197,7 health=185
+
+Short Sword. Reintento del NPC y viaje a pie con el cuaderno.
+ACADEMYQA Rook Amber Cargo start 32103,32184,8
+ACADEMYQA Rook Amber Cargo OK open backpack position=32103,32184,8
+ACADEMYQA Rook Amber Cargo npc Amber at 32103,32181,8
+ACADEMYQA Rook Amber Cargo OK approach Amber position=32103,32182,8
+ACADEMYQA Rook Amber Cargo Amber: Oh hello, nice to see you Rook Amber Cargo. Are you here to hear some stories of my {adventures} or do you need {help}?
+ACADEMYQA Rook Amber Cargo OK greet Amber position=32103,32182,8
+ACADEMYQA Rook Amber Cargo Amber: Do you bring me my notebook?
+ACADEMYQA Rook Amber Cargo OK offer the book position=32103,32182,8
+ACADEMYQA Rook Amber Cargo Amber: Too bad.
+ACADEMYQA Rook Amber Cargo OK partial confirmation rejected position=32103,32182,8
+ACADEMYQA Rook Amber Cargo OK partial confirmation preserves the book position=32103,32182,8
+ACADEMYQA Rook Amber Cargo Amber: Do you bring me my notebook?
+ACADEMYQA Rook Amber Cargo OK offer the book again position=32103,32182,8
+ACADEMYQA Rook Amber Cargo free capacity 16
+ACADEMYQA Rook Amber Cargo message There is not enough room.
+ACADEMYQA Rook Amber Cargo OK no space preserves the book position=32103,32182,8
+ACADEMYQA Rook Amber Cargo OK make room by dropping the shield position=32103,32182,8
+ACADEMYQA Rook Amber Cargo Amber: Excellent. Here, take this short sword as a reward.
+ACADEMYQA Rook Amber Cargo OK retry awards one Short Sword position=32103,32182,8
+ACADEMYQA Rook Amber Cargo PASS position=32103,32182,8 health=185
+ACADEMYQA Rook Dock Reader start 32170,32197,7
+ACADEMYQA Rook Dock Reader OK open backpack position=32170,32197,7
+ACADEMYQA Rook Dock Reader message You have found book.
+ACADEMYQA Rook Dock Reader OK reward 2821 at 32171,32197,7 position=32170,32197,7
+ACADEMYQA Rook Dock Reader message You have already claimed this reward.
+ACADEMYQA Rook Dock Reader OK repeat denied 2821 at 32171,32197,7 position=32170,32197,7
+ACADEMYQA Rook Dock Reader OK walk via 32170,32194,7 => 32170,32194,7 position=32170,32194,7
+ACADEMYQA Rook Dock Reader OK walk via 32171,32193,7 => 32171,32193,7 position=32171,32193,7
+ACADEMYQA Rook Dock Reader OK walk via 32171,32192,7 => 32171,32192,7 position=32171,32192,7
+ACADEMYQA Rook Dock Reader OK walk via 32170,32191,7 => 32170,32191,7 position=32170,32191,7
+ACADEMYQA Rook Dock Reader OK walk via 32169,32191,7 => 32169,32191,7 position=32169,32191,7
+ACADEMYQA Rook Dock Reader OK walk via 32168,32190,7 => 32168,32190,7 position=32168,32190,7
+ACADEMYQA Rook Dock Reader OK walk via 32167,32191,7 => 32167,32191,7 position=32167,32191,7
+ACADEMYQA Rook Dock Reader OK walk via 32166,32191,7 => 32166,32191,7 position=32166,32191,7
+ACADEMYQA Rook Dock Reader OK walk via 32165,32192,7 => 32165,32192,7 position=32165,32192,7
+ACADEMYQA Rook Dock Reader OK walk via 32163,32192,7 => 32163,32192,7 position=32163,32192,7
+ACADEMYQA Rook Dock Reader OK walk via 32161,32194,7 => 32161,32194,7 position=32161,32194,7
+ACADEMYQA Rook Dock Reader OK walk via 32157,32194,7 => 32157,32194,7 position=32157,32194,7
+ACADEMYQA Rook Dock Reader message You advanced from Level 8 to Level 9.
+ACADEMYQA Rook Dock Reader OK walk via 32154,32194,7 => 32154,32194,7 position=32154,32194,7
+ACADEMYQA Rook Dock Reader OK walk via 32153,32193,7 => 32153,32193,7 position=32153,32193,7
+ACADEMYQA Rook Dock Reader OK walk via 32152,32194,7 => 32152,32194,7 position=32152,32194,7
+ACADEMYQA Rook Dock Reader OK walk via 32151,32193,7 => 32151,32193,7 position=32151,32193,7
+ACADEMYQA Rook Dock Reader OK walk via 32147,32193,7 => 32147,32193,7 position=32147,32193,7
+ACADEMYQA Rook Dock Reader OK walk via 32145,32195,7 => 32145,32195,7 position=32145,32195,7
+ACADEMYQA Rook Dock Reader OK walk via 32144,32195,7 => 32144,32195,7 position=32144,32195,7
+ACADEMYQA Rook Dock Reader OK walk via 32141,32192,7 => 32141,32192,7 position=32141,32192,7
+ACADEMYQA Rook Dock Reader OK walk via 32137,32192,7 => 32137,32192,7 position=32137,32192,7
+ACADEMYQA Rook Dock Reader OK walk via 32133,32192,7 => 32133,32192,7 position=32133,32192,7
+ACADEMYQA Rook Dock Reader OK walk via 32129,32192,7 => 32129,32192,7 position=32129,32192,7
+ACADEMYQA Rook Dock Reader OK walk via 32125,32192,7 => 32125,32192,7 position=32125,32192,7
+ACADEMYQA Rook Dock Reader OK walk via 32121,32192,7 => 32121,32192,7 position=32121,32192,7
+ACADEMYQA Rook Dock Reader OK walk via 32120,32192,7 => 32120,32192,7 position=32120,32192,7
+ACADEMYQA Rook Dock Reader OK walk via 32116,32188,7 => 32116,32188,7 position=32116,32188,7
+ACADEMYQA Rook Dock Reader message Target lost.
+ACADEMYQA Rook Dock Reader OK walk via 32112,32184,7 => 32112,32184,7 position=32112,32184,7
+ACADEMYQA Rook Dock Reader OK walk via 32108,32180,7 => 32108,32180,7 position=32108,32180,7
+ACADEMYQA Rook Dock Reader OK walk via 32104,32176,7 => 32104,32176,7 position=32104,32176,7
+ACADEMYQA Rook Dock Reader OK walk via 32102,32174,7 => 32102,32174,7 position=32102,32174,7
+ACADEMYQA Rook Dock Reader OK walk via 32098,32174,7 => 32098,32174,7 position=32098,32174,7
+ACADEMYQA Rook Dock Reader OK walk via 32094,32170,7 => 32094,32170,7 position=32094,32170,7
+ACADEMYQA Rook Dock Reader OK walk via 32093,32169,7 => 32093,32169,7 position=32093,32169,7
+ACADEMYQA Rook Dock Reader OK walk via 32092,32169,7 => 32092,32169,7 position=32092,32169,7
+ACADEMYQA Rook Dock Reader OK walk via 32091,32168,7 => 32091,32167,6 position=32091,32167,6
+ACADEMYQA Rook Dock Reader OK walk via 32090,32168,6 => 32090,32168,6 position=32090,32168,6
+ACADEMYQA Rook Dock Reader OK walk via 32090,32169,6 => 32090,32169,6 position=32090,32169,6
+ACADEMYQA Rook Dock Reader OK walk via 32091,32170,6 => 32091,32170,6 position=32091,32170,6
+ACADEMYQA Rook Dock Reader OK walk via 32091,32174,6 => 32091,32174,6 position=32091,32174,6
+ACADEMYQA Rook Dock Reader OK walk via 32091,32177,6 => 32091,32177,6 position=32091,32177,6
+ACADEMYQA Rook Dock Reader OK walk via 32091,32178,6 => 32091,32179,7 position=32091,32179,7
+ACADEMYQA Rook Dock Reader OK walk via 32091,32183,7 => 32091,32183,7 position=32091,32183,7
+ACADEMYQA Rook Dock Reader OK walk via 32091,32187,7 => 32091,32187,7 position=32091,32187,7
+ACADEMYQA Rook Dock Reader OK walk via 32091,32191,7 => 32091,32191,7 position=32091,32191,7
+ACADEMYQA Rook Dock Reader OK walk via 32091,32195,7 => 32091,32195,7 position=32091,32195,7
+ACADEMYQA Rook Dock Reader OK walk via 32091,32198,7 => 32091,32198,7 position=32091,32198,7
+ACADEMYQA Rook Dock Reader OK walk via 32094,32201,7 => 32094,32201,7 position=32094,32201,7
+ACADEMYQA Rook Dock Reader OK walk via 32095,32201,7 => 32095,32201,7 position=32095,32201,7
+ACADEMYQA Rook Dock Reader OK walk via 32097,32199,7 => 32097,32199,7 position=32097,32199,7
+ACADEMYQA Rook Dock Reader OK walk via 32097,32195,7 => 32097,32195,7 position=32097,32195,7
+ACADEMYQA Rook Dock Reader OK walk via 32097,32191,7 => 32097,32191,7 position=32097,32191,7
+ACADEMYQA Rook Dock Reader OK walk via 32096,32190,7 => 32096,32191,8 position=32096,32191,8
+ACADEMYQA Rook Dock Reader OK walk via 32097,32190,8 => 32097,32190,8 position=32097,32190,8
+ACADEMYQA Rook Dock Reader OK walk via 32097,32189,8 => 32097,32189,8 position=32097,32189,8
+ACADEMYQA Rook Dock Reader OK walk via 32098,32188,8 => 32098,32188,8 position=32098,32188,8
+ACADEMYQA Rook Dock Reader OK walk via 32100,32188,8 => 32100,32188,8 position=32100,32188,8
+ACADEMYQA Rook Dock Reader OK walk via 32101,32187,8 => 32101,32187,8 position=32101,32187,8
+ACADEMYQA Rook Dock Reader OK walk via 32101,32186,8 => 32101,32186,8 position=32101,32186,8
+ACADEMYQA Rook Dock Reader OK walk via 32103,32184,8 => 32103,32184,8 position=32103,32184,8
+ACADEMYQA Rook Dock Reader npc Amber at 32103,32183,8
+ACADEMYQA Rook Dock Reader OK approach Amber position=32103,32184,8
+ACADEMYQA Rook Dock Reader Amber: Oh hello, nice to see you Rook Dock Reader. Are you here to hear some stories of my {adventures} or do you need {help}?
+ACADEMYQA Rook Dock Reader OK greet Amber position=32103,32184,8
+ACADEMYQA Rook Dock Reader Amber: Do you bring me my notebook?
+ACADEMYQA Rook Dock Reader OK offer the dock notebook position=32103,32184,8
+ACADEMYQA Rook Dock Reader Amber: Excellent. Here, take this short sword as a reward.
+ACADEMYQA Rook Dock Reader OK Amber exchanges the dock notebook for one Short Sword position=32103,32184,8
+ACADEMYQA Rook Dock Reader Amber: Do you bring me my notebook?
+ACADEMYQA Rook Dock Reader OK request without the notebook position=32103,32184,8
+ACADEMYQA Rook Dock Reader Amber: Mhm, whatever you have there, it is not my notebook.
+ACADEMYQA Rook Dock Reader OK Amber refuses the second attempt without the book position=32103,32184,8
+ACADEMYQA Rook Dock Reader OK no extra Short Sword position=32103,32184,8
+ACADEMYQA Rook Dock Reader PASS position=32103,32184,8 health=189
+
+Objeto fuente del mapa.
+[ACADEMYQA] chest uid=64130 book=1
