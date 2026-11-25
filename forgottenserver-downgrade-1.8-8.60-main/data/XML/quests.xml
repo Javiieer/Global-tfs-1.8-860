@@ -11,11 +11,4 @@
 			<missionstate id="5" description="Example description 2" />
 		</mission>
 	</quest>
-	<quest name="Tibia Tales" startstorageid="595764419" startstoragevalue="1">
-		<mission name="The Exterminator" storageid="595764419" startvalue="1" endvalue="3">
-			<missionstate id="1" description="Padreia has asked you to poison the slime pool in the sewers of Carlin." />
-			<missionstate id="2" description="You poisoned the slime pool. Return to Padreia and report your mission." />
-			<missionstate id="3" description="You helped Padreia save Carlin from the slimes and received her reward." />
-		</mission>
-	</quest>
 </quests>

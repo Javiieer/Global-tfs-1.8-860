@@ -2,6 +2,7 @@ local mType = Game.createMonsterType("Goblin Leader")
 local monster = {}
 
 monster.name = "Goblin Leader"
+monster.events = { "TowerDefenceGoblinLeader" }
 monster.description = "a goblin leader"
 monster.experience = 75
 monster.outfit = {

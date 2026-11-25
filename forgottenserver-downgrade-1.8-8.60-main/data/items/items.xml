@@ -175,11 +175,9 @@
 		<attribute key="primarytype" value="helmets" />
 	</item>
 	<item id="140" article="a" name="parcel">
-		<attribute key="type" value="container" />
 		<attribute key="description" value="It is the parcel for the watchtower on the Femor Hills" />
-		<attribute key="containersize" value="10" />
 		<attribute key="weight" value="1800" />
-		<attribute key="primarytype" value="containers" />
+		<attribute key="primarytype" value="quest items" />
 	</item>
 	<item id="141" article="a" name="cigar">
 		<attribute key="weight" value="120" />

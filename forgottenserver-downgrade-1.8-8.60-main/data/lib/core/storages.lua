@@ -12,6 +12,10 @@ PlayerStorageKeys = {
     firstRod = 30020,
     -- Existing Crystal NPC storage for Storage.Quest.U8_1.TibiaTales.TheExterminator.
     theExterminator = 595764419,
+    -- Existing Crystal NPC questline and the password assigned by Thanita.
+    towerDefence = 1298938309,
+    towerDefencePassword = 1489055976,
+    towerDefenceDoor = 54890,
     delayWallMirror = 30021,
     madSheepSummon = 30023,
     crateUsable = 30024,
