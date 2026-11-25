@@ -12,4 +12,40 @@ Amber aparece en la Academia en `32103,32182,8` según el spawn del mapa convert
 
 Astra confirmó las tres entregas y el bloqueo del segundo cobro. Amber recibió el cuaderno y entregó la Short Sword, con ambos cambios comprobados en el inventario del explorador. Las pruebas usaron teletransporte directo a los puntos de interacción. [Clasificación de la ronda](resultados/pruebas-tesoros-rookgaard/clasificacion.csv)
 
+## Combat Knife en Mateuz · 24 de noviembre de 2026
+
+Se verificó en el mapa ClientID que el cofre `64119` de `32102,32235,8`
+contiene una Combat Knife (`3292`), la única recompensa listada en la
+referencia de 8.60. Se colocó a Admin Global en `32102,32234,8` antes de
+iniciar sesión para probar el cofre en Astra.
+
+- Primer uso. Astra mostró `You have found combat knife.` y apareció la daga
+  en el inventario.
+- Segundo uso con el mismo personaje. Astra mostró
+  `You have already claimed this reward.` y bloqueó el segundo cobro.
+
+## Rapier en Mateuz · 24 de noviembre de 2026
+
+El mapa ClientID y el script de Mateuz coinciden con la recompensa de 8.60.
+La caja `64120` en `32099,32198,9` contiene una Rapier (`3272`).
+Se colocó a Admin Global en la casilla contigua `32099,32199,9` antes de
+iniciar sesión para comprobar el cobro en Astra.
+
+- Primer uso. Astra mostró `You have found rapier.` y se verificó la Rapier
+  en la mochila.
+- Segundo uso. Astra mostró `You have already claimed this reward.`.
+
+## Short Sword en Mateuz · 24 de noviembre de 2026
+
+Se probaron el cofre y el intercambio en Astra con Admin Global. Se colocó
+al personaje junto al cofre del muelle y después en la sala de descanso
+de la Academia para comprobar ambas interacciones.
+
+- El cofre `64130` en `32171,32197,7` entregó el cuaderno (`2821`).
+  Astra mostró `You have found book.` y bloqueó el segundo cobro.
+- El cuaderno siguió en el inventario tras volver a iniciar sesión.
+- Con Amber se usó `hi` → `book` → `yes`. Amber pidió su cuaderno,
+  lo retiró del inventario y entregó una Short Sword (`3294`), visible
+  en la mochila.
+
 [Combat Knife 8.60](https://tibia-wiki.com/8.60/en/quests/Combat_Knife_Quest) · [Rapier 8.60](https://tibia-wiki.com/8.60/en/quests/Rapier_Quest) · [Short Sword 8.60](https://tibia-wiki.com/8.60/en/quests/Short_Sword_Quest)

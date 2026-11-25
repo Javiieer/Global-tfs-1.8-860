@@ -13,6 +13,19 @@ El piloto se detiene si el inicio queda fuera del radio, cambia de piso, tiene m
 
 En la instancia aislada, Astra registró el tramo de `32083,32181,8` a `32084,32181,8`. Quest Scout Seven caminó una casilla, recibió el Doublet y el segundo intento fue rechazado. El inicio se preparó antes de la conexión. [Evidencia de Astra](resultados/recorrido-doublet/observaciones.jsonl)
 
+## Doublet en Mateuz · 24 de noviembre de 2026
+
+Se colocó a Admin Global en `32083,32181,8` antes de entrar en Astra.
+En el sótano de Tom, se movió el barril que cubría la tabla suelta
+en `32084,32181,8` (ActionID `5639`).
+
+- El primer uso de la tabla entregó un Doublet (ID `3379`), visible en el
+  equipo. Astra mostró `You have found doublet.`.
+- El segundo uso mostró `You have already claimed this reward.`.
+- Se devolvió el barril a su casilla al terminar.
+
+La tabla y el premio coinciden con la [referencia de Doublet Quest en 8.60](https://tibia-wiki.com/8.60/en/quests/Doublet_Quest).
+
 ## Cómo ampliar la cobertura
 
 - Registrar cada ruta como una secuencia de puntos verificados en NexaMap, con pasos explícitos para caminar, usar una escalera o palanca, hablar con un NPC y recoger la recompensa. Cada interacción debe tener una señal verificable, como un mensaje, cambio de piso, puerta abierta o ítem recibido.
