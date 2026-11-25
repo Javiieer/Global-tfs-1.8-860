@@ -2,7 +2,7 @@
 
 El corte histórico es la actualización 8.60 del 30 de junio de 2010. El estado de Mateuz corresponde al 25 de noviembre de 2026.
 
-**203 fichas en el inventario.** 16 con su mecánica central comprobada, 10 con avance comprobado, 52 con referencia local pendiente y 125 por ubicar en el servidor. El apéndice incluye eventos y grupos adicionales fuera de ese conteo.
+**203 fichas en el inventario.** 17 con su mecánica central comprobada, 9 con avance comprobado, 52 con referencia local pendiente y 125 por ubicar en el servidor. El apéndice incluye eventos y grupos adicionales fuera de ese conteo.
 
 Una casilla ☑ marca una mecánica terminada según la evidencia disponible. Para cadenas, la casilla se marca tras probar entrada, requisitos, estado, premio y salida. Los recorridos con teletransporte directo solo acreditan los pasos observados. Un storage de Alkurius es una referencia de investigación; el estado persistente definitivo se verifica en Mateuz.
 
@@ -27,11 +27,12 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 
 ## Lista por quest
 
-### Completada · 16
+### Completada · 17
 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
 | ☑ | Fanfare Quest | Bone Key 3520 en `32376,31802,7` (UID 50031) y Fanfare en `32390,31769,9` (UID 2282). [Prueba en Astra](../quest-research/fanfare-astra.md) | Astra confirmó el recorrido desde el puerto, la puerta con llave, ambos cobros únicos y el regreso con cuerda. |
+| ☑ | Captain Iglues Treasure Quest | UID 64118 en `32039,32121,13` y cofre diario en `32038,32121,13`. [Prueba en Astra](../quest-research/captain-iglues-astra.md) | Astra comprobó la torre, el cruce del gas, el cobro único de 2 Salmon y el regreso a Amber. El canje consumió un salmón y enseñó `pixo`. |
 | ☑ | Combat Knife Quest | Cofre UID 64119 en `32102,32235,8`. [Ficha](../quest-research/tesoros-rookgaard.md) | Astra confirmó entrega y bloqueo del segundo cobro. El explorador llegó por teletransporte. |
 | ☑ | Doublet Quest | Grupo «doublet» (Rookgaard), 1 sitio. Punto: 32084,32181,8. [Ficha](../quest-research/rookgaard.md) | Mecánica cerrada en Astra: usar la tabla de Rookgaard y verificar el bloqueo del segundo cobro. |
 | ☑ | Pick Quest | Small Axe en `31974,32220,8` y Al Dee en `32063,32180,7`. [Ficha](../quest-research/pick.md) | Astra verificó la recogida del hacha y su canje por el pico. El explorador usó teletransporte entre ambos puntos. |
@@ -48,7 +49,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☑ | Katana Quest | Tumba 32151,32150,7 y cuerpos UID 64110–64112. [Prueba en Astra](../quest-research/katana.md#recorrido-completo-y-persistencia) | Astra confirmó pala, cuerda, llave 4603, palanca 5637, Katana, Viking Helmet, retorno a la superficie y cobro único tras reiniciar. |
 | ☑ | Minotaur Hell Quest | UIDs 64125–64127. [Prueba en Astra](../quest-research/minotaur-hell-astra.md) | Astra recorrió el puente, Wolf Maze y la sala final, volvió vivo con los tres premios y comprobó el cobro único tras reiniciar. |
 
-### Parcial · 10
+### Parcial · 9
 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
@@ -61,7 +62,6 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | Parchment Room Quest | Grupo «Parchment Room» (Edron), 1 sitio. Punto: 33063,31624,15. [Ficha](../quest-research/edron.md) | Disparar la trampa en vivo, observar los cuatro monstruos y localizar/probar la puerta que consume la llave AID 6010. |
 | ☐ | Plate Armor Quest | Grupo «Plate Armor» (Venore), 1 sitio. Punto: 33327,32182,7. [Ficha](../quest-research/resultados/persistencia-quests/clasificacion.csv) | El cofre se cobró en Astra y persistió tras reinicio. Reprobar la llegada y salida desde la entrada normal. |
 | ☐ | Triangle Tower Quest | Grupo «Triangle Tower» (Desert), 1 sitio. Punto: 32573,32121,7. [Ficha](../quest-research/pasajes-clasicos.md) | Recorrer la entrada, accionar la palanca y subir hasta el cofre sin teletransporte. Verificar las tres piezas guardadas. |
-| ☐ | Captain Iglues Treasure Quest | UID 64118 en `32039,32121,13` y cofre diario en `32038,32121,13`. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md) | Astra comprobó el cobro único de 2 Salmon, el cofre diario y el canje que enseña `pixo`. La reposición pasó en TFS. Falta recorrer las cuevas desde la torre y volver a Amber. |
 
 ### Referenciada · 52
 
