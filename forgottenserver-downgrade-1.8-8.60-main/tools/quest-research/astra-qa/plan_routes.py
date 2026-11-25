@@ -83,10 +83,10 @@ class WalkableMap:
             via = x + dx, y + dy, z
             if via != pos and self.walkable(via):
                 end = self.destination(via)
-                if end in self.tiles:
+                if self.walkable(end):
                     yield "walk", via, end, 0
             tile = self.tiles.get(via)
-            if not tile:
+            if not tile or via in self.avoid_tiles:
                 continue
             if tile.rope_spot:
                 end = self.upstairs(via)
@@ -111,11 +111,11 @@ class WalkableMap:
                 yield "walk", via, upper, 0
             if z != 7 and via not in self.tiles and self.walkable(lower) and self.tiles[lower].height >= 3:
                 end = self.destination(lower)
-                if end in self.tiles:
+                if self.walkable(end):
                     yield "walk", via, end, 0
 
     def route(self, start, end):
-        if not self.walkable(start) or end not in self.tiles:
+        if not self.walkable(start) or not self.walkable(end):
             raise ValueError(f"Start or destination missing from walkable tiles: {start} -> {end}")
         pending = deque([start])
         previous = {start: None}
@@ -171,6 +171,8 @@ def main():
     parser.add_argument("requests", type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
+    if args.output.resolve() in {args.tiles.resolve(), args.requests.resolve()}:
+        parser.error("Choose a route output separate from the tile export and route requests.")
     tiles = read_tiles(args.tiles)
     requests = json.loads(args.requests.read_text(encoding="utf-8"))
     variable = requests["luaName"]
@@ -182,7 +184,13 @@ def main():
             parser.error(f"Invalid route name {name}")
         start, end = tuple(spec["start"]), tuple(spec["end"])
         terrain = WalkableMap(tiles, map(tuple, spec.get("open", [])), map(tuple, spec.get("avoid", [])))
-        waypoints = compress(terrain.route(start, end), start, spec.get("stride", 1))
+        stride = spec.get("stride", 1)
+        if type(stride) is not int or stride < 1:
+            parser.error(f"{name}: stride must be a positive integer")
+        try:
+            waypoints = compress(terrain.route(start, end), start, stride)
+        except ValueError as error:
+            parser.error(f"{name}: {error}")
         output.extend([f"  {name} = {{", lua_route(waypoints), "  },"])
         print(f"{name}: {len(waypoints)} waypoints")
     output.append("}")

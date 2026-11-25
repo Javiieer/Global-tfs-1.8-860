@@ -6,14 +6,15 @@ Present Quest con personajes de grupo 1.
 
 | Archivo | Función |
 | --- | --- |
-| index_map.py | Lee todo el OTBM y exporta AID, UID, ClientID y coordenadas. Cuenta las apariciones de cada UID. |
+| index_map.py | Lee todo el OTBM y exporta AID, UID, ClientID y coordenadas. Cuenta las apariciones de cada UID y puede agrupar por sector y piso. |
 | probe-map.lua | Exporta las casillas, obstáculos, escaleras y puntos de cuerda de una zona tal como los carga TFS. |
 | plan_routes.py | Calcula recorridos en esa zona y escribe los puntos de paso para Astra. |
 | runtime.lua | Ejecuta pasos en Astra y comprueba transiciones, diálogo, inventario y segundo cobro. |
-| run.ps1 | Arranca el cliente de prueba con el escenario y restaura su módulo de inicio de sesión cuando se carga. |
+| run.ps1 | Arranca el cliente aislado, restaura su módulo de inicio y puede esperar el resultado y guardar evidencia. |
 | bear-present.lua y bear-present-routes.json | Definen las interacciones y coordenadas del escenario compartido. |
 | prepare-bear-present.sql | Crea los dos personajes y su equipo en la base de pruebas. |
 | bear-present-recheck.lua | Repite los cinco cofres después de reiniciar y comprueba que los cobros sigan guardados. |
+| runner-smoke.lua | Comprueba que el ejecutor registra los fallos de un caso y sigue con los demás. |
 
 ## Inventario del mapa completo
 
@@ -22,8 +23,13 @@ ClientID que se quiere auditar. El CSV permite ubicar y agrupar disparadores
 antes de elegir qué recorridos probar.
 
 ```powershell
-python .\index_map.py 'C:\ruta\OTMap-ClientID.otbm' '.\inventario-mapa.csv'
+python .\index_map.py 'C:\ruta\OTMap-ClientID.otbm' '.\inventario-mapa.csv' --sectors '.\sectores.csv'
 ```
+
+El CSV de sectores agrupa casillas de 64×64 por piso e incluye los límites
+del sector, el número de objetos etiquetados y las apariciones de UIDs
+duplicados. Ajusta la cuadrícula con `--sector-size` entre 32, 64, 128 y
+256. El inventario detallado conserva las coordenadas de cada objeto.
 
 Para cruzar esos identificadores con los scripts y el datapack histórico, usar
 el [auditor de quests 8.60](../../quest-audit/README.md). Correr primero el
@@ -39,15 +45,26 @@ mediante cambios en el inventario.
 
 ```powershell
 python .\plan_routes.py 'C:\pruebas\quest-tiles.tsv' '.\bear-present-routes.json' 'C:\pruebas\bear-plan.lua'
-.\run.ps1 -ClientCopy 'C:\pruebas\Astra' -Suite '.\bear-present.lua' -Routes 'C:\pruebas\bear-plan.lua' -Account 'cuenta_de_prueba' -PasswordFile 'C:\pruebas\cuenta.secret'
+.\run.ps1 -ClientCopy 'C:\pruebas\Astra' -Suite '.\bear-present.lua' -Routes 'C:\pruebas\bear-plan.lua' -Account 'cuenta_de_prueba' -PasswordFile 'C:\pruebas\cuenta.secret' -Wait
 ```
 
-El lanzador devuelve el PID y la ruta del log. Usa la fila de PASS o FAIL de
-cada personaje como veredicto. FINISHED indica que el cliente terminó la
-lista de casos. Para ampliar el escenario, añade rutas y acciones comprobables
-con followRoute, step, reward, greet y tell. Declara la apertura de obstáculos
-en el JSON para los tramos posteriores a la palanca, la puerta o el objeto
-que el escenario comprueba.
+Con `-Wait`, el lanzador espera el veredicto y cierra su copia de Astra.
+Guarda un JSON y una bitácora por corrida en `qa-runs` dentro de esa copia.
+`-ReportDirectory` permite elegir otra carpeta. Cada caso registra el
+resultado y, cuando el personaje llegó al juego, su posición y vida. En
+un fallo también registra el motivo, el paso y los intentos disponibles.
+Una corrida con fallos o errores termina con un error de PowerShell
+después de guardar lo observado.
+
+Usa `-Case 'Rook Gift Cargo'` para ejecutar solo los casos de ese personaje.
+`-LoginTimeoutSeconds` limita la espera de login y `-TimeoutSeconds` limita
+la corrida supervisada desde que Astra carga el tester. Al lanzar sin
+`-Wait` recibes el PID y la ruta de la bitácora activa.
+
+Para ampliar el escenario, añade rutas y acciones comprobables con
+`followRoute`, `step`, `reward`, `greet` y `tell`. Declara la apertura de
+obstáculos en el JSON para los tramos posteriores a la palanca, la puerta
+o el objeto que el escenario comprueba.
 
 Usa la lista JSON `avoid` si el escenario modifica una casilla que se debe evitar después de la interacción, como el agujero que deja el pico al abrir el barro de Bear Room. Los tramos exportados solo contienen casillas de la región estudiada.
 
@@ -64,3 +81,11 @@ cuando el servidor esté detenido. Reinicia TFS y repite el comando de
 run.ps1 con -Suite .\bear-present-recheck.lua y el mismo plan. El caso usa
 la llave guardada y verifica que cada cofre rechace otra entrega sin
 cambiar el inventario.
+
+## Comprobar el ejecutor
+
+Ejecuta `runner-smoke.lua` como `-Suite` con el personaje Rook Gift Cargo
+de la base de pruebas y `-Wait`. La corrida debe reportar `FAIL` con
+cinco casos. Los motivos esperados, en orden, son `character_missing`,
+`invalid_case`, `assertion` y `step_timeout`. El quinto caso debe registrar
+`PASS` para confirmar que los fallos anteriores no impidieron ejecutarlo.

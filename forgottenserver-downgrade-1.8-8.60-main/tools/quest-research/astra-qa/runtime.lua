@@ -2,6 +2,8 @@
 -- Loaded by run.ps1 in a dedicated client copy. All connections are loopback.
 if os.getenv("MATEUZ_ASTRA_QA") ~= "1" then return end
 local qaWorld = "Alkurius Compat Test"
+local runId = os.getenv("MATEUZ_ASTRA_TEST_RUN") or ""
+local loginTimeout = (tonumber(os.getenv("MATEUZ_ASTRA_TEST_LOGIN_TIMEOUT")) or 30) * 1000
 local qaPlayer = nil
 local qaSteps = nil
 local qaMessages = {}
@@ -9,10 +11,32 @@ local npcWords = ''
 local npcName
 local qaIndex = 0
 local qaJobs = {}
+local finished, passed, failed = false, 0, 0
+local loginDeadline
 local function point(x,y,z) return { x=x, y=y, z=z } end
 local function coords(p) return p and (p.x .. "," .. p.y .. "," .. p.z) or "?" end
 local function at(p) return coords(qaPlayer:getPosition()) == coords(p) end
 local function qaLog(s) g_logger.info("QUESTQA " .. (qaPlayer and qaPlayer:getName() or "client") .. " " .. s) end
+
+local function emit(kind, payload)
+  g_logger.info("QUESTQA run " .. runId .. " " .. kind .. " " .. json.encode(payload))
+end
+
+local function finishRun(reason)
+  if finished then return end
+  finished = true
+  qaLog("FINISHED")
+  emit("END", {status = reason and "ERROR" or (failed == 0 and "PASS" or "FAIL"),
+               reason = reason, expected = #qaJobs, passed = passed, failed = failed})
+end
+
+local function recordResult(status, reason, label, detail, attempts)
+  if status == "PASS" then passed = passed + 1 else failed = failed + 1 end
+  emit("CASE", {index = qaIndex, name = qaJobs[qaIndex].name, status = status,
+                reason = reason, step = label, detail = detail, attempts = attempts,
+                position = qaPlayer and coords(qaPlayer:getPosition()),
+                health = qaPlayer and qaPlayer:getHealth()})
+end
 
 local function mapItem(pos, id)
   local tile = g_map.getTile(pos)
@@ -180,15 +204,16 @@ end
 -- @SUITE@
 
 local function nextPlayer()
+  if finished then return end
   qaPlayer=nil
   qaIndex=qaIndex+1
   local job=qaJobs[qaIndex]
   if not job then
-    qaLog("FINISHED")
-    return
+    return finishRun()
   end
   for _, ch in ipairs(G.characters or {}) do
     if (ch.name or ch.characterName) == job.name then
+      loginDeadline = g_clock.millis() + loginTimeout
       CharacterList.doLoginExtended({
         characterName=job.name,worldName=qaWorld,worldHost="127.0.0.1",worldPort=7572,vocation="None"
       })
@@ -196,6 +221,7 @@ local function nextPlayer()
     end
   end
   qaLog("FAIL login character absent "..job.name)
+  recordResult("FAIL", "character_missing")
   scheduleEvent(nextPlayer,1000)
 end
 
@@ -214,10 +240,12 @@ local function recordTalk(name, _, _, text)
   end
 end
 local function pollPlayer()
+  if finished then return end
   if g_game.isOnline() then
     local candidate=g_game.getLocalPlayer()
     local job=qaJobs[qaIndex]
     if job and candidate and candidate:getName()==job.name and g_game.getWorldName()==qaWorld and activeIndex~=qaIndex then
+      loginDeadline=nil
       activeIndex=qaIndex
       qaPlayer=candidate
       qaSteps={}
@@ -228,17 +256,31 @@ local function pollPlayer()
       connect(g_game,{onTextMessage=recordText,onTalk=recordTalk})
       local ix, attempt=1,0
       local lastHeal=0
-      local function complete(result)
+      local function complete(status, reason, label, detail, attempts)
+        local result=status
+        if reason then result=result.." "..(label or reason).." "..(detail or reason) end
         qaLog(result.." position="..coords(qaPlayer:getPosition()).." health="..qaPlayer:getHealth())
+        recordResult(status,reason,label,detail,attempts)
         disconnect(g_game,{onTextMessage=recordText,onTalk=recordTalk})
         exitStarted=true
         g_game.safeLogout()
-        scheduleEvent(function() if exitStarted and g_game.isOnline() then g_game.forceLogout() end end,2000)
+        local completedIndex=qaIndex
+        scheduleEvent(function()
+          if exitStarted and qaIndex==completedIndex and g_game.isOnline() then g_game.forceLogout() end
+        end,2000)
+        scheduleEvent(function()
+          if exitStarted and qaIndex==completedIndex then finishRun("logout_timeout") end
+        end,8000)
       end
       local built, reason=pcall(job.run)
-      if not built then return complete("FAIL preparing case "..tostring(reason)) end
+      if not built or #qaSteps==0 then
+        complete("FAIL","invalid_case","preparing case",built and "no steps" or tostring(reason))
+        scheduleEvent(pollPlayer,500)
+        return
+      end
+      local caseIndex=qaIndex
       local function tick()
-        if not qaPlayer or not g_game.isOnline() then return end
+        if finished or qaIndex~=caseIndex or not qaPlayer or not g_game.isOnline() then return end
         local current=qaSteps[ix]
         if not current then return complete("PASS") end
         local ok, outcome=pcall(function()
@@ -251,13 +293,13 @@ local function pollPlayer()
           if not success and current.retry and attempt>0 and attempt%5==0 then current.effect() end
           return success
         end)
-        if not ok then return complete("FAIL "..current.label.." "..tostring(outcome)) end
+        if not ok then return complete("FAIL","assertion",current.label,tostring(outcome),attempt+1) end
         if outcome then
           qaLog("OK "..current.label.." position="..coords(qaPlayer:getPosition()))
           ix,attempt=ix+1,0
         else
           attempt=attempt+1
-          if attempt>=current.limit then return complete("FAIL "..current.label.." timeout") end
+          if attempt>=current.limit then return complete("FAIL","step_timeout",current.label,nil,attempt) end
         end
         scheduleEvent(tick,240)
       end
@@ -269,31 +311,59 @@ local function pollPlayer()
     scheduleEvent(nextPlayer,1000)
   elseif qaPlayer then
     qaLog("FAIL disconnected during case")
+    recordResult("FAIL", "disconnected")
     disconnect(g_game,{onTextMessage=recordText,onTalk=recordTalk})
     qaPlayer=nil
     scheduleEvent(nextPlayer,1000)
+  end
+  if loginDeadline and g_clock.millis()>=loginDeadline then
+    if qaIndex>0 then recordResult("FAIL","character_login_timeout") end
+    return finishRun(qaIndex==0 and "account_login_timeout" or "character_login_timeout")
   end
   if qaIndex<=#qaJobs then scheduleEvent(pollPlayer,500) end
 end
 scheduleEvent(function()
   local password=os.getenv("MATEUZ_ASTRA_TEST_PASSWORD")
   local account=os.getenv("MATEUZ_ASTRA_TEST_ACCOUNT")
-  if not password or password=="" or not account or account=="" then return end
+  qaLog("READY "..runId)
+  if not password or password=="" or not account or account=="" then
+    return finishRun("missing_credentials")
+  end
+  local selected=os.getenv("MATEUZ_ASTRA_TEST_CASE")
+  if selected and selected~="" then
+    local matches={}
+    for _,job in ipairs(qaJobs) do
+      if job.name==selected then matches[#matches+1]=job end
+    end
+    qaJobs=matches
+  end
+  if #qaJobs==0 then return finishRun("no_cases") end
   g_app.setMaxFps(30)
   scheduleEvent(pollPlayer,500)
   local create=CharacterList.create
   CharacterList.create=function(...)
     create(...)
-    if qaIndex==0 then scheduleEvent(nextPlayer,750) end
+    if not finished and qaIndex==0 and loginDeadline then
+      loginDeadline=nil
+      scheduleEvent(nextPlayer,750)
+    end
   end
   serverSelector:setCurrentOption("Alkurius Quest Test")
   local chosen=getServerInfoByName(serverSelector:getText():trim())
   if not chosen or chosen.loginLink ~= "127.0.0.1:7571:860" then
-    qaLog("FAIL test login must use 127.0.0.1:7571 with protocol 860")
-    return
+    return finishRun("unexpected_endpoint")
+  end
+  local onError, onLoginError=EnterGame.onError, EnterGame.onLoginError
+  EnterGame.onError=function(...)
+    if qaIndex==0 then finishRun("account_connection_error") end
+    return onError(...)
+  end
+  EnterGame.onLoginError=function(...)
+    if qaIndex==0 then finishRun("account_login_rejected") end
+    return onLoginError(...)
   end
   rememberPasswordBox:setChecked(false)
   rememberEmailBox:setChecked(false)
-  qaLog("READY "..(os.getenv("MATEUZ_ASTRA_TEST_RUN") or ""))
+  loginDeadline = g_clock.millis() + loginTimeout
   EnterGame.doLogin(account,password,"",nil,"")
 end,2600)
