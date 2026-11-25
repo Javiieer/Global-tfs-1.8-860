@@ -41,6 +41,14 @@ yes. Se retiró el regalo y se entregó el casco en la misma conversación.
 
 ## Alcance del recorrido
 
+En la repetición automatizada del 25 de noviembre, un personaje de grupo 1 recorrió Bear Room,
+cobró los cofres y volvió con el regalo a la Academia. Seymour rechazó el canje con 28,3 oz libres.
+El personaje conservó el regalo. Al volver a conectarlo en `32103,32196,7`, el tester abrió la
+mochila del premio, liberó capacidad al dejar su Copper Shield y completó el canje por un
+Legion Helmet. La primera ejecución quedó registrada como `25360312bb2e4858ac5216ea3f94cec2`
+y el canje retomado como `fc6003df7e894db9bf39eec341064481`. El escenario incorpora ese reintento.
+Queda por repetir la versión actual del escenario de punta a punta en una sola conexión.
+
 El tester hizo la caminata desde las ruinas hasta el barro. Una primera
 ejecución había dejado abierto el agujero en el servidor de pruebas. Tras
 reiniciar esa copia, reanudamos con el mismo personaje situado en el último
