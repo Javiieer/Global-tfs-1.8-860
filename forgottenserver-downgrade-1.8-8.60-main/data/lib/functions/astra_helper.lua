@@ -5,6 +5,7 @@ AstraHelper.OPCODES = {
 	CastOnFoot = 211,
 	SmartFollow = 212,
 	NpcConversationEnd = 213,
+	Spellbook = 214,
 	BotCheckAlert = 230,
 }
 

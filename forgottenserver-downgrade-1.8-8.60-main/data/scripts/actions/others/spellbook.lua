@@ -1,5 +1,46 @@
 local spellbook = Action()
 
+local function sendSpellbookData(player, itemId)
+	local entries = {}
+	for _, info in ipairs(player:getInstantSpells()) do
+		local spell = Spell(info.words)
+		if info.level > 0 and spell and spell:id() > 0 and spell:isEnabled()
+			and (not spell:isPremium() or player:isPremium()) then
+			local group, secondaryGroup = spell:group()
+			entries[#entries + 1] = {
+				id = spell:id(),
+				name = info.name,
+				words = info.words,
+				level = info.level,
+				magicLevel = info.mlevel,
+				mana = info.mana,
+				manaPercent = info.manapercent,
+				soul = spell:soul(),
+				params = info.params,
+				requiresPremium = spell:isPremium(),
+				automatic = spell:isSelfTarget() and not spell:isAggressive() and not spell:needWeapon() and not spell:isPzLock(),
+				group = group,
+				secondaryGroup = secondaryGroup,
+			}
+		end
+	end
+	table.sort(entries, function(a, b) return a.words < b.words end)
+	local data = json.encode({
+		version = 1, itemId = itemId, vocation = player:getVocation():getId(), premium = player:isPremium(), spells = entries,
+	})
+	local opcode = AstraHelper.OPCODES.Spellbook
+	local chunkSize = 8000
+	if #data <= chunkSize then
+		player:sendExtendedOpcode(opcode, data)
+		return
+	end
+	for start = 1, #data, chunkSize do
+		local last = math.min(start + chunkSize - 1, #data)
+		local part = start == 1 and "S" or (last == #data and "E" or "P")
+		player:sendExtendedOpcode(opcode, part .. data:sub(start, last))
+	end
+end
+
 function spellbook.onUse(player, item, fromPosition, target, toPosition,
                          isHotkey)
 	local text = {}
@@ -30,6 +71,9 @@ function spellbook.onUse(player, item, fromPosition, target, toPosition,
 	end
 
 	player:showTextDialog(item:getId(), table.concat(text))
+	if player:isUsingAstraClient() then
+		sendSpellbookData(player, item:getId())
+	end
 	return true
 end
 

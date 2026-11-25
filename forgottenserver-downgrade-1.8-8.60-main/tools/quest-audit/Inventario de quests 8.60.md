@@ -67,7 +67,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
-| ☐ | Alawar's Vault Quest | Grupo «Alawar's Vault» (Carlin), 1 sitio. Punto: 32180,31633,8. [Ficha](../quest-research/alawar.md) | Probar Destroy Field, palanca y portal de ida y vuelta a pie. Folda ya tiene pico, llaves 4501–4503 y cofres interiores, probados en Lua. Falta recorrer la ruta larga y cotejar el contenido de la bolsa. |
+| ☐ | Alawar's Vault Quest | Carlin, Senja y Folda. Palanca AID 4210 en `32180,31633,8`. [Ficha](../quest-research/alawar.md) | Ruta corta de Senja verificada en Astra con Destroy Field, palanca, cofres y ferry de regreso. Folda tiene pico, llaves 4501–4503 y cofres interiores probados en Lua. Queda recorrer la ruta larga y comprobar su bolsa. |
 | ☐ | Annihilator | Grupo «annihilator» (Edron), 2 sitios. Punto: 33216,31671,13. [Ficha](../quest-research/desert-y-persistencia.md) | Probar cuatro jugadores sin privilegios, requisitos, palanca, demonios, escape y elección excluyente entre los cuatro cofres. Existe evidencia del cobro de Magic Sword. |
 | ☐ | Behemoth Quest | Grupo «behemoth» (Edron), 1 sitio. Punto: 33290,31715,12. [Ficha](../quest-research/edron.md) | Verificar el recorrido de Edron, puerta de nivel 80, acceso a la sala y combate antes de los cuatro cofres. |
 | ☐ | Black Knight Quest | Grupo «Black Knight» (Venore), 1 sitio. Punto: 32813,31964,7. [Ficha](../quest-research/resultados/pruebas-recompensas/clasificacion.csv) | Obtener la llave en el recorrido normal, usarla en la puerta de la villa, entrar, combatir y cobrar los premios finales. |
