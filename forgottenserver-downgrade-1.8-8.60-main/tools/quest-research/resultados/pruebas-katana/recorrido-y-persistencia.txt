@@ -1,0 +1,177 @@
+Mateuz TFS 1.8 / protocolo 8.60 · Katana Quest · 25 de noviembre de 2026
+OTBM SHA256 b60ae639ec11a4339d12a1fbada6febf118b7b00a3ee9f4932b0e48334b1c91a
+Rook Katana Survey · grupo 1
+
+Recorrido desde la tumba hasta la superficie
+QUESTQA Rook Katana Survey start 32150,32150,7
+QUESTQA Rook Katana Survey OK open backpack position=32150,32150,7
+QUESTQA Rook Katana Survey OK open the grave with a shovel position=32150,32150,7
+QUESTQA Rook Katana Survey OK walk via 32151,32150,7 => 32151,32150,8 position=32151,32150,8
+QUESTQA Rook Katana Survey OK walk via 32148,32150,8 => 32148,32150,8 position=32148,32150,8
+QUESTQA Rook Katana Survey OK walk via 32147,32151,8 => 32147,32151,8 position=32147,32151,8
+QUESTQA Rook Katana Survey OK walk via 32144,32151,8 => 32144,32151,8 position=32144,32151,8
+QUESTQA Rook Katana Survey OK walk via 32141,32154,8 => 32141,32154,8 position=32141,32154,8
+QUESTQA Rook Katana Survey OK walk via 32141,32157,8 => 32141,32157,8 position=32141,32157,8
+QUESTQA Rook Katana Survey OK walk via 32141,32158,8 => 32141,32158,8 position=32141,32158,8
+QUESTQA Rook Katana Survey OK walk via 32143,32160,8 => 32143,32160,8 position=32143,32160,8
+QUESTQA Rook Katana Survey OK walk via 32144,32160,8 => 32144,32160,8 position=32144,32160,8
+QUESTQA Rook Katana Survey OK walk via 32145,32159,8 => 32145,32159,8 position=32145,32159,8
+QUESTQA Rook Katana Survey OK walk via 32146,32158,8 => 32146,32158,9 position=32146,32158,9
+QUESTQA Rook Katana Survey OK walk via 32149,32158,9 => 32149,32158,9 position=32149,32158,9
+QUESTQA Rook Katana Survey OK walk via 32152,32158,9 => 32152,32158,9 position=32152,32158,9
+QUESTQA Rook Katana Survey OK walk via 32154,32158,9 => 32154,32158,9 position=32154,32158,9
+QUESTQA Rook Katana Survey OK walk via 32156,32156,9 => 32156,32156,9 position=32156,32156,9
+QUESTQA Rook Katana Survey OK walk via 32156,32154,9 => 32156,32154,9 position=32156,32154,9
+QUESTQA Rook Katana Survey OK walk via 32159,32151,9 => 32159,32151,9 position=32159,32151,9
+QUESTQA Rook Katana Survey OK walk via 32160,32150,9 => 32160,32150,9 position=32160,32150,9
+QUESTQA Rook Katana Survey OK rope at 32160,32150,9 => 32160,32151,8 position=32160,32151,8
+QUESTQA Rook Katana Survey OK walk via 32161,32151,8 => 32161,32151,8 position=32161,32151,8
+QUESTQA Rook Katana Survey OK walk via 32162,32151,8 => 32162,32151,8 position=32162,32151,8
+QUESTQA Rook Katana Survey OK walk via 32163,32151,8 => 32163,32151,9 position=32163,32151,9
+QUESTQA Rook Katana Survey OK walk via 32164,32151,9 => 32164,32151,9 position=32164,32151,9
+QUESTQA Rook Katana Survey OK walk via 32165,32151,9 => 32165,32151,9 position=32165,32151,9
+QUESTQA Rook Katana Survey OK walk via 32166,32151,9 => 32166,32151,9 position=32166,32151,9
+QUESTQA Rook Katana Survey OK walk via 32167,32151,9 => 32167,32151,9 position=32167,32151,9
+QUESTQA Rook Katana Survey OK walk via 32168,32151,9 => 32168,32151,9 position=32168,32151,9
+QUESTQA Rook Katana Survey OK walk via 32169,32150,9 => 32169,32150,9 position=32169,32150,9
+QUESTQA Rook Katana Survey OK walk via 32169,32149,9 => 32169,32149,9 position=32169,32149,9
+QUESTQA Rook Katana Survey OK walk via 32169,32148,9 => 32169,32148,9 position=32169,32148,9
+QUESTQA Rook Katana Survey OK walk via 32169,32147,9 => 32169,32147,9 position=32169,32147,9
+QUESTQA Rook Katana Survey OK walk via 32170,32146,9 => 32170,32146,9 position=32170,32146,9
+QUESTQA Rook Katana Survey OK walk via 32170,32145,9 => 32170,32145,9 position=32170,32145,9
+QUESTQA Rook Katana Survey OK walk via 32170,32144,9 => 32170,32144,9 position=32170,32144,9
+QUESTQA Rook Katana Survey OK walk via 32170,32143,9 => 32170,32143,9 position=32170,32143,9
+QUESTQA Rook Katana Survey OK walk via 32170,32142,9 => 32170,32142,9 position=32170,32142,9
+QUESTQA Rook Katana Survey OK walk via 32170,32141,9 => 32170,32141,9 position=32170,32141,9
+QUESTQA Rook Katana Survey OK walk via 32170,32140,9 => 32170,32140,9 position=32170,32140,9
+QUESTQA Rook Katana Survey OK walk via 32170,32139,9 => 32170,32139,9 position=32170,32139,9
+QUESTQA Rook Katana Survey OK walk via 32171,32138,9 => 32171,32138,9 position=32171,32138,9
+QUESTQA Rook Katana Survey OK walk via 32172,32137,9 => 32172,32137,9 position=32172,32137,9
+QUESTQA Rook Katana Survey OK walk via 32173,32136,9 => 32173,32136,9 position=32173,32136,9
+QUESTQA Rook Katana Survey OK walk via 32174,32135,9 => 32174,32135,9 position=32174,32135,9
+QUESTQA Rook Katana Survey OK walk via 32175,32134,9 => 32175,32134,9 position=32175,32134,9
+QUESTQA Rook Katana Survey OK walk via 32176,32133,9 => 32176,32133,9 position=32176,32133,9
+QUESTQA Rook Katana Survey message You have found silver key.
+QUESTQA Rook Katana Survey OK reward 2969 at 32176,32132,9 position=32176,32133,9
+QUESTQA Rook Katana Survey OK repeat denied 2969 at 32176,32132,9 position=32176,32133,9
+QUESTQA Rook Katana Survey OK walk via 32176,32134,9 => 32176,32134,9 position=32176,32134,9
+QUESTQA Rook Katana Survey OK walk via 32176,32135,9 => 32176,32135,9 position=32176,32135,9
+QUESTQA Rook Katana Survey OK walk via 32176,32136,9 => 32176,32136,9 position=32176,32136,9
+QUESTQA Rook Katana Survey OK walk via 32175,32137,9 => 32175,32137,9 position=32175,32137,9
+QUESTQA Rook Katana Survey OK walk via 32174,32138,9 => 32174,32138,9 position=32174,32138,9
+QUESTQA Rook Katana Survey OK walk via 32173,32139,9 => 32173,32139,9 position=32173,32139,9
+QUESTQA Rook Katana Survey OK walk via 32173,32140,9 => 32173,32140,9 position=32173,32140,9
+QUESTQA Rook Katana Survey OK walk via 32172,32141,9 => 32172,32141,9 position=32172,32141,9
+QUESTQA Rook Katana Survey OK walk via 32171,32142,9 => 32171,32142,9 position=32171,32142,9
+QUESTQA Rook Katana Survey OK walk via 32171,32143,9 => 32171,32143,9 position=32171,32143,9
+QUESTQA Rook Katana Survey OK walk via 32171,32144,9 => 32171,32144,9 position=32171,32144,9
+QUESTQA Rook Katana Survey OK walk via 32171,32145,9 => 32171,32145,9 position=32171,32145,9
+QUESTQA Rook Katana Survey OK walk via 32171,32146,9 => 32171,32146,9 position=32171,32146,9
+QUESTQA Rook Katana Survey OK walk via 32172,32147,9 => 32172,32147,9 position=32172,32147,9
+QUESTQA Rook Katana Survey OK walk via 32173,32147,9 => 32173,32147,9 position=32173,32147,9
+QUESTQA Rook Katana Survey OK walk via 32174,32147,9 => 32174,32147,9 position=32174,32147,9
+QUESTQA Rook Katana Survey OK walk via 32175,32147,9 => 32175,32147,10 position=32175,32147,10
+QUESTQA Rook Katana Survey OK walk via 32176,32147,10 => 32176,32147,10 position=32176,32147,10
+QUESTQA Rook Katana Survey OK walk via 32177,32148,10 => 32177,32148,10 position=32177,32148,10
+QUESTQA Rook Katana Survey OK walk via 32178,32149,10 => 32178,32149,10 position=32178,32149,10
+QUESTQA Rook Katana Survey message It is locked.
+QUESTQA Rook Katana Survey OK locked door rejects use before Silver Key 4603 position=32178,32149,10
+QUESTQA Rook Katana Survey OK unlock with Silver Key 4603 position=32178,32149,10
+QUESTQA Rook Katana Survey OK open the unlocked door position=32178,32149,10
+QUESTQA Rook Katana Survey OK walk via 32179,32149,10 => 32179,32149,10 position=32179,32149,10
+QUESTQA Rook Katana Survey OK walk via 32180,32149,10 => 32180,32149,10 position=32180,32149,10
+QUESTQA Rook Katana Survey OK walk via 32181,32149,10 => 32181,32149,10 position=32181,32149,10
+QUESTQA Rook Katana Survey OK walk via 32182,32148,10 => 32182,32149,11 position=32182,32149,11
+QUESTQA Rook Katana Survey OK walk via 32181,32148,11 => 32181,32148,11 position=32181,32148,11
+QUESTQA Rook Katana Survey OK walk via 32181,32147,11 => 32181,32147,11 position=32181,32147,11
+QUESTQA Rook Katana Survey OK walk via 32181,32146,11 => 32181,32146,11 position=32181,32146,11
+QUESTQA Rook Katana Survey OK hidden lever opens the reward room position=32181,32146,11
+QUESTQA Rook Katana Survey OK walk via 32180,32146,11 => 32180,32146,11 position=32180,32146,11
+QUESTQA Rook Katana Survey OK walk via 32179,32146,11 => 32179,32146,11 position=32179,32146,11
+QUESTQA Rook Katana Survey OK walk via 32178,32147,11 => 32178,32147,11 position=32178,32147,11
+QUESTQA Rook Katana Survey OK walk via 32177,32148,11 => 32177,32148,11 position=32177,32148,11
+QUESTQA Rook Katana Survey OK walk via 32176,32148,11 => 32176,32148,11 position=32176,32148,11
+QUESTQA Rook Katana Survey OK walk via 32175,32148,11 => 32175,32148,11 position=32175,32148,11
+QUESTQA Rook Katana Survey message You have found katana.
+QUESTQA Rook Katana Survey OK reward 3300 at 32174,32149,11 position=32175,32148,11
+QUESTQA Rook Katana Survey OK repeat denied 3300 at 32174,32149,11 position=32175,32148,11
+QUESTQA Rook Katana Survey OK walk via 32175,32147,11 => 32175,32147,11 position=32175,32147,11
+QUESTQA Rook Katana Survey OK walk via 32175,32146,11 => 32175,32146,11 position=32175,32146,11
+QUESTQA Rook Katana Survey message You have found viking helmet.
+QUESTQA Rook Katana Survey OK reward 3367 at 32175,32145,11 position=32175,32146,11
+QUESTQA Rook Katana Survey OK repeat denied 3367 at 32175,32145,11 position=32175,32146,11
+QUESTQA Rook Katana Survey OK walk via 32174,32146,11 => 32174,32146,11 position=32174,32146,11
+QUESTQA Rook Katana Survey OK walk via 32173,32146,11 => 32173,32146,11 position=32173,32146,11
+QUESTQA Rook Katana Survey OK walk via 32172,32145,11 => 32172,32145,11 position=32172,32145,11
+QUESTQA Rook Katana Survey OK walk via 32171,32145,11 => 32166,32148,11 position=32166,32148,11
+QUESTQA Rook Katana Survey OK walk via 32166,32147,11 => 32166,32147,11 position=32166,32147,11
+QUESTQA Rook Katana Survey OK walk via 32167,32146,11 => 32167,32146,11 position=32167,32146,11
+QUESTQA Rook Katana Survey OK walk via 32167,32145,11 => 32179,32148,11 position=32179,32148,11
+QUESTQA Rook Katana Survey OK walk via 32180,32148,11 => 32180,32148,11 position=32180,32148,11
+QUESTQA Rook Katana Survey OK walk via 32181,32148,11 => 32181,32148,11 position=32181,32148,11
+QUESTQA Rook Katana Survey OK walk via 32182,32148,11 => 32182,32147,10 position=32182,32147,10
+QUESTQA Rook Katana Survey OK walk via 32181,32147,10 => 32181,32147,10 position=32181,32147,10
+QUESTQA Rook Katana Survey OK walk via 32180,32148,10 => 32180,32148,10 position=32180,32148,10
+QUESTQA Rook Katana Survey OK walk via 32179,32149,10 => 32179,32149,10 position=32179,32149,10
+QUESTQA Rook Katana Survey OK walk via 32178,32149,10 => 32178,32149,10 position=32178,32149,10
+QUESTQA Rook Katana Survey OK walk via 32177,32149,10 => 32177,32149,10 position=32177,32149,10
+QUESTQA Rook Katana Survey OK walk via 32176,32148,10 => 32176,32148,10 position=32176,32148,10
+QUESTQA Rook Katana Survey OK rope at 32175,32147,10 => 32175,32148,9 position=32175,32148,9
+QUESTQA Rook Katana Survey OK walk via 32174,32148,9 => 32174,32148,9 position=32174,32148,9
+QUESTQA Rook Katana Survey OK walk via 32173,32147,9 => 32173,32147,9 position=32173,32147,9
+QUESTQA Rook Katana Survey OK walk via 32172,32147,9 => 32172,32147,9 position=32172,32147,9
+QUESTQA Rook Katana Survey OK walk via 32171,32148,9 => 32171,32148,9 position=32171,32148,9
+QUESTQA Rook Katana Survey OK walk via 32170,32149,9 => 32170,32149,9 position=32170,32149,9
+QUESTQA Rook Katana Survey OK walk via 32169,32150,9 => 32169,32150,9 position=32169,32150,9
+QUESTQA Rook Katana Survey OK walk via 32168,32151,9 => 32168,32151,9 position=32168,32151,9
+QUESTQA Rook Katana Survey OK walk via 32167,32151,9 => 32167,32151,9 position=32167,32151,9
+QUESTQA Rook Katana Survey OK walk via 32166,32151,9 => 32166,32151,9 position=32166,32151,9
+QUESTQA Rook Katana Survey OK walk via 32165,32151,9 => 32165,32151,9 position=32165,32151,9
+QUESTQA Rook Katana Survey OK walk via 32164,32151,9 => 32164,32151,9 position=32164,32151,9
+QUESTQA Rook Katana Survey OK rope at 32163,32151,9 => 32163,32152,8 position=32163,32152,8
+QUESTQA Rook Katana Survey OK walk via 32162,32152,8 => 32162,32152,8 position=32162,32152,8
+QUESTQA Rook Katana Survey OK walk via 32161,32151,8 => 32161,32151,8 position=32161,32151,8
+QUESTQA Rook Katana Survey OK walk via 32160,32150,8 => 32160,32150,9 position=32160,32150,9
+QUESTQA Rook Katana Survey OK walk via 32160,32151,9 => 32160,32151,9 position=32160,32151,9
+QUESTQA Rook Katana Survey OK walk via 32160,32152,9 => 32160,32152,9 position=32160,32152,9
+QUESTQA Rook Katana Survey OK walk via 32159,32153,9 => 32159,32153,9 position=32159,32153,9
+QUESTQA Rook Katana Survey OK walk via 32158,32154,9 => 32158,32154,9 position=32158,32154,9
+QUESTQA Rook Katana Survey OK walk via 32157,32155,9 => 32157,32155,9 position=32157,32155,9
+QUESTQA Rook Katana Survey OK walk via 32156,32156,9 => 32156,32156,9 position=32156,32156,9
+QUESTQA Rook Katana Survey OK walk via 32155,32157,9 => 32155,32157,9 position=32155,32157,9
+QUESTQA Rook Katana Survey OK walk via 32154,32157,9 => 32154,32157,9 position=32154,32157,9
+QUESTQA Rook Katana Survey OK walk via 32153,32157,9 => 32153,32157,9 position=32153,32157,9
+QUESTQA Rook Katana Survey OK walk via 32152,32157,9 => 32152,32157,9 position=32152,32157,9
+QUESTQA Rook Katana Survey OK walk via 32151,32157,9 => 32151,32157,9 position=32151,32157,9
+QUESTQA Rook Katana Survey OK walk via 32150,32157,9 => 32150,32157,9 position=32150,32157,9
+QUESTQA Rook Katana Survey OK walk via 32149,32157,9 => 32149,32157,9 position=32149,32157,9
+QUESTQA Rook Katana Survey OK walk via 32148,32157,9 => 32148,32157,9 position=32148,32157,9
+QUESTQA Rook Katana Survey OK walk via 32147,32157,9 => 32147,32157,9 position=32147,32157,9
+QUESTQA Rook Katana Survey OK use at 32146,32158,9 => 32146,32159,8 position=32146,32159,8
+QUESTQA Rook Katana Survey OK walk via 32145,32159,8 => 32145,32159,8 position=32145,32159,8
+QUESTQA Rook Katana Survey OK walk via 32144,32160,8 => 32144,32160,8 position=32144,32160,8
+QUESTQA Rook Katana Survey OK walk via 32143,32160,8 => 32143,32160,8 position=32143,32160,8
+QUESTQA Rook Katana Survey OK walk via 32142,32159,8 => 32142,32159,8 position=32142,32159,8
+QUESTQA Rook Katana Survey OK walk via 32141,32158,8 => 32141,32158,8 position=32141,32158,8
+QUESTQA Rook Katana Survey OK walk via 32141,32157,8 => 32141,32157,8 position=32141,32157,8
+QUESTQA Rook Katana Survey OK walk via 32141,32156,8 => 32141,32156,8 position=32141,32156,8
+QUESTQA Rook Katana Survey OK walk via 32141,32155,8 => 32141,32155,8 position=32141,32155,8
+QUESTQA Rook Katana Survey OK walk via 32141,32154,8 => 32141,32154,8 position=32141,32154,8
+QUESTQA Rook Katana Survey OK walk via 32142,32153,8 => 32142,32153,8 position=32142,32153,8
+QUESTQA Rook Katana Survey OK walk via 32143,32152,8 => 32143,32152,8 position=32143,32152,8
+QUESTQA Rook Katana Survey OK walk via 32144,32151,8 => 32144,32151,8 position=32144,32151,8
+QUESTQA Rook Katana Survey OK walk via 32145,32151,8 => 32145,32151,8 position=32145,32151,8
+QUESTQA Rook Katana Survey OK walk via 32146,32151,8 => 32146,32151,8 position=32146,32151,8
+QUESTQA Rook Katana Survey OK walk via 32147,32151,8 => 32147,32151,8 position=32147,32151,8
+QUESTQA Rook Katana Survey OK walk via 32148,32151,8 => 32148,32151,8 position=32148,32151,8
+QUESTQA Rook Katana Survey OK walk via 32149,32151,8 => 32149,32151,8 position=32149,32151,8
+QUESTQA Rook Katana Survey OK walk via 32150,32151,8 => 32150,32151,8 position=32150,32151,8
+QUESTQA Rook Katana Survey OK walk via 32151,32151,8 => 32151,32151,8 position=32151,32151,8
+QUESTQA Rook Katana Survey OK use at 32151,32150,8 => 32151,32151,7 position=32151,32151,7
+QUESTQA Rook Katana Survey PASS position=32151,32151,7 health=210
+
+Nuevo proceso de TFS · comprobación de cobros desde el punto junto a la llave
+QUESTQA Rook Katana Survey OK persisted claim rejects reward 2969 at 32176,32132,9 position=32176,32133,9
+QUESTQA Rook Katana Survey OK persisted claim rejects reward 3300 at 32174,32149,11 position=32175,32148,11
+QUESTQA Rook Katana Survey OK persisted claim rejects reward 3367 at 32175,32145,11 position=32175,32146,11
+QUESTQA Rook Katana Survey PASS position=32175,32146,11 health=179

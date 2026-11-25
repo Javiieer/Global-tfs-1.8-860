@@ -12,8 +12,7 @@ Adaptación sobre el OTBM convertido, con los Client IDs de Mateuz y la guía hi
 | Cuerpo con Katana | `32174,32149,11` | UID 64111 |
 | Cuerpo con Viking Helmet | `32175,32145,11` | UID 64112 |
 
-Queda pendiente recorrer desde la tumba hasta la llave con pala, cuerda
-y un personaje sin privilegios.
+Las primeras pruebas verificaron los premios y la puerta por separado.
 
 Una prueba Lua con objetos simulados comprobó que la palanca abre y cierra, y que conserva la puerta abierta si alguien ocupa la casilla. En cada cuerpo comprobó el reintento tras una entrega fallida y el bloqueo tras un cobro exitoso. El contenido, las posiciones y el AID de la llave se cotejaron en el OTBM.
 
@@ -43,9 +42,30 @@ a pie en Astra.
   Viking Helmet (`3367`). Ambos aparecieron en la mochila y rechazaron
   un segundo cobro.
 - El teletransporte azul sacó al personaje de la sala de recompensas.
-  El regreso desde la cueva hasta la superficie queda pendiente.
+  En esa sesión se verificó la salida de la sala.
 
 Una prueba del manejador Lua con dos jugadores simulados confirmó en los
 UID 64110–64112 que un inventario lleno permite reintentar, que el segundo
 cobro exitoso se bloquea y que un segundo personaje puede reclamar su
 propio premio. [Ubicación histórica de la tumba](https://www.tibiawiki.com.br/wiki/Katana_Quest)
+
+## Recorrido completo y persistencia
+
+El 25 de noviembre de 2026, el tester recorrió la quest con un personaje
+de grupo 1 desde la tumba hasta la superficie. Un primer intento se
+atascó en la ruta automática frente al corredor de veneno. Con pasos
+individuales, Astra cruzó el corredor, obtuvo la Silver Key y confirmó
+que la puerta AID 4603 estaba cerrada antes de usarla. La palanca AID 5637
+abrió la sala. Los cuerpos entregaron una Katana y un Viking Helmet.
+Los tres cuerpos rechazaron un segundo cobro.
+
+El personaje cruzó el portal 32171,32145,11 hacia 32166,32148,11.
+El segundo portal, en 32167,32145,11, lo devolvió a 32179,32148,11,
+fuera de la sala. Usó cuerda y escaleras hasta salir en 32151,32151,7.
+El tester guardó la corrida bajo el SHA256 del OTBM importado.
+[Escenario Lua](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/v0.2.0/assets/qa/katana.lua)
+
+Después de reiniciar la instancia aislada, el mismo personaje repitió los
+tres cuerpos desde un punto de prueba junto a la llave. Los tres
+rechazaron la entrega y el inventario conservó una copia de cada objeto.
+[Bitácora](resultados/pruebas-katana/recorrido-y-persistencia.txt)

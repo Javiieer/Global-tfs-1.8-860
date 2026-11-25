@@ -2,7 +2,7 @@
 
 El corte histórico es la actualización 8.60 del 30 de junio de 2010. El estado de Mateuz corresponde al 25 de noviembre de 2026.
 
-**202 entradas históricas conciliadas.** 13 con su mecánica central comprobada, 12 con avance comprobado, 52 con referencia local pendiente y 125 por ubicar en el servidor. El apéndice incluye eventos y grupos adicionales, fuera de ese conteo.
+**202 entradas históricas conciliadas.** 14 con su mecánica central comprobada, 11 con avance comprobado, 52 con referencia local pendiente y 125 por ubicar en el servidor. El apéndice incluye eventos y grupos adicionales, fuera de ese conteo.
 
 Una casilla ☑ marca una mecánica terminada según la evidencia disponible. Para cadenas, la casilla se marca tras probar entrada, requisitos, estado, premio y salida. Los recorridos con teletransporte directo solo acreditan los pasos observados. Un storage de Alkurius es una referencia de investigación; el estado persistente definitivo se verifica en Mateuz.
 
@@ -27,7 +27,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 
 ## Lista por quest
 
-### Completada · 13
+### Completada · 14
 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
@@ -44,8 +44,9 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☑ | Short Sword Quest | Cofre UID 64130 en `32171,32197,7` y Amber en `32103,32182,8`. [Prueba en Astra](../quest-research/academia-rat-y-short-sword.md#short-sword-quest) | Astra confirmó el cobro único, el recorrido a pie del muelle a la Academia y el canje con el mismo personaje. Pasó el reintento tras liberar capacidad. |
 | ☑ | Bear Room Quest | AID 5638 y 4601 con UIDs 64113–64116. [Prueba en Astra](../quest-research/bear-room-y-present-astra.md#bear-room-quest) | Astra confirmó pico, llave 4601, puerta, palanca, tres cofres, ambas salidas y bloqueo tras reinicio. |
 | ☑ | Present Quest | Cofre UID 64117 en 32149,32105,11 y Seymour en la Academia. [Prueba en Astra](../quest-research/bear-room-y-present-astra.md#present-quest) | Astra confirmó el contenido, el regreso con el regalo, el rechazo por capacidad y el canje tras liberar espacio. |
+| ☑ | Katana Quest | Tumba 32151,32150,7 y cuerpos UID 64110–64112. [Prueba en Astra](../quest-research/katana.md#recorrido-completo-y-persistencia) | Astra confirmó pala, cuerda, llave 4603, palanca 5637, Katana, Viking Helmet, retorno a la superficie y cobro único tras reiniciar. |
 
-### Parcial · 12
+### Parcial · 11
 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
@@ -55,7 +56,6 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | Black Knight Quest | Grupo «Black Knight» (Venore), 1 sitio. Punto: 32813,31964,7. [Ficha](../quest-research/resultados/pruebas-recompensas/clasificacion.csv) | Obtener la llave en el recorrido normal, usarla en la puerta de la villa, entrar, combatir y cobrar los premios finales. |
 | ☐ | Demon Helmet Quest | Grupo «demon helmet» (Edron), 1 sitio. Punto: 33330,31574,15. [Ficha](../quest-research/edron.md) | Localizar las placas originales AID 980, validar puerta de nivel 100 y recorrido hasta la palanca y sus tres cofres. |
 | ☐ | The Desert Dungeon Quest | Grupo «The Desert Dungeon» (Desert), 1 sitio. Punto: 32673,32086,8. [Ficha](../quest-research/desert-y-persistencia.md) | Reunir cuatro jugadores reales de nivel y vocación válidos con sus ofrendas. Probar traslado, ambos cofres, salida y rechazo con una ofrenda faltante. |
-| ☐ | Katana Quest | Tumba `32151,32150,7` cotejada en el OTBM y con la pala de Mateuz. Palanca AID 5637, puerta AID 4603 y tres cuerpos UID 64110–64112. [Ficha](../quest-research/katana.md) | Probar a pie desde la tumba con pala y cuerda. Verificar el descenso, la llave en su puerta, la palanca y la salida. Astra ya verificó la entrega de los tres premios por separado. |
 | ☐ | Parchment Room Quest | Grupo «Parchment Room» (Edron), 1 sitio. Punto: 33063,31624,15. [Ficha](../quest-research/edron.md) | Disparar la trampa en vivo, observar los cuatro monstruos y localizar/probar la puerta que consume la llave AID 6010. |
 | ☐ | Plate Armor Quest | Grupo «Plate Armor» (Venore), 1 sitio. Punto: 33327,32182,7. [Ficha](../quest-research/resultados/persistencia-quests/clasificacion.csv) | El cofre se cobró en Astra y persistió tras reinicio. Reprobar la llegada y salida desde la entrada normal. |
 | ☐ | Triangle Tower Quest | Grupo «Triangle Tower» (Desert), 1 sitio. Punto: 32573,32121,7. [Ficha](../quest-research/pasajes-clasicos.md) | Recorrer la entrada, accionar la palanca y subir hasta el cofre sin teletransporte. Verificar las tres piezas guardadas. |
