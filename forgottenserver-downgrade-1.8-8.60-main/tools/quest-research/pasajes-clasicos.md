@@ -19,7 +19,7 @@ El motor confirmó que el pico abre el hoyo Client ID 394 y que las puertas AID 
 
 [Guía de Bear Room para 8.60](https://tibia-wiki.com/8.60/en/quests/Bear_Room_Quest) · [Guía de Triangle Tower para 8.60](https://tibia-wiki.com/8.60/en/quests/Triangle_Tower_Quest)
 
-## Bear Room · Prueba de cobros y recorrido pendiente
+## Bear Room · Validación en Mateuz y Astra
 
 El manejador Lua de Mateuz pasó una prueba con dos jugadores simulados para
 los UID 64113–64116. Cada cofre rechazó el inventario lleno, permitió
@@ -27,11 +27,18 @@ reintentar, bloqueó el segundo cobro exitoso y permitió que el otro jugador
 cobrara. La llave conservó AID 4601 en la comprobación. En el OTBM, la bolsa
 del UID 64116 contiene 40 Gold Coins y 12 Arrows, como indica la guía 8.60.
 
-Para cerrar en Astra, empezar con cuerda y pico en las ruinas al norte de
-Rookgaard. Bajar por la cueva principal hasta el piso 11, abrir el barro
-(`32149,32110,11`), bajar a por la llave (`32150,32112,12`) y subir de vuelta.
-Si la roca bloquea el paso, accionar la palanca en `32148,32105,11`.
-Abrir con la llave la puerta en `32145,32100,11`, combatir al oso y
-reclamar los tres premios. Comprobar la salida normal y, con el paso
-bloqueado, la salida alternativa por la rejilla y la escalera de la sala
-de arañas. Registrar el resultado con un personaje sin privilegios.
+El 24 de noviembre de 2026 se colocó a Admin Global junto al barro en
+`32149,32111,11` con el Pick obtenido de Al Dee. En Astra se comprobó
+el recorrido desde ese punto:
+
+- El Pick abrió el barro en `32149,32110,11`. El personaje bajó por el
+  agujero, cobró la llave de cobre del cofre en `32150,32112,12` y
+  volvió por la escalera. El cofre rechazó el segundo cobro.
+- Se accionó la palanca `5638`, se caminó hasta la puerta, se usó la
+  llave `4601` y se entró a pie en la sala del oso.
+- Los tres cofres entregaron Chain Armor, Brass Helmet y una bolsa.
+  Se abrió la bolsa en Astra y se contaron **40 Gold Coins y 12 Arrows**.
+  El cofre de la bolsa rechazó el segundo cobro.
+
+La prueba usó un personaje administrador. Quedan pendientes el acceso
+desde las ruinas, el combate con un personaje normal y las dos salidas.
