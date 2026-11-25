@@ -12,7 +12,8 @@ Adaptación sobre el OTBM convertido, con los Client IDs de Mateuz y la guía hi
 | Cuerpo con Katana | `32174,32149,11` | UID 64111 |
 | Cuerpo con Viking Helmet | `32175,32145,11` | UID 64112 |
 
-Queda pendiente una ronda completa con pala, cuerda, llave y un personaje de Rookgaard. Debe incluir abrir la tumba, llegar a los campos de veneno, abrir la puerta AID 4603 con la llave entregada, usar la palanca, reclamar ambos premios y verificar la salida.
+Queda pendiente recorrer desde la tumba hasta la llave con pala, cuerda
+y un personaje sin privilegios.
 
 Una prueba Lua con objetos simulados comprobó que la palanca abre y cierra, y que conserva la puerta abierta si alguien ocupa la casilla. En cada cuerpo comprobó el reintento tras una entrega fallida y el bloqueo tras un cobro exitoso. El contenido, las posiciones y el AID de la llave se cotejaron en el OTBM.
 
@@ -27,6 +28,22 @@ esqueletos, luego al punto de cuerda al este y a los campos de veneno.
 Después de obtener la llave, bajar por el agujero al este, usar la llave
 AID 4603, accionar la palanca y reclamar los dos premios antes de volver.
 Anotar en Astra cualquier cambio de piso o puerta que bloquee el trayecto.
+
+## Prueba en Mateuz y Astra · 24 de noviembre de 2026
+
+Se ubicó a Admin Global junto al cuerpo de la llave y, tras recogerla,
+junto a la puerta del piso 10. A partir de la puerta se recorrió el tramo
+a pie en Astra.
+
+- El cuerpo `64110` entregó la Silver Key (`2969`). La llave `4603`
+  abrió la puerta y permitió bajar por la escalera al piso 11.
+- La palanca oculta `5637` abrió la puerta interior. El personaje cruzó
+  a pie hasta los cuerpos de recompensa.
+- Los cuerpos `64111` y `64112` entregaron una Katana (`3300`) y un
+  Viking Helmet (`3367`). Ambos aparecieron en la mochila y rechazaron
+  un segundo cobro.
+- El teletransporte azul sacó al personaje de la sala de recompensas.
+  El regreso desde la cueva hasta la superficie queda pendiente.
 
 Una prueba del manejador Lua con dos jugadores simulados confirmó en los
 UID 64110–64112 que un inventario lleno permite reintentar, que el segundo
