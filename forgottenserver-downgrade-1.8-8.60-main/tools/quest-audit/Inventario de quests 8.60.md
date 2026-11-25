@@ -2,7 +2,7 @@
 
 El corte histórico es la actualización 8.60 del 30 de junio de 2010. El estado de Mateuz corresponde al 25 de noviembre de 2026.
 
-**202 entradas históricas conciliadas.** 15 con su mecánica central comprobada, 10 con avance comprobado, 52 con referencia local pendiente y 125 por ubicar en el servidor. El apéndice incluye eventos y grupos adicionales, fuera de ese conteo.
+**203 fichas en el inventario.** 16 con su mecánica central comprobada, 10 con avance comprobado, 52 con referencia local pendiente y 125 por ubicar en el servidor. El apéndice incluye eventos y grupos adicionales fuera de ese conteo.
 
 Una casilla ☑ marca una mecánica terminada según la evidencia disponible. Para cadenas, la casilla se marca tras probar entrada, requisitos, estado, premio y salida. Los recorridos con teletransporte directo solo acreditan los pasos observados. Un storage de Alkurius es una referencia de investigación; el estado persistente definitivo se verifica en Mateuz.
 
@@ -27,10 +27,11 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 
 ## Lista por quest
 
-### Completada · 15
+### Completada · 16
 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
+| ☑ | Fanfare Quest | Bone Key 3520 en `32376,31802,7` (UID 50031) y Fanfare en `32390,31769,9` (UID 2282). [Prueba en Astra](../quest-research/fanfare-astra.md) | Astra confirmó el recorrido desde el puerto, la puerta con llave, ambos cobros únicos y el regreso con cuerda. |
 | ☑ | Combat Knife Quest | Cofre UID 64119 en `32102,32235,8`. [Ficha](../quest-research/tesoros-rookgaard.md) | Astra confirmó entrega y bloqueo del segundo cobro. El explorador llegó por teletransporte. |
 | ☑ | Doublet Quest | Grupo «doublet» (Rookgaard), 1 sitio. Punto: 32084,32181,8. [Ficha](../quest-research/rookgaard.md) | Mecánica cerrada en Astra: usar la tabla de Rookgaard y verificar el bloqueo del segundo cobro. |
 | ☑ | Pick Quest | Small Axe en `31974,32220,8` y Al Dee en `32063,32180,7`. [Ficha](../quest-research/pick.md) | Astra verificó la recogida del hacha y su canje por el pico. El explorador usó teletransporte entre ambos puntos. |
@@ -156,7 +157,6 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | Emperor's Cookies Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Bag. |
 | ☐ | Exchange Quests | Sin cruce en el inventario actual | Desglosar los intercambios históricos por NPC; probar insumo, cantidad, recompensa y si cada intercambio es repetible. |
 | ☐ | Explorer Brooch Quest | Sin cruce en el inventario actual | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Explorer Brooch. |
-| ☐ | Fanfare Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Fanfare. |
 | ☐ | Fire Axe Quest | Sin cruce en el inventario actual | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Dragon Necklace. |
 | ☐ | Fishing Box Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Green Perch. |
 | ☐ | Formorgar Mines Quest | Sin cruce en el inventario actual | Confirmar qué misiones de The Ice Islands comparten esta entrada y probar descenso, puertas y regreso. |

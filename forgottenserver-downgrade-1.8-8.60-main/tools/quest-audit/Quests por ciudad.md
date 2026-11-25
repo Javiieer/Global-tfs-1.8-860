@@ -111,6 +111,12 @@ Si se quiere un final jugable, la propuesta para Mateuz es que las dos casillas 
 
 Fuentes: [secuencia clásica y coordenadas](https://www.tibiawiki.com.br/index.php?stableid=203473&title=Sword_of_Fury), [ubicación de la isla](https://www.tibiawiki.com.br/wiki/Rookgaard), [guía de The Beginning](https://tibia.gg/en/wiki/the-beginning).
 
+## Carlin
+
+| Quest | Estado | Recorrido |
+| --- | --- | --- |
+| Fanfare | Astra confirmó ambos cobros únicos, el uso de Bone Key 3520 y el regreso con cuerda. [Prueba en Astra](../quest-research/fanfare-astra.md) | Del puerto al cofre de la llave en `32376,31802,7` y a la cripta por `32404,31790,7`. La Fanfare está en `32390,31769,9`. |
+
 ## Después de Rookgaard
 
 Tras validar Rookgaard, continuar con Senja como primera localidad pequeña.

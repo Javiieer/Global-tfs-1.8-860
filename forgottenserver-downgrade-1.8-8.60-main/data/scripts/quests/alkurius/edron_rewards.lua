@@ -30,6 +30,8 @@ local chests = {
     [64111] = {quest = "katana", item = 3300, position = Position(32174, 32149, 11)},
     [64112] = {quest = "katana", item = 3367, position = Position(32175, 32145, 11)},
     [9197] = {quest = "triangle-tower", contents = {3083, 3029, 3097}, position = Position(32565, 32119, 3)},
+    [50031] = {quest = "fanfare", item = 2973, itemAction = 3520, position = Position(32376, 31802, 7)},
+    [2282] = {quest = "fanfare", item = 2955, position = Position(32390, 31769, 9)},
     [9212] = {quest = "alawar-vault", item = 3026, position = Position(32105, 31567, 9)},
     [9213] = {quest = "alawar-vault", item = 3301, position = Position(32109, 31567, 9)},
 }
