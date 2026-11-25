@@ -2,7 +2,7 @@
 
 El corte histórico es la actualización 8.60 del 30 de junio de 2010. El estado de Mateuz corresponde al 25 de noviembre de 2026.
 
-**203 fichas en el inventario.** 17 con su mecánica central comprobada, 10 con avance comprobado, 51 con referencia local pendiente y 125 por ubicar en el servidor. El apéndice incluye eventos y grupos adicionales fuera de ese conteo.
+**203 fichas en el inventario.** 18 con su mecánica central comprobada, 10 con avance comprobado, 50 con referencia local pendiente y 125 por ubicar en el servidor. El apéndice incluye eventos y grupos adicionales fuera de ese conteo.
 
 Una casilla ☑ marca una mecánica terminada según la evidencia disponible. Para cadenas, la casilla se marca tras probar entrada, requisitos, estado, premio y salida. Los recorridos con teletransporte directo solo acreditan los pasos observados. Un storage de Alkurius es una referencia de investigación; el estado persistente definitivo se verifica en Mateuz.
 
@@ -41,11 +41,12 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 
 ## Lista por quest
 
-### Completada · 17
+### Completada · 18
 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
 | ☑ | Fanfare Quest | Bone Key 3520 en `32376,31802,7` (UID 50031) y Fanfare en `32390,31769,9` (UID 2282). [Prueba en Astra](../quest-research/fanfare-astra.md) | Astra confirmó el recorrido desde el puerto, la puerta con llave, ambos cobros únicos y el regreso con cuerda. |
+| ☑ | The Exterminator Quest | Padreia cerca de `32302,31814,7` y estanque AID 4207 en `32306,31821–31822,9`. [Prueba en Astra](../quest-research/exterminator-astra.md) | Astra confirmó la ida y el regreso, el frasco utilizado, las etapas del diario y la entrega única de las cuatro gemas. |
 | ☑ | Captain Iglues Treasure Quest | UID 64118 en `32039,32121,13` y cofre diario en `32038,32121,13`. [Prueba en Astra](../quest-research/captain-iglues-astra.md) | Astra comprobó la torre, el cruce del gas, el cobro único de 2 Salmon y el regreso a Amber. El canje consumió un salmón y enseñó `pixo`. |
 | ☑ | Combat Knife Quest | Cofre UID 64119 en `32102,32235,8`. [Ficha](../quest-research/tesoros-rookgaard.md) | Astra confirmó entrega y bloqueo del segundo cobro. El explorador llegó por teletransporte. |
 | ☑ | Doublet Quest | Grupo «doublet» (Rookgaard), 1 sitio. Punto: 32084,32181,8. [Ficha](../quest-research/rookgaard.md) | Mecánica cerrada en Astra: usar la tabla de Rookgaard y verificar el bloqueo del segundo cobro. |
@@ -78,7 +79,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | Triangle Tower Quest | Grupo «Triangle Tower» (Desert), 1 sitio. Punto: 32573,32121,7. [Ficha](../quest-research/pasajes-clasicos.md) | Recorrer la entrada, accionar la palanca y subir hasta el cofre sin teletransporte. Verificar las tres piezas guardadas. |
 | ☐ | The White Raven Monastery Quest | Carlin y Ghostlands. Family Brooch UID 2286 y cadáver de Fugio UID 51003. [Pruebas en Astra](../quest-research/white-raven-astra.md) | Acceso, cruce asistido de los muros, mochila de cobro único, Blessed Ankh y regreso a Carlin verificados por etapas. Queda comprobar las puertas consagradas de la isla. |
 
-### Referenciada · 51
+### Referenciada · 50
 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
@@ -100,7 +101,6 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | Druid Outfits Quest | Grupo «druid outfit» (Outfits) | Ubicar al NPC de este atuendo, validar cada complemento, sus insumos y la aplicación del look para ambos sexos. Referencia para la búsqueda: Druid Outfit - Addon 1. |
 | ☐ | Elemental Spheres Quest | Grupo «elemental spheres» (Edron), 2 sitios. Punto: 33180,32197,13 | Probar las cuatro vocaciones, suelos, máquinas, invocaciones y salidas. Verificar un premio por vocación y rechazo de la combinación incorrecta. |
 | ☐ | The Explorer Society Quest | Grupo «The Explorer Society» (Tibia), storage de origen 90, 10 sitios. Punto: 31939,32771,13 | Probar inscripción, misiones, rangos, muestras y permisos de viaje con el diario activo. |
-| ☐ | The Exterminator Quest | Grupo «The Exterminator» (Carlin) | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Small Amethyst. |
 | ☐ | The Hidden City of Beregar Quest | Grupo «The Hidden City of Beregar» (Yalahar), storage de origen 12600, 19 sitios. Punto: 32548,31408,11 | Revisar Goblin Merchant, accesos, rescate y permisos de la ciudad; comprobar cada entrega y recompensa. |
 | ☐ | Hot Cuisine Quest | Grupo «Hot Cuisine» (Ankrahmun), storage de origen 50022 | Verificar a Jean Pierre, disponibilidad estacional, recetas 8.60, cantidades, libro y entrega de platos. |
 | ☐ | Hunter Outfits Quest | Grupo «hunter outfit» (Outfits), 1 sitio. Punto: 32406,32794,9 | Ubicar al NPC de este atuendo, validar cada complemento, sus insumos y la aplicación del look para ambos sexos. Referencia para la búsqueda: Hunter Outfit - Addon 1. |

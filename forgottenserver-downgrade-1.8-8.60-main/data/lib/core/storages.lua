@@ -10,6 +10,8 @@ PlayerStorageKeys = {
     promotion = 30018,
     delayLargeSeaShell = 30019,
     firstRod = 30020,
+    -- Existing Crystal NPC storage for Storage.Quest.U8_1.TibiaTales.TheExterminator.
+    theExterminator = 595764419,
     delayWallMirror = 30021,
     madSheepSummon = 30023,
     crateUsable = 30024,

@@ -35,6 +35,7 @@ VERIFIED = {
     "demon helmet": ("6.4", "https://tibia-wiki.com/8.60/en/quests/Demon_Helmet_Quest"),
     "doublet": ("8.60 o anterior", "https://tibia-wiki.com/8.60/en/quests/Doublet_Quest"),
     "the desert dungeon": ("8.60 o anterior", "https://tibia-wiki.com/8.60/en/quests/The_Desert_Dungeon_Quest"),
+    "the exterminator": ("8.10", "https://tibia-wiki.com/8.60/en/quests/The_Exterminator_Quest"),
     "parchment room": ("7.2", "https://tibia-wiki.com/8.60/en/quests/Parchment_Room_Quest"),
     "plate armor": ("8.60 o anterior", "https://www.tibiawiki.com.br/wiki/Plate_Armor_Quest"),
     "sea of light": ("8.54", "https://www.tibiawiki.com.br/wiki/Sea_of_Light_Quest"),
@@ -324,6 +325,7 @@ def audit(args):
         "demon helmet": "portal y tres cofres adaptados; acceso previo pendiente",
         "doublet": "tabla de recompensa adaptada",
         "the desert dungeon": "palanca y dos cofres adaptados; prueba de cuatro jugadores pendiente",
+        "the exterminator": "frasco AID 4207, diario y cuatro gemas comprobados en Astra",
         "parchment room": "cofre y trampa adaptados; recorrido pendiente",
         "plate armor": "premio implementado en Mateuz; acceso y cobro pendientes",
     }
