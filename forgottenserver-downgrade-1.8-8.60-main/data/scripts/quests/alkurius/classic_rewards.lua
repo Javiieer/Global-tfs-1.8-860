@@ -33,6 +33,20 @@ local uniqueRewards = {
         itemId = 3205,
         count = 1,
     },
+    [50046] = {
+        position = Position(32599, 31776, 9),
+        quest = "femor-power-ring",
+        itemId = 3050,
+        count = 1,
+        preferBackpack = true,
+    },
+    [50047] = {
+        position = Position(32601, 31776, 9),
+        quest = "femor-bronze-amulet",
+        itemId = 3056,
+        subtype = 200,
+        preferBackpack = true,
+    },
 }
 
 local action = Action()
@@ -49,7 +63,7 @@ function action.onUse(player, source)
         return true
     end
 
-    local item = Game.createItem(reward.itemId, reward.count)
+    local item = Game.createItem(reward.itemId, reward.subtype or reward.count)
     if not item then
         player:sendCancelMessage("The reward is unavailable.")
         return true
@@ -60,7 +74,13 @@ function action.onUse(player, source)
     end
 
     local name = item:getName()
-    local result = player:addItemEx(item)
+    local backpack = reward.preferBackpack and player:getSlotItem(CONST_SLOT_BACKPACK)
+    local result
+    if backpack and backpack:isContainer() then
+        result = backpack:addItemEx(item)
+    else
+        result = player:addItemEx(item)
+    end
     if result ~= RETURNVALUE_NOERROR then
         player:sendCancelMessage(Game.getReturnMessage(result))
         return true

@@ -2,7 +2,7 @@
 
 El corte histórico es la actualización 8.60 del 30 de junio de 2010. El estado de Mateuz corresponde al 25 de noviembre de 2026.
 
-**203 fichas en el inventario.** 19 con su mecánica central comprobada, 10 con avance comprobado, 50 con referencia local pendiente y 124 por ubicar en el servidor. El apéndice incluye eventos y grupos adicionales fuera de ese conteo.
+**203 fichas en el inventario.** 20 con su mecánica central comprobada, 10 con avance comprobado, 50 con referencia local pendiente y 123 por ubicar en el servidor. El apéndice incluye eventos y grupos adicionales fuera de ese conteo.
 
 Una casilla ☑ marca una mecánica terminada según la evidencia disponible. Para cadenas, la casilla se marca tras probar entrada, requisitos, estado, premio y salida. Los recorridos con teletransporte directo solo acreditan los pasos observados. Un storage de Alkurius es una referencia de investigación; el estado persistente definitivo se verifica en Mateuz.
 
@@ -41,13 +41,14 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 
 ## Lista por quest
 
-### Completada · 19
+### Completada · 20
 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
 | ☑ | Fanfare Quest | Bone Key 3520 en `32376,31802,7` (UID 50031) y Fanfare en `32390,31769,9` (UID 2282). [Prueba en Astra](../quest-research/fanfare-astra.md) | Astra confirmó el recorrido desde el puerto, la puerta con llave, ambos cobros únicos y el regreso con cuerda. |
 | ☑ | The Exterminator Quest | Padreia cerca de `32302,31814,7` y estanque AID 4207 en `32306,31821–31822,9`. [Prueba en Astra](../quest-research/exterminator-astra.md) | Astra confirmó la ida y el regreso, el frasco utilizado, las etapas del diario y la entrega única de las cuatro gemas. |
 | ☑ | Tower Defence Quest | Bunny, Thanita y la cueva de Femor Hills. Cama en `32606,31756,9` junto a la puerta del Goblin Leader. [Prueba en Astra](../quest-research/tower-defence-astra.md) | Astra confirmó el recorrido individual y el cobro único de 50 flechas de cada tipo con la contraseña registrada en el diario. |
+| ☑ | Power Ring Quest | UID 50046 en `32599,31776,9` y UID 50047 en `32601,31776,9`. [Prueba en Astra](../quest-research/power-ring-astra.md) | El plan JSON confirmó la ida y vuelta con cuerda, los dos premios y el rechazo del segundo cobro en cada caja. |
 | ☑ | Captain Iglues Treasure Quest | UID 64118 en `32039,32121,13` y cofre diario en `32038,32121,13`. [Prueba en Astra](../quest-research/captain-iglues-astra.md) | Astra comprobó la torre, el cruce del gas, el cobro único de 2 Salmon y el regreso a Amber. El canje consumió un salmón y enseñó `pixo`. |
 | ☑ | Combat Knife Quest | Cofre UID 64119 en `32102,32235,8`. [Ficha](../quest-research/tesoros-rookgaard.md) | Astra confirmó entrega y bloqueo del segundo cobro. El explorador llegó por teletransporte. |
 | ☑ | Doublet Quest | Grupo «doublet» (Rookgaard), 1 sitio. Punto: 32084,32181,8. [Ficha](../quest-research/rookgaard.md) | Mecánica cerrada en Astra: usar la tabla de Rookgaard y verificar el bloqueo del segundo cobro. |
@@ -135,7 +136,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | What a Foolish Quest | Grupo «What a foolish Quest» (Tibia), storage de origen 3900 | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. La referencia enumera 12 misiones. Referencia para la búsqueda: Jester Outfit. |
 | ☐ | Wrath of the Emperor Quest | Grupo «Wrath of the Emperor» (Farmine), storage de origen 12350, 80 sitios. Punto: 32801,32641,15 | Probar la cadena de Zao desde prerrequisitos, misiones y accesos hasta jefes, cobro y cierre del diario. |
 
-### Por localizar · 124
+### Por localizar · 123
 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
@@ -218,7 +219,6 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | Pirate Outfits Quest | Sin cruce en el inventario actual | Ubicar al NPC de este atuendo, validar cada complemento, sus insumos y la aplicación del look para ambos sexos. Referencia para la búsqueda: Pirate Outfit - Addon 1. |
 | ☐ | Poison Daggers Quest | Sin cruce en el inventario actual | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Poison Arrow. |
 | ☐ | Power Bolts Quest | Sin cruce en el inventario actual | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Burst Arrow. |
-| ☐ | Power Ring Quest | Sin cruce en el inventario actual | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Bronze Amulet. |
 | ☐ | Purple Tome Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Purple Tome. |
 | ☐ | Rest in Hallowed Ground Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Health Potion. |
 | ☐ | Ring Quest | Sin cruce en el inventario actual | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Sword Ring. |

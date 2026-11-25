@@ -124,16 +124,16 @@ quest una vez en el inventario global.
 | Ghostlands e Isle of the Kings | The White Raven Monastery Quest | Parcial. Acceso, diario y Blessed Ankh probados. Quedan las puertas consagradas. [Guía](https://tibia-wiki.com/8.60/en/quests/The_White_Raven_Monastery_Quest) |
 | Ghostlands e Isle of the Kings | The Queen of the Banshees Quest | Pendiente. El catálogo del mapa tiene referencias para los sellos. [Guía](https://tibia-wiki.com/8.60/en/quests/The_Queen_of_the_Banshees_Quest) |
 | Senja y Folda | Alawar’s Vault Quest | Parcial. Senja pasó en Astra. Folda incluye el recorrido y el cobro de Dark Helmet. [Guía](https://tibia-wiki.com/8.60/en/quests/Alawars_Vault_Quest) |
-| Femor Hills | Power Ring Quest | Pendiente. Cotejar los dos premios de la cueva de goblins. [Guía](https://tibia-wiki.com/8.60/en/quests/Power_Ring_Quest) |
+| Femor Hills | Power Ring Quest | Cerrada en Astra. El plan JSON completó la ida y vuelta y el cobro único de los dos cofres. [Prueba en Astra](../quest-research/power-ring-astra.md) |
 | Northport | Barbarian Outfits Quest | Pendiente. Bron inicia los encargos de los dos complementos. [Guía](https://tibia-wiki.com/8.60/en/quests/Barbarian_Outfits_Quest) |
 | Maze of Lost Souls | Griffin Shield Quest | Pendiente. Registrar los tres premios antes de entrar a Demona. [Guía](https://tibia-wiki.com/8.60/en/quests/Griffin_Shield_Quest) |
 | Demona | Crystal Wand Quest | Pendiente. Reutilizar la ruta de acceso y cotejar los cofres de la sala de Warlocks. [Guía](https://tibia-wiki.com/8.60/en/quests/Crystal_Wand_Quest) |
 | Demona | Demona Ring Quest | Pendiente. Localizar los dos cofres de anillos. [Guía](https://tibia-wiki.com/8.60/en/quests/Demona_Ring_Quest) |
 | Demona | Purple Tome Quest | Pendiente. Localizar las estanterías de la biblioteca y probar la salida. [Guía](https://tibia-wiki.com/8.60/en/quests/Purple_Tome_Quest) |
 
-**Avance del bloque base.** Tres cerradas, dos parciales y siete
-pendientes de prueba integral. Son 5 de 12 con evidencia en Astra,
-42 por ciento.
+**Avance del bloque base.** Cuatro cerradas, dos parciales y seis
+pendientes de prueba integral. Son 6 de 12 con evidencia en Astra,
+50 por ciento.
 
 Se usa una ficha para cada uno de los cuatro objetivos que el índice
 8.60 distingue en Demona. Dark Helmet se sigue como cobro de la ruta
@@ -149,6 +149,7 @@ Warrior Outfits. Esos tramos se cuentan en su cadena global. [Índice histórico
 | Fanfare | Astra confirmó ambos cobros únicos, el uso de Bone Key 3520 y el regreso con cuerda. [Prueba en Astra](../quest-research/fanfare-astra.md) | Del puerto al cofre de la llave en `32376,31802,7` y a la cripta por `32404,31790,7`. La Fanfare está en `32390,31769,9`. |
 | The Exterminator | Astra confirmó las tres etapas del diario, el vial vacío y el cobro único de cuatro gemas. [Prueba en Astra](../quest-research/exterminator-astra.md) | Padreia en el gremio cerca de `32302,31814,7`. Alcantarilla `32327,31816,7` y agua AID 4207 en `32306,31822,9`. Ida y regreso a pie. |
 | Tower Defence | Astra confirmó entrega, combate, contraseña en el diario, rechazo de contraseña incorrecta y premio único. [Prueba en Astra](../quest-research/tower-defence-astra.md) | Bunny desde `32319,31751,5`, Thanita cerca de `32535,31773,1` y cama de paja en `32606,31756,9`. La asignación de crédito en grupo se comprobó en Lua. |
+| Power Ring | El plan JSON pasó en Astra. Los cofres rechazaron el cobro repetido y ambos premios volvieron al río en la mochila. [Prueba en Astra](../quest-research/power-ring-astra.md) | Cuerda en `32576,31797,7`. Power Ring en `32599,31776,9` y Bronze Amulet en `32601,31776,9`. |
 | White Raven Monastery · acceso | Astra confirmó el cobro único del broche, el viaje por 10 gp y el regreso gratuito a Carlin con el mismo personaje. [Prueba en Astra](../quest-research/white-raven-astra.md) | Entrada de Ghostlands en `32218,31767,7`. Family Brooch en `32248,31866,8`, UID 2286. Dalbrect acepta `hi → brooch → yes → yes` y `passage → yes`. Captain Jack usa `hi → tibia → yes`. |
 | White Raven Monastery · investigación | Astra confirmó el encargo de Costello, el recorrido a pie, las palancas con apoyo, el cobro único de la mochila con el diario, el canje por un Blessed Ankh y el regreso a Carlin. | Cadáver UID 51003 en `32262,31861,11`. Palancas UID 49999 y 49998 con 100 segundos por muro. Queda comprobar las puertas consagradas de la isla. [Coordenadas y evidencia](../quest-research/white-raven-astra.md#investigación-del-diario) |
 | Alawar’s Vault · Senja | Astra confirmó ida y vuelta desde el muelle de Carlin, Destroy Field, palanca de uso único, tres White Pearls y una Broadsword. | Ferry con Nielson por 20 gp. Entrada del castillo en `32188,31639,7` y palanca AID 4210 en `32180,31633,8`. Regreso gratuito con Anderson. [Coordenadas y evidencia](../quest-research/alawar.md) |
