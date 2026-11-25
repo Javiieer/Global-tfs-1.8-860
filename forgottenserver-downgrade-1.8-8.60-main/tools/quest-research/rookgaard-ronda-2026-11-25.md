@@ -26,7 +26,7 @@ El mismo personaje abrió con pala, segó el trigo, cruzó el fuego usando Small
 
 Astra confirmó en una misma sesión la Carlin Sword (`3283`, UID `64125`, `32124,32064,12`), la bolsa con 10 Arrow (`3447`) y 4 Poison Arrow (`3448`, UID `64126`, `32127,32065,12`), y la Fishing Rod (`3483`, UID `64127`, `32130,32066,12`). Los tres cofres rechazaron un segundo cobro por separado.
 
-El primer personaje murió por los minotauros después de cobrar. Otro personaje comprobó a pie el acceso de `32134,32065,11` a `32134,32066,12` y la salida por la escalera de `32134,32065,12` a `32134,32064,11`. Queda recorrer desde el puente de nivel 2 y salir con los premios en una misma sesión. [Guía 8.60 de Minotaur Hell](https://tibia-wiki.com/8.60/en/quests/Minotaur_Hell_Quest)
+El primer personaje murió por los minotauros después de cobrar. Otro personaje comprobó a pie el acceso de `32134,32065,11` a `32134,32066,12` y la salida por la escalera de `32134,32065,12` a `32134,32064,11`. La prueba posterior verificó el recorrido completo y los tres cobros después de reiniciar. [Minotaur Hell en Astra](minotaur-hell-astra.md) [Guía 8.60 de Minotaur Hell](https://tibia-wiki.com/8.60/en/quests/Minotaur_Hell_Quest)
 
 ## Captain Iglues Treasure
 

@@ -13,7 +13,7 @@ El [inventario general](Inventario%20de%20quests%208.60.md) conserva el estado d
 | 5 | Studded Legs | Astra confirmó las cuatro subidas con cuerda, el cobro único, la bajada y el canje de la flor con Lee’Delle. [Prueba en Astra](../quest-research/rookgaard.md#studded-legs) |
 | 6 | Dragon Corpse | Astra verificó el agujero con pala, el corredor norte con guadaña, el cobro único y el regreso por la escalera. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md) |
 | 7 | Captain Iglues Treasure | El cofre entregó 2 Salmon, se comprobó la reposición del cofre vecino y Amber enseñó `pixo`. Falta unir la ruta de la torre y el regreso a la Academia. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md) |
-| 8 | Minotaur Hell | Astra confirmó los tres cofres, el cobro único y ambos sentidos de la escalera final. Falta recorrer desde el puente de nivel 2 y salir con los premios en una misma sesión. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md) |
+| 8 | Minotaur Hell | Astra recorrió el puente, Wolf Maze y la sala final, volvió vivo con los tres premios y comprobó el cobro único tras reiniciar. [Prueba en Astra](../quest-research/minotaur-hell-astra.md) |
 | 9 | Goblin Temple | Astra verificó la ida y vuelta, la pala, la cuerda y el cobro único de ambas bolsas. [Registro de Astra](../quest-research/goblin-temple-y-billy.md) |
 | 10 | Small Health Potion | Billy cambió la Pan del cofre UID 64124 por una poción. Pasaron los casos sin capacidad, reintento, segunda sartén y sin sartén. [Registro de Astra](../quest-research/goblin-temple-y-billy.md) |
 | 11 | Torch | Astra confirmó el muro, la palanca AID 5642, el cobro único en el UID 64100 y el regreso a la Academia. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md) |
@@ -21,9 +21,9 @@ El [inventario general](Inventario%20de%20quests%208.60.md) conserva el estado d
 | 13 | Rat | Seymour pagó 2 gp por una rata cazada en el sótano y 4 gp por dos frescas. Rechazó cadáveres descompuestos, lotes incompletos y confirmaciones parciales. [Prueba en Astra](../quest-research/academia-rat-y-short-sword.md#rat-quest) |
 | 14 | The Beginning | Inicio en PreRook con nivel 1, 0 EXP, vocación 0 e inventario vacío. Se adaptaron los NPC, cofres de cobro único, leña, pala y cuerda. Validar en Astra el recorrido completo, las dos entregas de EXP, la salida por el puente y el flujo del Oráculo a nivel 8. [Ficha](../quest-research/the-beginning.md) |
 
-Completadas en esta lista: Combat Knife, Doublet, Pick, Rapier, Studded Shield, Dragon Corpse, Torch, Student Book, Small Health Potion, Goblin Temple, Studded Legs, Rat, Short Sword, Bear Room, Present y Katana.
+Completadas en esta lista: Combat Knife, Doublet, Pick, Rapier, Studded Shield, Dragon Corpse, Torch, Student Book, Small Health Potion, Goblin Temple, Studded Legs, Rat, Short Sword, Bear Room, Present, Katana y Minotaur Hell.
 
-Balance de Rookgaard: 16 de 19 completas (84,2 %) y 3 con pruebas parciales.
+Balance de Rookgaard: 17 de 19 completas (89,5 %) y 2 con pruebas parciales.
 Sword of Fury se sigue como plan aparte.
 
 El cofre diario de Captain Iglues recuperó 12 Salmon y una Stamped Letter. Amber enseñó `pixo` y descontó un salmón al confirmar con `yes`. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md)
@@ -39,7 +39,7 @@ El recorrido de Bear Room a la Academia y el canje del Present quedaron comproba
   histórica de Student Book y su nueva caja pasó la auditoría de UID.
 - **Astra, inicio.** Probar la bienvenida, las flechas, el bloqueo del
   puente y el cambio de residencia al completar las lecciones.
-- **Astra, rutas restantes.** Minotaur Hell y Captain Iglues requieren el recorrido completo a pie con un personaje normal.
+- **Astra, rutas restantes.** Captain Iglues requiere el recorrido completo a pie con un personaje normal.
 
 La torre de Captain Iglues sigue como referencia histórica. La escalera de la sala final de Minotaur Hell se probó en los dos sentidos.
 
@@ -57,7 +57,7 @@ encima. La caja queda al norte en `32097,32187,8`. Astra comprobó la ruta de id
 1. Con un personaje nuevo, recorrer The Beginning hasta cruzar el puente.
 2. Pasar por la Academia para revisar Student Book, el canje de Amber y las ratas de Seymour.
 3. Hacer Bear Room y Present en la misma salida. Reservar espacio para los premios y volver a Seymour con la caja.
-4. Completar las rutas de Katana, Dragon Corpse, Minotaur Hell y Captain Iglues Treasure. Dejar la salida por el Oráculo para el final.
+4. Repasar Katana, Dragon Corpse y Minotaur Hell. Completar el recorrido de Captain Iglues Treasure. Dejar la salida por el Oráculo para el final.
 
 ### Salida por Island of Destiny
 

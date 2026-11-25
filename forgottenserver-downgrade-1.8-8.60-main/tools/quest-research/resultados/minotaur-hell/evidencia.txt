@@ -1,0 +1,272 @@
+Mateuz TFS 1.8 / protocolo 8.60 · Minotaur Hell Quest
+OTBM SHA256 b60ae639ec11a4339d12a1fbada6febf118b7b00a3ee9f4932b0e48334b1c91a
+TSV SHA256 c2561987596afcd7c3fc2fafd33d57719ac447d4206e58541aa64936a5dd54b2
+Rook Minotaur Scout · grupo 1
+
+Del puente norte a la sala final y regreso
+QUESTQA Rook Minotaur Scout start 32092,32183,7
+QUESTQA Rook Minotaur Scout OK open backpack position=32092,32183,7
+QUESTQA Rook Minotaur Scout OK walk via 32092,32180,7 => 32092,32180,7 position=32092,32180,7
+QUESTQA Rook Minotaur Scout OK walk via 32092,32179,7 => 32092,32179,7 position=32092,32179,7
+QUESTQA Rook Minotaur Scout OK walk via 32091,32178,7 => 32091,32177,6 position=32091,32177,6
+QUESTQA Rook Minotaur Scout OK walk via 32091,32174,6 => 32091,32174,6 position=32091,32174,6
+QUESTQA Rook Minotaur Scout OK walk via 32091,32171,6 => 32091,32171,6 position=32091,32171,6
+QUESTQA Rook Minotaur Scout OK walk via 32091,32169,6 => 32091,32169,6 position=32091,32169,6
+QUESTQA Rook Minotaur Scout OK walk via 32091,32168,6 => 32091,32169,7 position=32091,32169,7
+QUESTQA Rook Minotaur Scout OK walk via 32090,32168,7 => 32090,32168,7 position=32090,32168,7
+QUESTQA Rook Minotaur Scout OK walk via 32090,32165,7 => 32090,32165,7 position=32090,32165,7
+QUESTQA Rook Minotaur Scout OK walk via 32090,32164,7 => 32090,32164,7 position=32090,32164,7
+QUESTQA Rook Minotaur Scout OK walk via 32087,32161,7 => 32087,32161,7 position=32087,32161,7
+QUESTQA Rook Minotaur Scout OK walk via 32086,32160,7 => 32086,32160,7 position=32086,32160,7
+QUESTQA Rook Minotaur Scout OK walk via 32086,32157,7 => 32086,32157,7 position=32086,32157,7
+QUESTQA Rook Minotaur Scout OK walk via 32086,32154,7 => 32086,32154,7 position=32086,32154,7
+QUESTQA Rook Minotaur Scout OK walk via 32086,32153,7 => 32086,32153,7 position=32086,32153,7
+QUESTQA Rook Minotaur Scout OK walk via 32087,32152,7 => 32087,32152,7 position=32087,32152,7
+QUESTQA Rook Minotaur Scout OK walk via 32087,32151,7 => 32087,32151,7 position=32087,32151,7
+QUESTQA Rook Minotaur Scout OK walk via 32089,32149,7 => 32089,32149,7 position=32089,32149,7
+QUESTQA Rook Minotaur Scout OK walk via 32089,32148,7 => 32089,32148,7 position=32089,32148,7
+QUESTQA Rook Minotaur Scout OK walk via 32090,32147,7 => 32090,32147,7 position=32090,32147,7
+QUESTQA Rook Minotaur Scout OK walk via 32090,32144,7 => 32090,32144,7 position=32090,32144,7
+QUESTQA Rook Minotaur Scout OK walk via 32093,32141,7 => 32093,32141,7 position=32093,32141,7
+QUESTQA Rook Minotaur Scout OK walk via 32094,32140,7 => 32094,32140,7 position=32094,32140,7
+QUESTQA Rook Minotaur Scout OK walk via 32094,32139,7 => 32094,32139,7 position=32094,32139,7
+QUESTQA Rook Minotaur Scout OK walk via 32095,32138,7 => 32095,32138,7 position=32095,32138,7
+QUESTQA Rook Minotaur Scout OK walk via 32094,32137,7 => 32094,32138,8 position=32094,32138,8
+QUESTQA Rook Minotaur Scout OK walk via 32093,32137,8 => 32093,32137,8 position=32093,32137,8
+QUESTQA Rook Minotaur Scout OK walk via 32093,32135,8 => 32093,32135,8 position=32093,32135,8
+QUESTQA Rook Minotaur Scout OK walk via 32092,32134,8 => 32092,32134,8 position=32092,32134,8
+QUESTQA Rook Minotaur Scout OK walk via 32092,32133,8 => 32092,32133,8 position=32092,32133,8
+QUESTQA Rook Minotaur Scout OK walk via 32094,32131,8 => 32094,32131,8 position=32094,32131,8
+QUESTQA Rook Minotaur Scout OK walk via 32096,32129,8 => 32096,32129,8 position=32096,32129,8
+QUESTQA Rook Minotaur Scout OK walk via 32098,32127,8 => 32098,32127,8 position=32098,32127,8
+QUESTQA Rook Minotaur Scout OK walk via 32100,32125,8 => 32100,32125,8 position=32100,32125,8
+QUESTQA Rook Minotaur Scout OK walk via 32101,32124,8 => 32101,32124,8 position=32101,32124,8
+QUESTQA Rook Minotaur Scout OK walk via 32103,32124,8 => 32103,32124,8 position=32103,32124,8
+QUESTQA Rook Minotaur Scout OK walk via 32105,32124,8 => 32105,32124,8 position=32105,32124,8
+QUESTQA Rook Minotaur Scout OK walk via 32107,32124,8 => 32107,32124,8 position=32107,32124,8
+QUESTQA Rook Minotaur Scout OK walk via 32109,32124,8 => 32109,32124,8 position=32109,32124,8
+QUESTQA Rook Minotaur Scout OK walk via 32111,32126,8 => 32111,32126,8 position=32111,32126,8
+QUESTQA Rook Minotaur Scout OK walk via 32112,32127,8 => 32112,32127,8 position=32112,32127,8
+QUESTQA Rook Minotaur Scout OK walk via 32114,32127,8 => 32114,32127,8 position=32114,32127,8
+QUESTQA Rook Minotaur Scout OK walk via 32116,32127,8 => 32116,32127,8 position=32116,32127,8
+QUESTQA Rook Minotaur Scout OK walk via 32117,32128,8 => 32117,32128,8 position=32117,32128,8
+QUESTQA Rook Minotaur Scout OK walk via 32119,32128,8 => 32119,32128,8 position=32119,32128,8
+QUESTQA Rook Minotaur Scout OK walk via 32121,32128,8 => 32121,32128,8 position=32121,32128,8
+QUESTQA Rook Minotaur Scout OK walk via 32122,32128,8 => 32122,32128,8 position=32122,32128,8
+QUESTQA Rook Minotaur Scout OK walk via 32124,32126,8 => 32124,32126,8 position=32124,32126,8
+QUESTQA Rook Minotaur Scout OK walk via 32125,32125,8 => 32125,32125,8 position=32125,32125,8
+QUESTQA Rook Minotaur Scout OK walk via 32126,32124,8 => 32126,32124,9 position=32126,32124,9
+QUESTQA Rook Minotaur Scout OK walk via 32126,32122,9 => 32126,32122,9 position=32126,32122,9
+QUESTQA Rook Minotaur Scout OK walk via 32124,32120,9 => 32124,32120,9 position=32124,32120,9
+QUESTQA Rook Minotaur Scout OK walk via 32122,32118,9 => 32122,32118,9 position=32122,32118,9
+QUESTQA Rook Minotaur Scout OK walk via 32122,32117,9 => 32122,32117,9 position=32122,32117,9
+QUESTQA Rook Minotaur Scout OK walk via 32121,32116,9 => 32121,32116,9 position=32121,32116,9
+QUESTQA Rook Minotaur Scout OK walk via 32121,32115,9 => 32121,32115,9 position=32121,32115,9
+QUESTQA Rook Minotaur Scout OK walk via 32120,32114,9 => 32120,32114,9 position=32120,32114,9
+QUESTQA Rook Minotaur Scout OK walk via 32120,32112,9 => 32120,32112,9 position=32120,32112,9
+QUESTQA Rook Minotaur Scout OK walk via 32120,32110,9 => 32120,32110,9 position=32120,32110,9
+QUESTQA Rook Minotaur Scout OK walk via 32120,32109,9 => 32120,32109,9 position=32120,32109,9
+QUESTQA Rook Minotaur Scout OK walk via 32122,32107,9 => 32122,32107,9 position=32122,32107,9
+QUESTQA Rook Minotaur Scout OK walk via 32124,32105,9 => 32124,32105,9 position=32124,32105,9
+QUESTQA Rook Minotaur Scout OK walk via 32124,32103,9 => 32124,32103,9 position=32124,32103,9
+QUESTQA Rook Minotaur Scout OK walk via 32124,32102,9 => 32124,32102,9 position=32124,32102,9
+QUESTQA Rook Minotaur Scout OK walk via 32122,32100,9 => 32122,32100,9 position=32122,32100,9
+QUESTQA Rook Minotaur Scout OK walk via 32120,32098,9 => 32120,32098,9 position=32120,32098,9
+QUESTQA Rook Minotaur Scout OK walk via 32118,32096,9 => 32118,32096,9 position=32118,32096,9
+QUESTQA Rook Minotaur Scout OK walk via 32116,32094,9 => 32116,32094,9 position=32116,32094,9
+QUESTQA Rook Minotaur Scout OK walk via 32115,32093,9 => 32115,32093,9 position=32115,32093,9
+QUESTQA Rook Minotaur Scout OK walk via 32114,32092,9 => 32114,32092,10 position=32114,32092,10
+QUESTQA Rook Minotaur Scout OK walk via 32114,32091,10 => 32114,32091,10 position=32114,32091,10
+QUESTQA Rook Minotaur Scout OK walk via 32116,32089,10 => 32116,32089,10 position=32116,32089,10
+QUESTQA Rook Minotaur Scout OK walk via 32118,32087,10 => 32118,32087,10 position=32118,32087,10
+QUESTQA Rook Minotaur Scout OK walk via 32120,32085,10 => 32120,32085,10 position=32120,32085,10
+QUESTQA Rook Minotaur Scout OK walk via 32121,32084,10 => 32121,32084,10 position=32121,32084,10
+QUESTQA Rook Minotaur Scout OK walk via 32121,32082,10 => 32121,32082,10 position=32121,32082,10
+QUESTQA Rook Minotaur Scout OK walk via 32121,32080,10 => 32121,32080,10 position=32121,32080,10
+QUESTQA Rook Minotaur Scout OK walk via 32123,32078,10 => 32123,32078,10 position=32123,32078,10
+QUESTQA Rook Minotaur Scout OK walk via 32123,32076,10 => 32123,32076,10 position=32123,32076,10
+QUESTQA Rook Minotaur Scout OK walk via 32121,32074,10 => 32121,32074,10 position=32121,32074,10
+QUESTQA Rook Minotaur Scout OK walk via 32121,32072,10 => 32121,32072,10 position=32121,32072,10
+QUESTQA Rook Minotaur Scout OK walk via 32121,32071,10 => 32121,32071,10 position=32121,32071,10
+QUESTQA Rook Minotaur Scout OK walk via 32123,32069,10 => 32123,32069,10 position=32123,32069,10
+QUESTQA Rook Minotaur Scout OK walk via 32123,32067,10 => 32123,32067,10 position=32123,32067,10
+QUESTQA Rook Minotaur Scout OK walk via 32123,32065,10 => 32123,32065,10 position=32123,32065,10
+QUESTQA Rook Minotaur Scout OK walk via 32123,32063,10 => 32123,32063,10 position=32123,32063,10
+QUESTQA Rook Minotaur Scout OK walk via 32124,32062,10 => 32124,32062,10 position=32124,32062,10
+QUESTQA Rook Minotaur Scout OK walk via 32124,32060,10 => 32124,32060,10 position=32124,32060,10
+QUESTQA Rook Minotaur Scout OK walk via 32125,32059,10 => 32125,32059,10 position=32125,32059,10
+QUESTQA Rook Minotaur Scout OK walk via 32125,32057,10 => 32125,32057,10 position=32125,32057,10
+QUESTQA Rook Minotaur Scout OK walk via 32123,32055,10 => 32123,32055,10 position=32123,32055,10
+QUESTQA Rook Minotaur Scout OK walk via 32123,32053,10 => 32123,32053,10 position=32123,32053,10
+QUESTQA Rook Minotaur Scout OK walk via 32123,32051,10 => 32123,32051,10 position=32123,32051,10
+QUESTQA Rook Minotaur Scout OK walk via 32123,32050,10 => 32123,32050,11 position=32123,32050,11
+QUESTQA Rook Minotaur Scout OK secure the approach near the ladder position=32123,32050,11
+QUESTQA Rook Minotaur Scout OK walk via 32123,32051,11 => 32123,32051,11 position=32123,32051,11
+QUESTQA Rook Minotaur Scout OK walk via 32123,32052,11 => 32123,32052,11 position=32123,32052,11
+QUESTQA Rook Minotaur Scout OK walk via 32124,32053,11 => 32124,32053,11 position=32124,32053,11
+QUESTQA Rook Minotaur Scout OK walk via 32125,32054,11 => 32125,32054,11 position=32125,32054,11
+QUESTQA Rook Minotaur Scout OK walk via 32126,32055,11 => 32126,32055,11 position=32126,32055,11
+QUESTQA Rook Minotaur Scout OK walk via 32126,32056,11 => 32126,32056,11 position=32126,32056,11
+QUESTQA Rook Minotaur Scout OK walk via 32126,32057,11 => 32126,32057,11 position=32126,32057,11
+QUESTQA Rook Minotaur Scout OK walk via 32127,32058,11 => 32127,32058,11 position=32127,32058,11
+QUESTQA Rook Minotaur Scout OK walk via 32128,32059,11 => 32128,32059,11 position=32128,32059,11
+QUESTQA Rook Minotaur Scout OK walk via 32129,32060,11 => 32129,32060,11 position=32129,32060,11
+QUESTQA Rook Minotaur Scout OK walk via 32130,32061,11 => 32130,32061,11 position=32130,32061,11
+QUESTQA Rook Minotaur Scout OK walk via 32131,32062,11 => 32131,32062,11 position=32131,32062,11
+QUESTQA Rook Minotaur Scout OK walk via 32132,32062,11 => 32132,32062,11 position=32132,32062,11
+QUESTQA Rook Minotaur Scout OK walk via 32133,32063,11 => 32133,32063,11 position=32133,32063,11
+QUESTQA Rook Minotaur Scout OK walk via 32134,32064,11 => 32134,32064,11 position=32134,32064,11
+QUESTQA Rook Minotaur Scout OK walk via 32134,32065,11 => 32134,32066,12 position=32134,32066,12
+QUESTQA Rook Minotaur Scout OK clear the landing in Minotaur Hell position=32134,32066,12
+QUESTQA Rook Minotaur Scout OK walk via 32133,32066,12 => 32133,32066,12 position=32133,32066,12
+QUESTQA Rook Minotaur Scout OK walk via 32132,32066,12 => 32132,32066,12 position=32132,32066,12
+QUESTQA Rook Minotaur Scout OK walk via 32131,32066,12 => 32131,32066,12 position=32131,32066,12
+QUESTQA Rook Minotaur Scout message You have found fishing rod.
+QUESTQA Rook Minotaur Scout OK reward 3483 at 32130,32066,12 position=32131,32066,12
+QUESTQA Rook Minotaur Scout OK repeat denied 3483 at 32130,32066,12 position=32131,32066,12
+QUESTQA Rook Minotaur Scout OK walk via 32130,32066,12 => 32130,32066,12 position=32130,32066,12
+QUESTQA Rook Minotaur Scout OK walk via 32129,32066,12 => 32129,32066,12 position=32129,32066,12
+QUESTQA Rook Minotaur Scout OK walk via 32128,32065,12 => 32128,32065,12 position=32128,32065,12
+QUESTQA Rook Minotaur Scout message You have found bag.
+QUESTQA Rook Minotaur Scout OK reward 2853 at 32127,32065,12 position=32128,32065,12
+QUESTQA Rook Minotaur Scout container 3448 x4
+QUESTQA Rook Minotaur Scout container 3447 x10
+QUESTQA Rook Minotaur Scout OK reward contents 2853 position=32128,32065,12
+QUESTQA Rook Minotaur Scout OK repeat denied 2853 at 32127,32065,12 position=32128,32065,12
+QUESTQA Rook Minotaur Scout OK walk via 32127,32065,12 => 32127,32065,12 position=32127,32065,12
+QUESTQA Rook Minotaur Scout OK walk via 32126,32064,12 => 32126,32064,12 position=32126,32064,12
+QUESTQA Rook Minotaur Scout OK walk via 32125,32064,12 => 32125,32064,12 position=32125,32064,12
+QUESTQA Rook Minotaur Scout message You have found carlin sword.
+QUESTQA Rook Minotaur Scout OK reward 3283 at 32124,32064,12 position=32125,32064,12
+QUESTQA Rook Minotaur Scout OK repeat denied 3283 at 32124,32064,12 position=32125,32064,12
+QUESTQA Rook Minotaur Scout OK walk via 32126,32064,12 => 32126,32064,12 position=32126,32064,12
+QUESTQA Rook Minotaur Scout OK walk via 32127,32064,12 => 32127,32064,12 position=32127,32064,12
+QUESTQA Rook Minotaur Scout OK walk via 32128,32064,12 => 32128,32064,12 position=32128,32064,12
+QUESTQA Rook Minotaur Scout OK walk via 32129,32064,12 => 32129,32064,12 position=32129,32064,12
+QUESTQA Rook Minotaur Scout OK walk via 32130,32064,12 => 32130,32064,12 position=32130,32064,12
+QUESTQA Rook Minotaur Scout OK walk via 32131,32064,12 => 32131,32064,12 position=32131,32064,12
+QUESTQA Rook Minotaur Scout OK walk via 32132,32064,12 => 32132,32064,12 position=32132,32064,12
+QUESTQA Rook Minotaur Scout OK walk via 32133,32064,12 => 32133,32064,12 position=32133,32064,12
+QUESTQA Rook Minotaur Scout OK walk via 32134,32065,12 => 32134,32064,11 position=32134,32064,11
+QUESTQA Rook Minotaur Scout OK walk via 32134,32063,11 => 32134,32063,11 position=32134,32063,11
+QUESTQA Rook Minotaur Scout OK walk via 32132,32061,11 => 32132,32061,11 position=32132,32061,11
+QUESTQA Rook Minotaur Scout OK walk via 32131,32060,11 => 32131,32060,11 position=32131,32060,11
+QUESTQA Rook Minotaur Scout OK walk via 32130,32060,11 => 32130,32060,11 position=32130,32060,11
+QUESTQA Rook Minotaur Scout OK walk via 32128,32058,11 => 32128,32058,11 position=32128,32058,11
+QUESTQA Rook Minotaur Scout OK walk via 32128,32056,11 => 32128,32056,11 position=32128,32056,11
+QUESTQA Rook Minotaur Scout OK walk via 32127,32055,11 => 32127,32055,11 position=32127,32055,11
+QUESTQA Rook Minotaur Scout OK walk via 32127,32054,11 => 32127,32054,11 position=32127,32054,11
+QUESTQA Rook Minotaur Scout OK walk via 32125,32052,11 => 32125,32052,11 position=32125,32052,11
+QUESTQA Rook Minotaur Scout OK walk via 32124,32051,11 => 32124,32051,11 position=32124,32051,11
+QUESTQA Rook Minotaur Scout OK use at 32123,32050,11 => 32123,32051,10 position=32123,32051,10
+QUESTQA Rook Minotaur Scout OK walk via 32123,32053,10 => 32123,32053,10 position=32123,32053,10
+QUESTQA Rook Minotaur Scout OK walk via 32123,32055,10 => 32123,32055,10 position=32123,32055,10
+QUESTQA Rook Minotaur Scout OK walk via 32123,32056,10 => 32123,32056,10 position=32123,32056,10
+QUESTQA Rook Minotaur Scout OK walk via 32125,32058,10 => 32125,32058,10 position=32125,32058,10
+QUESTQA Rook Minotaur Scout OK walk via 32125,32060,10 => 32125,32060,10 position=32125,32060,10
+QUESTQA Rook Minotaur Scout OK walk via 32125,32061,10 => 32125,32061,10 position=32125,32061,10
+QUESTQA Rook Minotaur Scout OK walk via 32124,32062,10 => 32124,32062,10 position=32124,32062,10
+QUESTQA Rook Minotaur Scout OK walk via 32124,32063,10 => 32124,32063,10 position=32124,32063,10
+QUESTQA Rook Minotaur Scout OK walk via 32123,32064,10 => 32123,32064,10 position=32123,32064,10
+QUESTQA Rook Minotaur Scout OK walk via 32123,32066,10 => 32123,32066,10 position=32123,32066,10
+QUESTQA Rook Minotaur Scout OK walk via 32123,32068,10 => 32123,32068,10 position=32123,32068,10
+QUESTQA Rook Minotaur Scout OK walk via 32123,32070,10 => 32123,32070,10 position=32123,32070,10
+QUESTQA Rook Minotaur Scout OK walk via 32123,32071,10 => 32123,32071,10 position=32123,32071,10
+QUESTQA Rook Minotaur Scout OK walk via 32121,32073,10 => 32121,32073,10 position=32121,32073,10
+QUESTQA Rook Minotaur Scout OK walk via 32121,32075,10 => 32121,32075,10 position=32121,32075,10
+QUESTQA Rook Minotaur Scout OK walk via 32123,32077,10 => 32123,32077,10 position=32123,32077,10
+QUESTQA Rook Minotaur Scout OK walk via 32123,32079,10 => 32123,32079,10 position=32123,32079,10
+QUESTQA Rook Minotaur Scout OK walk via 32121,32081,10 => 32121,32081,10 position=32121,32081,10
+QUESTQA Rook Minotaur Scout OK walk via 32121,32083,10 => 32121,32083,10 position=32121,32083,10
+QUESTQA Rook Minotaur Scout OK walk via 32121,32084,10 => 32121,32084,10 position=32121,32084,10
+QUESTQA Rook Minotaur Scout OK walk via 32119,32086,10 => 32119,32086,10 position=32119,32086,10
+QUESTQA Rook Minotaur Scout OK walk via 32117,32088,10 => 32117,32088,10 position=32117,32088,10
+QUESTQA Rook Minotaur Scout OK walk via 32115,32090,10 => 32115,32090,10 position=32115,32090,10
+QUESTQA Rook Minotaur Scout OK walk via 32115,32091,10 => 32115,32091,10 position=32115,32091,10
+QUESTQA Rook Minotaur Scout OK use at 32114,32092,10 => 32114,32093,9 position=32114,32093,9
+QUESTQA Rook Minotaur Scout OK walk via 32116,32095,9 => 32116,32095,9 position=32116,32095,9
+QUESTQA Rook Minotaur Scout OK walk via 32118,32097,9 => 32118,32097,9 position=32118,32097,9
+QUESTQA Rook Minotaur Scout OK walk via 32120,32099,9 => 32120,32099,9 position=32120,32099,9
+QUESTQA Rook Minotaur Scout OK walk via 32122,32101,9 => 32122,32101,9 position=32122,32101,9
+QUESTQA Rook Minotaur Scout OK walk via 32124,32103,9 => 32124,32103,9 position=32124,32103,9
+QUESTQA Rook Minotaur Scout OK walk via 32124,32105,9 => 32124,32105,9 position=32124,32105,9
+QUESTQA Rook Minotaur Scout OK walk via 32124,32107,9 => 32124,32107,9 position=32124,32107,9
+QUESTQA Rook Minotaur Scout OK walk via 32123,32108,9 => 32123,32108,9 position=32123,32108,9
+QUESTQA Rook Minotaur Scout OK walk via 32123,32109,9 => 32123,32109,9 position=32123,32109,9
+QUESTQA Rook Minotaur Scout OK walk via 32121,32111,9 => 32121,32111,9 position=32121,32111,9
+QUESTQA Rook Minotaur Scout OK walk via 32121,32112,9 => 32121,32112,9 position=32121,32112,9
+QUESTQA Rook Minotaur Scout OK walk via 32120,32113,9 => 32120,32113,9 position=32120,32113,9
+QUESTQA Rook Minotaur Scout OK walk via 32120,32115,9 => 32120,32115,9 position=32120,32115,9
+QUESTQA Rook Minotaur Scout OK walk via 32120,32117,9 => 32120,32117,9 position=32120,32117,9
+QUESTQA Rook Minotaur Scout OK walk via 32121,32118,9 => 32121,32118,9 position=32121,32118,9
+QUESTQA Rook Minotaur Scout OK walk via 32121,32119,9 => 32121,32119,9 position=32121,32119,9
+QUESTQA Rook Minotaur Scout OK walk via 32123,32121,9 => 32123,32121,9 position=32123,32121,9
+QUESTQA Rook Minotaur Scout OK walk via 32125,32123,9 => 32125,32123,9 position=32125,32123,9
+QUESTQA Rook Minotaur Scout OK use at 32126,32124,9 => 32126,32125,8 position=32126,32125,8
+QUESTQA Rook Minotaur Scout OK walk via 32124,32125,8 => 32124,32125,8 position=32124,32125,8
+QUESTQA Rook Minotaur Scout OK walk via 32123,32125,8 => 32123,32125,8 position=32123,32125,8
+QUESTQA Rook Minotaur Scout OK walk via 32121,32127,8 => 32121,32127,8 position=32121,32127,8
+QUESTQA Rook Minotaur Scout OK walk via 32120,32128,8 => 32120,32128,8 position=32120,32128,8
+QUESTQA Rook Minotaur Scout OK walk via 32118,32128,8 => 32118,32128,8 position=32118,32128,8
+QUESTQA Rook Minotaur Scout OK walk via 32116,32128,8 => 32116,32128,8 position=32116,32128,8
+QUESTQA Rook Minotaur Scout OK walk via 32114,32128,8 => 32114,32128,8 position=32114,32128,8
+QUESTQA Rook Minotaur Scout OK walk via 32112,32128,8 => 32112,32128,8 position=32112,32128,8
+QUESTQA Rook Minotaur Scout OK walk via 32111,32128,8 => 32111,32128,8 position=32111,32128,8
+QUESTQA Rook Minotaur Scout OK walk via 32109,32126,8 => 32109,32126,8 position=32109,32126,8
+QUESTQA Rook Minotaur Scout OK walk via 32108,32126,8 => 32108,32126,8 position=32108,32126,8
+QUESTQA Rook Minotaur Scout OK walk via 32106,32124,8 => 32106,32124,8 position=32106,32124,8
+QUESTQA Rook Minotaur Scout OK walk via 32104,32124,8 => 32104,32124,8 position=32104,32124,8
+QUESTQA Rook Minotaur Scout OK walk via 32102,32124,8 => 32102,32124,8 position=32102,32124,8
+QUESTQA Rook Minotaur Scout OK walk via 32101,32124,8 => 32101,32124,8 position=32101,32124,8
+QUESTQA Rook Minotaur Scout OK walk via 32099,32126,8 => 32099,32126,8 position=32099,32126,8
+QUESTQA Rook Minotaur Scout OK walk via 32097,32128,8 => 32097,32128,8 position=32097,32128,8
+QUESTQA Rook Minotaur Scout OK walk via 32095,32130,8 => 32095,32130,8 position=32095,32130,8
+QUESTQA Rook Minotaur Scout OK walk via 32093,32132,8 => 32093,32132,8 position=32093,32132,8
+QUESTQA Rook Minotaur Scout OK walk via 32093,32133,8 => 32093,32133,8 position=32093,32133,8
+QUESTQA Rook Minotaur Scout OK walk via 32092,32134,8 => 32092,32134,8 position=32092,32134,8
+QUESTQA Rook Minotaur Scout OK walk via 32092,32135,8 => 32092,32135,8 position=32092,32135,8
+QUESTQA Rook Minotaur Scout OK walk via 32093,32136,8 => 32093,32136,8 position=32093,32136,8
+QUESTQA Rook Minotaur Scout OK walk via 32094,32137,8 => 32094,32136,7 position=32094,32136,7
+QUESTQA Rook Minotaur Scout OK walk via 32093,32137,7 => 32093,32137,7 position=32093,32137,7
+QUESTQA Rook Minotaur Scout OK walk via 32093,32138,7 => 32093,32138,7 position=32093,32138,7
+QUESTQA Rook Minotaur Scout OK walk via 32094,32139,7 => 32094,32139,7 position=32094,32139,7
+QUESTQA Rook Minotaur Scout OK walk via 32094,32141,7 => 32094,32141,7 position=32094,32141,7
+QUESTQA Rook Minotaur Scout OK walk via 32094,32143,7 => 32094,32143,7 position=32094,32143,7
+QUESTQA Rook Minotaur Scout OK walk via 32094,32145,7 => 32094,32145,7 position=32094,32145,7
+QUESTQA Rook Minotaur Scout OK walk via 32094,32147,7 => 32094,32147,7 position=32094,32147,7
+QUESTQA Rook Minotaur Scout OK walk via 32094,32149,7 => 32094,32149,7 position=32094,32149,7
+QUESTQA Rook Minotaur Scout OK walk via 32094,32151,7 => 32094,32151,7 position=32094,32151,7
+QUESTQA Rook Minotaur Scout OK walk via 32094,32153,7 => 32094,32153,7 position=32094,32153,7
+QUESTQA Rook Minotaur Scout OK walk via 32094,32154,7 => 32094,32154,7 position=32094,32154,7
+QUESTQA Rook Minotaur Scout OK walk via 32096,32156,7 => 32096,32156,7 position=32096,32156,7
+QUESTQA Rook Minotaur Scout OK walk via 32096,32157,7 => 32096,32157,7 position=32096,32157,7
+QUESTQA Rook Minotaur Scout OK walk via 32097,32158,7 => 32097,32158,7 position=32097,32158,7
+QUESTQA Rook Minotaur Scout OK walk via 32097,32160,7 => 32097,32160,7 position=32097,32160,7
+QUESTQA Rook Minotaur Scout OK walk via 32097,32161,7 => 32097,32161,7 position=32097,32161,7
+QUESTQA Rook Minotaur Scout OK walk via 32095,32163,7 => 32095,32163,7 position=32095,32163,7
+QUESTQA Rook Minotaur Scout OK walk via 32093,32165,7 => 32093,32165,7 position=32093,32165,7
+QUESTQA Rook Minotaur Scout OK walk via 32092,32166,7 => 32092,32166,7 position=32092,32166,7
+QUESTQA Rook Minotaur Scout OK walk via 32092,32167,7 => 32092,32167,7 position=32092,32167,7
+QUESTQA Rook Minotaur Scout OK walk via 32091,32168,7 => 32091,32167,6 position=32091,32167,6
+QUESTQA Rook Minotaur Scout OK walk via 32090,32168,6 => 32090,32168,6 position=32090,32168,6
+QUESTQA Rook Minotaur Scout OK walk via 32090,32169,6 => 32090,32169,6 position=32090,32169,6
+QUESTQA Rook Minotaur Scout OK walk via 32091,32170,6 => 32091,32170,6 position=32091,32170,6
+QUESTQA Rook Minotaur Scout OK walk via 32091,32172,6 => 32091,32172,6 position=32091,32172,6
+QUESTQA Rook Minotaur Scout OK walk via 32091,32174,6 => 32091,32174,6 position=32091,32174,6
+QUESTQA Rook Minotaur Scout OK walk via 32091,32176,6 => 32091,32176,6 position=32091,32176,6
+QUESTQA Rook Minotaur Scout OK walk via 32091,32177,6 => 32091,32177,6 position=32091,32177,6
+QUESTQA Rook Minotaur Scout OK walk via 32091,32178,6 => 32091,32179,7 position=32091,32179,7
+QUESTQA Rook Minotaur Scout OK walk via 32091,32181,7 => 32091,32181,7 position=32091,32181,7
+QUESTQA Rook Minotaur Scout OK walk via 32091,32182,7 => 32091,32182,7 position=32091,32182,7
+QUESTQA Rook Minotaur Scout OK walk via 32092,32183,7 => 32092,32183,7 position=32092,32183,7
+QUESTQA Rook Minotaur Scout OK return alive with the three rewards position=32092,32183,7
+QUESTQA Rook Minotaur Scout PASS position=32092,32183,7 health=152
+
+Nuevo proceso TFS · tres cobros guardados
+QUESTQA Rook Minotaur Scout OK persisted claim rejects reward 3483 at 32130,32066,12 position=32131,32066,12
+QUESTQA Rook Minotaur Scout OK persisted claim rejects reward 2853 at 32127,32065,12 position=32128,32065,12
+QUESTQA Rook Minotaur Scout OK persisted claim rejects reward 3283 at 32124,32064,12 position=32125,32064,12
+QUESTQA Rook Minotaur Scout container 3448 x4
+QUESTQA Rook Minotaur Scout container 3447 x10
+QUESTQA Rook Minotaur Scout OK saved arrow bag contents position=32128,32065,12
+QUESTQA Rook Minotaur Scout PASS position=32134,32064,11 health=204

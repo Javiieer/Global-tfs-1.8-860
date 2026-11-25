@@ -2,7 +2,7 @@
 
 El corte histórico es la actualización 8.60 del 30 de junio de 2010. El estado de Mateuz corresponde al 25 de noviembre de 2026.
 
-**202 entradas históricas conciliadas.** 14 con su mecánica central comprobada, 11 con avance comprobado, 52 con referencia local pendiente y 125 por ubicar en el servidor. El apéndice incluye eventos y grupos adicionales, fuera de ese conteo.
+**202 entradas históricas conciliadas.** 15 con su mecánica central comprobada, 10 con avance comprobado, 52 con referencia local pendiente y 125 por ubicar en el servidor. El apéndice incluye eventos y grupos adicionales, fuera de ese conteo.
 
 Una casilla ☑ marca una mecánica terminada según la evidencia disponible. Para cadenas, la casilla se marca tras probar entrada, requisitos, estado, premio y salida. Los recorridos con teletransporte directo solo acreditan los pasos observados. Un storage de Alkurius es una referencia de investigación; el estado persistente definitivo se verifica en Mateuz.
 
@@ -27,7 +27,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 
 ## Lista por quest
 
-### Completada · 14
+### Completada · 15
 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
@@ -45,8 +45,9 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☑ | Bear Room Quest | AID 5638 y 4601 con UIDs 64113–64116. [Prueba en Astra](../quest-research/bear-room-y-present-astra.md#bear-room-quest) | Astra confirmó pico, llave 4601, puerta, palanca, tres cofres, ambas salidas y bloqueo tras reinicio. |
 | ☑ | Present Quest | Cofre UID 64117 en 32149,32105,11 y Seymour en la Academia. [Prueba en Astra](../quest-research/bear-room-y-present-astra.md#present-quest) | Astra confirmó el contenido, el regreso con el regalo, el rechazo por capacidad y el canje tras liberar espacio. |
 | ☑ | Katana Quest | Tumba 32151,32150,7 y cuerpos UID 64110–64112. [Prueba en Astra](../quest-research/katana.md#recorrido-completo-y-persistencia) | Astra confirmó pala, cuerda, llave 4603, palanca 5637, Katana, Viking Helmet, retorno a la superficie y cobro único tras reiniciar. |
+| ☑ | Minotaur Hell Quest | UIDs 64125–64127. [Prueba en Astra](../quest-research/minotaur-hell-astra.md) | Astra recorrió el puente, Wolf Maze y la sala final, volvió vivo con los tres premios y comprobó el cobro único tras reiniciar. |
 
-### Parcial · 11
+### Parcial · 10
 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
@@ -60,7 +61,6 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | Plate Armor Quest | Grupo «Plate Armor» (Venore), 1 sitio. Punto: 33327,32182,7. [Ficha](../quest-research/resultados/persistencia-quests/clasificacion.csv) | El cofre se cobró en Astra y persistió tras reinicio. Reprobar la llegada y salida desde la entrada normal. |
 | ☐ | Triangle Tower Quest | Grupo «Triangle Tower» (Desert), 1 sitio. Punto: 32573,32121,7. [Ficha](../quest-research/pasajes-clasicos.md) | Recorrer la entrada, accionar la palanca y subir hasta el cofre sin teletransporte. Verificar las tres piezas guardadas. |
 | ☐ | Captain Iglues Treasure Quest | UID 64118 en `32039,32121,13` y cofre diario en `32038,32121,13`. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md) | Astra comprobó el cobro único de 2 Salmon, el cofre diario y el canje que enseña `pixo`. La reposición pasó en TFS. Falta recorrer las cuevas desde la torre y volver a Amber. |
-| ☐ | Minotaur Hell Quest | UID 64125 en `32124,32064,12`, UID 64126 en `32127,32065,12` y UID 64127 en `32130,32066,12`. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md) | Astra confirmó los tres premios, el cobro único y el acceso en ambos sentidos por la escalera final. Falta recorrer desde el puente de nivel 2 y salir con los premios. |
 
 ### Referenciada · 52
 
