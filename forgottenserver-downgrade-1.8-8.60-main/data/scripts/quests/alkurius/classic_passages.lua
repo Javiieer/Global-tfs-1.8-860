@@ -30,6 +30,57 @@ end
 registerPassage("aid", 5638, Position(32148,32105,11), Position(32145,32101,11), 1791)
 registerPassage("uid", 50023, Position(32573,32121,7), Position(32566,32119,7), 1270)
 
+local torchLeverPosition = Position(32094, 32170, 8)
+local torchGatePosition = Position(32095, 32169, 8)
+local torchGateWall = 1271
+local torchLeverAid = 5642
+
+local torchSetup = GlobalEvent("RookgaardTorchPassage")
+function torchSetup.onStartup()
+    local chestTile = Tile(Position(32092, 32162, 8))
+    local chest = chestTile and chestTile:getItemById(2472)
+    if not chest or chest:getUniqueId() ~= 64100 then return true end
+
+    local gateTile = Tile(torchGatePosition)
+    local leverTile = Tile(torchLeverPosition)
+    if not gateTile or not leverTile or not gateTile:getItemById(5099) then return false end
+
+    local openLever = leverTile:getItemById(2773)
+    if openLever and openLever:getActionId() == torchLeverAid then return true end
+
+    local lever = leverTile:getItemById(2772)
+    if lever and lever:getActionId() ~= torchLeverAid then return false end
+    if not gateTile:getItemById(torchGateWall) and not Game.createItem(torchGateWall, 1, torchGatePosition) then
+        return false
+    end
+    if not lever then
+        lever = Game.createItem(2772, 1, torchLeverPosition)
+        if not lever then return false end
+        lever:setActionId(torchLeverAid)
+    end
+    return true
+end
+
+torchSetup:register()
+
+local torchLever = Action()
+function torchLever.onUse(player, lever)
+    if lever:getPosition() ~= torchLeverPosition then return false end
+    if lever:getId() == 2773 then return true end
+    if lever:getId() ~= 2772 then return false end
+
+    local gateTile = Tile(torchGatePosition)
+    if not gateTile then return false end
+    local wall = gateTile:getItemById(torchGateWall)
+    if wall and not wall:remove() then return false end
+    lever:transform(2773)
+    torchGatePosition:sendMagicEffect(CONST_ME_POFF)
+    return true
+end
+
+torchLever:aid(torchLeverAid)
+torchLever:register()
+
 local katanaLeverPosition = Position(32182, 32145, 11)
 local katanaDoorPosition = Position(32177, 32148, 11)
 local katanaLever = Action()

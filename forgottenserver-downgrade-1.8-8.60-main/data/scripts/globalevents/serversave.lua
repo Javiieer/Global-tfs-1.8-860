@@ -5,7 +5,7 @@ local config = {
 local function restockCaptainIgluesChest()
     local tile = Tile(Position(32038, 32121, 13))
     local chest = tile and (tile:getItemById(2472) or tile:getItemById(2481))
-    if not chest or not chest:isContainer() or chest:getUniqueId() ~= 0 or chest:getActionId() ~= 0 then
+    if not chest or not chest:isContainer() or chest:hasAttribute(ITEM_ATTRIBUTE_UNIQUEID) or chest:getActionId() ~= 0 then
         return
     end
 

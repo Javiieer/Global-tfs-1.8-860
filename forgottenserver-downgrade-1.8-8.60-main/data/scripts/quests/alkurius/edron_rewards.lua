@@ -23,6 +23,7 @@ local chests = {
     [64127] = {quest = "minotaur-hell", item = 3483, position = Position(32130, 32066, 12)},
     [64130] = {quest = "short-sword", item = 2821, position = Position(32171, 32197, 7)},
     [64131] = {quest = "studded-legs", item = 2984, position = Position(32005, 32139, 3)},
+    [64100] = {quest = "rookgaard-torch", item = 2920, position = Position(32092, 32162, 8)},
     [64135] = {quest = "student-book", item = 7879, position = Position(32097, 32187, 8)},
     [64113] = {quest = "bear-room", item = 2970, itemAction = 4601, position = Position(32150, 32112, 12)},
     [64110] = {quest = "katana", item = 2969, itemAction = 4603, position = Position(32176, 32132, 9)},

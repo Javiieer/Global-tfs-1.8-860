@@ -1,8 +1,8 @@
 # Inventario y lista de cierre de quests — Mateuz TFS 1.8 / Tibia 8.60
 
-El corte histórico es la actualización 8.60 del 30 de junio de 2010. El estado de Mateuz corresponde al 23 de noviembre de 2026.
+El corte histórico es la actualización 8.60 del 30 de junio de 2010. El estado de Mateuz corresponde al 25 de noviembre de 2026.
 
-**202 entradas históricas conciliadas.** 5 con su mecánica central comprobada, 13 con avance comprobado, 53 con referencia local pendiente y 131 por ubicar en el servidor. El apéndice incluye eventos y grupos adicionales, fuera de ese conteo.
+**202 entradas históricas conciliadas.** 7 con su mecánica central comprobada, 15 con avance comprobado, 53 con referencia local pendiente y 127 por ubicar en el servidor. El apéndice incluye eventos y grupos adicionales, fuera de ese conteo.
 
 Una casilla ☑ marca una mecánica terminada según la evidencia disponible. Para cadenas, la casilla se marca tras probar entrada, requisitos, estado, premio y salida. Los recorridos con teletransporte directo solo acreditan los pasos observados. Un storage de Alkurius es una referencia de investigación; el estado persistente definitivo se verifica en Mateuz.
 
@@ -21,9 +21,11 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 - Black Knight y Parchment Room necesitan probar el uso de sus llaves. Annihilator requiere una ronda con cuatro jugadores normales.
 - Mantener Crocodiles pendiente hasta verificar el disparador del jefe, el contador y el flujo en Mateuz.
 
+**Torch Quest.** Astra confirmó la ruta de ida y vuelta, el muro, la palanca y la recompensa de cobro único. Esta ficha adicional se sigue en la lista por ciudad. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md)
+
 ## Lista por quest
 
-### Completada · 5
+### Completada · 7
 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
@@ -31,9 +33,11 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☑ | Doublet Quest | Grupo «doublet» (Rookgaard), 1 sitio. Punto: 32084,32181,8. [Ficha](../quest-research/rookgaard.md) | Mecánica cerrada en Astra: usar la tabla de Rookgaard y verificar el bloqueo del segundo cobro. |
 | ☑ | Pick Quest | Small Axe en `31974,32220,8` y Al Dee en `32063,32180,7`. [Ficha](../quest-research/pick.md) | Astra verificó la recogida del hacha y su canje por el pico. El explorador usó teletransporte entre ambos puntos. |
 | ☑ | Rapier Quest | Cofre UID 64120 en `32099,32198,9`. [Ficha](../quest-research/tesoros-rookgaard.md) | Astra confirmó entrega y bloqueo del segundo cobro. El explorador llegó por teletransporte. |
+| ☑ | Dragon Corpse Quest | Cuerpo UID 64122 en `32179,32224,9`. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md) | Astra confirmó pala, guadaña en el corredor norte, viaje desde el agujero de Bear Cave al cuerpo y regreso. La bolsa tenía Copper Shield y Legion Helmet y el segundo cobro se rechazó. |
+| ☑ | Student Book Quest | Caja 2473 UID 64135 y libro 7879 en `32097,32187,8`. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md) | Astra confirmó ida y vuelta, entrega única, rechazo con 6 oz y reintento exitoso al recuperar capacidad. |
 | ☑ | Studded Shield Quest | Grupo «banana» (Rookgaard), 1 sitio. Punto: 32172,32169,7. [Ficha](../quest-research/rookgaard.md) | Mecánica cerrada en Astra: la palmera entrega banana una vez y Willie la acepta a cambio del escudo. |
 
-### Parcial · 13
+### Parcial · 15
 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
@@ -50,6 +54,8 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | Present Quest | Cofre UID 64117 en `32149,32105,11` y Seymour en `32103,32195,7`. Canje con inventario lleno comprobado en Lua. [Ficha](../quest-research/present.md) | Astra confirmó el cobro único y el canje anterior. Recorrer a pie hasta el cofre y la Academia. Reprobar el canje con inventario lleno y después con espacio. |
 | ☐ | Short Sword Quest | Cofre UID 64130 en `32171,32197,7` y Amber en `32103,32182,8`. Canje con inventario lleno comprobado en Lua. [Ficha](../quest-research/tesoros-rookgaard.md) | Astra confirmó el cobro único y el canje anterior. Recorrer a pie entre el muelle y la Academia. Reprobar el canje con inventario lleno y después con espacio. |
 | ☐ | Triangle Tower Quest | Grupo «Triangle Tower» (Desert), 1 sitio. Punto: 32573,32121,7. [Ficha](../quest-research/pasajes-clasicos.md) | Recorrer la entrada, accionar la palanca y subir hasta el cofre sin teletransporte. Verificar las tres piezas guardadas. |
+| ☐ | Captain Iglues Treasure Quest | UID 64118 en `32039,32121,13` y cofre diario en `32038,32121,13`. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md) | Astra comprobó el cobro único de 2 Salmon, el cofre diario y el canje que enseña `pixo`. La reposición pasó en TFS. Falta recorrer las cuevas desde la torre y volver a Amber. |
+| ☐ | Minotaur Hell Quest | UID 64125 en `32124,32064,12`, UID 64126 en `32127,32065,12` y UID 64127 en `32130,32066,12`. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md) | Astra confirmó los tres premios, el cobro único y el acceso en ambos sentidos por la escalera final. Falta recorrer desde el puente de nivel 2 y salir con los premios. |
 
 ### Referenciada · 53
 
@@ -109,7 +115,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | The White Raven Monastery Quest | Grupo «The White Raven Monastery», storage de origen 50200 | Probar la cadena de acceso y el permiso de viaje a Isle of the Kings, puertas y regreso. |
 | ☐ | Wrath of the Emperor Quest | Grupo «Wrath of the Emperor» (Farmine), storage de origen 12350, 80 sitios. Punto: 32801,32641,15 | Probar la cadena de Zao desde prerrequisitos, misiones y accesos hasta jefes, cobro y cierre del diario. |
 
-### Por localizar · 131
+### Por localizar · 127
 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
@@ -127,7 +133,6 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | Blood Herb Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Blood Herb. |
 | ☐ | Braindeath Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Great Health Potion. |
 | ☐ | Brotherhood Outfits Quest | Sin cruce en el inventario actual | Ubicar al NPC de este atuendo, validar cada complemento, sus insumos y la aplicación del look para ambos sexos. |
-| ☐ | Captain Iglues Treasure Quest | Cofre UID 64118 en `32039,32121,13`. Lua confirmó 2 Salmon y cobro único. El cofre vecino en `32038,32121,13` repone hasta 12 Salmon y una Stamped Letter en el guardado diario. [Guía](https://tibia.fandom.com/wiki/Captain_Iglues_Treasure_Quest) | Recorrer la cueva con cuerda y verificar el cobro en Astra. Verificar la reposición en una instancia aislada y probar `salmon → yes` con Amber. |
 | ☐ | Circle Room Quest | Sin cruce en el inventario actual | Ubicar la entrada y destino de esta ruta; comprobar el acceso, los objetos de premio y la salida con un personaje normal. Referencia para la búsqueda: Dwarven Axe. |
 | ☐ | Citizen Outfits Quest | Sin cruce en el inventario actual | Ubicar al NPC de este atuendo, validar cada complemento, sus insumos y la aplicación del look para ambos sexos. Referencia para la búsqueda: Citizen Outfit - Addon 1. |
 | ☐ | Citizen Outfits Quest on Rook | Sin cruce en el inventario actual | Ubicar al NPC de este atuendo, validar cada complemento, sus insumos y la aplicación del look para ambos sexos. |
@@ -139,7 +144,6 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | Deeper Fibula Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Dwarven Ring. |
 | ☐ | Demona Ring Quest | Sin cruce en el inventario actual | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Energy Ring. |
 | ☐ | Double Hero Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Club Ring. |
-| ☐ | Dragon Corpse Quest | OTBM: suelo 593 en `32166,32216,8`, trigo 3653 en `32165,32218,9` y campos de fuego alrededor del cuerpo UID 64122 en `32179,32224,9`. El cobro, el reintento y el bloqueo del segundo cobro pasaron prueba Lua. [Guía 8.60](https://tibia-wiki.com/8.60/en/quests/Dragon_Corpse_Quest) | Probar en Astra la pala, la guadaña, el paso por fuego y la vuelta a pie. Verificar entrega de la bolsa con Copper Shield y Legion Helmet (102 oz en total). |
 | ☐ | Dragon Tower Quest | Sin cruce en el inventario actual | Ubicar la entrada y destino de esta ruta; comprobar el acceso, los objetos de premio y la salida con un personaje normal. Referencia para la búsqueda: Bow. |
 | ☐ | Druid Outfits Quest on Rook | Sin cruce en el inventario actual | Ubicar al NPC de este atuendo, validar cada complemento, sus insumos y la aplicación del look para ambos sexos. |
 | ☐ | Edron Goblin Quest | Sin cruce en el inventario actual | Ubicar la entrada y destino de esta ruta; comprobar el acceso, los objetos de premio y la salida con un personaje normal. Referencia para la búsqueda: Silver Amulet. |
@@ -179,7 +183,6 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | Mastermind Potion Quest | Sin cruce en el inventario actual | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Green Perch. |
 | ☐ | Medusa Shield Quest | Sin cruce en el inventario actual | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Blue Robe. |
 | ☐ | The Mermaid Marina Quest | Sin cruce en el inventario actual | Confirmar encuentro con Marina, objetos pedidos, entrega y efecto en el progreso relacionado. |
-| ☐ | Minotaur Hell Quest | UID 64125 en `32124,32064,12`, UID 64126 en `32127,32065,12` y UID 64127 en `32130,32066,12`. Lua comprobó los premios, el reintento con inventario lleno y el cobro único por cofre y personaje. [Guía 8.60](https://tibia-wiki.com/8.60/en/quests/Minotaur_Hell_Quest) | Recorrer desde el puente de nivel 2 por la cueva principal y el laberinto de lobos. Verificar en Astra los tres premios y la salida. |
 | ☐ | Minotaur Leather Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Minotaur Leather. |
 | ☐ | Mintwallin Cyclops Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Chain Armor. |
 | ☐ | Naginata Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Naginata. |
@@ -214,7 +217,6 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | Skeleton Decoration Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Shard. |
 | ☐ | Skull of Ratha Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Black Pearl. |
 | ☐ | Small Health Potion Quest | Billy (`32040,32205,7`) canjea Pan (3466) del cofre UID 64124 de Goblin Temple por Small Health Potion (7876) con `hi → pan → yes`. [Guía 8.60](https://tibia-wiki.com/8.60/en/quests/Small_Health_Potion_Quest) | Lua confirma que solo un `yes` completo autoriza el canje. Pasaron los casos sin sartén, inventario lleno, reintento y segunda sartén. Falta caminar desde el templo y repetir los casos en Astra. |
-| ☐ | Student Book Quest | Caja 2473 UID 64135 y libro 7879 verificados en el OTBM local en `32097,32187,8`. Lua comprobó cobro único y reintento tras falta de espacio. | Cargar la actualización del mapa y probar en Astra desde la entrada de la Academia. |
 | ☐ | Small Ruby Quest | Sin cruce en el inventario actual | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Small Ruby. |
 | ☐ | Spike Sword Quest | Sin cruce en el inventario actual | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Spike Sword. |
 | ☐ | The Spirit Will Get You Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. |
