@@ -238,12 +238,27 @@ for _, value in ipairs(QuestDoorTable) do
 	end
 end
 
+local function questDoorAccess(player, item)
+	if item.actionid <= 0 then
+		return false
+	end
+	if player:getGroup():getAccess() then
+		return true
+	end
+
+	local access = getBansheeDoorAccess(player, item)
+	if access ~= nil then
+		return access
+	end
+
+	return player:getStorageValue(item.actionid) ~= -1
+end
+
 local questDoor = Action()
 function questDoor.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	for _, value in ipairs(QuestDoorTable) do
 		if value.closedDoor == item.itemid then
-			if item.actionid > 0 and (player:getStorageValue(item.actionid) ~= -1 or
-				player:getGroup():getAccess()) then
+			if questDoorAccess(player, item) then
 				item:transform(value.openDoor)
 				item:getPosition():sendSingleSoundEffect(SOUND_EFFECT_TYPE_ACTION_OPEN_DOOR, player)
 				player:teleportTo(toPosition, true, CONST_ME_NONE)

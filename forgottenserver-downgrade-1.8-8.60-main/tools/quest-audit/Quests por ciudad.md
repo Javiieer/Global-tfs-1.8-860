@@ -122,7 +122,7 @@ quest una vez en el inventario global.
 | Carlin | The Exterminator Quest | Cerrada en Astra. El frasco, el diario, la ida y vuelta por las alcantarillas y el cobro único de las cuatro gemas quedaron comprobados. [Prueba en Astra](../quest-research/exterminator-astra.md) |
 | Carlin y Femor Hills | Tower Defence Quest | Cerrada en Astra. Entrega, Fire Bug, Goblin Leader, contraseña y cobro único de 200 flechas verificados. [Prueba en Astra](../quest-research/tower-defence-astra.md) |
 | Ghostlands e Isle of the Kings | The White Raven Monastery Quest | Parcial. Acceso, diario y Blessed Ankh probados. Quedan las puertas consagradas. [Guía](https://tibia-wiki.com/8.60/en/quests/The_White_Raven_Monastery_Quest) |
-| Ghostlands e Isle of the Kings | The Queen of the Banshees Quest | Parcial. Un solo scout ganó los seis sellos y recibió el beso en Astra. El cierre requiere validar el reingreso, los seis premios y la salida de la sala final. [Pruebas](../quest-research/banshees-astra.md) |
+| Ghostlands e Isle of the Kings | The Queen of the Banshees Quest | Cerrada en Astra con un solo scout. Ganó los seis sellos, recibió el beso, volvió por Ghostlands y cruzó los muros y las puertas. Cobró una vez cada uno de los seis premios y salió por el portal final. [Pruebas](../quest-research/banshees-astra.md) |
 | Senja y Folda | Alawar’s Vault Quest | Ruta corta aprobada en Astra. En Folda ya se probaron la puerta 4503, el descenso, la bolsa de 33 gp y el regreso a Carlin. Queda unir los tramos desde el ferry de ida. [Pruebas](../quest-research/alawar.md#ruta-larga-por-folda) |
 | Femor Hills | Power Ring Quest | Cerrada en Astra. El plan JSON completó la ida y vuelta y el cobro único de los dos cofres. [Prueba en Astra](../quest-research/power-ring-astra.md) |
 | Northport | Barbarian Outfits Quest | Pendiente. Bron inicia los encargos de los dos complementos. [Guía](https://tibia-wiki.com/8.60/en/quests/Barbarian_Outfits_Quest) |
@@ -131,7 +131,7 @@ quest una vez en el inventario global.
 | Demona | Demona Ring Quest | Pendiente. Localizar los dos cofres de anillos. [Guía](https://tibia-wiki.com/8.60/en/quests/Demona_Ring_Quest) |
 | Demona | Purple Tome Quest | Pendiente. Localizar las estanterías de la biblioteca y probar la salida. [Guía](https://tibia-wiki.com/8.60/en/quests/Purple_Tome_Quest) |
 
-**Cierre del bloque base.** 4 de 12 quests concluidas en Astra (33,3 %). Otras 3 tienen verificación parcial y 5 están pendientes de una prueba integral.
+**Cierre del bloque base.** 5 de 12 quests concluidas en Astra (41,7 %). White Raven Monastery y Alawar’s Vault tienen verificación parcial. Otras 5 quests están pendientes de una prueba integral.
 
 Se usa una ficha para cada uno de los cuatro objetivos que el índice
 8.60 distingue en Demona. Dark Helmet se sigue como cobro de la ruta

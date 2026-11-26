@@ -1,6 +1,6 @@
 # Inventario y lista de cierre de quests — Mateuz TFS 1.8 / Tibia 8.60
 
-El corte histórico es la actualización 8.60 del 30 de junio de 2010. El estado de Mateuz corresponde al 25 de noviembre de 2026.
+El corte histórico es la actualización 8.60 del 30 de junio de 2010. El recuento global corresponde al 25 de noviembre de 2026. Las fichas incorporan las pruebas posteriores cuando están documentadas.
 
 **203 fichas en el inventario.** 20 con su mecánica central comprobada, 10 con avance comprobado, 50 con referencia local pendiente y 123 por ubicar en el servidor. El apéndice incluye eventos y grupos adicionales fuera de ese conteo.
 
@@ -70,7 +70,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
-| ☐ | Alawar's Vault Quest | Carlin, Senja y Folda. Palanca AID 4210 en `32180,31633,8`. [Ficha](../quest-research/alawar.md) | Ruta corta de Senja verificada en Astra con Destroy Field, palanca, cofres y ferry de regreso. Folda tiene pico, llaves 4501–4503 y cofres interiores probados en Lua. Queda recorrer la ruta larga y comprobar su bolsa. |
+| ☐ | Alawar's Vault Quest | Carlin, Senja y Folda. Palanca AID 4210 en `32180,31633,8`. [Ficha](../quest-research/alawar.md) | Senja se verificó en Astra con Destroy Field, palanca, cofres y ferry de regreso. En Folda se comprobaron la puerta de la llave 4503, el paso con pico, la bolsa de 33 gp y el regreso a Carlin. Queda unir el recorrido desde el ferry de ida. |
 | ☐ | Annihilator | Grupo «annihilator» (Edron), 2 sitios. Punto: 33216,31671,13. [Ficha](../quest-research/desert-y-persistencia.md) | Probar cuatro jugadores sin privilegios, requisitos, palanca, demonios, escape y elección excluyente entre los cuatro cofres. Existe evidencia del cobro de Magic Sword. |
 | ☐ | Behemoth Quest | Grupo «behemoth» (Edron), 1 sitio. Punto: 33290,31715,12. [Ficha](../quest-research/edron.md) | Verificar el recorrido de Edron, puerta de nivel 80, acceso a la sala y combate antes de los cuatro cofres. |
 | ☐ | Black Knight Quest | Grupo «Black Knight» (Venore), 1 sitio. Punto: 32813,31964,7. [Ficha](../quest-research/resultados/pruebas-recompensas/clasificacion.csv) | Obtener la llave en el recorrido normal, usarla en la puerta de la villa, entrar, combatir y cobrar los premios finales. |
@@ -121,7 +121,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | The Paradox Tower Quest | Grupo «paradox tower» (Kazordoon), 10 sitios. Punto: 32478,31904,3 | Probar acceso, pruebas y acertijos de la torre, elección de cofres y salida tras un error. |
 | ☐ | The Pits of Inferno Quest | Grupo «pits of inferno» (POH), 141 sitios. Punto: 32717,32381,13 | Revisar palancas, sellos y tronos de cada rama, salida de rescate, premio limitado y reingreso. |
 | ☐ | The Postman Missions Quest | Grupo «The Postman Missions» (Tibia), storage de origen 12450 | Ensayar cada entrega con Kevin, progreso persistente y permisos finales de correo y viaje. |
-| ☐ | The Queen of the Banshees Quest | Grupo «The Queen of the Banshees» (Carlin), storage de origen 50013, 53 sitios. Punto: 32171,31853,15 | Auditoría en Astra de los siete sellos. El piso genérico bloquea Demonrage y True Path. Quedan los eventos de los sellos y la ruta completa con el beso y los premios. [Pruebas](../quest-research/banshees-astra.md) |
+| ☑ | The Queen of the Banshees Quest | Ghostlands e Isle of the Kings (Carlin). Boca del acceso en `32223,31860,7`. | Un solo scout completó los sellos, el beso, el regreso por Ghostlands, las puertas, los seis cobros únicos y la salida en Astra. [Pruebas](../quest-research/banshees-astra.md) |
 | ☐ | Sam's Old Backpack Quest | Grupo «Sam's Old Backpack» (Venore), storage de origen 330, 1 sitio. Punto: 32455,31967,14 | Confirmar el objeto de inicio, obtención en Orc Fortress, entrega a Sam y canje final con el NPC correspondiente. |
 | ☐ | Sea of Light Quest | Grupo «Sea of Light» (Edron), storage de origen 50250 | Confirmar el encargo de Spectulus, sus objetos, estados del diario y entrega final con un personaje nuevo. |
 | ☐ | Secret Service Quest | Grupo «Secret Service» (Tibia), storage de origen 12550, 2 sitios. Punto: 32576,31862,14 | Probar el inicio y cierre de cada organización, exclusiones, pruebas, paquete final y repetición. |
