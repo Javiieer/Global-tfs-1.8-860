@@ -7,6 +7,8 @@ local jungleGrass = {
 local groundIds = {354, 355} -- pick usable ground
 local bearRoomKeyHole = Position(32149, 32110, 11)
 local hiddenSealHole = Position(32266, 31892, 12)
+local plagueApproachHole = Position(32204, 31887, 14)
+local plagueEntranceHole = Position(32165, 31890, 14)
 local foldaVaultHole = Position(32040, 31636, 8)
 local sandIds = {231} -- desert sand
 
@@ -117,10 +119,11 @@ function onUsePick(player, item, fromPosition, target, toPosition, isHotkey)
 
 	local isBearRoomKeyHole = ground.actionid == 104 and toPosition == bearRoomKeyHole
 	local isFoldaVaultHole = ground.actionid == 131 and toPosition == foldaVaultHole
-	local isHiddenSealHole = ground.actionid == 101 and toPosition == hiddenSealHole
-	local isPickHole = ground.actionid == actionIds.pickHole or isBearRoomKeyHole or isFoldaVaultHole or isHiddenSealHole
+	local isBansheeHole = ground.actionid == 101
+		and (toPosition == hiddenSealHole or toPosition == plagueApproachHole or toPosition == plagueEntranceHole)
+	local isPickHole = ground.actionid == actionIds.pickHole or isBearRoomKeyHole or isFoldaVaultHole or isBansheeHole
 	if table.contains(groundIds, ground.itemid) and isPickHole then
-		ground:transform((isBearRoomKeyHole or isFoldaVaultHole or isHiddenSealHole) and 394 or 392)
+		ground:transform((isBearRoomKeyHole or isFoldaVaultHole or isBansheeHole) and 394 or 392)
 		ground:decay()
 		toPosition:sendMagicEffect(CONST_ME_POFF)
 

@@ -118,11 +118,11 @@ quest una vez en el inventario global.
 
 | Zona | Quest | Estado en Mateuz |
 | --- | --- | --- |
-| Carlin | Fanfare Quest | Cerrada con la ruta principal en Astra. Queda el repaso de la salida alternativa. [Guía](https://tibia-wiki.com/8.60/en/quests/Fanfare_Quest) |
+| Carlin | Fanfare Quest | Cerrada en Astra. Se comprobaron la ruta principal y la alternativa por la puerta sur. [Guía](https://tibia-wiki.com/8.60/en/quests/Fanfare_Quest) |
 | Carlin | The Exterminator Quest | Cerrada en Astra. El frasco, el diario, la ida y vuelta por las alcantarillas y el cobro único de las cuatro gemas quedaron comprobados. [Prueba en Astra](../quest-research/exterminator-astra.md) |
 | Carlin y Femor Hills | Tower Defence Quest | Cerrada en Astra. Entrega, Fire Bug, Goblin Leader, contraseña y cobro único de 200 flechas verificados. [Prueba en Astra](../quest-research/tower-defence-astra.md) |
 | Ghostlands e Isle of the Kings | The White Raven Monastery Quest | Parcial. Acceso, diario y Blessed Ankh probados. Quedan las puertas consagradas. [Guía](https://tibia-wiki.com/8.60/en/quests/The_White_Raven_Monastery_Quest) |
-| Ghostlands e Isle of the Kings | The Queen of the Banshees Quest | Siete sellos auditados en Astra. Las ofrendas y palancas se pueden usar y la Reina responde. Quedan los eventos de progreso, los traslados y el beso. [Pruebas por sello](../quest-research/banshees-astra.md) |
+| Ghostlands e Isle of the Kings | The Queen of the Banshees Quest | Parcial. Los seis primeros sellos y sus retornos tienen pruebas individuales. El cierre requiere comprobar el progreso de un solo personaje, el beso, el acceso a los premios y la salida. [Pruebas por sello](../quest-research/banshees-astra.md) |
 | Senja y Folda | Alawar’s Vault Quest | Ruta corta aprobada en Astra. En Folda ya se probaron la puerta 4503, el descenso, la bolsa de 33 gp y el regreso a Carlin. Queda unir los tramos desde el ferry de ida. [Pruebas](../quest-research/alawar.md#ruta-larga-por-folda) |
 | Femor Hills | Power Ring Quest | Cerrada en Astra. El plan JSON completó la ida y vuelta y el cobro único de los dos cofres. [Prueba en Astra](../quest-research/power-ring-astra.md) |
 | Northport | Barbarian Outfits Quest | Pendiente. Bron inicia los encargos de los dos complementos. [Guía](https://tibia-wiki.com/8.60/en/quests/Barbarian_Outfits_Quest) |
@@ -131,7 +131,7 @@ quest una vez en el inventario global.
 | Demona | Demona Ring Quest | Pendiente. Localizar los dos cofres de anillos. [Guía](https://tibia-wiki.com/8.60/en/quests/Demona_Ring_Quest) |
 | Demona | Purple Tome Quest | Pendiente. Localizar las estanterías de la biblioteca y probar la salida. [Guía](https://tibia-wiki.com/8.60/en/quests/Purple_Tome_Quest) |
 
-**Avance del bloque base.** Cuatro cerradas, tres con verificación parcial y cinco pendientes de prueba integral. Son 7 de 12 con evidencia en Astra, aproximadamente 58 por ciento.
+**Cierre del bloque base.** 4 de 12 quests concluidas en Astra (33,3 %). Otras 3 tienen verificación parcial y 5 están pendientes de una prueba integral.
 
 Se usa una ficha para cada uno de los cuatro objetivos que el índice
 8.60 distingue en Demona. Dark Helmet se sigue como cobro de la ruta
@@ -157,7 +157,7 @@ La inspección de Fanfare con los flags de colisión de Mateuz encontró
 una segunda ruta que pasa por la puerta `32398,31804,8` y el agujero
 `32389,31802,8`. Ambas rutas necesitan abrir una puerta con la llave
 3520 cuando todas están cerradas. El regreso con cuerda por la ruta
-principal lleva a `32392,31788,8`. Queda por repetir esa ruta alternativa en Astra.
+principal lleva a `32392,31788,8`. Astra también confirmó la llave, el cobro único y el regreso con cuerda por la ruta alternativa. [Ejecución 58bab033](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/c3d289c445e7541886a06931437c8c081a4223b6/assets/qa/carlin-scouts.md)
 
 [White Raven Monastery 8.60](https://tibia-wiki.com/8.60/en/quests/The_White_Raven_Monastery_Quest)
 

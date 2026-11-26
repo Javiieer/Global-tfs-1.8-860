@@ -18,10 +18,22 @@ El evento genérico en [tiles.lua](../../data/scripts/movements/others/tiles.lua
 
 En el primer lote, la alternancia de palancas correspondía al [transformador genérico](../../data/scripts/actions/others/transforms.lua). El diálogo de la [Reina](../../data/npc/crystalserver/quests/the_queen_of_the_banshees.lua) distingue el progreso individual. La ruta compartida de los muros ya estaba comprobada en [White Raven](white-raven-astra.md).
 
-Los controles confirmaron los componentes descritos. La cadena de seis sellos y el beso siguen pendientes de una prueba integral.
+## Recorrido con un solo personaje
+
+El 26 de noviembre se encadenaron los seis primeros sellos con `Tb Marathon Eadpbgnmcp`, un Elite Knight de QA, nivel 240 y grupo 1. Empezó junto a la palanca de Hidden. El scout ganó los sellos por las mecánicas del mapa. Las reanudaciones conservaron el progreso del mismo personaje, incluida la recuperación en la última casilla validada tras morir al desconectarse en Demonrage.
+
+| Tramo | Observación de Astra |
+| --- | --- |
+| Hidden y Logic | Se comprobaron ambas llamas y retornos. Para pasar el Ghost hacia True Path se sustituyó el arma física por una Fire Sword. |
+| True Path, Sacrifice y Demonrage | Se completaron las diez baldosas, el altar con un vial propio y la secuencia de cinco palancas después de invocar a los Warlocks. Los campos de veneno se cruzaron con pasos adyacentes. |
+| Plague | Astra confirmó que el pico abre los suelos AID 101 de `32204,31887,14` y `32165,31890,14`. El personaje entregó las dos perlas y la llama lo llevó a `32272,31849,15`. |
+
+Las dos coordenadas de Plague usan el mismo Client ID de piso que Hidden. El ajuste de [la acción del pico](../../data/scripts/lib/register_actions.lua) está limitado a los suelos verificados. El TSV se amplió hacia el oeste para incluir ambos extremos del segundo paso. [Plan y corridas](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/qa-transiciones/assets/qa/banshees-marathon.md)
 
 - Mapa de QA `b60ae639ec11a4339d12a1fbada6febf118b7b00a3ee9f4932b0e48334b1c91a`.
 - TSV `edf1a12eb4be35b31effea25617e87d5e1c434be94122495ff4889fe5d811e4e`.
 - Ambas perlas con un solo scout, ejecución Astra `49843aa98bfd480db81611784773873d`.
+- Recorrido de un solo personaje, TSV ampliado `e5d1afa01e705f3168e28e79f05f4fd88a613773541b5c221315d063575c14dc`.
+- Ejecutable TFS de QA SHA-256 `f032faf570de94036e0b0925b99fd0ac9488c15840d42b863fe10789b5dfc876`, con base del servidor `d138fa502514587a5356e58ac2af05b6bf73943b`.
 
 [Referencia de la quest en 8.60](https://tibia-wiki.com/8.60/en/quests/The_Queen_of_the_Banshees_Quest)
