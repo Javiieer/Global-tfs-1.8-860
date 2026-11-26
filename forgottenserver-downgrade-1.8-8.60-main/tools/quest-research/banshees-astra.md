@@ -38,6 +38,7 @@ El scout regresó desde la superficie por Ghostlands y cruzó los muros temporiz
 - `d0e2b6dcf78542d2be023da4144e8558` confirmó la entrada, la puerta de nivel 60, las siete puertas de sellos y la bajada al salón. El primer cofre conservó su premio cuando faltó espacio en la bolsa.
 - `64895313b94649b5afdd5469ecf551b5` confirmó los seis cobros, el rechazo de cada segundo intento y los seis premios en inventario. El portal UID 50022 llevó al personaje de `32219,31913,15` a `32221,31859,7` y registró la salida.
 - `ae4a4f5a13ea4ab4b89f90f8c48266e3` confirmó el rechazo de reingreso con el mismo scout al volver a iniciar sesión. Se situó al scout ante la puerta en QA solo para repetir ese control. Murió tras desconectarse después de comprobar el rechazo.
+- Después del reinicio de QA se verificaron en MariaDB los seis registros de cobro `9165–9170` y el registro persistente de salida.
 
 Los cofres conservan los objetos internos del OTBM. Entregan Stealth Ring, Stone Skin Amulet, Tower Shield, Giant Sword, 100 Platinum Coins y Boots of Haste. El portal del OTBM tenía destino vacío. La coordenada de salida a Ghostlands se cotejó con la cueva y el punto de retorno del archivo histórico local de 8.6. [Código de cofres y portal](../../data/scripts/quests/alkurius/banshees_final_room.lua)
 
