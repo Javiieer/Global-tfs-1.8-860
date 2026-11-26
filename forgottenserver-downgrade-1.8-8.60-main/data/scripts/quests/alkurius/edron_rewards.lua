@@ -6,6 +6,9 @@ local chests = {
     [2212] = {quest = "demon-helmet", item = 3420, position = Position(33313, 31576, 15)},
     [2213] = {quest = "demon-helmet", item = 3387, position = Position(33313, 31575, 15)},
     [2214] = {quest = "demon-helmet", item = 3554, position = Position(33313, 31574, 15)},
+    [9131] = {quest = "griffin-shield", item = 3433, minLevel = 30, position = Position(32498, 31721, 15)},
+    [9132] = {quest = "griffin-shield", item = 3313, minLevel = 30, position = Position(32500, 31721, 15)},
+    [9133] = {quest = "griffin-shield", item = 3323, minLevel = 30, position = Position(32503, 31724, 15)},
     [9158] = {quest = "desert-dungeon", item = 3035, position = Position(32668, 32069, 8)},
     [9159] = {quest = "desert-dungeon", item = 2857, position = Position(32675, 32069, 8)},
     [64114] = {quest = "bear-room", item = 3358, position = Position(32141, 32097, 11)},
@@ -86,6 +89,11 @@ function action.onUse(player, chest)
     local reward = chests[uid]
     if not reward or chest:getPosition() ~= reward.position or not chest:isContainer() then
         return false
+    end
+
+    if reward.minLevel and player:getLevel() < reward.minLevel and not player:getGroup():getAccess() then
+        player:sendCancelMessage("You must be level " .. reward.minLevel .. " to claim this reward.")
+        return true
     end
 
     local progress = player:questKV(reward.quest):scoped("chest")

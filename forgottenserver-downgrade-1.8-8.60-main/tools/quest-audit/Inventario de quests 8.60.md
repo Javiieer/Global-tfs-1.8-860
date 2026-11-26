@@ -1,8 +1,8 @@
 # Inventario y lista de cierre de quests — Mateuz TFS 1.8 / Tibia 8.60
 
-El corte histórico es la actualización 8.60 del 30 de junio de 2010. El recuento global corresponde al 25 de noviembre de 2026. Las fichas incorporan las pruebas posteriores cuando están documentadas.
+El corte histórico es la actualización 8.60 del 30 de junio de 2010. El recuento global del 25 de noviembre de 2026 incorpora el cierre de Griffin Shield del día 26. Las fichas incorporan las pruebas posteriores cuando están documentadas.
 
-**203 fichas en el inventario.** 20 con su mecánica central comprobada, 10 con avance comprobado, 50 con referencia local pendiente y 123 por ubicar en el servidor. El apéndice incluye eventos y grupos adicionales fuera de ese conteo.
+**203 fichas en el inventario.** 21 con su mecánica central comprobada, 10 con avance comprobado, 50 con referencia local pendiente y 122 por ubicar en el servidor. El apéndice incluye eventos y grupos adicionales fuera de ese conteo.
 
 Una casilla ☑ marca una mecánica terminada según la evidencia disponible. Para cadenas, la casilla se marca tras probar entrada, requisitos, estado, premio y salida. Los recorridos con teletransporte directo solo acreditan los pasos observados. Un storage de Alkurius es una referencia de investigación; el estado persistente definitivo se verifica en Mateuz.
 
@@ -41,7 +41,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 
 ## Lista por quest
 
-### Completada · 20
+### Completada · 21
 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
@@ -49,6 +49,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☑ | The Exterminator Quest | Padreia cerca de `32302,31814,7` y estanque AID 4207 en `32306,31821–31822,9`. [Prueba en Astra](../quest-research/exterminator-astra.md) | Astra confirmó la ida y el regreso, el frasco utilizado, las etapas del diario y la entrega única de las cuatro gemas. |
 | ☑ | Tower Defence Quest | Bunny, Thanita y la cueva de Femor Hills. Cama en `32606,31756,9` junto a la puerta del Goblin Leader. [Prueba en Astra](../quest-research/tower-defence-astra.md) | Astra confirmó el recorrido individual y el cobro único de 50 flechas de cada tipo con la contraseña registrada en el diario. |
 | ☑ | Power Ring Quest | UID 50046 en `32599,31776,9` y UID 50047 en `32601,31776,9`. [Prueba en Astra](../quest-research/power-ring-astra.md) | El plan JSON confirmó la ida y vuelta con cuerda, los dos premios y el rechazo del segundo cobro en cada caja. |
+| ☑ | Griffin Shield Quest | Palanca en `32528,31724,10` y premios UID 9131–9133 en el piso 15. [Prueba en Astra](../quest-research/griffin-shield-astra.md) | Astra confirmó la entrada, el nivel mínimo, los tres cobros únicos y los regresos con bot de nivel 30 y de nivel 240. |
 | ☑ | Captain Iglues Treasure Quest | UID 64118 en `32039,32121,13` y cofre diario en `32038,32121,13`. [Prueba en Astra](../quest-research/captain-iglues-astra.md) | Astra comprobó la torre, el cruce del gas, el cobro único de 2 Salmon y el regreso a Amber. El canje consumió un salmón y enseñó `pixo`. |
 | ☑ | Combat Knife Quest | Cofre UID 64119 en `32102,32235,8`. [Ficha](../quest-research/tesoros-rookgaard.md) | Astra confirmó entrega y bloqueo del segundo cobro. El explorador llegó por teletransporte. |
 | ☑ | Doublet Quest | Grupo «doublet» (Rookgaard), 1 sitio. Punto: 32084,32181,8. [Ficha](../quest-research/rookgaard.md) | Mecánica cerrada en Astra: usar la tabla de Rookgaard y verificar el bloqueo del segundo cobro. |
@@ -136,7 +137,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | What a Foolish Quest | Grupo «What a foolish Quest» (Tibia), storage de origen 3900 | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. La referencia enumera 12 misiones. Referencia para la búsqueda: Jester Outfit. |
 | ☐ | Wrath of the Emperor Quest | Grupo «Wrath of the Emperor» (Farmine), storage de origen 12350, 80 sitios. Punto: 32801,32641,15 | Probar la cadena de Zao desde prerrequisitos, misiones y accesos hasta jefes, cobro y cierre del diario. |
 
-### Por localizar · 123
+### Por localizar · 122
 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
@@ -181,7 +182,6 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | Geomancer Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Dwarven Ring. |
 | ☐ | Ghoul Room Quest | Sin cruce en el inventario actual | Ubicar la entrada y destino de esta ruta; comprobar el acceso, los objetos de premio y la salida con un personaje normal. Referencia para la búsqueda: Club Ring. |
 | ☐ | Giant Smithhammer Quest | Sin cruce en el inventario actual | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Giant Smithhammer. |
-| ☐ | Griffin Shield Quest | Sin cruce en el inventario actual | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Dwarven Axe. |
 | ☐ | Heaven Blossom Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Heaven Blossom. |
 | ☐ | The Hunt for the Sea Serpent Quest | Sin cruce en el inventario actual | Probar el acceso con el NPC, preparativos de la expedición y entrada/salida del área de caza. |
 | ☐ | Hydra Egg Quest | Sin cruce en el inventario actual | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Hydra Egg. |

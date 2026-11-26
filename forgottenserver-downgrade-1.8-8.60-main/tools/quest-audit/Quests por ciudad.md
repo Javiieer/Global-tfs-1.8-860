@@ -126,12 +126,12 @@ quest una vez en el inventario global.
 | Senja y Folda | Alawar’s Vault Quest | Cerrada en Astra. Las rutas corta y larga se comprobaron desde el ferry de ida. Un mismo scout completó Folda, cobró la bolsa de 33 gp y volvió a Carlin por Senja. [Pruebas](../quest-research/alawar.md#ruta-larga-por-folda) |
 | Femor Hills | Power Ring Quest | Cerrada en Astra. El plan JSON completó la ida y vuelta y el cobro único de los dos cofres. [Prueba en Astra](../quest-research/power-ring-astra.md) |
 | Northport | Barbarian Outfits Quest | Pendiente. Bron inicia los encargos de los dos complementos. [Guía](https://tibia-wiki.com/8.60/en/quests/Barbarian_Outfits_Quest) |
-| Maze of Lost Souls | Griffin Shield Quest | Pendiente. Registrar los tres premios antes de entrar a Demona. [Guía](https://tibia-wiki.com/8.60/en/quests/Griffin_Shield_Quest) |
-| Demona | Crystal Wand Quest | Pendiente. Reutilizar la ruta de acceso y cotejar los cofres de la sala de Warlocks. [Guía](https://tibia-wiki.com/8.60/en/quests/Crystal_Wand_Quest) |
+| Maze of Lost Souls | Griffin Shield Quest | Cerrada en Astra. Pala, palanca, puerta de nivel 30, tres premios de cobro único y dos regresos a superficie. [Prueba en Astra](../quest-research/griffin-shield-astra.md) |
+| Demona | Crystal Wand Quest | Pendiente. Acceso a Demona probado con Griffin Shield. Cobros UID 9144 y 9143 por confirmar. [Guía](https://tibia-wiki.com/8.60/en/quests/Crystal_Wand_Quest) |
 | Demona | Demona Ring Quest | Pendiente. Localizar los dos cofres de anillos. [Guía](https://tibia-wiki.com/8.60/en/quests/Demona_Ring_Quest) |
 | Demona | Purple Tome Quest | Pendiente. Localizar las estanterías de la biblioteca y probar la salida. [Guía](https://tibia-wiki.com/8.60/en/quests/Purple_Tome_Quest) |
 
-**Cierre del bloque base.** 7 de 12 quests concluidas en Astra (58,3 %). Las otras 5 están pendientes de una prueba integral.
+**Cierre del bloque base.** 8 de 12 quests concluidas en Astra (66,7 %). Quedan Barbarian Outfits, Crystal Wand, Demona Ring y Purple Tome.
 
 Se usa una ficha para cada uno de los cuatro objetivos que el índice
 8.60 distingue en Demona. Dark Helmet se sigue como cobro de la ruta
