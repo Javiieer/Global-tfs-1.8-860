@@ -57,12 +57,12 @@ $archive = $link('news/archive');
 <head>
     <?= template_place_holder('head_start') ?>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#131916">
+    <meta name="theme-color" content="#101526">
     <link rel="icon" type="image/webp" href="<?= $assets ?>/assets/sello.webp">
     <?php if (!$worldPage && !$playPage): ?>
         <link rel="stylesheet" href="<?= $e(BASE_URL . 'templates/kathrine/style.css') ?>">
     <?php endif; ?>
-    <link rel="stylesheet" href="<?= $assets ?>/assets/atlas.css">
+    <link rel="stylesheet" href="<?= $assets ?>/assets/atlas.css?v=2">
     <script src="<?= $e(BASE_URL . 'tools/basic.js') ?>"></script>
     <?php if ($worldPage): ?>
         <script src="<?= $assets ?>/assets/atlas-map.js" defer></script>

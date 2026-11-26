@@ -18,7 +18,7 @@ SERVER = ROOT / "forgottenserver-downgrade-1.8-8.60-main"
 TEMPLATE = ROOT / "MyAAC/myaac-1.9.7/templates/global-atlas-world"
 MARKERS = re.compile(rb"[\xfd-\xff]")
 TILE_SIZE = 256
-WATER = (26, 45, 46)
+WATER = (22, 35, 58)
 PYRE_BOUNDS = (1056, 1024, 1248, 1248)
 NOTES = {
     "rookgaard": "Isla de iniciación. El templo es un punto de referencia para orientarte entre la villa y sus alrededores.",
@@ -211,15 +211,15 @@ def atlas_palette():
         r, g, b = (code // 36 % 6 * 51, code // 6 % 6 * 51, code % 6 * 51)
         light = (r * 0.25 + g * 0.55 + b * 0.2) / 255
         if code == 255 or code >= 216:
-            rgb = (64, 62, 49)
+            rgb = (61, 67, 90)
         elif b > max(r, g) * 1.18:
-            rgb = (28 + 22 * light, 50 + 35 * light, 53 + 35 * light)
+            rgb = (28 + 25 * light, 45 + 42 * light, 73 + 54 * light)
         elif g > max(r, b) * 1.18:
-            rgb = (44 + 70 * light, 53 + 85 * light, 37 + 53 * light)
+            rgb = (43 + 65 * light, 66 + 88 * light, 69 + 81 * light)
         elif max(r, g, b) - min(r, g, b) < 35:
-            rgb = (66 + 121 * light, 65 + 110 * light, 54 + 91 * light)
+            rgb = (68 + 143 * light, 73 + 146 * light, 95 + 140 * light)
         else:
-            rgb = (71 + 122 * light, 58 + 113 * light, 41 + 84 * light)
+            rgb = (81 + 139 * light, 62 + 126 * light, 76 + 112 * light)
         palette.extend(map(round, rgb))
     return palette
 
