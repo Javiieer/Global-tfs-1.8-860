@@ -26,6 +26,22 @@ function getBansheeDoorAccess(player, item)
 		and not player:questKV("queen-of-the-banshees"):get("left-reward-room")
 end
 
+function getWhiteRavenDoorAccess(player, item)
+	if item:getActionId() ~= 1020 then
+		return nil
+	end
+
+	local position, id = item:getPosition(), item:getId()
+	local eastGate = position.x == 32171 and position.y == 31936 and (id == 1646 or id == 1647)
+	local northGate = position.x == 32169 and position.y == 31933 and (id == 1648 or id == 1649)
+	if position.z ~= 7 or not (eastGate or northGate) then
+		return nil
+	end
+
+	return player:getGroup():getAccess()
+		or player:questKV("white-raven-monastery"):get("investigation") == true
+end
+
 -- ID of the keys
 keysID = { 2967, 2968, 2969, 2970, 2971, 2972, 2973, 21392 }
 

@@ -82,7 +82,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		if npcHandler:getTopic(playerId) == 1 and quest:get("passage") then
 			quest:set("investigation", true)
 			npcHandler:setTopic(playerId, 0)
-			npcHandler:say("Thank you. Look for Fugio in the caves beneath the Ghostlands.", npc, creature)
+			npcHandler:say("Thank you. Look for Fugio in the caves beneath the Ghostlands. You may now open the warded doors to the catacombs.", npc, creature)
 		elseif npcHandler:getTopic(playerId) == 2 and quest:get("investigation") and not quest:get("diary-returned") then
 			local diaryCount = player:getItemCount(3212)
 			local exchanged = StdModule.exchangeItem(playerId, message, nil, {

@@ -308,14 +308,18 @@ local levelDoor = Action()
 function levelDoor.onUse(player, item, fromPosition, target, toPosition, isHotkey)
 	for _, value in ipairs(LevelDoorTable) do
 		if value.closedDoor == item.itemid then
-			if item.actionid > 0 and (player:getLevel() >= item.actionid -
-				actionIds.levelDoor or player:getGroup():getAccess()) then
+			local wardedAccess = getWhiteRavenDoorAccess(player, item)
+			local levelAccess = item.actionid > 0 and (player:getLevel() >= item.actionid -
+				actionIds.levelDoor or player:getGroup():getAccess())
+			if wardedAccess == true or (wardedAccess == nil and levelAccess) then
 				item:transform(value.openDoor)
 				item:getPosition():sendSingleSoundEffect(SOUND_EFFECT_TYPE_ACTION_OPEN_DOOR, player)
 				player:teleportTo(toPosition, true, CONST_ME_NONE)
 				return true
 			else
-				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Only the worthy may pass.")
+				local message = wardedAccess == false and "The door seems to be sealed against unwanted intruders."
+					or "Only the worthy may pass."
+				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, message)
 				return true
 			end
 		end
