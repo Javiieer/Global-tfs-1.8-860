@@ -12,6 +12,26 @@ Desde la raíz del repositorio, con la instalación local de MyAAC configurada:
 
 Abre `http://127.0.0.1:8096/`. El comando usa PHP del PATH o del MyAAC que escucha en el puerto 8080. Puedes indicar `-PhpPath` y `-Port`. La vista abre una copia temporal con la misma base de datos de MyAAC. La selección de plantilla solo aplica a esa copia. Ctrl+C cierra la vista previa.
 
+## Idiomas
+
+El portal abre en inglés y el selector EN/ES guarda el idioma en una cookie. Los catálogos de `templates/global-atlas-world/locale/` cubren la plantilla, los controles del mapa, las páginas de MyAAC y el lanzador web. Para traducir una nueva noticia o un aviso, añade cada par de textos español-inglés a `locale/content.json`. Los nombres propios de personajes, ciudades y criaturas conservan su forma original.
+
+## Astra en el navegador
+
+El botón **Abrir Astra** en **Cómo jugar** abre el cliente 8.60 compilado a WebAssembly. En la primera sesión el navegador descarga el paquete de datos y puede guardarlo para próximas partidas. El cliente abre en una pantalla completa de la misma web para que WebAssembly use aislamiento de origen.
+
+El paquete se genera con Emscripten 6.0.8 y `AstraClient-main/browser/build-wasm.ps1`. Si las dependencias antiguas rechazan CMake 4, configura con `-DCMAKE_POLICY_VERSION_MINIMUM=3.5` en `emcmake cmake`. Usa el directorio `dist` auditado que produce ese build.
+
+La vista previa admite `astraclient.data.gz` junto al paquete original para reducir la primera descarga. Genera el archivo comprimido a partir del `.data` de cada compilación que instales.
+
+```powershell
+py -m pip install "aiohttp>=3.12,<4"
+py web-atlas/astra_preview.py <directorio-dist> --origin https://<equipo>.<tailnet>.ts.net:8444
+tailscale serve --bg --https=8444 --set-path=/astra/ http://127.0.0.1:8097
+```
+
+La vista previa de Astra escucha en loopback. Tailscale Serve añade la ruta privada al portal que ya usa el puerto 8444. Los puentes de sesión y juego aceptan WebSocket binario desde el origen configurado y conectan a los puertos 7471 y 7472 de Global. Si Global se apaga, Astra puede abrir y los puentes devuelven un estado de servicio no disponible. La configuración del cliente de escritorio conserva el mundo de pruebas.
+
 ## Generar el mapa base
 
 ```powershell
@@ -33,7 +53,7 @@ La ficha muestra el GIF correspondiente de `images/monsters/` de MyAAC. La barra
 
 ## Server Save
 
-La ficha calcula el horario a partir de `data/scripts/globalevents/serversave.lua` y del intervalo de avisos en `config.lua`. La configuración actual de Global empieza a avisar a las 09:55 y ejecuta el guardado con apagado a las 10:00, hora de Ciudad de México. La cuenta regresiva aparece mientras el protocolo de estado confirma el mundo en línea. El horario describe la programación, no la confirmación de que el guardado terminó.
+La ficha calcula el horario a partir de `data/scripts/globalevents/serversave.lua` y del intervalo de avisos en `config.lua`. La configuración actual de Global empieza a avisar a las 09:55 y programa el guardado con apagado a las 10:00, hora de Ciudad de México. Debajo de la hora, la cuenta regresiva avanza cada segundo mientras haya un horario confirmado. El estado de conexión de Global se indica en la misma ficha.
 
 Si el juego se aloja en otra zona horaria, configura `GLOBAL_ATLAS_SERVER_TIMEZONE` en la web con la zona IANA que usa TFS.
 

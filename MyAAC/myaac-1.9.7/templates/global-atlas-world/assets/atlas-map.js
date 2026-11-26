@@ -5,6 +5,10 @@
     if (!root) return;
 
     const find = (selector) => root.querySelector(selector);
+    const languageElement = find("[data-map-language]");
+    const translations = languageElement ? JSON.parse(languageElement.textContent) : {};
+    const locale = document.documentElement.lang === "es" ? "es-MX" : "en-US";
+    const t = (phrase) => Object.hasOwn(translations, phrase) ? translations[phrase] : phrase;
     const manifestElement = find("[data-manifest]");
     const manifest = manifestElement ? JSON.parse(manifestElement.textContent) : null;
     const normalize = (value) => value.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
@@ -166,13 +170,16 @@
                 : Math.max(view.scale, preview ? .78 : 1.27);
         }
         if (viewport) {
-            find("[data-place-kind]").textContent = town?.kind === "npc" ? "MERCADER ITINERANTE"
-                : (town ? "TEMPLO DE LA CIUDAD" : "REGISTRO DEL ATLAS");
-            find("[data-place-name]").textContent = town?.name ?? "Ciudades del Global";
-            find("[data-place-copy]").textContent = town?.description ?? "Selecciona una ciudad para ver su ficha en el atlas.";
+            find("[data-place-kind]").textContent = town?.kind === "npc" ? t("MERCADER ITINERANTE")
+                : (town ? t("TEMPLO DE LA CIUDAD") : t("REGISTRO DEL ATLAS"));
+            find("[data-place-name]").textContent = town?.name ?? t("Ciudades del Global");
+            find("[data-place-copy]").textContent = town?.kind === "npc"
+                ? t("Punto de aparición configurado en {city}. El mapa no confirma su presencia actual.")
+                    .replace("{city}", townById.get(town.city)?.name ?? town.name.replace(/^Rashid · /, ""))
+                : t(town?.description ?? "Selecciona una ciudad para ver su ficha en el atlas.");
             const floor = find("[data-place-floor]");
             floor.hidden = !town;
-            floor.textContent = town?.kind === "npc" ? `Piso ${town.z} · ${town.x}, ${town.y}` : (town ? `Piso ${town.z}` : "");
+            floor.textContent = town?.kind === "npc" ? `${t("Piso")} ${town.z} · ${town.x}, ${town.y}` : (town ? `${t("Piso")} ${town.z}` : "");
             for (const button of [...markerById.values(), ...quickButtons, ...npcButtons]) {
                 button.setAttribute("aria-pressed", String((button.dataset.town ?? button.dataset.npc) === town?.id));
             }
@@ -235,7 +242,7 @@
             const town = townBySearch.get(query) ?? (query ? towns.find((place) => place.id.startsWith(query)) : null);
             note.hidden = Boolean(town);
             if (!town) {
-                note.textContent = "No encontramos ese lugar.";
+                note.textContent = t("No encontramos ese lugar.");
                 return;
             }
             selectTown(town, true);
@@ -298,11 +305,11 @@
         const events = selection ? liveEvents.filter((event) => event.city === selectionCity || !event.city) : liveEvents;
         const heading = document.createElement("p");
         heading.className = "eyebrow";
-        heading.textContent = "AVISOS PÚBLICOS";
+        heading.textContent = t("AVISOS PÚBLICOS");
         eventList.append(heading);
         if (!events.length) {
             const empty = document.createElement("p");
-            empty.textContent = "No hay avisos públicos vigentes.";
+            empty.textContent = t("No hay avisos públicos vigentes.");
             eventList.append(empty);
         } else {
             const list = document.createElement("ul");
@@ -310,10 +317,10 @@
                 const item = document.createElement("li");
                 const title = document.createElement("strong");
                 const detail = document.createElement("p");
-                const label = event.type === "raid" ? "Incursión activa" : (event.city ? "Aviso" : "Aviso del mundo");
-                title.textContent = `${label} · ${event.title}`;
+                const label = event.type === "raid" ? t("Incursión activa") : (event.city ? t("Aviso") : t("Aviso del mundo"));
+                title.textContent = `${label} · ${t(event.title)}`;
                 const city = townById.get(event.city);
-                detail.textContent = city && !selection ? `${city.name} · ${event.description}` : event.description;
+                detail.textContent = city && !selection ? `${city.name} · ${t(event.description)}` : t(event.description);
                 item.append(title, detail);
                 list.append(item);
             }
@@ -326,12 +333,12 @@
             raids.className = "raid-records";
             const title = document.createElement("p");
             title.className = "eyebrow";
-            title.textContent = "INCURSIONES";
+            title.textContent = t("INCURSIONES");
             const note = document.createElement("p");
             note.textContent = {
-                offline: "Global está sin conexión.",
-                watching: "Detectando la ejecución de Dragons Mountain.",
-                unavailable: "El estado de las incursiones activas no está disponible.",
+                offline: t("Global está sin conexión."),
+                watching: t("Detectando la ejecución de Dragons Mountain."),
+                unavailable: t("El estado de las incursiones activas no está disponible."),
             }[currentRaidState];
             raids.append(title, note);
             for (const record of raidRecords) {
@@ -349,9 +356,12 @@
                 });
                 const date = document.createElement("time");
                 date.dateTime = record.date.toISOString();
-                date.textContent = `Última aparición registrada · ${dateFormat.format(record.date)}`;
+                date.textContent = `${t("Última aparición registrada")} · ${dateFormat.format(record.date)}`;
                 const description = document.createElement("p");
-                description.textContent = record.description;
+                const creatures = /^(\d+) criaturas registradas en la incursión de dragones cerca de Pyre\.$/.exec(record.description);
+                description.textContent = creatures
+                    ? t("{count} criaturas registradas en la incursión de dragones cerca de Pyre.").replace("{count}", creatures[1])
+                    : t(record.description);
                 card.append(name, date, description);
                 raids.append(card);
             }
@@ -362,9 +372,9 @@
     const status = find("[data-live-state]");
     const liveLabel = find("[data-live-label]");
     const liveCaption = find("[data-live-caption]");
-    const dateFormat = new Intl.DateTimeFormat("es-MX", { dateStyle: "short", timeStyle: "short", timeZone: "America/Mexico_City" });
-    const boostDate = new Intl.DateTimeFormat("es-MX", { dateStyle: "medium", timeZone: "UTC" });
-    const countFormat = new Intl.NumberFormat("es-MX");
+    const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: "short", timeStyle: "short", timeZone: "America/Mexico_City" });
+    const boostDate = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeZone: "UTC" });
+    const countFormat = new Intl.NumberFormat(locale);
     const boostScene = find("[data-boost-scene]");
     const boostOutfit = find("[data-boost-outfit]");
     const boostHealth = find("[data-boost-health]");
@@ -372,7 +382,20 @@
     const saveWindow = find("[data-save-window]");
     const saveStatus = find("[data-save-status]");
     let outfitSource = "";
+    const saveCountdown = find("[data-save-countdown]");
     let lastSaveSchedule = null;
+    let saveTarget = null;
+
+    function tickServerSave() {
+        saveCountdown.hidden = saveTarget === null;
+        if (saveTarget === null) return;
+        const seconds = Math.max(0, Math.ceil((saveTarget - Date.now()) / 1000));
+        const value = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60]
+            .map((part) => String(part).padStart(2, "0")).join(":");
+        if (saveCountdown.textContent !== value) saveCountdown.textContent = value;
+    }
+
+    window.setInterval(tickServerSave, 1000);
 
     function setOutfitVisible(visible) {
         boostScene.dataset.outfit = visible ? "ready" : "";
@@ -400,8 +423,8 @@
     function renderWorldFacts(world, boost) {
         const liveCount = world?.state === "online" && Number.isSafeInteger(world.players) && world.players >= 0;
         find("[data-world-count]").textContent = liveCount ? countFormat.format(world.players) : "—";
-        find("[data-world-status]").textContent = liveCount ? "Global en línea"
-            : (world?.state === "offline" ? "Global sin conexión" : "Conteo sin confirmar");
+        find("[data-world-status]").textContent = liveCount ? t("Global en línea")
+            : (world?.state === "offline" ? t("Global sin conexión") : t("Conteo sin confirmar"));
         const day = typeof boost?.date === "string" ? new Date(boost.date + "T00:00:00Z") : null;
         const savedBoost = boost?.state === "saved" && day && Number.isFinite(day.valueOf());
         const knownBoost = (boost?.state === "live" || savedBoost)
@@ -410,8 +433,8 @@
         find("[data-boost-name]").textContent = name || "—";
         updateBoostOutfit(name);
         find("[data-boost-status]").textContent = knownBoost
-            ? (boost.state === "live" ? "Confirmada por Global" : `Última selección guardada · ${boostDate.format(day)} (UTC)`)
-            : "Selección sin confirmar";
+            ? (boost.state === "live" ? t("Confirmada por Global") : `${t("Última selección guardada")} · ${boostDate.format(day)} (UTC)`)
+            : t("Selección sin confirmar");
     }
 
     function renderServerSave(schedule, worldState) {
@@ -419,7 +442,7 @@
         let clock;
         if (Number.isFinite(next) && typeof schedule.timezone === "string") {
             try {
-                clock = new Intl.DateTimeFormat("es-MX", {
+                clock = new Intl.DateTimeFormat(locale, {
                     timeZone: schedule.timezone, hour: "2-digit", minute: "2-digit", hourCycle: "h23",
                 });
             } catch (error) {
@@ -428,37 +451,31 @@
         }
         if (!clock) {
             lastSaveSchedule = null;
+            saveTarget = null;
+            tickServerSave();
             saveTime.textContent = "—";
             saveTime.removeAttribute("datetime");
-            saveWindow.textContent = "Horario sin confirmar";
+            saveWindow.textContent = t("Horario sin confirmar");
             saveStatus.textContent = "";
             return;
         }
         lastSaveSchedule = schedule;
+        saveTarget = next;
+        tickServerSave();
         saveTime.dateTime = schedule.nextAt;
         saveTime.textContent = clock.format(next);
-        const zone = schedule.timezone === "America/Mexico_City" ? "Hora de Ciudad de México" : "Hora del servidor";
+        const zone = schedule.timezone === "America/Mexico_City" ? t("Hora de Ciudad de México") : t("Hora del servidor");
         const warning = typeof schedule.warningAt === "string" ? Date.parse(schedule.warningAt) : NaN;
-        saveWindow.textContent = Number.isFinite(warning) ? `Avisos desde las ${clock.format(warning)} · ${zone}` : zone;
+        saveWindow.textContent = Number.isFinite(warning) ? `${t("Avisos desde las")} ${clock.format(warning)} · ${zone}` : zone;
 
-        let message = worldState === "offline" ? "Global sin conexión" : "Horario programado";
-        if (worldState === "online") {
-            const remaining = next - Date.now();
-            const minutes = Math.ceil(remaining / 60000);
-            if (remaining > 0 && remaining < 60000) message = "Programado en menos de 1 min";
-            else if (minutes > 0) {
-                const hours = Math.floor(minutes / 60);
-                const parts = [hours && `${hours} h`, minutes % 60 && `${minutes % 60} min`].filter(Boolean);
-                message = `Programado en ${parts.join(" ")}`;
-            }
-        }
-        saveStatus.textContent = schedule.shutdown === true ? `${message} · Apagado automático` : message;
+        const message = worldState === "offline" ? "Global sin conexión" : "Horario programado";
+        saveStatus.textContent = schedule.shutdown === true ? `${t(message)} · ${t("Apagado automático")}` : t(message);
     }
 
     function showState(nextState, caption) {
         liveState = nextState;
         status.dataset.liveState = nextState;
-        liveLabel.textContent = { demo: "Demo", live: "En vivo", offline: "Sin conexión" }[nextState];
+        liveLabel.textContent = { demo: "Demo", live: t("En vivo"), offline: t("Sin conexión") }[nextState];
         liveCaption.textContent = caption;
         const alertedCities = new Set(liveEvents.map((event) => event.city));
         for (const [id, marker] of markerById) {
@@ -473,8 +490,8 @@
         liveEvents = [];
         raidRecords = [];
         raidStatus = null;
-        if (lastSnapshot) showState("offline", `Última actualización: ${dateFormat.format(lastSnapshot)}`);
-        else showState("demo", "Capa de avisos sin conexión");
+        if (lastSnapshot) showState("offline", `${t("Última actualización")}: ${dateFormat.format(lastSnapshot)}`);
+        else showState("demo", t("Capa de avisos sin conexión"));
     }
 
     function acceptSnapshot(data) {
@@ -509,7 +526,7 @@
         lastSnapshot = timestamp;
         renderWorldFacts(data.world, data.boosted);
         renderServerSave(data.serverSave, data.world?.state);
-        showState("live", liveEvents.length ? `${liveEvents.length} ${liveEvents.length === 1 ? "aviso público" : "avisos públicos"}` : "Sin avisos públicos activos");
+        showState("live", liveEvents.length ? `${liveEvents.length} ${liveEvents.length === 1 ? t("aviso público") : t("avisos públicos")}` : t("Sin avisos públicos activos"));
     }
 
     if (viewport && manifest) {
@@ -579,7 +596,7 @@
                 phase = currentPhase;
                 beacon.hidden = !phase;
                 beacon.dataset.phase = phase ?? "";
-                phaseLabel.textContent = { announced: "Incursión anunciada", executing: "Incursión en curso" }[phase] ?? "";
+                phaseLabel.textContent = { announced: t("Incursión anunciada"), executing: t("Incursión en curso") }[phase] ?? "";
                 pyreMarker.classList.toggle("has-raid", Boolean(phase));
             }
             clearTimeout(expiryTimer);

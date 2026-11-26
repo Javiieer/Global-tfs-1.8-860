@@ -37,6 +37,9 @@ Servers = {
     version = 860
   }
 }
+if g_app.getOs() == "browser" then
+  Servers.QuestTestServ = nil
+end
 
 --Server = "ws://127.0.0.1:3000/"
 --Server = "ws://127.0.0.1:88/"

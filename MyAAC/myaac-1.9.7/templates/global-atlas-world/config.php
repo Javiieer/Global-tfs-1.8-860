@@ -8,3 +8,4 @@ if (($_GET['atlas'] ?? null) === 'avisos'
 }
 
 require __DIR__ . '/../kathrine/config.php';
+require __DIR__ . '/locale.php';
