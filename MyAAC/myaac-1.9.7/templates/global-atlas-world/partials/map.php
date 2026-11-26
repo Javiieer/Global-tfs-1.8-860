@@ -33,7 +33,10 @@ $atlas = $manifestJson ? json_decode($manifestJson, true) : null;
                         <div class="search-row">
                             <input id="city-search" type="search" list="atlas-cities" placeholder="Ej. Rookgaard" autocomplete="off" required>
                             <datalist id="atlas-cities">
-                                <?php foreach ($atlas['towns'] as $town): ?><option value="<?= $e($town['name']) ?>"></option><?php endforeach; ?>
+                                <?php foreach ($atlas['towns'] as $town): ?>
+                                    <option value="<?= $e($town['name']) ?>"></option>
+                                    <?php foreach ($town['aliases'] ?? [] as $alias): ?><option value="<?= $e($alias) ?>"></option><?php endforeach; ?>
+                                <?php endforeach; ?>
                             </datalist>
                             <button type="submit">Buscar</button>
                         </div>

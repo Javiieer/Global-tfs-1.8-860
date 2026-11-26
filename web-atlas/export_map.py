@@ -18,6 +18,7 @@ TEMPLATE = ROOT / "MyAAC/myaac-1.9.7/templates/global-atlas-world"
 MARKERS = re.compile(rb"[\xfd-\xff]")
 TILE_SIZE = 256
 WATER = (26, 45, 46)
+PYRE_BOUNDS = (1056, 1024, 1248, 1248)
 NOTES = {
     "rookgaard": "Isla de iniciación. El templo es un punto de referencia para orientarte entre la villa y sus alrededores.",
     "thais": "Capital amurallada. El templo sirve de referencia entre el puerto, las tiendas y las puertas de la ciudad.",
@@ -133,19 +134,23 @@ def dat_colors(path, metadata):
     return colors
 
 
-def collect(map_path, colors, region):
+def contains(bounds, x, y):
+    west, north, east, south = bounds
+    return west <= x < east and north <= y < south
+
+
+def collect(map_path, colors, region, include_pyre):
     tiles, towns = {}, []
     counts = defaultdict(int)
     area_x = area_y = floor = x = y = 0
     block = None
-    west, north, east, south = region
     for depth, payload in nodes(map_path):
         kind = payload[0]
         if depth == 2 and kind == 4:
             area_x, area_y, floor = struct.unpack_from("<HHB", payload, 1)
         elif depth == 3 and kind in (5, 14):
             x, y = area_x + payload[1], area_y + payload[2]
-            if not (west <= x < east and north <= y < south):
+            if not contains(region, x, y) and not (include_pyre and contains(PYRE_BOUNDS, x, y)):
                 block = None
                 continue
             key = floor, x // TILE_SIZE, y // TILE_SIZE
@@ -183,10 +188,16 @@ def collect(map_path, colors, region):
             name = payload[7:7 + length].decode("utf-8", errors="replace")
             tx, ty, tz = struct.unpack_from("<HHB", payload, 7 + length)
             identity = re.sub(r"[^a-z]", "", name.lower())
-            if identity in NOTES and west <= tx < east and north <= ty < south:
+            if identity in NOTES and contains(region, tx, ty):
                 towns.append({
                     "id": identity, "name": name, "x": tx, "y": ty, "z": tz,
                     "description": NOTES[identity],
+                })
+            elif include_pyre and identity == "pyre" and contains(PYRE_BOUNDS, tx, ty):
+                towns.append({
+                    "id": identity, "name": name, "x": tx, "y": ty, "z": tz, "area": "pyre",
+                    "aliases": ["Dragons Mountain", "Montaña de los Dragones"],
+                    "description": "Templo de Pyre, cerca de Dragons Mountain. La montaña es escenario de incursiones de dragones.",
                 })
     if not tiles or not towns:
         raise ValueError("El mapa debe contener terreno y ciudades")
@@ -212,15 +223,28 @@ def atlas_palette():
     return palette
 
 
-def write_atlas(output, tiles, towns, counts, revision):
+def intersects_tile(bounds, tile):
+    west, north, east, south = bounds
+    x, y = (index * TILE_SIZE for index in tile)
+    return x < east and x + TILE_SIZE > west and y < south and y + TILE_SIZE > north
+
+
+def write_atlas(output, tiles, towns, counts, revision, region):
     destination = output / revision
     destination.mkdir(parents=True, exist_ok=True)
-    manifest = {"revision": revision, "tileSize": TILE_SIZE, "towns": towns, "floors": {}}
+    manifest = {"revision": revision, "tileSize": TILE_SIZE, "towns": towns, "floors": {}, "areas": {}}
+    if any(town.get("area") == "pyre" for town in towns):
+        manifest["areas"]["pyre"] = {"bounds": PYRE_BOUNDS, "floors": []}
     palette = atlas_palette()
     for floor, count in sorted(counts.items()):
         layer = {(x, y): data for (z, x, y), data in tiles.items() if z == floor}
-        xs, ys = zip(*layer)
-        bounds = [min(xs) * TILE_SIZE, min(ys) * TILE_SIZE, (max(xs) + 1) * TILE_SIZE, (max(ys) + 1) * TILE_SIZE]
+        main_tiles = [position for position in layer if intersects_tile(region, position)]
+        bounds = None
+        if main_tiles:
+            xs, ys = zip(*main_tiles)
+            bounds = [min(xs) * TILE_SIZE, min(ys) * TILE_SIZE, (max(xs) + 1) * TILE_SIZE, (max(ys) + 1) * TILE_SIZE]
+        if "pyre" in manifest["areas"] and any(intersects_tile(PYRE_BOUNDS, position) for position in layer):
+            manifest["areas"]["pyre"]["floors"].append(floor)
         levels = {}
         images = {}
         for key, data in layer.items():
@@ -269,14 +293,15 @@ def main():
         ids = {int(source): ids.get(int(target)) for source, target in mapping}
     colors = {source: palette[client] for source, client in ids.items() if client in palette}
     print(f"{len(colors):,} colores de minimapa, leyendo {args.map.name}…", flush=True)
-    tiles, towns, counts = collect(args.map, colors, args.region)
+    include_pyre = args.map.resolve() == (SERVER / "data/world/OTMap-ClientID.otbm").resolve()
+    tiles, towns, counts = collect(args.map, colors, args.region, include_pyre)
     digest = hashlib.sha256()
-    digest.update(struct.pack("<4I", *args.region))
+    digest.update(struct.pack("<4I?", *args.region, include_pyre))
     for path in (args.map, args.otb, args.dat, metadata, sidecar, Path(__file__)):
         if path.is_file():
             with path.open("rb") as stream:
                 digest.update(hashlib.file_digest(stream, "sha256").digest())
-    write_atlas(args.output, tiles, towns, counts, digest.hexdigest()[:16])
+    write_atlas(args.output, tiles, towns, counts, digest.hexdigest()[:16], args.region)
     print("Ciudades:", ", ".join(town["name"] for town in towns))
 
 

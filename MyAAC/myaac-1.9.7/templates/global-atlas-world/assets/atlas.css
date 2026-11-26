@@ -149,6 +149,10 @@
 .city-events li + li { margin-top: 10px; }
 .city-events strong { display: block; color: var(--ivory); font-size: .87rem; overflow-wrap: anywhere; }
 .city-events p { overflow-wrap: anywhere; }
+.raid-records { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border); }
+.raid-record { margin-top: 9px; }
+.world-portal .raid-location { display: block; min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--gold); text-align: left; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.raid-record time { display: block; margin-bottom: 3px; color: var(--muted); font-size: .8rem; }
 
 .news-section { padding-block: 52px 65px; }
 .news-section .section-heading h2 { font-size: clamp(2.05rem, 3.3vw, 3.2rem); }

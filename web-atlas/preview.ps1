@@ -46,10 +46,18 @@ $override = "setting(['core.template', 'global-atlas-world']);`nsetting(['core.t
 [IO.File]::WriteAllText($index, $source.Replace($entry, $override + $entry))
 
 Write-Host "Vista previa local en $url/   |   Ctrl+C para cerrar"
+$previousLogDirectory = $env:GLOBAL_ATLAS_RAID_LOG_DIR
+if (!$previousLogDirectory -and $env:LOCALAPPDATA) {
+    $stackDirectory = Join-Path $env:LOCALAPPDATA 'Server860Stack'
+    if (Test-Path -LiteralPath $stackDirectory -PathType Container) {
+        $env:GLOBAL_ATLAS_RAID_LOG_DIR = $stackDirectory
+    }
+}
 Push-Location $previewRoot
 try {
     & $PhpPath -S "127.0.0.1:$Port" -t $previewRoot (Join-Path $PSScriptRoot 'preview-router.php')
 }
 finally {
     Pop-Location
+    $env:GLOBAL_ATLAS_RAID_LOG_DIR = $previousLogDirectory
 }

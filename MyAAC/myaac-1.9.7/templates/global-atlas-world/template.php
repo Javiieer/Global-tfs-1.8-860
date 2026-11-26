@@ -13,7 +13,7 @@ $mapLink = $link('news') . '?atlas=mapa';
 $playLink = $link('news') . '?atlas=jugar';
 $feed = getenv('GLOBAL_ATLAS_LIVE_PATH') ?: '';
 if (!preg_match('~^/[a-zA-Z0-9_./-]+$~D', $feed) || str_starts_with($feed, '//')) {
-    $feed = '';
+    $feed = getLink('news') . '?atlas=avisos';
 }
 $labels = [
     'news' => 'Noticias', 'news/archive' => 'Noticias', 'change-log' => 'Historial de cambios',

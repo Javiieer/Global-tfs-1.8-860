@@ -11,6 +11,8 @@
     const towns = manifest?.towns ?? [];
     const featured = new Set(["rookgaard", "thais", "carlin"]);
     const townById = new Map(towns.map((town) => [town.id, town]));
+    const townBySearch = new Map(towns.flatMap((town) =>
+        [town.id, town.name, ...(town.aliases ?? [])].map((name) => [normalize(name), town])));
     const viewport = find("[data-viewport]");
     const raster = find("[data-raster]");
     const markers = find("[data-markers]");
@@ -19,8 +21,9 @@
     const floorButtons = [...root.querySelectorAll("[data-floor-step]")];
     const preview = root.dataset.view === "preview";
     const levels = manifest ? Object.keys(manifest.floors).map(Number).sort((a, b) => a - b) : [];
-    const surface = levels.includes(7) ? 7 : levels[0];
-    const view = { floor: surface, x: 0, y: 0, scale: 1 };
+    const mainLevels = levels.filter((level) => manifest.floors[level].bounds);
+    const surface = mainLevels.includes(7) ? 7 : mainLevels[0];
+    const view = { floor: surface, area: null, x: 0, y: 0, scale: 1 };
     const shownTiles = new Map();
     const tilesByFloor = new Map();
     const pointers = new Map();
@@ -31,6 +34,8 @@
     let initialized = false;
     let lastSnapshot = null;
     let liveEvents = [];
+    let raidRecords = [];
+    let raidStatus = null;
     let liveState = "demo";
 
     function scheduleDraw() {
@@ -40,6 +45,7 @@
     function fitWorld() {
         const [left, top, right, bottom] = manifest.floors[surface].bounds;
         view.floor = surface;
+        view.area = null;
         view.x = (left + right) / 2;
         view.y = (top + bottom) / 2;
         view.scale = Math.min(viewport.clientWidth / (right - left + 48), viewport.clientHeight / (bottom - top + 48));
@@ -51,9 +57,11 @@
 
     function updateFloorControls() {
         if (!floorSelect) return;
+        const allowed = view.area?.floors ?? mainLevels;
+        for (const option of floorSelect.options) option.disabled = !allowed.includes(Number(option.value));
         floorSelect.value = String(view.floor);
         for (const button of floorButtons) {
-            button.disabled = !levels.includes(view.floor + Number(button.dataset.floorStep));
+            button.disabled = !allowed.includes(view.floor + Number(button.dataset.floorStep));
         }
     }
 
@@ -148,7 +156,9 @@
             view.x = town.x;
             view.y = town.y;
             view.floor = town.z;
-            view.scale = Math.max(view.scale, preview ? .78 : 1.27);
+            view.area = manifest.areas?.[town.area] ?? null;
+            view.scale = view.area ? Math.max(1, Math.min(2.5, viewport.clientWidth / 175))
+                : Math.max(view.scale, preview ? .78 : 1.27);
         }
         if (viewport) {
             find("[data-place-kind]").textContent = town ? "TEMPLO DE LA CIUDAD" : "REGISTRO DEL ATLAS";
@@ -167,7 +177,7 @@
     }
 
     function changeFloor(floor) {
-        if (!levels.includes(floor)) return;
+        if (!(view.area?.floors ?? mainLevels).includes(floor)) return;
         view.floor = floor;
         updateFloorControls();
         scheduleDraw();
@@ -181,7 +191,7 @@
         view.x += (x - centerX) / before - (anchorX - centerX) / next;
         view.y += (y - centerY) / before - (anchorY - centerY) / next;
         view.scale = next;
-        const [left, top, right, bottom] = manifest.floors[surface].bounds;
+        const [left, top, right, bottom] = view.area?.bounds ?? manifest.floors[surface].bounds;
         view.x = Math.max(left, Math.min(right, view.x));
         view.y = Math.max(top, Math.min(bottom, view.y));
         scheduleDraw();
@@ -209,7 +219,7 @@
         form.addEventListener("submit", (event) => {
             event.preventDefault();
             const query = normalize(input.value);
-            const town = townById.get(query) ?? (query ? towns.find((place) => place.id.startsWith(query)) : null);
+            const town = townBySearch.get(query) ?? (query ? towns.find((place) => place.id.startsWith(query)) : null);
             note.hidden = Boolean(town);
             if (!town) {
                 note.textContent = "No encontramos esa ciudad.";
@@ -271,28 +281,65 @@
         eventList.hidden = liveState !== "live";
         eventList.replaceChildren();
         if (eventList.hidden) return;
-        const events = selection ? liveEvents.filter((event) => event.city === selection.id) : liveEvents;
+        const events = selection ? liveEvents.filter((event) => event.city === selection.id || !event.city) : liveEvents;
         const heading = document.createElement("p");
         heading.className = "eyebrow";
-        heading.textContent = selection ? "AVISOS DE LA CIUDAD" : "AVISOS DEL MUNDO";
+        heading.textContent = "AVISOS PÚBLICOS";
         eventList.append(heading);
         if (!events.length) {
             const empty = document.createElement("p");
-            empty.textContent = "Sin avisos públicos activos.";
+            empty.textContent = "No hay avisos públicos vigentes.";
             eventList.append(empty);
-            return;
+        } else {
+            const list = document.createElement("ul");
+            for (const event of events) {
+                const item = document.createElement("li");
+                const title = document.createElement("strong");
+                const detail = document.createElement("p");
+                const label = event.type === "raid" ? "Incursión activa" : (event.city ? "Aviso" : "Aviso del mundo");
+                title.textContent = `${label} · ${event.title}`;
+                const city = townById.get(event.city);
+                detail.textContent = city && !selection ? `${city.name} · ${event.description}` : event.description;
+                item.append(title, detail);
+                list.append(item);
+            }
+            eventList.append(list);
         }
-        const list = document.createElement("ul");
-        for (const event of events) {
-            const item = document.createElement("li");
-            const title = document.createElement("strong");
-            const detail = document.createElement("p");
-            title.textContent = `${event.type === "raid" ? "Incursión" : "Aviso"} · ${event.title}`;
-            detail.textContent = selection ? event.description : `${townById.get(event.city).name} · ${event.description}`;
-            item.append(title, detail);
-            list.append(item);
+
+        if (raidStatus) {
+            const raids = document.createElement("div");
+            raids.className = "raid-records";
+            const title = document.createElement("p");
+            title.className = "eyebrow";
+            title.textContent = "INCURSIONES";
+            const note = document.createElement("p");
+            note.textContent = raidStatus === "offline"
+                ? "Global está sin conexión."
+                : "El estado de las incursiones activas no está disponible.";
+            raids.append(title, note);
+            for (const record of raidRecords) {
+                if (selection && selection.id !== record.city) continue;
+                const card = document.createElement("div");
+                card.className = "raid-record";
+                const name = document.createElement("button");
+                name.type = "button";
+                name.className = "raid-location";
+                name.textContent = record.title;
+                name.addEventListener("click", () => {
+                    selectTown(townById.get(record.city), true);
+                    viewport.scrollIntoView({ block: "nearest" });
+                    viewport.focus({ preventScroll: true });
+                });
+                const date = document.createElement("time");
+                date.dateTime = record.date.toISOString();
+                date.textContent = `Última aparición registrada · ${dateFormat.format(record.date)}`;
+                const description = document.createElement("p");
+                description.textContent = record.description;
+                card.append(name, date, description);
+                raids.append(card);
+            }
+            eventList.append(raids);
         }
-        eventList.append(list);
     }
 
     const status = find("[data-live-state]");
@@ -314,6 +361,8 @@
 
     function handleUnavailable() {
         liveEvents = [];
+        raidRecords = [];
+        raidStatus = null;
         if (lastSnapshot) showState("offline", `Última actualización: ${dateFormat.format(lastSnapshot)}`);
         else showState("demo", "Capa de avisos sin conexión");
     }
@@ -328,11 +377,24 @@
         }
         liveEvents = [];
         for (const event of data.events.slice(0, 40)) {
-            const city = typeof event?.city === "string" ? normalize(event.city) : "";
+            const city = typeof event?.city === "string" ? normalize(event.city) : null;
             const expiry = typeof event?.endsAt === "string" ? Date.parse(event.endsAt) : NaN;
-            if (!townById.has(city) || !["raid", "notice"].includes(event.type) || !(expiry > now)
+            if (!["raid", "notice"].includes(event?.type) || !(expiry > now)
+                || (city !== null ? !townById.has(city) : event.type === "raid" || event.city != null)
                 || typeof event.title !== "string" || !event.title.trim() || typeof event.description !== "string") continue;
             liveEvents.push({ city, type: event.type, title: event.title.trim().slice(0, 96), description: event.description.trim().slice(0, 240) });
+        }
+        raidStatus = ["offline", "unavailable"].includes(data.raidStatus) ? data.raidStatus : null;
+        raidRecords = [];
+        if (Array.isArray(data.raidRecords)) {
+            for (const record of data.raidRecords.slice(0, 8)) {
+                if (typeof record?.city !== "string" || typeof record.title !== "string" || typeof record.description !== "string"
+                    || typeof record.reportedAt !== "string") continue;
+                const city = normalize(record.city);
+                const date = new Date(record.reportedAt);
+                if (!townById.has(city) || !Number.isFinite(date.valueOf()) || date.valueOf() > now + 15000) continue;
+                raidRecords.push({ city, date, title: record.title.slice(0, 96), description: record.description.slice(0, 240) });
+            }
         }
         lastSnapshot = timestamp;
         showState("live", liveEvents.length ? `${liveEvents.length} ${liveEvents.length === 1 ? "aviso público" : "avisos públicos"}` : "Sin avisos públicos activos");

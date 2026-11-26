@@ -19,11 +19,15 @@ py -m pip install Pillow
 py web-atlas/export_map.py
 ```
 
-El exportador lee `OTMap-ClientID.otbm`, la correspondencia de IDs del mapa, el catálogo `items.otb` y los colores del minimapa de `Tibia.dat`. Genera teselas PNG y un manifiesto con templos de ciudades públicas y descripciones en español. El exportador se limita a la región principal del mapa y admite otras coordenadas con `--region OESTE NORTE ESTE SUR`. La carpeta generada `tiles/` queda fuera de Git. El OTBM, los catálogos, los spawns, las cuentas y los datos de jugadores permanecen en sus fuentes locales.
+El exportador lee `OTMap-ClientID.otbm`, la correspondencia de IDs del mapa, el catálogo `items.otb` y los colores del minimapa de `Tibia.dat`. Genera teselas PNG y un manifiesto con templos de ciudades públicas y descripciones en español. El mapa de Global incluye la región principal y un recuadro en el que se puede buscar Pyre o Dragons Mountain. La opción `--region OESTE NORTE ESTE SUR` cambia la región principal. La carpeta generada `tiles/` queda fuera de Git.
 
 ## Capa de avisos
 
-Sin servicio configurado, la interfaz muestra **Demo**. La variable del proceso web `GLOBAL_ATLAS_LIVE_PATH` admite una ruta del mismo origen, por ejemplo `/api/avisos-global.json`. Se consulta cada 15 segundos sin recargar la página. El servicio debe responder con `Content-Type: application/json` y una marca de tiempo UTC que confirme que la fuente está actualizada. Un servicio operativo sin eventos devuelve una lista vacía.
+La plantilla consulta su ruta MyAAC de avisos cada 15 segundos. Incluye publicaciones y avisos públicos de los últimos siete días. Un prefijo que coincida con una ciudad del atlas, como `[Carlin]`, ubica la publicación en su marcador. Las publicaciones sin prefijo se muestran como avisos del mundo. Los elementos ocultos se excluyen en la consulta.
+
+El historial toma la última aparición de Dragons Mountain del archivo generado por TFS y la contrasta con el anuncio y el registro de guardado de Global. `GLOBAL_ATLAS_RAID_LOG_DIR` señala la carpeta de los registros de Global. El lanzador de la vista previa reconoce la carpeta local `Server860Stack`. El lector usa `tfs.out.log` y `tfs-restart-AAAAMMDD-HHMMSS.out.log`. La hora mostrada es la del archivo de aparición. Los registros y la respuesta web quedan separados. La respuesta solo incluye el lugar público, el nombre, la fecha y un resumen.
+
+El protocolo de estado de este TFS no indica si una raid sigue activa. La plantilla muestra este límite junto al historial. Si más adelante se dispone de un servicio que confirme incursiones activas, `GLOBAL_ATLAS_LIVE_PATH` admite una ruta JSON del mismo origen. Un servicio operativo sin eventos devuelve una lista vacía.
 
 ```json
 {
@@ -33,7 +37,7 @@ Sin servicio configurado, la interfaz muestra **Demo**. La variable del proceso 
 }
 ```
 
-Cada evento admite `type` (`raid` o `notice`), `city` (nombre o ID de ciudad pública), `title`, `description` y `endsAt` (fecha UTC ISO 8601). El servicio debe limitarse a avisos aptos para publicación. La web ubica cada aviso en el marcador de la ciudad y descarta eventos vencidos o fuera del catálogo. Si falla una lectura después de recibir datos válidos, la web conserva las teselas y muestra la hora de la última actualización. Esta rama no incluye un emisor de eventos desde el juego.
+Cada evento admite `type` (`raid` o `notice`), `city` (nombre o ID de ciudad pública, o `null` para un aviso general), `title`, `description` y `endsAt` (fecha UTC ISO 8601). La web descarta eventos vencidos o fuera del catálogo. El servicio puede entregar `raidStatus` y `raidRecords` para mostrar el estado y el historial. Antes de la primera lectura válida se muestra **Demo**. Si falla una lectura posterior, la web conserva las teselas y muestra la hora de la última actualización.
 
 ## Elegir la plantilla
 
