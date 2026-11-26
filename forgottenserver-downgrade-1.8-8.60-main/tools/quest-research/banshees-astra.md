@@ -10,7 +10,7 @@ El 25 de noviembre de 2026 se probaron los siete sellos por separado con scouts 
 | Sacrifice | El seguimiento de [Sacrifice Seal](banshees-sacrifice.md) confirmó la ofrenda individual, el rechazo del agua y de la ofrenda ajena, la llama y el regreso. |
 | True Path | El seguimiento de [True Path Seal](banshees-true-path.md) confirmó las diez baldosas seguras, la devolución por pisar una incorrecta, la llama y el retorno. |
 | Logic | El seguimiento de [Logic Seal](banshees-logic.md) confirmó las seis palancas, el rechazo de la combinación errónea y el paso con la combinación compartida. |
-| Kiss | La Reina contestó al diálogo y rechazó al scout por faltar Sacrifice. Queda comprobar el beso y el acceso a los premios con los seis sellos ganados en juego. |
+| Kiss | El control inicial rechazó al scout sin el sello Sacrifice. El recorrido posterior confirmó la aceptación de los seis sellos, el beso y el destino `32202,31812,8`. |
 
 ## Causa comprobada en los pisos
 
@@ -27,6 +27,7 @@ El 26 de noviembre se encadenaron los seis primeros sellos con `Tb Marathon Eadp
 | Hidden y Logic | Se comprobaron ambas llamas y retornos. Para pasar el Ghost hacia True Path se sustituyó el arma física por una Fire Sword. |
 | True Path, Sacrifice y Demonrage | Se completaron las diez baldosas, el altar con un vial propio y la secuencia de cinco palancas después de invocar a los Warlocks. Los campos de veneno se cruzaron con pasos adyacentes. |
 | Plague | Astra confirmó que el pico abre los suelos AID 101 de `32204,31887,14` y `32165,31890,14`. El personaje entregó las dos perlas y la llama lo llevó a `32272,31849,15`. |
+| Kiss | La Reina reconoció el progreso de ese mismo personaje y lo trasladó a la cueva. La consulta de solo lectura a la base de QA confirmó que se guardaron los siete sellos y los dos permisos de puerta. Astra usó la escalera y llegó a la superficie. El paso del tester se actualizó para comprobar la posición al concluir el diálogo. |
 
 Las dos coordenadas de Plague usan el mismo Client ID de piso que Hidden. El ajuste de [la acción del pico](../../data/scripts/lib/register_actions.lua) está limitado a los suelos verificados. El TSV se amplió hacia el oeste para incluir ambos extremos del segundo paso. [Plan y corridas](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/qa-transiciones/assets/qa/banshees-marathon.md)
 
