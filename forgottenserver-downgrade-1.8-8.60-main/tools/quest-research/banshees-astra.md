@@ -5,7 +5,7 @@ El 25 de noviembre de 2026 se probaron los siete sellos por separado con scouts 
 | Sello | Resultado y trabajo pendiente |
 | --- | --- |
 | Hidden | El seguimiento de [Hidden Seal](banshees-hidden.md) confirmó la escalera, el pick, la llama, el regreso y el progreso individual. |
-| Plague | El mismo scout dejó las dos perlas en sus pedestales. El portal AID 50017 conservó la posición y las perlas. La llama UID 50021 tampoco trasladó al scout de su sala. Faltan el consumo de las perlas, el traslado y el registro del progreso. |
+| Plague | El seguimiento de [Plague Seal](banshees-plague.md) confirmó la ofrenda de dos perlas, ambos portales, la llama, el regreso y el progreso individual. |
 | Demonrage | La placa AID 50016 rechazó al scout con el aviso genérico de piso protegido. Las cinco palancas alternaron al probarlas desde dentro. La llama UID 50020 se pudo pisar sin traslado. Quedan la invocación de Warlocks, la validación de la secuencia y el progreso individual. |
 | Sacrifice | El vial creó un charco `2886` sobre UID 50013. Al pisar UID 50014, el scout permaneció en la llama. Queda registrar la ofrenda y habilitar el traslado. |
 | True Path | AID 50014 y 50015 devolvieron el mismo aviso protegido. La llama queda sin verificar, pues el scout de su sala apareció en el templo. Queda validar la ruta según cada baldosa y comprobar la llama. |
