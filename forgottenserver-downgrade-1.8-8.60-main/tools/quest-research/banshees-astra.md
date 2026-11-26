@@ -4,7 +4,7 @@ El 25 de noviembre de 2026 se probaron los siete sellos por separado con scouts 
 
 | Sello | Resultado y trabajo pendiente |
 | --- | --- |
-| Hidden | UID 50002 alternó de estado y las casillas observadas se conservaron. La llama UID 50004 dejó al scout en su posición. Faltan la apertura de la escalera y la prueba del traslado, los monstruos y el progreso del sello. |
+| Hidden | El seguimiento de [Hidden Seal](banshees-hidden.md) confirmó la escalera, el pick, la llama, el regreso y el progreso individual. |
 | Plague | El mismo scout dejó las dos perlas en sus pedestales. El portal AID 50017 conservó la posición y las perlas. La llama UID 50021 tampoco trasladó al scout de su sala. Faltan el consumo de las perlas, el traslado y el registro del progreso. |
 | Demonrage | La placa AID 50016 rechazó al scout con el aviso genérico de piso protegido. Las cinco palancas alternaron al probarlas desde dentro. La llama UID 50020 se pudo pisar sin traslado. Quedan la invocación de Warlocks, la validación de la secuencia y el progreso individual. |
 | Sacrifice | El vial creó un charco `2886` sobre UID 50013. Al pisar UID 50014, el scout permaneció en la llama. Queda registrar la ofrenda y habilitar el traslado. |
@@ -16,7 +16,7 @@ El 25 de noviembre de 2026 se probaron los siete sellos por separado con scouts 
 
 El evento genérico en [tiles.lua](../../data/scripts/movements/others/tiles.lua) interpreta como requisitos de nivel los AID de los pisos 431 con valor desde 1000. AID 50014, 50015 y 50016 quedan sujetos a niveles 49 014, 49 015 y 49 016. Astra reprodujo el mismo rechazo para las placas de ambos sellos. La corrección requiere asociar esas casillas con los eventos de sus sellos y limitar la excepción a los puntos cotejados del OTBM.
 
-La alternancia de palancas corresponde al [transformador genérico](../../data/scripts/actions/others/transforms.lua). El diálogo de la [Reina](../../data/npc/crystalserver/quests/the_queen_of_the_banshees.lua) sí distingue el progreso de Sacrifice. La ruta compartida de los muros ya estaba comprobada en [White Raven](white-raven-astra.md).
+En el primer lote, la alternancia de palancas correspondía al [transformador genérico](../../data/scripts/actions/others/transforms.lua). El diálogo de la [Reina](../../data/npc/crystalserver/quests/the_queen_of_the_banshees.lua) distingue el progreso individual. La ruta compartida de los muros ya estaba comprobada en [White Raven](white-raven-astra.md).
 
 Los controles confirmaron los componentes descritos. La cadena de seis sellos y el beso siguen pendientes de una prueba integral.
 
