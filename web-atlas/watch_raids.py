@@ -5,9 +5,12 @@ import json
 import os
 import re
 import socket
+import sys
 import tempfile
 import time
 from pathlib import Path
+
+from boosted_status import get_boosted, public_modulus
 
 
 DEFAULT_CONFIG = Path(__file__).resolve().parents[1] / "forgottenserver-downgrade-1.8-8.60-main/config.lua"
@@ -18,6 +21,7 @@ SHUTDOWN = re.compile(rb"\[INFO    \] (?:SHUTTING DOWN|Starting shutdown sequenc
 SAVE_ERROR = re.compile(rb"\[ERROR   \] \[Error - Raid::saveSpawnFile\] ")
 BOOST_CHANGE = re.compile(rb"\[INFO    \] (?:>> )?Boosted Creature (?:changed to|restored): ([A-Za-z][A-Za-z '-]{0,63})")
 MAX_READ = 512 * 1024
+MAX_RECOVERY = 4 * 1024 * 1024
 # The current five spawn stages run one second apart after the announcement.
 # This extra time bounds how long an unresolved signal can appear on the web.
 OBSERVATION_LIMIT = 8.0
@@ -34,6 +38,7 @@ class RaidObserver:
         self.ready = False
         self.phase = None
         self.boost = None
+        self.server_boost = None
         self.deadline = 0.0
         self.connected = False
 
@@ -42,6 +47,7 @@ class RaidObserver:
             self.phase = None
         if self.connected and not connected:
             self.boost = None
+            self.server_boost = None
         self.connected = connected
         try:
             with self.log.open("rb") as stream:
@@ -53,12 +59,12 @@ class RaidObserver:
                 else:
                     continuous = False
                 if not continuous or stat.st_size - self.offset > MAX_READ:
-                    # A new or truncated log is a baseline. Earlier lines are never live.
-                    start = max(0, stat.st_size - MAX_READ)
+                    # Recover the latest boost of this run. Earlier raids are never live.
+                    start = max(0, stat.st_size - MAX_RECOVERY)
                     stream.seek(0)
                     startup = stream.read(min(start, MAX_READ)) if start else b""
                     stream.seek(start)
-                    recent = stream.read(MAX_READ)
+                    recent = stream.read(MAX_RECOVERY)
                     last_online = recent.rfind(self.online_banner)
                     last_shutdown = max((match.start() for match in SHUTDOWN.finditer(recent)), default=-1)
                     self.ready = last_online > last_shutdown or (
@@ -66,7 +72,16 @@ class RaidObserver:
                     )
                     self.phase = None
                     self.boost = None
-                    self.pending = b""
+                    self.pending = recent[recent.rfind(b"\n") + 1:][-1024:]
+                    if self.ready:
+                        complete = recent[:recent.rfind(b"\n") + 1]
+                        active_log = complete[last_online:] if last_online >= 0 else startup + b"\n" + complete
+                        if last_online < 0:
+                            active_log = active_log[active_log.rfind(self.online_banner):]
+                        for line in reversed(active_log.splitlines()):
+                            if latest := BOOST_CHANGE.fullmatch(line.strip()):
+                                self.boost = latest[1].decode("ascii")
+                                break
                 else:
                     recent = stream.read(MAX_READ)
                     data = self.pending + recent
@@ -91,7 +106,8 @@ class RaidObserver:
     def observe(self, line, now):
         boost = BOOST_CHANGE.fullmatch(line)
         if boost:
-            self.boost = {"name": boost[1].decode("ascii"), "day": int(now // 86400)}
+            self.boost = boost[1].decode("ascii")
+            self.server_boost = None
         elif self.online_banner in line:
             self.ready = True
             self.phase = None
@@ -99,6 +115,7 @@ class RaidObserver:
             self.ready = False
             self.phase = None
             self.boost = None
+            self.server_boost = None
         elif self.phase and (CLOSURE.fullmatch(line) or SAVE_ERROR.match(line)):
             self.phase = None
         elif self.connected and self.ready:
@@ -112,11 +129,12 @@ class RaidObserver:
         state = "watching" if self.ready else "unavailable"
         if not self.connected:
             state = "offline"
+        name = self.server_boost or (self.boost if state == "watching" else None)
         return {
             "observedAt": round(now * 1000),
             "state": state,
-            "boosted": self.boost if state == "watching" and self.boost
-            and self.boost["day"] == int(now // 86400) else None,
+            "boosted": {"name": name, "source": "server" if self.server_boost else "log"}
+            if state != "offline" and name else None,
             "raid": {
                 "phase": self.phase,
                 "expiresAt": round(self.deadline * 1000),
@@ -127,12 +145,15 @@ class RaidObserver:
 def read_status_settings(path):
     values = {}
     for line in path.read_text(encoding="utf-8-sig").splitlines():
-        field = re.fullmatch(r'\s*(ip|serverName|statusProtocolPort)\s*=\s*(?:"([^"\r\n]+)"|(\d+))\s*(?:--.*)?', line)
+        field = re.fullmatch(
+            r'\s*(ip|serverName|statusProtocolPort|loginProtocolPort|astraClientOnly)\s*=\s*'
+            r'(?:"([^"\r\n]+)"|(\d+|true|false))\s*(?:--.*)?', line
+        )
         if field:
             values[field[1]] = field[2] or field[3]
     if not {"ip", "serverName", "statusProtocolPort"} <= values.keys():
         raise ValueError("Faltan ip, serverName o statusProtocolPort en la configuración de Global.")
-    return values["ip"], int(values["statusProtocolPort"]), values["serverName"]
+    return values
 
 
 def port_open(host, port):
@@ -163,19 +184,47 @@ def main():
     parser.add_argument("--snapshot", type=Path,
                         default=Path(os.environ.get("GLOBAL_ATLAS_RAID_STATE") or stack / "atlas-web/raid-status.json"))
     args = parser.parse_args()
-    host, port, server_name = read_status_settings(args.config)
+    config = read_status_settings(args.config)
+    host = config["ip"]
+    port = int(config["statusProtocolPort"])
+    login_port = int(config.get("loginProtocolPort", port))
+    modulus = None
+    if config.get("astraClientOnly") != "true":
+        try:
+            modulus = public_modulus()
+        except (OSError, ValueError):
+            print("Consulta de boost sin clave pública compatible. Se usará el registro.", file=sys.stderr)
     args.snapshot.parent.mkdir(parents=True, exist_ok=True)
-    observer = RaidObserver(args.log, server_name)
-    next_signal = next_heartbeat = 0.0
+    observer = RaidObserver(args.log, config["serverName"])
+    next_signal = next_heartbeat = next_boost = 0.0
     observed_state = None
+    observed_boost = None
     connected = False
+    protocol_supported = True
     while True:
         tick = time.monotonic()
         if tick >= next_signal:
             connected = port_open(host, port)
             next_signal = tick + 1.0
+            if not connected:
+                next_boost = 0.0
+                protocol_supported = True
         now = time.time()
         observer.read(connected, now)
+        boost_changed = observer.boost and observer.boost != observed_boost and observer.server_boost is None
+        if modulus and connected and protocol_supported and (tick >= next_boost or boost_changed):
+            try:
+                observer.server_boost = get_boosted(host, login_port, modulus)
+            except OSError:
+                observer.server_boost = None
+                next_boost = tick + 60.0
+            except ValueError:
+                # Avoid repeating requests to a running build that does not implement this status.
+                observer.server_boost = None
+                protocol_supported = False
+            else:
+                next_boost = tick + 10.0
+        observed_boost = observer.boost
         snapshot = observer.snapshot(now)
         state = (snapshot["state"], snapshot["raid"], snapshot["boosted"])
         if state != observed_state or tick >= next_heartbeat:

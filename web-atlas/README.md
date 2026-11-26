@@ -27,7 +27,7 @@ El atlas toma los puntos de Rashid de `OTMap-spawn.xml`. La ficha permite abrir 
 
 El contador pide al protocolo público de TFS la identidad del mundo y el total de jugadores cada 15 segundos. Solo muestra una cifra si Global responde con su identidad esperada. El valor cero se reserva para una respuesta real con cero jugadores.
 
-La criatura potenciada viene del registro del observador cuando Global está en línea y la selección se observó en el día UTC vigente. Como alternativa, la web consulta la última selección guardada en `game_storage` y la muestra con su fecha UTC. El observador lee el mismo registro local y no modifica la selección del juego.
+El observador consulta cada 10 segundos el estado de boost que ofrece el protocolo 8.60 de Global antes de iniciar sesión. La consulta usa la clave pública incluida en Astra y no utiliza una cuenta. Si el protocolo omite la criatura o la configuración del cliente impide la consulta, se usa la selección registrada en el log de esa ejecución de Global. Pasar de día no descarta una criatura que sigue vigente en el juego. La web consulta su API cada 15 segundos. Cuando no hay confirmación en vivo, muestra la última selección de `game_storage` con su fecha UTC.
 
 La ficha muestra el GIF correspondiente de `images/monsters/` de MyAAC. La barra verde indica el aspecto a vida completa de la muestra. Si falta el sprite, la ficha conserva el nombre y el estado de la selección.
 

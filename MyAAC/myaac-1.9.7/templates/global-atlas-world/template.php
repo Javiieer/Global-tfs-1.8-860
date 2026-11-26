@@ -65,7 +65,7 @@ $archive = $link('news/archive');
     <link rel="stylesheet" href="<?= $assets ?>/assets/atlas.css?v=2">
     <script src="<?= $e(BASE_URL . 'tools/basic.js') ?>"></script>
     <?php if ($worldPage): ?>
-        <script src="<?= $assets ?>/assets/atlas-map.js" defer></script>
+        <script src="<?= $assets ?>/assets/atlas-map.js?v=2" defer></script>
     <?php endif; ?>
     <?= template_place_holder('head_end') ?>
 </head>

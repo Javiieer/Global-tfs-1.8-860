@@ -68,9 +68,12 @@ function atlasBoostedCreature($db, string $serverPath, bool $online, int $now): 
     $today = intdiv($now, 86400);
     $snapshot = $online ? atlasObservation((int) round(microtime(true) * 1000)) : null;
     $boost = $snapshot['boosted'] ?? null;
-    if (($snapshot['state'] ?? null) === 'watching' && ($boost['day'] ?? null) === $today
-        && in_array($boost['name'] ?? null, $matches[1], true)) {
-        return ['state' => 'live', 'name' => $boost['name'], 'date' => gmdate('Y-m-d', $today * 86400)];
+    $source = $boost['source'] ?? null;
+    $fromServer = $source === 'server' && $snapshot['state'] !== 'offline';
+    $fromLog = ($snapshot['state'] ?? null) === 'watching'
+        && ($source === 'log' || ($source === null && ($boost['day'] ?? null) === $today));
+    if (($fromServer || $fromLog) && in_array($boost['name'] ?? null, $matches[1], true)) {
+        return ['state' => 'live', 'name' => $boost['name']];
     }
 
     if (!$db->hasTable('game_storage')) {

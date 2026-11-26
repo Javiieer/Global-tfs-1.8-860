@@ -399,7 +399,8 @@
         find("[data-world-status]").textContent = liveCount ? "Global en línea"
             : (world?.state === "offline" ? "Global sin conexión" : "Conteo sin confirmar");
         const day = typeof boost?.date === "string" ? new Date(boost.date + "T00:00:00Z") : null;
-        const knownBoost = day && Number.isFinite(day.valueOf()) && ["live", "saved"].includes(boost.state)
+        const savedBoost = boost?.state === "saved" && day && Number.isFinite(day.valueOf());
+        const knownBoost = (boost?.state === "live" || savedBoost)
             && typeof boost.name === "string" && boost.name.trim();
         const name = knownBoost ? boost.name.trim().slice(0, 70) : "";
         find("[data-boost-name]").textContent = name || "—";
