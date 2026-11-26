@@ -29,6 +29,8 @@ El contador pide al protocolo público de TFS la identidad del mundo y el total 
 
 La criatura potenciada viene del registro del observador cuando Global está en línea y la selección se observó en el día UTC vigente. Como alternativa, la web consulta la última selección guardada en `game_storage` y la muestra con su fecha UTC. El observador lee el mismo registro local y no modifica la selección del juego.
 
+La ficha muestra el GIF correspondiente de `images/monsters/` de MyAAC. La barra verde indica el aspecto a vida completa de la muestra. Si falta el sprite, la ficha conserva el nombre y el estado de la selección.
+
 ## Capa de avisos
 
 La plantilla consulta su ruta MyAAC de avisos cada 15 segundos. Incluye publicaciones y avisos públicos de los últimos siete días. Un prefijo que coincida con una ciudad del atlas, como `[Carlin]`, ubica la publicación en su marcador. Las publicaciones sin prefijo se muestran como avisos del mundo. Los elementos ocultos se excluyen en la consulta.

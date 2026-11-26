@@ -365,6 +365,33 @@
     const dateFormat = new Intl.DateTimeFormat("es-MX", { dateStyle: "short", timeStyle: "short", timeZone: "America/Mexico_City" });
     const boostDate = new Intl.DateTimeFormat("es-MX", { dateStyle: "medium", timeZone: "UTC" });
     const countFormat = new Intl.NumberFormat("es-MX");
+    const boostScene = find("[data-boost-scene]");
+    const boostOutfit = find("[data-boost-outfit]");
+    const boostHealth = find("[data-boost-health]");
+    let outfitSource = "";
+
+    function setOutfitVisible(visible) {
+        boostScene.dataset.outfit = visible ? "ready" : "";
+        boostOutfit.hidden = !visible;
+        boostHealth.hidden = !visible;
+    }
+
+    boostOutfit.addEventListener("load", () => {
+        if (outfitSource && boostOutfit.currentSrc === outfitSource) {
+            setOutfitVisible(boostOutfit.naturalWidth > 0);
+        }
+    });
+    boostOutfit.addEventListener("error", () => setOutfitVisible(false));
+
+    function updateBoostOutfit(name) {
+        const slug = normalize(name);
+        const source = slug ? new URL(`${slug}.gif`, boostOutfit.dataset.imageBase).href : "";
+        if (source === outfitSource) return;
+        outfitSource = source;
+        setOutfitVisible(false);
+        if (source) boostOutfit.src = source;
+        else boostOutfit.removeAttribute("src");
+    }
 
     function renderWorldFacts(world, boost) {
         const liveCount = world?.state === "online" && Number.isSafeInteger(world.players) && world.players >= 0;
@@ -374,7 +401,9 @@
         const day = typeof boost?.date === "string" ? new Date(boost.date + "T00:00:00Z") : null;
         const knownBoost = day && Number.isFinite(day.valueOf()) && ["live", "saved"].includes(boost.state)
             && typeof boost.name === "string" && boost.name.trim();
-        find("[data-boost-name]").textContent = knownBoost ? boost.name.slice(0, 70) : "—";
+        const name = knownBoost ? boost.name.trim().slice(0, 70) : "";
+        find("[data-boost-name]").textContent = name || "—";
+        updateBoostOutfit(name);
         find("[data-boost-status]").textContent = knownBoost
             ? (boost.state === "live" ? "Confirmada por Global" : `Última selección guardada · ${boostDate.format(day)} (UTC)`)
             : "Selección sin confirmar";

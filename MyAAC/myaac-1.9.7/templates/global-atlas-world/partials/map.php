@@ -25,15 +25,23 @@ $atlas = $manifestJson ? json_decode($manifestJson, true) : null;
         </div>
     </header>
     <div class="world-facts" aria-live="polite">
-        <div class="world-fact">
+        <div class="world-fact count-fact">
             <p class="eyebrow">JUGADORES EN LÍNEA</p>
             <strong data-world-count>—</strong>
             <p data-world-status>Consultando Global</p>
         </div>
-        <div class="world-fact">
-            <p class="eyebrow">CRIATURA POTENCIADA</p>
-            <strong data-boost-name>—</strong>
-            <p data-boost-status>Consultando el último registro</p>
+        <div class="world-fact boost-fact">
+            <div class="boost-copy">
+                <p class="eyebrow">CRIATURA POTENCIADA</p>
+                <p data-boost-status>Consultando el último registro</p>
+            </div>
+            <div class="boost-scene" data-boost-scene>
+                <strong data-boost-name>—</strong>
+                <span class="boost-health" data-boost-health role="img" aria-label="Barra de vida de muestra al 100 %" hidden></span>
+                <img class="boost-outfit" data-boost-outfit
+                    data-image-base="<?= $e(BASE_URL . 'images/monsters/') ?>"
+                    alt="" width="64" height="64" decoding="async" hidden>
+            </div>
         </div>
     </div>
     <?php if ($atlas): ?>
