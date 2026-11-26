@@ -8,13 +8,13 @@ El 25 de noviembre de 2026 se probaron los siete sellos por separado con scouts 
 | Plague | El seguimiento de [Plague Seal](banshees-plague.md) confirmó la ofrenda de dos perlas, ambos portales, la llama, el regreso y el progreso individual. |
 | Demonrage | El seguimiento de [Demonrage Seal](banshees-demonrage.md) confirmó los dos Warlocks, la secuencia de palancas, el traslado por la llama y el regreso. |
 | Sacrifice | El seguimiento de [Sacrifice Seal](banshees-sacrifice.md) confirmó la ofrenda individual, el rechazo del agua y de la ofrenda ajena, la llama y el regreso. |
-| True Path | AID 50014 y 50015 devolvieron el mismo aviso protegido. La llama queda sin verificar, pues el scout de su sala apareció en el templo. Queda validar la ruta según cada baldosa y comprobar la llama. |
+| True Path | El seguimiento de [True Path Seal](banshees-true-path.md) confirmó las diez baldosas seguras, la devolución por pisar una incorrecta, la llama y el retorno. |
 | Logic | Cuatro palancas alternaron y las hogueras observadas siguieron como Client ID 1998. La llama UID 50011 se pudo pisar sin traslado. Quedan el cambio de las hogueras y la validación de la combinación. |
 | Kiss | La Reina contestó al diálogo y rechazó al scout por faltar Sacrifice. Queda comprobar el beso y el acceso a los premios con los seis sellos ganados en juego. |
 
 ## Causa comprobada en los pisos
 
-El evento genérico en [tiles.lua](../../data/scripts/movements/others/tiles.lua) interpreta como requisitos de nivel los AID de los pisos 431 con valor desde 1000. En la ronda inicial Astra reprodujo ese rechazo para AID 50014, 50015 y 50016. El evento de Demonrage ya atiende AID 50016 en sus dos placas cotejadas. Las baldosas AID 50014 y 50015 de True Path siguen pendientes.
+El evento genérico en [tiles.lua](../../data/scripts/movements/others/tiles.lua) interpreta como requisitos de nivel los AID de los pisos 431 con valor desde 1000. En la ronda inicial Astra reprodujo ese rechazo para AID 50014, 50015 y 50016. Demonrage atiende AID 50016 en sus dos placas. True Path atiende AID 50014 y 50015 en su cuadrícula.
 
 En el primer lote, la alternancia de palancas correspondía al [transformador genérico](../../data/scripts/actions/others/transforms.lua). El diálogo de la [Reina](../../data/npc/crystalserver/quests/the_queen_of_the_banshees.lua) distingue el progreso individual. La ruta compartida de los muros ya estaba comprobada en [White Raven](white-raven-astra.md).
 
