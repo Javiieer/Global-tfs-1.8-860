@@ -1,0 +1,9 @@
+# The Queen of the Banshees · Demonrage Seal
+
+Las dos placas AID 50016 de `32215,31838,15` y `32216,31838,15` invocan un Warlock en `32215,31835,15` y otro en `32215,31840,15`. El disparador se guarda por personaje para que pisar ambas placas cuente como una sola activación. El evento por AID tiene prioridad sobre la regla genérica de nivel. [Código del sello](../../data/scripts/quests/alkurius/banshees_demonrage.lua) · [Guía de 8.60](https://tibia-wiki.com/8.60/en/quests/The_Queen_of_the_Banshees_Quest)
+
+Las cinco palancas están en `x=32220, z=15`. El orden por fila es `31843 → 31845 → 31844 → 31842 → 31846` y corresponde a los UID 50015 a 50019. Una palanca fuera de orden conserva la secuencia actual. La quinta enciende los tres braseros junto a la llama. [Orden de los interruptores](https://www.huxera.net/?subtopic=quests&view=Banshee+Quest)
+
+La llama UID 50020 en `32215,31849,15` exige la secuencia completa. Transporta al personaje a `32271,31857,15`, guarda el `ThirdSeal` que lee la Reina y restablece las palancas y los braseros. El portal en `32274,31858,15` retorna a `32216,31846,15`. Cada personaje debe volver a resolver la secuencia para reclamar su sello. [Diálogo de la Reina](../../data/npc/crystalserver/quests/the_queen_of_the_banshees.lua)
+
+El 25 de noviembre de 2026, dos scouts de nivel 120 completaron 66 pasos y dos transiciones en Astra. Ollama local ordenó la prueba. La ejecución `e41de4670a804d3b8e1086944e6ea185` confirmó los rechazos, los dos Warlocks, las cinco palancas, la llama, el retorno y el rearme de la sala. MariaDB conservó `ThirdSeal = 1` para el scout que cruzó la llama. Las 186 casillas cotejadas coinciden con el OTBM publicado. [Plan, evidencia y hashes](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/qa-transiciones/assets/qa/banshees-demonrage.md)
