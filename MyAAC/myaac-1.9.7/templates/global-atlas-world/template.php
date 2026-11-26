@@ -73,13 +73,14 @@ $archive = $link('news/archive');
     <meta charset="utf-8">
     <?= template_place_holder('head_start') ?>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#101526">
+    <meta name="theme-color" content="#151b16">
     <link rel="icon" type="image/webp" href="<?= $assets ?>/assets/sello.webp">
     <?php if (!$worldPage && !$playPage && !$browserPage && !$streamsPage): ?>
         <link rel="stylesheet" href="<?= $e(BASE_URL . 'templates/kathrine/style.css') ?>">
     <?php endif; ?>
-    <link rel="stylesheet" href="<?= $assets ?>/assets/atlas.css?v=5">
+    <link rel="stylesheet" href="<?= $assets ?>/assets/atlas.css?v=6">
     <script src="<?= $e(BASE_URL . 'tools/basic.js') ?>"></script>
+    <script src="<?= $assets ?>/assets/site-menu.js" defer></script>
     <?php if ($worldPage): ?>
         <script src="<?= $assets ?>/assets/atlas-map.js?v=4" defer></script>
     <?php elseif ($streamsPage): ?>
@@ -92,24 +93,31 @@ $archive = $link('news/archive');
 <body class="world-portal">
     <?= template_place_holder('body_start') ?>
     <a class="skip-link" href="#contenido"><?= $t('Ir al contenido') ?></a>
-    <header class="site-header">
+    <header class="site-header" data-site-header>
         <div class="wrap header-inner">
             <a class="brand" href="<?= $link('news') ?>">
                 <img src="<?= $assets ?>/assets/sello.webp" alt="" width="44" height="44">
                 <span>Global <small><?= $t('EL ATLAS DEL REINO') ?></small></span>
             </a>
-            <nav class="site-nav" aria-label="<?= $t('Navegación principal') ?>">
-                <?php foreach ($navigation as [$label, $href, $active]): ?>
-                    <a href="<?= $href ?>"<?= $active ? ' aria-current="page"' : '' ?>><?= $label ?></a>
-                <?php endforeach; ?>
-            </nav>
             <div class="header-actions">
+                <a class="account-link" href="<?= $link('account/manage') ?>"><span><?= $logged ? $t('Mi cuenta') : $t('Entrar') ?></span></a>
+                <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle hidden>
+                    <span class="menu-icon" aria-hidden="true"></span><?= $t('Menú') ?>
+                </button>
+            </div>
+        </div>
+        <div class="header-lower" id="site-menu" data-site-menu>
+            <div class="wrap menu-inner">
+                <nav class="site-nav" aria-label="<?= $e($t('Navegación principal')) ?>">
+                    <?php foreach ($navigation as [$label, $href, $active]): ?>
+                        <a href="<?= $href ?>"<?= $active ? ' aria-current="page"' : '' ?>><?= $label ?></a>
+                    <?php endforeach; ?>
+                </nav>
                 <nav class="language-switch" aria-label="<?= $e($t('Idioma')) ?>">
                     <?php foreach (['en' => 'English', 'es' => 'Español'] as $code => $languageName): ?>
                         <a href="<?= $e($languageLink($code)) ?>" lang="<?= $code ?>" hreflang="<?= $code ?>" aria-label="<?= $languageName ?>"<?= $atlasLanguage === $code ? ' aria-current="true"' : '' ?>><?= strtoupper($code) ?></a>
                     <?php endforeach; ?>
                 </nav>
-                <a class="account-link" href="<?= $link('account/manage') ?>"><span><?= $logged ? $t('Mi cuenta') : $t('Entrar') ?></span></a>
             </div>
         </div>
     </header>
@@ -137,7 +145,10 @@ $archive = $link('news/archive');
             <div class="wrap">
                 <?= template_place_holder('center_top') ?>
                 <?php require __DIR__ . '/partials/map.php'; ?>
-                <?php if ($home) require __DIR__ . '/partials/news.php'; ?>
+                <?php if ($home): ?>
+                    <?php require __DIR__ . '/partials/community.php'; ?>
+                    <?php require __DIR__ . '/partials/news.php'; ?>
+                <?php endif; ?>
             </div>
         <?php elseif ($playPage): ?>
             <div class="wrap inner-page play-page">
