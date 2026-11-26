@@ -89,3 +89,35 @@ function atlasBoostedCreature($db, string $serverPath, bool $online, int $now): 
     }
     return ['state' => 'saved', 'name' => $name, 'date' => gmdate('Y-m-d', $day * 86400)];
 }
+
+function atlasServerSaveSchedule(string $serverPath, array $lua, int $now): ?array
+{
+    $path = rtrim($serverPath, '/\\') . '/data/scripts/globalevents/serversave.lua';
+    $script = @file_get_contents($path, false, null, 0, 16384);
+    if ($script === false || !preg_match('/^[ \t]*time\s*=\s*["\']([01]\d|2[0-3]):([0-5]\d):([0-5]\d)["\']/m', $script, $time)) {
+        return null;
+    }
+    $noticeMinutes = filter_var($lua['serverSaveNotifyDuration'] ?? 5, FILTER_VALIDATE_INT);
+    if ($noticeMinutes === false || $noticeMinutes < 0) {
+        return null;
+    }
+    try {
+        $timezone = new DateTimeZone(getenv('GLOBAL_ATLAS_SERVER_TIMEZONE') ?: 'America/Mexico_City');
+    } catch (Exception $error) {
+        return null;
+    }
+    $start = (new DateTimeImmutable('@' . $now))->setTimezone($timezone)
+        ->setTime((int) $time[1], (int) $time[2], (int) $time[3]);
+    $delay = new DateInterval('PT' . $noticeMinutes . 'M');
+    $save = $start->add($delay);
+    if ($save->getTimestamp() <= $now) {
+        $start = $start->modify('+1 day');
+        $save = $start->add($delay);
+    }
+    return [
+        'nextAt' => $save->format(DATE_ATOM),
+        'warningAt' => getBoolean($lua['serverSaveNotifyMessage'] ?? true) ? $start->format(DATE_ATOM) : null,
+        'timezone' => $timezone->getName(),
+        'shutdown' => getBoolean($lua['serverSaveShutdown'] ?? true),
+    ];
+}

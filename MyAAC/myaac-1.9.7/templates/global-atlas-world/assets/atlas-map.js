@@ -368,7 +368,11 @@
     const boostScene = find("[data-boost-scene]");
     const boostOutfit = find("[data-boost-outfit]");
     const boostHealth = find("[data-boost-health]");
+    const saveTime = find("[data-save-time]");
+    const saveWindow = find("[data-save-window]");
+    const saveStatus = find("[data-save-status]");
     let outfitSource = "";
+    let lastSaveSchedule = null;
 
     function setOutfitVisible(visible) {
         boostScene.dataset.outfit = visible ? "ready" : "";
@@ -410,6 +414,47 @@
             : "Selección sin confirmar";
     }
 
+    function renderServerSave(schedule, worldState) {
+        const next = typeof schedule?.nextAt === "string" ? Date.parse(schedule.nextAt) : NaN;
+        let clock;
+        if (Number.isFinite(next) && typeof schedule.timezone === "string") {
+            try {
+                clock = new Intl.DateTimeFormat("es-MX", {
+                    timeZone: schedule.timezone, hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+                });
+            } catch (error) {
+                if (!(error instanceof RangeError)) throw error;
+            }
+        }
+        if (!clock) {
+            lastSaveSchedule = null;
+            saveTime.textContent = "—";
+            saveTime.removeAttribute("datetime");
+            saveWindow.textContent = "Horario sin confirmar";
+            saveStatus.textContent = "";
+            return;
+        }
+        lastSaveSchedule = schedule;
+        saveTime.dateTime = schedule.nextAt;
+        saveTime.textContent = clock.format(next);
+        const zone = schedule.timezone === "America/Mexico_City" ? "Hora de Ciudad de México" : "Hora del servidor";
+        const warning = typeof schedule.warningAt === "string" ? Date.parse(schedule.warningAt) : NaN;
+        saveWindow.textContent = Number.isFinite(warning) ? `Avisos desde las ${clock.format(warning)} · ${zone}` : zone;
+
+        let message = worldState === "offline" ? "Global sin conexión" : "Horario programado";
+        if (worldState === "online") {
+            const remaining = next - Date.now();
+            const minutes = Math.ceil(remaining / 60000);
+            if (remaining > 0 && remaining < 60000) message = "Programado en menos de 1 min";
+            else if (minutes > 0) {
+                const hours = Math.floor(minutes / 60);
+                const parts = [hours && `${hours} h`, minutes % 60 && `${minutes % 60} min`].filter(Boolean);
+                message = `Programado en ${parts.join(" ")}`;
+            }
+        }
+        saveStatus.textContent = schedule.shutdown === true ? `${message} · Apagado automático` : message;
+    }
+
     function showState(nextState, caption) {
         liveState = nextState;
         status.dataset.liveState = nextState;
@@ -424,6 +469,7 @@
 
     function handleUnavailable() {
         renderWorldFacts(null, null);
+        renderServerSave(lastSaveSchedule, "unavailable");
         liveEvents = [];
         raidRecords = [];
         raidStatus = null;
@@ -462,6 +508,7 @@
         }
         lastSnapshot = timestamp;
         renderWorldFacts(data.world, data.boosted);
+        renderServerSave(data.serverSave, data.world?.state);
         showState("live", liveEvents.length ? `${liveEvents.length} ${liveEvents.length === 1 ? "aviso público" : "avisos públicos"}` : "Sin avisos públicos activos");
     }
 

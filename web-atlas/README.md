@@ -31,6 +31,12 @@ El observador consulta cada 10 segundos el estado de boost que ofrece el protoco
 
 La ficha muestra el GIF correspondiente de `images/monsters/` de MyAAC. La barra verde indica el aspecto a vida completa de la muestra. Si falta el sprite, la ficha conserva el nombre y el estado de la selección.
 
+## Server Save
+
+La ficha calcula el horario a partir de `data/scripts/globalevents/serversave.lua` y del intervalo de avisos en `config.lua`. La configuración actual de Global empieza a avisar a las 09:55 y ejecuta el guardado con apagado a las 10:00, hora de Ciudad de México. La cuenta regresiva aparece mientras el protocolo de estado confirma el mundo en línea. El horario describe la programación, no la confirmación de que el guardado terminó.
+
+Si el juego se aloja en otra zona horaria, configura `GLOBAL_ATLAS_SERVER_TIMEZONE` en la web con la zona IANA que usa TFS.
+
 ## Capa de avisos
 
 La plantilla consulta su ruta MyAAC de avisos cada 15 segundos. Incluye publicaciones y avisos públicos de los últimos siete días. Un prefijo que coincida con una ciudad del atlas, como `[Carlin]`, ubica la publicación en su marcador. Las publicaciones sin prefijo se muestran como avisos del mundo. Los elementos ocultos se excluyen en la consulta.

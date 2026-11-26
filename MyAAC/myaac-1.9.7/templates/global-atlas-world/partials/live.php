@@ -148,6 +148,7 @@ try {
         'events' => $events,
         'world' => $world,
         'boosted' => $boosted,
+        'serverSave' => atlasServerSaveSchedule($config['server_path'], $config['lua'], $now),
         'raidStatus' => $world['state'] === 'offline' ? 'offline' : 'unavailable',
         'raidRecords' => $raid ? [$raid] : [],
     ];

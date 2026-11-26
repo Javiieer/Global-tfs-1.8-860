@@ -43,6 +43,12 @@ $atlas = $manifestJson ? json_decode($manifestJson, true) : null;
                     alt="" width="64" height="64" decoding="async" hidden>
             </div>
         </div>
+        <div class="world-fact save-fact">
+            <p class="eyebrow">SERVER SAVE</p>
+            <strong><time data-save-time>—</time></strong>
+            <p data-save-window>Consultando el horario</p>
+            <p class="save-status" data-save-status></p>
+        </div>
     </div>
     <?php if ($atlas): ?>
         <script type="application/json" data-manifest><?= json_encode($atlas, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
