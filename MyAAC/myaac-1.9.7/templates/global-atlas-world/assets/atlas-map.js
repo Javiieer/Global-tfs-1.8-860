@@ -9,9 +9,11 @@
     const manifest = manifestElement ? JSON.parse(manifestElement.textContent) : null;
     const normalize = (value) => value.toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
     const towns = manifest?.towns ?? [];
+    const rashidList = find("[data-rashid]");
+    const places = rashidList ? [...towns, ...(manifest?.npcs ?? [])] : towns;
     const featured = new Set(["rookgaard", "thais", "carlin"]);
     const townById = new Map(towns.map((town) => [town.id, town]));
-    const townBySearch = new Map(towns.flatMap((town) =>
+    const townBySearch = new Map(places.flatMap((town) =>
         [town.id, town.name, ...(town.aliases ?? [])].map((name) => [normalize(name), town])));
     const viewport = find("[data-viewport]");
     const raster = find("[data-raster]");
@@ -29,6 +31,7 @@
     const pointers = new Map();
     const markerById = new Map();
     const quickButtons = [...root.querySelectorAll("[data-town]")];
+    const npcButtons = [...root.querySelectorAll("[data-npc]")];
     let selection = null;
     let frame = 0;
     let initialized = false;
@@ -121,7 +124,7 @@
             shownTiles.delete(key);
         }
 
-        const displayTowns = [...towns].sort((a, b) => {
+        const displayTowns = [...places].sort((a, b) => {
             const priority = (town) => town.id === selection?.id ? 2 : Number(featured.has(town.id));
             return priority(b) - priority(a);
         });
@@ -141,6 +144,7 @@
             const position = labelWest ? west : east;
             button.hidden = town.z !== view.floor || x < 13 || y < 15 || x > width - 20 || y > height - 15
                 || (!selected && occluded(position))
+                || (town.kind === "npc" && !selected && !rashidList?.open)
                 || (preview && !featured.has(town.id) && !selected && view.scale < .52);
             if (!button.hidden) {
                 placed.push(position);
@@ -162,14 +166,15 @@
                 : Math.max(view.scale, preview ? .78 : 1.27);
         }
         if (viewport) {
-            find("[data-place-kind]").textContent = town ? "TEMPLO DE LA CIUDAD" : "REGISTRO DEL ATLAS";
+            find("[data-place-kind]").textContent = town?.kind === "npc" ? "MERCADER ITINERANTE"
+                : (town ? "TEMPLO DE LA CIUDAD" : "REGISTRO DEL ATLAS");
             find("[data-place-name]").textContent = town?.name ?? "Ciudades del Global";
             find("[data-place-copy]").textContent = town?.description ?? "Selecciona una ciudad para ver su ficha en el atlas.";
             const floor = find("[data-place-floor]");
             floor.hidden = !town;
-            floor.textContent = town ? `Piso ${town.z}` : "";
-            for (const button of [...markerById.values(), ...quickButtons]) {
-                button.setAttribute("aria-pressed", String(button.dataset.town === town?.id));
+            floor.textContent = town?.kind === "npc" ? `Piso ${town.z} · ${town.x}, ${town.y}` : (town ? `Piso ${town.z}` : "");
+            for (const button of [...markerById.values(), ...quickButtons, ...npcButtons]) {
+                button.setAttribute("aria-pressed", String((button.dataset.town ?? button.dataset.npc) === town?.id));
             }
         }
         updateFloorControls();
@@ -220,10 +225,17 @@
         form.addEventListener("submit", (event) => {
             event.preventDefault();
             const query = normalize(input.value);
+            if (query === "rashid" && rashidList) {
+                note.hidden = true;
+                rashidList.open = true;
+                rashidList.scrollIntoView({ block: "nearest" });
+                rashidList.querySelector("summary").focus({ preventScroll: true });
+                return;
+            }
             const town = townBySearch.get(query) ?? (query ? towns.find((place) => place.id.startsWith(query)) : null);
             note.hidden = Boolean(town);
             if (!town) {
-                note.textContent = "No encontramos esa ciudad.";
+                note.textContent = "No encontramos ese lugar.";
                 return;
             }
             selectTown(town, true);
@@ -282,7 +294,8 @@
         eventList.hidden = liveState !== "live";
         eventList.replaceChildren();
         if (eventList.hidden) return;
-        const events = selection ? liveEvents.filter((event) => event.city === selection.id || !event.city) : liveEvents;
+        const selectionCity = selection?.city ?? selection?.id;
+        const events = selection ? liveEvents.filter((event) => event.city === selectionCity || !event.city) : liveEvents;
         const heading = document.createElement("p");
         heading.className = "eyebrow";
         heading.textContent = "AVISOS PÚBLICOS";
@@ -322,7 +335,7 @@
             }[currentRaidState];
             raids.append(title, note);
             for (const record of raidRecords) {
-                if (selection && selection.id !== record.city) continue;
+                if (selection && selectionCity !== record.city) continue;
                 const card = document.createElement("div");
                 card.className = "raid-record";
                 const name = document.createElement("button");
@@ -350,6 +363,22 @@
     const liveLabel = find("[data-live-label]");
     const liveCaption = find("[data-live-caption]");
     const dateFormat = new Intl.DateTimeFormat("es-MX", { dateStyle: "short", timeStyle: "short", timeZone: "America/Mexico_City" });
+    const boostDate = new Intl.DateTimeFormat("es-MX", { dateStyle: "medium", timeZone: "UTC" });
+    const countFormat = new Intl.NumberFormat("es-MX");
+
+    function renderWorldFacts(world, boost) {
+        const liveCount = world?.state === "online" && Number.isSafeInteger(world.players) && world.players >= 0;
+        find("[data-world-count]").textContent = liveCount ? countFormat.format(world.players) : "—";
+        find("[data-world-status]").textContent = liveCount ? "Global en línea"
+            : (world?.state === "offline" ? "Global sin conexión" : "Conteo sin confirmar");
+        const day = typeof boost?.date === "string" ? new Date(boost.date + "T00:00:00Z") : null;
+        const knownBoost = day && Number.isFinite(day.valueOf()) && ["live", "saved"].includes(boost.state)
+            && typeof boost.name === "string" && boost.name.trim();
+        find("[data-boost-name]").textContent = knownBoost ? boost.name.slice(0, 70) : "—";
+        find("[data-boost-status]").textContent = knownBoost
+            ? (boost.state === "live" ? "Confirmada por Global" : `Última selección guardada · ${boostDate.format(day)} (UTC)`)
+            : "Selección sin confirmar";
+    }
 
     function showState(nextState, caption) {
         liveState = nextState;
@@ -364,6 +393,7 @@
     }
 
     function handleUnavailable() {
+        renderWorldFacts(null, null);
         liveEvents = [];
         raidRecords = [];
         raidStatus = null;
@@ -401,13 +431,15 @@
             }
         }
         lastSnapshot = timestamp;
+        renderWorldFacts(data.world, data.boosted);
         showState("live", liveEvents.length ? `${liveEvents.length} ${liveEvents.length === 1 ? "aviso público" : "avisos públicos"}` : "Sin avisos públicos activos");
     }
 
     if (viewport && manifest) {
-        for (const town of towns) {
+        for (const town of places) {
             const button = document.createElement("button");
             button.className = "map-marker";
+            if (town.kind === "npc") button.classList.add("npc-marker");
             button.type = "button";
             button.dataset.town = town.id;
             button.textContent = town.name;
@@ -422,6 +454,18 @@
         for (const button of quickButtons) {
             button.disabled = !townById.has(button.dataset.town);
             button.addEventListener("click", () => selectTown(townById.get(button.dataset.town), true));
+        }
+        if (rashidList) {
+            if (window.location.hash === "#rashid") rashidList.open = true;
+            rashidList.addEventListener("toggle", scheduleDraw);
+            for (const button of npcButtons) {
+                const npc = townBySearch.get(normalize(button.dataset.npc));
+                button.addEventListener("click", () => {
+                    selectTown(npc, true);
+                    viewport.scrollIntoView({ block: "nearest" });
+                    viewport.focus({ preventScroll: true });
+                });
+            }
         }
         if (!preview) wireExplorer();
         new ResizeObserver(() => {
@@ -511,7 +555,7 @@
         pollRaid();
     }
 
-    if (root.dataset.feed && manifest) {
+    if (root.dataset.feed) {
         let request = null;
         let timer = 0;
         async function poll() {

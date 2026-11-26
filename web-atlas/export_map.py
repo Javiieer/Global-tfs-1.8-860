@@ -7,6 +7,7 @@ import math
 import mmap
 import re
 import struct
+import xml.etree.ElementTree as ET
 from collections import defaultdict
 from pathlib import Path
 
@@ -32,7 +33,7 @@ NOTES = {
     "venore": "Ciudad sobre canales y pantanos. El marcador señala su templo.",
     "kazordoon": "Ciudad enana tallada en la montaña. Cambia de piso para explorar sus niveles.",
     "porthope": "Puerto en la costa de la jungla de Tiquanda. El marcador señala su templo.",
-    "svarground": "Asentamiento en el archipiélago helado. El marcador señala su templo.",
+    "svargrond": "Asentamiento en el archipiélago helado. El marcador señala su templo.",
     "libertybay": "Ciudad portuaria de Vandura. El marcador señala su templo.",
     "yalahar": "Ciudad amurallada dividida en barrios. El marcador señala su templo.",
 }
@@ -229,10 +230,35 @@ def intersects_tile(bounds, tile):
     return x < east and x + TILE_SIZE > west and y < south and y + TILE_SIZE > north
 
 
-def write_atlas(output, tiles, towns, counts, revision, region):
+def rashid_locations(spawns, tiles, towns, region):
+    if not spawns or not spawns.is_file():
+        return []
+    cities = [town for town in towns if not town.get("area")]
+    if not cities:
+        return []
+    locations = []
+    for spawn in ET.parse(spawns).getroot().findall("spawn"):
+        for npc in spawn.findall("npc"):
+            if npc.get("name", "").casefold() != "rashid":
+                continue
+            x = int(spawn.attrib["centerx"]) + int(npc.attrib["x"])
+            y = int(spawn.attrib["centery"]) + int(npc.attrib["y"])
+            z = int(npc.get("z", spawn.attrib["centerz"]))
+            if not contains(region, x, y) or (z, x // TILE_SIZE, y // TILE_SIZE) not in tiles:
+                continue
+            city = min(cities, key=lambda town: (x - town["x"]) ** 2 + (y - town["y"]) ** 2)
+            locations.append({
+                "id": f"rashid-{x}-{y}-{z}", "name": f"Rashid · {city['name']}",
+                "kind": "npc", "city": city["id"], "x": x, "y": y, "z": z,
+                "description": f"Punto de aparición configurado en {city['name']}. El mapa no confirma su presencia actual.",
+            })
+    return sorted(locations, key=lambda point: (point["name"], point["z"]))
+
+
+def write_atlas(output, tiles, towns, counts, revision, region, npcs):
     destination = output / revision
     destination.mkdir(parents=True, exist_ok=True)
-    manifest = {"revision": revision, "tileSize": TILE_SIZE, "towns": towns, "floors": {}, "areas": {}}
+    manifest = {"revision": revision, "tileSize": TILE_SIZE, "towns": towns, "npcs": npcs, "floors": {}, "areas": {}}
     if any(town.get("area") == "pyre" for town in towns):
         manifest["areas"]["pyre"] = {"bounds": PYRE_BOUNDS, "floors": []}
     palette = atlas_palette()
@@ -279,6 +305,7 @@ def main():
     parser.add_argument("--otb", type=Path, default=SERVER / "data/items/items.otb")
     parser.add_argument("--dat", type=Path, default=ROOT / "AstraClient-main/data/things/860/Tibia.dat")
     parser.add_argument("--output", type=Path, default=TEMPLATE / "tiles")
+    parser.add_argument("--spawns", type=Path, help="XML de spawns autorizado para el mapa seleccionado")
     parser.add_argument("--region", type=int, nargs=4, default=(31744, 30976, 33536, 33280),
                         metavar=("OESTE", "NORTE", "ESTE", "SUR"))
     args = parser.parse_args()
@@ -295,14 +322,17 @@ def main():
     print(f"{len(colors):,} colores de minimapa, leyendo {args.map.name}…", flush=True)
     include_pyre = args.map.resolve() == (SERVER / "data/world/OTMap-ClientID.otbm").resolve()
     tiles, towns, counts = collect(args.map, colors, args.region, include_pyre)
+    spawns = args.spawns or (args.map.with_name("OTMap-spawn.xml") if include_pyre else None)
+    npcs = rashid_locations(spawns, tiles, towns, args.region)
     digest = hashlib.sha256()
     digest.update(struct.pack("<4I?", *args.region, include_pyre))
-    for path in (args.map, args.otb, args.dat, metadata, sidecar, Path(__file__)):
-        if path.is_file():
+    for path in (args.map, args.otb, args.dat, metadata, sidecar, Path(__file__), spawns):
+        if path and path.is_file():
             with path.open("rb") as stream:
                 digest.update(hashlib.file_digest(stream, "sha256").digest())
-    write_atlas(args.output, tiles, towns, counts, digest.hexdigest()[:16], args.region)
+    write_atlas(args.output, tiles, towns, counts, digest.hexdigest()[:16], args.region, npcs)
     print("Ciudades:", ", ".join(town["name"] for town in towns))
+    print("Rashid:", ", ".join(place["name"] for place in npcs))
 
 
 if __name__ == "__main__":

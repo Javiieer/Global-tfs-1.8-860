@@ -24,6 +24,18 @@ $atlas = $manifestJson ? json_decode($manifestJson, true) : null;
             <span data-live-caption>Capa de avisos sin conexión</span>
         </div>
     </header>
+    <div class="world-facts" aria-live="polite">
+        <div class="world-fact">
+            <p class="eyebrow">JUGADORES EN LÍNEA</p>
+            <strong data-world-count>—</strong>
+            <p data-world-status>Consultando Global</p>
+        </div>
+        <div class="world-fact">
+            <p class="eyebrow">CRIATURA POTENCIADA</p>
+            <strong data-boost-name>—</strong>
+            <p data-boost-status>Consultando el último registro</p>
+        </div>
+    </div>
     <?php if ($atlas): ?>
         <script type="application/json" data-manifest><?= json_encode($atlas, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
         <div class="atlas-frame">
@@ -38,6 +50,10 @@ $atlas = $manifestJson ? json_decode($manifestJson, true) : null;
                                     <option value="<?= $e($town['name']) ?>"></option>
                                     <?php foreach ($town['aliases'] ?? [] as $alias): ?><option value="<?= $e($alias) ?>"></option><?php endforeach; ?>
                                 <?php endforeach; ?>
+                                <?php if (!empty($atlas['npcs'])): ?>
+                                    <option value="Rashid"></option>
+                                    <?php foreach ($atlas['npcs'] as $npc): ?><option value="<?= $e($npc['name']) ?>"></option><?php endforeach; ?>
+                                <?php endif; ?>
                             </datalist>
                             <button type="submit">Buscar</button>
                         </div>
@@ -88,6 +104,17 @@ $atlas = $manifestJson ? json_decode($manifestJson, true) : null;
                         <?php endforeach; ?>
                     </div>
                     <?php if ($mapPage): ?>
+                        <?php if (!empty($atlas['npcs'])): ?>
+                            <details class="rashid-list" id="rashid" data-rashid>
+                                <summary>Rashid <span>· <?= count($atlas['npcs']) ?> ubicaciones</span></summary>
+                                <p>Puntos de aparición configurados en Global.</p>
+                                <ul>
+                                    <?php foreach ($atlas['npcs'] as $npc): ?>
+                                        <li><button type="button" data-npc="<?= $e($npc['id']) ?>"><?= $e(str_replace('Rashid · ', '', $npc['name'])) ?> <small>Piso <?= (int) $npc['z'] ?></small></button></li>
+                                    <?php endforeach; ?>
+                                </ul>
+                            </details>
+                        <?php endif; ?>
                         <div class="city-events" data-events hidden></div>
                     <?php else: ?>
                         <a class="atlas-button secondary map-open" href="<?= $mapLink ?>">Abrir atlas</a>

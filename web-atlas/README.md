@@ -21,6 +21,14 @@ py web-atlas/export_map.py
 
 El exportador lee `OTMap-ClientID.otbm`, la correspondencia de IDs del mapa, el catálogo `items.otb` y los colores del minimapa de `Tibia.dat`. Genera teselas PNG y un manifiesto con templos de ciudades públicas y descripciones en español. El mapa de Global incluye la región principal y un recuadro en el que se puede buscar Pyre o Dragons Mountain. La opción `--region OESTE NORTE ESTE SUR` cambia la región principal. La carpeta generada `tiles/` queda fuera de Git.
 
+El atlas toma los puntos de Rashid de `OTMap-spawn.xml`. La ficha permite abrir el piso y la casilla configurada. El script de Rashid usa el día de la semana para sus misiones. En los puntos de aparición revisados no hay una condición de día, por lo que la web presenta ubicaciones configuradas sin afirmar en cuál está activo.
+
+## Jugadores y criatura potenciada
+
+El contador pide al protocolo público de TFS la identidad del mundo y el total de jugadores cada 15 segundos. Solo muestra una cifra si Global responde con su identidad esperada. El valor cero se reserva para una respuesta real con cero jugadores.
+
+La criatura potenciada viene del registro del observador cuando Global está en línea y la selección se observó en el día UTC vigente. Como alternativa, la web consulta la última selección guardada en `game_storage` y la muestra con su fecha UTC. El observador lee el mismo registro local y no modifica la selección del juego.
+
 ## Capa de avisos
 
 La plantilla consulta su ruta MyAAC de avisos cada 15 segundos. Incluye publicaciones y avisos públicos de los últimos siete días. Un prefijo que coincida con una ciudad del atlas, como `[Carlin]`, ubica la publicación en su marcador. Las publicaciones sin prefijo se muestran como avisos del mundo. Los elementos ocultos se excluyen en la consulta.

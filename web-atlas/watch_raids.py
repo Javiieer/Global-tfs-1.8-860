@@ -16,6 +16,7 @@ SPAWN_ATTEMPT = re.compile(rb"\[WARNING \] Area spawn could not place monster (?
 CLOSURE = re.compile(rb"\[INFO    \] \[Raid\] Saved \d+ generated monsters in \d+ spawn blocks to [^\r\n]*[/\\]dragonsMountainSpawn\.xml")
 SHUTDOWN = re.compile(rb"\[INFO    \] (?:SHUTTING DOWN|Starting shutdown sequence\.\.\.|Shutdown complete\.|\[Raids\] Shutdown completed)")
 SAVE_ERROR = re.compile(rb"\[ERROR   \] \[Error - Raid::saveSpawnFile\] ")
+BOOST_CHANGE = re.compile(rb"\[INFO    \] (?:>> )?Boosted Creature (?:changed to|restored): ([A-Za-z][A-Za-z '-]{0,63})")
 MAX_READ = 512 * 1024
 # The current five spawn stages run one second apart after the announcement.
 # This extra time bounds how long an unresolved signal can appear on the web.
@@ -32,12 +33,15 @@ class RaidObserver:
         self.pending = b""
         self.ready = False
         self.phase = None
+        self.boost = None
         self.deadline = 0.0
         self.connected = False
 
     def read(self, connected, now):
         if not connected or not self.connected:
             self.phase = None
+        if self.connected and not connected:
+            self.boost = None
         self.connected = connected
         try:
             with self.log.open("rb") as stream:
@@ -61,6 +65,7 @@ class RaidObserver:
                         last_online == last_shutdown == -1 and self.online_banner in startup
                     )
                     self.phase = None
+                    self.boost = None
                     self.pending = b""
                 else:
                     recent = stream.read(MAX_READ)
@@ -79,16 +84,21 @@ class RaidObserver:
             self.identity = None
             self.ready = False
             self.phase = None
+            self.boost = None
         if self.phase and now >= self.deadline:
             self.phase = None
 
     def observe(self, line, now):
-        if self.online_banner in line:
+        boost = BOOST_CHANGE.fullmatch(line)
+        if boost:
+            self.boost = {"name": boost[1].decode("ascii"), "day": int(now // 86400)}
+        elif self.online_banner in line:
             self.ready = True
             self.phase = None
         elif SHUTDOWN.fullmatch(line):
             self.ready = False
             self.phase = None
+            self.boost = None
         elif self.phase and (CLOSURE.fullmatch(line) or SAVE_ERROR.match(line)):
             self.phase = None
         elif self.connected and self.ready:
@@ -105,6 +115,8 @@ class RaidObserver:
         return {
             "observedAt": round(now * 1000),
             "state": state,
+            "boosted": self.boost if state == "watching" and self.boost
+            and self.boost["day"] == int(now // 86400) else None,
             "raid": {
                 "phase": self.phase,
                 "expiresAt": round(self.deadline * 1000),
@@ -165,7 +177,7 @@ def main():
         now = time.time()
         observer.read(connected, now)
         snapshot = observer.snapshot(now)
-        state = (snapshot["state"], snapshot["raid"])
+        state = (snapshot["state"], snapshot["raid"], snapshot["boosted"])
         if state != observed_state or tick >= next_heartbeat:
             try:
                 write_snapshot(args.snapshot, snapshot)

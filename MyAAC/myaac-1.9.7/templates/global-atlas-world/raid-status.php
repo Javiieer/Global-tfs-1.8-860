@@ -12,25 +12,21 @@ if (!in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) {
     exit;
 }
 
-$stack = (getenv('LOCALAPPDATA') ?: sys_get_temp_dir()) . '/Server860Stack';
-$path = getenv('GLOBAL_ATLAS_RAID_STATE') ?: $stack . '/atlas-web/raid-status.json';
-$raw = @file_get_contents($path, false, null, 0, 2048);
-$snapshot = $raw === false ? null : json_decode($raw, true);
+require __DIR__ . '/partials/observation.php';
 $now = (int) round(microtime(true) * 1000);
-$observedAt = $snapshot['observedAt'] ?? null;
-$state = $snapshot['state'] ?? null;
-if (!is_int($observedAt) || $observedAt > $now + 1000 || $observedAt < $now - 3000
-    || !in_array($state, ['offline', 'unavailable', 'watching'], true)) {
+$snapshot = atlasObservation($now);
+if (!$snapshot) {
     echo '{"state":"unavailable","raid":null}';
     exit;
 }
+$state = $snapshot['state'];
 
 $raid = null;
 if ($state === 'watching') {
     $phase = $snapshot['raid']['phase'] ?? null;
     $expiresAt = $snapshot['raid']['expiresAt'] ?? null;
     if (in_array($phase, ['announced', 'executing'], true) && is_int($expiresAt)
-        && $expiresAt > $now && $expiresAt <= $observedAt + 8000) {
+        && $expiresAt > $now && $expiresAt <= $snapshot['observedAt'] + 8000) {
         $raid = ['phase' => $phase, 'remainingMs' => min(8000, $expiresAt - $now)];
     }
 }

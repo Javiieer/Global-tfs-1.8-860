@@ -1,5 +1,6 @@
 <?php
 defined('MYAAC') or die('Direct access not allowed!');
+require __DIR__ . '/world.php';
 
 function atlasPlainText(string $html, int $length): string
 {
@@ -112,29 +113,6 @@ function atlasRecordedDragons(string $serverPath, string $logDirectory, int $now
     return null;
 }
 
-function atlasRaidStatus(array $lua): string
-{
-    if (!setting('core.status_enabled')) {
-        return 'unavailable';
-    }
-    $host = setting('core.status_ip') ?: ($lua['ip'] ?? '127.0.0.1');
-    $port = (int) (setting('core.status_port') ?: ($lua['statusProtocolPort'] ?? $lua['status_port'] ?? $lua['statusPort'] ?? 7171));
-    if (filter_var($host, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6)) {
-        $host = '[' . $host . ']';
-    } elseif (!preg_match('/^[A-Za-z0-9.-]+$/D', $host)) {
-        return 'unavailable';
-    }
-    if ($port < 1 || $port > 65535) {
-        return 'unavailable';
-    }
-    $socket = @stream_socket_client("tcp://$host:$port", $errno, $error, 0.35);
-    if (!$socket) {
-        return 'offline';
-    }
-    fclose($socket);
-    return 'unavailable';
-}
-
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 header('X-Content-Type-Options: nosniff');
@@ -157,6 +135,8 @@ try {
     }
     $now = time();
     $events = atlasAnnouncements($db, $places, $now);
+    $world = atlasWorldStatus($config['lua']);
+    $boosted = atlasBoostedCreature($db, $config['server_path'], $world['state'] === 'online', $now);
     $raid = isset($places['pyre']) ? atlasRecordedDragons(
         $config['server_path'],
         getenv('GLOBAL_ATLAS_RAID_LOG_DIR') ?: '',
@@ -166,7 +146,9 @@ try {
         'source' => 'live',
         'updatedAt' => gmdate('c', $now),
         'events' => $events,
-        'raidStatus' => atlasRaidStatus($config['lua']),
+        'world' => $world,
+        'boosted' => $boosted,
+        'raidStatus' => $world['state'] === 'offline' ? 'offline' : 'unavailable',
         'raidRecords' => $raid ? [$raid] : [],
     ];
     echo json_encode($response, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
