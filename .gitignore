@@ -38,7 +38,13 @@ build/
 out/
 /Mapas candidatos/
 /NexaMap-Editor-master/
-/MyAAC/
+/MyAAC/*
+!/MyAAC/myaac-1.9.7/
+/MyAAC/myaac-1.9.7/*
+!/MyAAC/myaac-1.9.7/templates/
+/MyAAC/myaac-1.9.7/templates/*
+!/MyAAC/myaac-1.9.7/templates/global-atlas-world/
+/MyAAC/myaac-1.9.7/templates/global-atlas-world/tiles/
 /AstraClient-main/data/things/
 /AstraClient-main/data/minimap/
 /forgottenserver-downgrade-1.8-8.60-main/tools/quest-audit/resultados/cache-mapa.json

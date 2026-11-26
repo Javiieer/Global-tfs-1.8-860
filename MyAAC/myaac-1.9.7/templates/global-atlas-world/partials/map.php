@@ -1,0 +1,95 @@
+<?php
+defined('MYAAC') or die('Direct access not allowed!');
+
+$manifest = __DIR__ . '/../tiles/manifest.json';
+$manifestJson = is_file($manifest) ? file_get_contents($manifest) : false;
+$atlas = $manifestJson ? json_decode($manifestJson, true) : null;
+?>
+<section class="atlas-section<?= $mapPage ? ' full-atlas' : '' ?>" aria-labelledby="atlas-heading"
+    data-atlas data-view="<?= $mapPage ? 'full' : 'preview' ?>"
+    data-tiles="<?= $assets ?>/tiles" data-feed="<?= $e($feed) ?>">
+    <header class="section-heading split-heading">
+        <div>
+            <p class="eyebrow">CARTOGRAFÍA DEL REINO</p>
+            <?php if ($mapPage): ?>
+                <h1 id="atlas-heading">Atlas del mundo</h1>
+            <?php else: ?>
+                <h2 id="atlas-heading">Atlas del mundo</h2>
+            <?php endif; ?>
+            <p>Encuentra ciudades y recorre los pisos del mapa Global.</p>
+        </div>
+        <div class="live-summary" data-live-state="demo" role="status">
+            <span class="live-pill" data-live-label>Demo</span>
+            <span data-live-caption>Capa de avisos sin conexión</span>
+        </div>
+    </header>
+    <?php if ($atlas): ?>
+        <script type="application/json" data-manifest><?= json_encode($atlas, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
+        <div class="atlas-frame">
+            <?php if ($mapPage): ?>
+                <div class="map-toolbar">
+                    <form class="map-search" data-search>
+                        <label for="city-search">Buscar ciudad</label>
+                        <div class="search-row">
+                            <input id="city-search" type="search" list="atlas-cities" placeholder="Ej. Rookgaard" autocomplete="off" required>
+                            <datalist id="atlas-cities">
+                                <?php foreach ($atlas['towns'] as $town): ?><option value="<?= $e($town['name']) ?>"></option><?php endforeach; ?>
+                            </datalist>
+                            <button type="submit">Buscar</button>
+                        </div>
+                        <span class="search-message" data-search-message role="status" hidden></span>
+                    </form>
+                    <div class="floor-controls">
+                        <label for="atlas-floor">Piso</label>
+                        <div class="floor-row">
+                            <button type="button" data-floor-step="-1" aria-label="Subir un piso">↑</button>
+                            <select id="atlas-floor" data-floor>
+                                <?php foreach (array_keys($atlas['floors']) as $floor): ?>
+                                    <option value="<?= (int) $floor ?>"<?= $floor === 7 ? ' selected' : '' ?>><?= $floor === 7 ? '7 · Superficie' : (int) $floor ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                            <button type="button" data-floor-step="1" aria-label="Bajar un piso">↓</button>
+                        </div>
+                    </div>
+                </div>
+            <?php endif; ?>
+            <div class="map-layout">
+                <div class="map-viewport" data-viewport<?= $mapPage ? ' tabindex="0"' : '' ?> role="region"
+                    aria-label="<?= $mapPage ? 'Mapa del mundo. Usa las flechas para mover y los signos más y menos para acercar o alejar.' : 'Vista previa del mapa del mundo' ?>">
+                    <div class="map-layer" data-raster aria-hidden="true"></div>
+                    <div class="map-layer marker-layer" data-markers></div>
+                    <div class="map-compass" aria-hidden="true"><span>N</span><b>✧</b></div>
+                    <?php if ($mapPage): ?>
+                        <div class="zoom-controls">
+                            <button type="button" data-zoom="1" aria-label="Acercar">+</button>
+                            <button type="button" data-zoom="-1" aria-label="Alejar">−</button>
+                            <button type="button" data-reset aria-label="Volver a la vista del mundo" title="Vista del mundo">⌾</button>
+                        </div>
+                    <?php endif; ?>
+                </div>
+                <aside class="map-aside" aria-label="Guía del mapa">
+                    <div data-place aria-live="polite">
+                        <p class="eyebrow" data-place-kind>REGISTRO DEL ATLAS</p>
+                        <h3 data-place-name>Ciudades del Global</h3>
+                        <p data-place-copy>Selecciona una ciudad para ver su ficha en el atlas.</p>
+                        <p class="place-floor" data-place-floor hidden></p>
+                    </div>
+                    <div class="quick-cities" aria-label="Ciudades destacadas">
+                        <?php foreach (['Rookgaard', 'Thais', 'Carlin'] as $town): ?>
+                            <button type="button" data-town="<?= strtolower($town) ?>"><?= $town ?></button>
+                        <?php endforeach; ?>
+                    </div>
+                    <?php if ($mapPage): ?>
+                        <div class="city-events" data-events hidden></div>
+                    <?php else: ?>
+                        <a class="atlas-button secondary map-open" href="<?= $mapLink ?>">Abrir atlas</a>
+                    <?php endif; ?>
+                </aside>
+            </div>
+            <p class="map-credit"><span class="legend-symbol" aria-hidden="true"></span> Templo de la ciudad <span>·</span> Mapa base del servidor</p>
+        </div>
+        <noscript><p>Activa JavaScript para explorar el mapa interactivo.</p></noscript>
+    <?php else: ?>
+        <p class="empty-news">El mapa base aún no está disponible en esta instalación.</p>
+    <?php endif; ?>
+</section>

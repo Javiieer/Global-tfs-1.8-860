@@ -1,0 +1,13 @@
+<article class="atlas-article">
+    <header>
+        <div class="atlas-article-meta">
+            <time datetime="{{ date|date('Y-m-d') }}">{{ date|date(setting('core.news_date_format')) }}</time>
+            {% if setting('core.news_author') and author is not empty %}<span>{{ author }}</span>{% endif %}
+        </div>
+        <h3>{{ title }}</h3>
+    </header>
+    <div class="atlas-article-body">{{ content|raw }}</div>
+    {% if comments is not null %}
+        <a class="atlas-comments" href="{{ comments }}">Comentar noticia</a>
+    {% endif %}
+</article>
