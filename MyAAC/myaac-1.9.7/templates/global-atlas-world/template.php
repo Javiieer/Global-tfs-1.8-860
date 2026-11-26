@@ -8,11 +8,14 @@ $section = PAGE === 'news' ? ($_GET['atlas'] ?? '') : '';
 $mapPage = $section === 'mapa';
 $playPage = $section === 'jugar';
 $browserPage = $section === 'astra';
-$home = PAGE === 'news' && !$mapPage && !$playPage && !$browserPage;
+$streamsPage = $section === 'streamers';
+$home = PAGE === 'news' && !$mapPage && !$playPage && !$browserPage && !$streamsPage;
 $worldPage = $home || $mapPage;
 $mapLink = $link('news') . '?atlas=mapa';
 $playLink = $link('news') . '?atlas=jugar';
 $browserLink = $link('news') . '?atlas=astra';
+$streamsLink = $link('news') . '?atlas=streamers';
+if ($streamsPage) require __DIR__ . '/streams/manage.php';
 $siteHost = parse_url(BASE_URL, PHP_URL_HOST) ?: '';
 $tailnet = parse_url(BASE_URL, PHP_URL_SCHEME) === 'https' && str_ends_with($siteHost, '.ts.net');
 $astraReady = $browserPage && ($tailnet || in_array($siteHost, ['127.0.0.1', 'localhost'], true))
@@ -41,6 +44,7 @@ $heading = match (true) {
     $mapPage => $t('Atlas del mundo'),
     $playPage => $t('Cómo jugar'),
     $browserPage => $t('Astra en el navegador'),
+    $streamsPage => 'Streamers',
     str_starts_with(PAGE, 'news/archive') => $t('Noticias'),
     default => $labels[PAGE] ?? $title ?? 'Global',
 };
@@ -51,6 +55,7 @@ $navigation = [
     [$t('Cómo jugar'), $playLink, $playPage || $browserPage],
     [$t('Noticias'), $link('news/archive'), str_starts_with(PAGE, 'news/')],
     [$t('Rankings'), $link('highscores'), PAGE === 'highscores'],
+    ['Streamers', $streamsLink, $streamsPage],
 ];
 $menus = get_template_menus();
 if (!$menus) {
@@ -70,13 +75,15 @@ $archive = $link('news/archive');
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#101526">
     <link rel="icon" type="image/webp" href="<?= $assets ?>/assets/sello.webp">
-    <?php if (!$worldPage && !$playPage && !$browserPage): ?>
+    <?php if (!$worldPage && !$playPage && !$browserPage && !$streamsPage): ?>
         <link rel="stylesheet" href="<?= $e(BASE_URL . 'templates/kathrine/style.css') ?>">
     <?php endif; ?>
-    <link rel="stylesheet" href="<?= $assets ?>/assets/atlas.css?v=4">
+    <link rel="stylesheet" href="<?= $assets ?>/assets/atlas.css?v=5">
     <script src="<?= $e(BASE_URL . 'tools/basic.js') ?>"></script>
     <?php if ($worldPage): ?>
         <script src="<?= $assets ?>/assets/atlas-map.js?v=4" defer></script>
+    <?php elseif ($streamsPage): ?>
+        <script src="<?= $assets ?>/assets/streamers.js" defer></script>
     <?php elseif (!$playPage && !$browserPage): ?>
         <script src="<?= $assets ?>/assets/portal-language.js?v=1" defer></script>
     <?php endif; ?>
@@ -150,6 +157,8 @@ $archive = $link('news/archive');
                 </ol>
                 <p class="inline-links"><a href="<?= $link('ots-info') ?>"><?= $t('Rates y versión') ?></a><a href="<?= $link('exp-stages') ?>"><?= $t('Etapas de experiencia') ?></a><a href="<?= $mapLink ?>"><?= $t('Atlas del mundo') ?></a></p>
             </div>
+        <?php elseif ($streamsPage): ?>
+            <?php require __DIR__ . '/partials/streamers.php'; ?>
         <?php elseif ($browserPage): ?>
             <section class="wrap inner-page browser-page" aria-labelledby="page-title">
                 <header class="section-heading">
@@ -185,7 +194,7 @@ $archive = $link('news/archive');
         <?php endif; ?>
     </main>
 
-    <?php if (!$worldPage && !$playPage && !$browserPage): ?>
+    <?php if (!$worldPage && !$playPage && !$browserPage && !$streamsPage): ?>
         <script type="application/json" id="atlas-portal-language"><?= json_encode(
             array_replace(
                 $atlasLanguage === 'es'
