@@ -9,7 +9,7 @@ El 25 de noviembre de 2026 se probaron los siete sellos por separado con scouts 
 | Demonrage | El seguimiento de [Demonrage Seal](banshees-demonrage.md) confirmó los dos Warlocks, la secuencia de palancas, el traslado por la llama y el regreso. |
 | Sacrifice | El seguimiento de [Sacrifice Seal](banshees-sacrifice.md) confirmó la ofrenda individual, el rechazo del agua y de la ofrenda ajena, la llama y el regreso. |
 | True Path | El seguimiento de [True Path Seal](banshees-true-path.md) confirmó las diez baldosas seguras, la devolución por pisar una incorrecta, la llama y el retorno. |
-| Logic | Cuatro palancas alternaron y las hogueras observadas siguieron como Client ID 1998. La llama UID 50011 se pudo pisar sin traslado. Quedan el cambio de las hogueras y la validación de la combinación. |
+| Logic | El seguimiento de [Logic Seal](banshees-logic.md) confirmó las seis palancas, el rechazo de la combinación errónea y el paso con la combinación compartida. |
 | Kiss | La Reina contestó al diálogo y rechazó al scout por faltar Sacrifice. Queda comprobar el beso y el acceso a los premios con los seis sellos ganados en juego. |
 
 ## Causa comprobada en los pisos
