@@ -60,7 +60,8 @@ ambas puertas estaban selladas y volvió a probar la este tras rechazar
 el encargo. Al aceptar, cruzó la puerta este y bajó por la escalera a
 `32167,31936,8`. Luego subió, cruzó la norte por ambos lados, volvió por
 la este y regresó a Carlin con Captain Jack sin pagar otro viaje. El
-permiso se conservó entre inicios de sesión. El recorrido se reanudó
+permiso se conservó entre inicios de sesión y se verificó en MariaDB tras
+detener QA. El recorrido se reanudó
 en las posiciones guardadas cuando el tester se detuvo en el diálogo,
 en la escalera o al encontrar a Costello en el camino. [Plan, coordenadas y reportes](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/qa-transiciones/assets/qa/white-raven-warded-doors.md)
 
