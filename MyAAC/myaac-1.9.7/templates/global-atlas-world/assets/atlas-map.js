@@ -36,6 +36,7 @@
     let liveEvents = [];
     let raidRecords = [];
     let raidStatus = null;
+    let observedRaidState = null;
     let liveState = "demo";
 
     function scheduleDraw() {
@@ -306,16 +307,19 @@
             eventList.append(list);
         }
 
-        if (raidStatus) {
+        const currentRaidState = observedRaidState === "unavailable" ? raidStatus : (observedRaidState ?? raidStatus);
+        if (currentRaidState) {
             const raids = document.createElement("div");
             raids.className = "raid-records";
             const title = document.createElement("p");
             title.className = "eyebrow";
             title.textContent = "INCURSIONES";
             const note = document.createElement("p");
-            note.textContent = raidStatus === "offline"
-                ? "Global está sin conexión."
-                : "El estado de las incursiones activas no está disponible.";
+            note.textContent = {
+                offline: "Global está sin conexión.",
+                watching: "Detectando la ejecución de Dragons Mountain.",
+                unavailable: "El estado de las incursiones activas no está disponible.",
+            }[currentRaidState];
             raids.append(title, note);
             for (const record of raidRecords) {
                 if (selection && selection.id !== record.city) continue;
@@ -435,6 +439,76 @@
             }
             scheduleDraw();
         });
+    }
+
+    if (root.dataset.raidFeed && townById.has("pyre")) {
+        const beacon = find("[data-raid-beacon]");
+        const phaseLabel = find("[data-raid-phase]");
+        const pyreMarker = markerById.get("pyre");
+        let phase = null;
+        let expiryTimer = 0;
+        let pollTimer = 0;
+        let request = null;
+
+        function updateRaid(state, currentPhase = null, remainingMs = 0) {
+            const changed = observedRaidState !== state;
+            observedRaidState = state;
+            if (changed) renderEvents();
+            if (phase !== currentPhase) {
+                phase = currentPhase;
+                beacon.hidden = !phase;
+                beacon.dataset.phase = phase ?? "";
+                phaseLabel.textContent = { announced: "Incursión anunciada", executing: "Incursión en curso" }[phase] ?? "";
+                pyreMarker.classList.toggle("has-raid", Boolean(phase));
+            }
+            clearTimeout(expiryTimer);
+            if (phase) expiryTimer = setTimeout(() => updateRaid(observedRaidState), remainingMs);
+        }
+
+        async function pollRaid() {
+            if (document.hidden || !navigator.onLine || request) return;
+            clearTimeout(pollTimer);
+            const controller = new AbortController();
+            request = controller;
+            const timeout = setTimeout(() => controller.abort(), 1600);
+            try {
+                const response = await fetch(root.dataset.raidFeed, {
+                    cache: "no-store", credentials: "omit", redirect: "error", signal: controller.signal,
+                });
+                if (!response.ok) throw new Error("Incursiones no disponibles");
+                const snapshot = await response.json();
+                if (controller.signal.aborted || document.hidden || !navigator.onLine) return;
+                const state = ["offline", "watching", "unavailable"].includes(snapshot?.state)
+                    ? snapshot.state : "unavailable";
+                const raid = snapshot?.raid;
+                const valid = state === "watching" && ["announced", "executing"].includes(raid?.phase)
+                    && Number.isInteger(raid.remainingMs) && raid.remainingMs > 0 && raid.remainingMs <= 8000;
+                updateRaid(state, valid ? raid.phase : null, valid ? raid.remainingMs : 0);
+            } catch {
+                updateRaid("unavailable");
+            } finally {
+                clearTimeout(timeout);
+                request = null;
+                if (!document.hidden && navigator.onLine) pollTimer = setTimeout(pollRaid, 850);
+            }
+        }
+
+        find("[data-raid-jump]").addEventListener("click", () => {
+            selectTown(townById.get("pyre"), true);
+            viewport.focus({ preventScroll: true });
+        });
+        window.addEventListener("online", pollRaid);
+        const stop = () => {
+            request?.abort();
+            clearTimeout(pollTimer);
+            updateRaid("unavailable");
+        };
+        window.addEventListener("offline", stop);
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) stop();
+            else pollRaid();
+        });
+        pollRaid();
     }
 
     if (root.dataset.feed && manifest) {

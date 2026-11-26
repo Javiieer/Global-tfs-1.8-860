@@ -118,6 +118,11 @@
 .map-marker.label-west { grid-template-columns: auto 13px; padding: 0 12px 0 5px; transform: translate(calc(-100% + 18px), -50%); }
 .map-marker.label-west::before { order: 1; }
 .map-marker.has-alert::before { background: #f2ad79; box-shadow: 0 0 0 3px #8c493280; }
+.map-marker.has-raid::before { background: #bb4a32; border-color: #ffcf98; box-shadow: 0 0 0 3px #a94b34b3; }
+.raid-beacon { position: absolute; z-index: 3; top: 12px; left: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; max-width: calc(100% - 65px); padding: 6px 8px 6px 12px; border: 1px solid #a47149; background: #241c13f5; color: #ffe0b7; box-shadow: 0 3px 12px #13120c80; }
+.raid-beacon[data-phase="executing"] { border-color: #dd8c70; background: #351e18f5; }
+.raid-beacon strong, .raid-beacon span { display: block; font-size: .83rem; }
+.world-portal .raid-beacon button { min-height: 44px; padding: 5px 9px; border: 1px solid #aa7855; background: #3e291f; color: #ffe0b7; font-size: .83rem; }
 .map-compass { position: absolute; z-index: 2; top: 14px; right: 16px; display: grid; place-items: center; color: #e9cf9e; pointer-events: none; text-shadow: 0 2px 4px #0b1717; }
 .map-compass span { font: .82rem/1 var(--serif); }
 .map-compass b { font: 2.3rem/.9 var(--serif); }

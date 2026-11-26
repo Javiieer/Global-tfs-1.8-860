@@ -12,7 +12,8 @@ if (preg_match('~^/(?:images|templates|tools|system/(?:css|js|images))/[a-z0-9_.
     && is_file($root . $path)) {
     return false;
 }
-if (in_array($path, ['/tools/validate.php', '/tools/generate_account_number.php'], true)) {
+if (in_array($path, ['/tools/validate.php', '/tools/generate_account_number.php',
+        '/templates/global-atlas-world/raid-status.php'], true)) {
     $entry = $path;
 } elseif (preg_match('~^(?:/index\.php)?((?:/[a-z0-9_-]+)*/?)$~iD', $path, $matches)) {
     $entry = '/index.php';

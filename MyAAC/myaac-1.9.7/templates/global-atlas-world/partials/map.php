@@ -7,7 +7,8 @@ $atlas = $manifestJson ? json_decode($manifestJson, true) : null;
 ?>
 <section class="atlas-section<?= $mapPage ? ' full-atlas' : '' ?>" aria-labelledby="atlas-heading"
     data-atlas data-view="<?= $mapPage ? 'full' : 'preview' ?>"
-    data-tiles="<?= $assets ?>/tiles" data-feed="<?= $e($feed) ?>">
+    data-tiles="<?= $assets ?>/tiles" data-feed="<?= $e($feed) ?>"
+    <?php if ($mapPage): ?>data-raid-feed="<?= $assets ?>/raid-status.php"<?php endif; ?>>
     <header class="section-heading split-heading">
         <div>
             <p class="eyebrow">CARTOGRAFÍA DEL REINO</p>
@@ -63,6 +64,10 @@ $atlas = $manifestJson ? json_decode($manifestJson, true) : null;
                     <div class="map-layer marker-layer" data-markers></div>
                     <div class="map-compass" aria-hidden="true"><span>N</span><b>✧</b></div>
                     <?php if ($mapPage): ?>
+                        <div class="raid-beacon" data-raid-beacon hidden>
+                            <div role="status"><strong data-raid-phase></strong><span>Dragons Mountain</span></div>
+                            <button type="button" data-raid-jump>Ver en el mapa</button>
+                        </div>
                         <div class="zoom-controls">
                             <button type="button" data-zoom="1" aria-label="Acercar">+</button>
                             <button type="button" data-zoom="-1" aria-label="Alejar">−</button>

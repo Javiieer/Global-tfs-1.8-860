@@ -27,7 +27,17 @@ La plantilla consulta su ruta MyAAC de avisos cada 15 segundos. Incluye publicac
 
 El historial toma la última aparición de Dragons Mountain del archivo generado por TFS y la contrasta con el anuncio y el registro de guardado de Global. `GLOBAL_ATLAS_RAID_LOG_DIR` señala la carpeta de los registros de Global. El lanzador de la vista previa reconoce la carpeta local `Server860Stack`. El lector usa `tfs.out.log` y `tfs-restart-AAAAMMDD-HHMMSS.out.log`. La hora mostrada es la del archivo de aparición. Los registros y la respuesta web quedan separados. La respuesta solo incluye el lugar público, el nombre, la fecha y un resumen.
 
-El protocolo de estado de este TFS no indica si una raid sigue activa. La plantilla muestra este límite junto al historial. Si más adelante se dispone de un servicio que confirme incursiones activas, `GLOBAL_ATLAS_LIVE_PATH` admite una ruta JSON del mismo origen. Un servicio operativo sin eventos devuelve una lista vacía.
+### Ejecución de Dragons Mountain
+
+El observador de la web lee únicamente las líneas nuevas del registro de Global. Usa los mensajes que TFS ya emite y comprueba el puerto de estado configurado en el `config.lua` de Global. El mapa distingue el anuncio de la ejecución, que requiere una línea de intento de aparición. Retira la señal cuando termina el registro, cuando Global se desconecta o cuando caduca la observación. La vigencia de una señal es de hasta ocho segundos desde que se lee el anuncio. Esto no indica cuánto siguen vivas las criaturas después.
+
+```powershell
+py web-atlas/watch_raids.py
+```
+
+El proceso de la web usa el registro `Server860Stack/tfs.out.log` del lanzador habitual y escribe una instantánea en `Server860Stack/atlas-web/raid-status.json`, fuera de la web. Si el arranque de Global redirige su salida a otro archivo, indica el registro actual con `--log`. El valor de `GLOBAL_ATLAS_RAID_STATE` permite compartir otra ruta de la instantánea entre el observador y PHP. El navegador lee la instantánea aproximadamente cada segundo mientras el mapa está visible. Un historial anterior, un proceso de pruebas en otro puerto o una instantánea antigua no activan el marcador.
+
+`GLOBAL_ATLAS_LIVE_PATH` admite una ruta JSON del mismo origen para sustituir la fuente de avisos públicos. Un servicio operativo sin eventos devuelve una lista vacía.
 
 ```json
 {
