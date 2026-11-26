@@ -7,7 +7,7 @@ El 25 de noviembre de 2026 se probaron los siete sellos por separado con scouts 
 | Hidden | El seguimiento de [Hidden Seal](banshees-hidden.md) confirmó la escalera, el pick, la llama, el regreso y el progreso individual. |
 | Plague | El seguimiento de [Plague Seal](banshees-plague.md) confirmó la ofrenda de dos perlas, ambos portales, la llama, el regreso y el progreso individual. |
 | Demonrage | El seguimiento de [Demonrage Seal](banshees-demonrage.md) confirmó los dos Warlocks, la secuencia de palancas, el traslado por la llama y el regreso. |
-| Sacrifice | El vial creó un charco `2886` sobre UID 50013. Al pisar UID 50014, el scout permaneció en la llama. Queda registrar la ofrenda y habilitar el traslado. |
+| Sacrifice | El seguimiento de [Sacrifice Seal](banshees-sacrifice.md) confirmó la ofrenda individual, el rechazo del agua y de la ofrenda ajena, la llama y el regreso. |
 | True Path | AID 50014 y 50015 devolvieron el mismo aviso protegido. La llama queda sin verificar, pues el scout de su sala apareció en el templo. Queda validar la ruta según cada baldosa y comprobar la llama. |
 | Logic | Cuatro palancas alternaron y las hogueras observadas siguieron como Client ID 1998. La llama UID 50011 se pudo pisar sin traslado. Quedan el cambio de las hogueras y la validación de la combinación. |
 | Kiss | La Reina contestó al diálogo y rechazó al scout por faltar Sacrifice. Queda comprobar el beso y el acceso a los premios con los seis sellos ganados en juego. |
