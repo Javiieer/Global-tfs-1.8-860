@@ -80,6 +80,9 @@ local function ensureThingsLoaded()
   if not gameThings or gameThings.isLoaded() then
     return nil
   end
+  if gameThings.waitingForBrowserSprites and gameThings.waitingForBrowserSprites() then
+    return tr('Game sprites are still being prepared. Try signing in when they are ready.')
+  end
 
   if G.clientVersion then
     g_game.setClientVersion(G.clientVersion)

@@ -24,14 +24,15 @@ El emblema `templates/global-atlas-world/assets/global-860-crest.webp` se gener�
 
 ## Astra en el navegador
 
-El bot처n **Abrir Astra** en **C처mo jugar** abre el cliente 8.60 compilado a WebAssembly. En la primera sesi처n el navegador descarga el paquete de datos y puede guardarlo para pr처ximas partidas. El cliente abre en una pantalla completa de la misma web para que WebAssembly use aislamiento de origen.
+El bot처n **Abrir Astra** en **C처mo jugar** abre el cliente 8.60 compilado a WebAssembly. El paquete de inicio abre la pantalla de acceso. Los sprites de Global y los fondos del mapa del Battle Pass se preparan en segundo plano antes de entrar al mundo. El navegador verifica y puede guardar ambos paquetes para las pr처ximas partidas. El cliente abre en una pantalla completa de la misma web para que WebAssembly use aislamiento de origen.
 
 El paquete se genera con Emscripten 6.0.8 y `AstraClient-main/browser/build-wasm.ps1`. Si las dependencias antiguas rechazan CMake 4, configura con `-DCMAKE_POLICY_VERSION_MINIMUM=3.5` en `emcmake cmake`. Usa el directorio `dist` auditado que produce ese build.
 
-La vista previa admite `astraclient.data.gz` junto al paquete original para reducir la primera descarga. Genera el archivo comprimido a partir del `.data` de cada compilaci처n que instales.
+Para reducir la transferencia, genera Brotli y gzip en la copia que vas a servir, a partir de los archivos originales de cada compilaci처n auditada. La vista previa elige una variante compatible con el navegador.
 
 ```powershell
 py -m pip install "aiohttp>=3.12,<4"
+node web-atlas/compress_astra.cjs <directorio-dist>
 py web-atlas/astra_preview.py <directorio-dist> --origin https://<equipo>.<tailnet>.ts.net:8444
 tailscale serve --bg --https=8444 --set-path=/astra/ http://127.0.0.1:8097
 ```

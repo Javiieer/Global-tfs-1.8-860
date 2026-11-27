@@ -159,15 +159,16 @@ if(WIN32 AND EXISTS "${CMAKE_SOURCE_DIR}/data/images/splash.png")
 endif()
 
 if(WASM)
-    configure_file(browser/config.js "${CMAKE_BINARY_DIR}/dist/config.js" COPYONLY)
-    configure_file(browser/runtime.js "${CMAKE_BINARY_DIR}/dist/runtime.js" COPYONLY)
-    configure_file(browser/security.js "${CMAKE_BINARY_DIR}/dist/security.js" COPYONLY)
-    configure_file(browser/bootstrap.js "${CMAKE_BINARY_DIR}/dist/bootstrap.js" COPYONLY)
-    configure_file(browser/asset-cache.js "${CMAKE_BINARY_DIR}/dist/asset-cache.js" COPYONLY)
-    configure_file(browser/launcher.js "${CMAKE_BINARY_DIR}/dist/launcher.js" COPYONLY)
-    configure_file(browser/launcher.css "${CMAKE_BINARY_DIR}/dist/launcher.css" COPYONLY)
-    configure_file(data/images/title.png "${CMAKE_BINARY_DIR}/dist/launcher-background.png" COPYONLY)
-    configure_file(data/images/astra-client-emblem.png "${CMAKE_BINARY_DIR}/dist/astra-client-emblem.png" COPYONLY)
+    set(ASTRA_WASM_DIST "${CMAKE_BINARY_DIR}/dist" CACHE PATH "Browser artifacts output directory")
+    configure_file(browser/config.js "${ASTRA_WASM_DIST}/config.js" COPYONLY)
+    configure_file(browser/runtime.js "${ASTRA_WASM_DIST}/runtime.js" COPYONLY)
+    configure_file(browser/security.js "${ASTRA_WASM_DIST}/security.js" COPYONLY)
+    configure_file(browser/bootstrap.js "${ASTRA_WASM_DIST}/bootstrap.js" COPYONLY)
+    configure_file(browser/asset-cache.js "${ASTRA_WASM_DIST}/asset-cache.js" COPYONLY)
+    configure_file(browser/launcher.js "${ASTRA_WASM_DIST}/launcher.js" COPYONLY)
+    configure_file(browser/launcher.css "${ASTRA_WASM_DIST}/launcher.css" COPYONLY)
+    configure_file(data/images/title.png "${ASTRA_WASM_DIST}/launcher-background.png" COPYONLY)
+    configure_file(data/images/astra-client-emblem.png "${ASTRA_WASM_DIST}/astra-client-emblem.png" COPYONLY)
     find_package(Python3 REQUIRED COMPONENTS Interpreter)
     set(ASTRA_WASM_THINGS_DIR "${CMAKE_SOURCE_DIR}/data/things/860" CACHE PATH
         "Asset pack containing Tibia.dat and Tibia.spr (only this pack is bundled)")
@@ -189,7 +190,7 @@ if(WASM)
         message(FATAL_ERROR "Nao foi possivel selecionar staging fora da origem")
     endif()
     execute_process(COMMAND "${ASTRA_NODE_EXECUTABLE}" "${ASTRA_WEB_TOOL}" stage
-        "${CMAKE_SOURCE_DIR}" "${ASTRA_WEB_POLICY}" "${ASTRA_WEB_STAGE}" "${ASTRA_WASM_THINGS_DIR}"
+        "${CMAKE_SOURCE_DIR}" "${ASTRA_WEB_POLICY}" "${ASTRA_WEB_STAGE}" "${ASTRA_WASM_THINGS_DIR}" --split-sprites
         RESULT_VARIABLE ASTRA_WEB_STAGE_RESULT)
     if(NOT ASTRA_WEB_STAGE_RESULT EQUAL 0)
         message(FATAL_ERROR "A lista de assets Web falhou na validacao")
@@ -203,7 +204,7 @@ if(WASM)
     set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${ASTRA_WEB_POLICY}" "${ASTRA_WEB_TOOL}")
     add_custom_target(astra_web_assets
         COMMAND "${ASTRA_NODE_EXECUTABLE}" "${ASTRA_WEB_TOOL}" stage
-            "${CMAKE_SOURCE_DIR}" "${ASTRA_WEB_POLICY}" "${ASTRA_WEB_STAGE}" "${ASTRA_WASM_THINGS_DIR}"
+            "${CMAKE_SOURCE_DIR}" "${ASTRA_WEB_POLICY}" "${ASTRA_WEB_STAGE}" "${ASTRA_WASM_THINGS_DIR}" --split-sprites
         VERBATIM)
     add_dependencies(${PROJECT_NAME} astra_web_assets)
     set(ASTRA_WASM_PTHREAD_POOL_SIZE "4" CACHE STRING "Number of worker threads created before main()")
@@ -266,12 +267,13 @@ if(WASM)
     set_target_properties(${PROJECT_NAME} PROPERTIES
         OUTPUT_NAME "astraclient"
         SUFFIX ".html"
-        RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/dist"
+        RUNTIME_OUTPUT_DIRECTORY "${ASTRA_WASM_DIST}"
     )
     add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
-        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tools/browser_manifest.py" "${CMAKE_BINARY_DIR}/dist"
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_SOURCE_DIR}/tools/browser_manifest.py" "${ASTRA_WASM_DIST}"
+            --stage "${ASTRA_WEB_STAGE}" --policy "${ASTRA_WEB_POLICY}"
         COMMAND "${ASTRA_NODE_EXECUTABLE}" "${ASTRA_WEB_TOOL}" audit
-            "${CMAKE_SOURCE_DIR}" "${ASTRA_WEB_POLICY}" "${CMAKE_BINARY_DIR}/dist" "${ASTRA_WASM_THINGS_DIR}"
+            "${CMAKE_SOURCE_DIR}" "${ASTRA_WEB_POLICY}" "${ASTRA_WASM_DIST}" "${ASTRA_WASM_THINGS_DIR}"
         VERBATIM
     )
 endif()

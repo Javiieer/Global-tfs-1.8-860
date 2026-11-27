@@ -8,9 +8,41 @@ import argparse
 import hashlib
 import json
 import re
+import shutil
 from pathlib import Path
 
 CHUNK_SIZE = 64 * 1024 * 1024  # Emscripten 6.0.8 EM_PRELOAD_CACHE chunk size.
+SPRITE_BUNDLE = 'tibia-860-sprites.data'
+SPRITE_INDEX = 'tibia-860-sprites-index.json'
+SPRITE_PATH = 'data/things/860/Tibia.spr'
+BATTLE_PASS_BACKGROUND = re.compile(r'data/images/game/battlepass/map/battlepass-background_[0-9]+\.png')
+
+
+def build_deferred(dist, stage, policy):
+    permitted = json.loads(policy.read_text(encoding='utf-8'))['files']
+    assets = [SPRITE_PATH, *(name for name in permitted if BATTLE_PASS_BACKGROUND.fullmatch(name))]
+    index = []
+    with (dist / SPRITE_BUNDLE).open('wb') as bundle:
+        for name in assets:
+            start = bundle.tell()
+            with (stage / name).open('rb') as source:
+                shutil.copyfileobj(source, bundle, 1024 * 1024)
+            index.append({'path': name, 'start': start, 'end': bundle.tell()})
+    (dist / SPRITE_INDEX).write_text(json.dumps(index) + '\n', encoding='utf-8')
+
+
+def package_identity(file, package_name):
+    digest = hashlib.sha256()
+    chunks = []
+    with file.open('rb') as stream:
+        while data := stream.read(CHUNK_SIZE):
+            digest.update(data)
+            chunks.append({'size': len(data), 'sha256': hashlib.sha256(data).hexdigest()})
+    return {
+        'schema': 1, 'version': '8.60', 'packageName': package_name,
+        'uuid': 'sha256-' + digest.hexdigest(), 'file': file.name,
+        'size': file.stat().st_size, 'chunks': chunks,
+    }
 
 
 def create_manifest(dist):
@@ -37,27 +69,24 @@ def create_manifest(dist):
         size = entry['end'] - entry['start']
         groups[group] = groups.get(group, 0) + size
         largest.append({'file': name, 'size': size})
-    digest = hashlib.sha256()
-    chunks = []
-    with (dist / 'astraclient.data').open('rb') as stream:
-        while data := stream.read(CHUNK_SIZE):
-            digest.update(data)
-            chunks.append({'size': len(data), 'sha256': hashlib.sha256(data).hexdigest()})
-    size = (dist / 'astraclient.data').stat().st_size
-    uuid = 'sha256-' + digest.hexdigest()
+    boot = package_identity(dist / 'astraclient.data', json.loads(match.group(1)))
+    sprites = dist / SPRITE_BUNDLE
+    if sprites.is_file():
+        boot['sprites'] = package_identity(sprites, '/' + SPRITE_BUNDLE)
+        index = dist / SPRITE_INDEX
+        if index.is_file():
+            boot['sprites']['files'] = json.loads(index.read_text(encoding='utf-8'))
     # SDK 6.0.8 emits package_uuid only with --use-preload-cache. Our launcher
     # verifies its own chunk hashes and hands the package to the SDK once.
     # Accept that SDK format, but never accept a conflicting supplied identity.
-    if ('package_uuid' in metadata and uuid != metadata['package_uuid']) or size != metadata['remote_package_size']:
+    if ('package_uuid' in metadata and boot['uuid'] != metadata['package_uuid']) or boot['size'] != metadata['remote_package_size']:
         raise ValueError('The generated .data does not match the SDK preload identity')
     return {
-        'schema': 1, 'version': '8.60', 'packageName': json.loads(match.group(1)),
-        'uuid': uuid, 'file': 'astraclient.data', 'size': size, 'chunks': chunks,
+        **boot,
         'groups': groups,
         'largestFiles': sorted(largest, key=lambda entry: entry['size'], reverse=True)[:20],
-        # All bytes still in this SDK package are on the boot path. Do not label
-        # excluded unused files as deferred assets or promise a nonexistent loader.
-        'bootPackageBytes': size, 'deferredPackageBytes': 0,
+        'bootPackageBytes': boot['size'],
+        'deferredPackageBytes': boot.get('sprites', {}).get('size', 0),
         'artifacts': {p.name: p.stat().st_size for p in sorted(dist.iterdir())
                       if p.suffix in ('.js', '.wasm', '.data', '.png', '.css', '.html')}
     }
@@ -66,8 +95,14 @@ def create_manifest(dist):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('dist', type=Path)
+    parser.add_argument('--stage', type=Path)
+    parser.add_argument('--policy', type=Path)
     parser.add_argument('--compression-report', action='store_true')
     args = parser.parse_args()
+    if bool(args.stage) != bool(args.policy):
+        parser.error('--stage and --policy are required together')
+    if args.stage:
+        build_deferred(args.dist, args.stage, args.policy)
     manifest = create_manifest(args.dist)
     (args.dist / 'asset-manifest.json').write_text(
         json.dumps(manifest, sort_keys=True, indent=2) + '\n', encoding='utf-8')

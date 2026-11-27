@@ -44,6 +44,7 @@
     "Opening client": "Abriendo el cliente",
     "cached in your browser": "guardados en el navegador",
     "game data package": "paquete de datos del juego",
+    "startup data before compression": "datos de inicio antes de comprimir",
     "Verifying game data": "Verificando los datos del juego",
     "Installing game data": "Guardando los datos del juego",
     "Preparing game data": "Preparando los datos del juego",
@@ -62,5 +63,10 @@
     "Loading client resources…": "Cargando recursos del cliente…",
     "Game data installed successfully.": "Los datos del juego se guardaron.",
     "Install once. Return to your world in a click.": "Guarda los datos del juego para volver con un clic.",
-    "Browser storage is unavailable. Play can load game data for this session.": "El navegador no puede guardar datos. Pulsa Jugar para cargarlos durante esta sesión."
+    "Browser storage is unavailable. Play can load game data for this session.": "El navegador no puede guardar datos. Pulsa Jugar para cargarlos durante esta sesión.",
+    "Preparing game sprites…": "Preparando los gráficos del juego…",
+    "Downloading game sprites…": "Descargando los gráficos del juego…",
+    "Game sprites could not be loaded. Retry to enter the world.": "No se pudieron cargar los gráficos. Reintenta para entrar al mundo.",
+    "Game sprites": "Gráficos del juego",
+    "Retry": "Reintentar"
 }

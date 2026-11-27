@@ -3,12 +3,14 @@
   'use strict';
   const el = id => document.getElementById(id);
   const api = AstraAssetCache;
-  let manifest, store, current = 'checking', running = false, engineStarted = false;
+  let manifest, sprites, store, current = 'checking', running = false, engineStarted = false;
+  let spritesRequest;
   let finishStartup, cancelSplashFade, clientReady = false, startupFailed = false;
   let releasePreload, engineScript;
   const repairKey = `astra-full-verify:${location.pathname}`;
   let fullVerify = true; // Denied sessionStorage conservatively verifies each handoff.
   try { fullVerify = sessionStorage.getItem(repairKey) === 'on'; } catch (_) {}
+  const verifySprites = fullVerify;
   const closeStore = () => {
     if (store) { const previous = store; store = null; previous.close(); }
   };
@@ -89,7 +91,12 @@
     const labels = { checking: 'Checking game data', missing: 'Not installed', installed: 'Ready to Play',
       outdated: 'Update available', unavailable: 'Storage unavailable', error: 'Repair required', starting: 'Opening client' };
     el('launcher-state').textContent = labels[current];
-    if (manifest) el('launcher-size').textContent = `${(manifest.size / 1048576).toFixed(1)} MiB · ${current === 'installed' ? 'cached in your browser' : 'game data package'}`;
+    if (manifest) {
+      const installed = current === 'installed';
+      const size = manifest.size + (installed ? sprites?.size ?? 0 : 0);
+      const caption = installed ? 'cached in your browser' : sprites ? 'startup data before compression' : 'game data package';
+      el('launcher-size').textContent = `${(size / 1048576).toFixed(1)} MiB · ${caption}`;
+    }
     el('launcher-state').className = current === 'installed' ? 'ready' : current === 'error' ? 'error' : '';
     el('launcher-install').disabled = running || !store || current === 'installed';
     el('launcher-update').disabled = running || !store;
@@ -106,13 +113,78 @@
     const response = await fetch('asset-manifest.json', { cache: 'no-store', credentials: 'same-origin' });
     if (!response.ok) throw new Error('Game data manifest is missing. Rebuild the browser bundle.');
     manifest = api.validateManifest(await response.json());
+    sprites = manifest.sprites ? api.validateManifest(manifest.sprites, 'tibia-860-sprites.data') : null;
     el('launcher-version').textContent = manifest.version;
   }
+  const fetchAsset = (pack, signal) => fetch(pack.file, { cache: 'no-cache', credentials: 'same-origin', signal });
+  async function withSpriteStore(operation) {
+    const run = async () => {
+      let disk;
+      try {
+        try { disk = await api.openStore(window.indexedDB, location.pathname, sprites.packageName); } catch (_) {}
+        return await operation(disk);
+      } finally { disk?.close(); }
+    };
+    if (navigator.locks) return navigator.locks.request(`astra-preload:${location.pathname}:${sprites.packageName}`, run);
+    return run();
+  }
+  async function prepareSprites() {
+    if (!sprites || spritesRequest) return;
+    const request = new AbortController();
+    spritesRequest = request;
+    const start = performance.now();
+    const panel = el('astra-sprite-progress');
+    const note = el('astra-sprite-message');
+    const bar = el('astra-sprite-bar');
+    const retry = el('astra-sprite-retry');
+    panel.hidden = false; retry.hidden = true; bar.hidden = false;
+    note.textContent = 'Preparing game sprites…';
+    bar.max = sprites.size; bar.value = 0;
+    try {
+      await withSpriteStore(async disk => {
+        let data;
+        let lastPaint = 0;
+        const showProgress = bytes => {
+          const now = performance.now();
+          if (bytes === sprites.size || now - lastPaint >= 100) {
+            bar.value = bytes;
+            lastPaint = now;
+          }
+        };
+        if (disk) {
+          try { data = await api.readPackage(disk, sprites, showProgress, { fullVerify: verifySprites }); } catch (_) {}
+        }
+        if (request.signal.aborted) return;
+        telemetry.spriteCacheHit = !!data;
+        if (!data) {
+          note.textContent = 'Downloading game sprites…';
+          bar.value = 0;
+          const download = performance.now();
+          data = await api.fetchPackage(disk, sprites, () => fetchAsset(sprites, request.signal), showProgress, () => {});
+          telemetry.spriteDownloadMs = Math.round(performance.now() - download);
+        }
+        if (!request.signal.aborted) Module.astraMountSprites(data, sprites.files);
+      });
+      if (request.signal.aborted) return;
+      telemetry.spriteReadyMs = Math.round(performance.now() - start);
+      telemetry.playToSpritesMs = Math.round(performance.now() - started) - telemetry.playClickedAtMs;
+      panel.hidden = true;
+    } catch (_) {
+      note.textContent = 'Game sprites could not be loaded. Retry to enter the world.';
+      bar.hidden = true; retry.hidden = false;
+    } finally { spritesRequest = null; report(); }
+  }
+  el('astra-sprite-retry').addEventListener('click', prepareSprites);
   async function download() {
     if (!store) throw new Error('Persistent storage is unavailable. Use Play to load without installation.');
     running = 'install'; update();
-    await api.install(store, manifest, () => fetch(manifest.file, { cache: 'no-cache', credentials: 'same-origin' }),
-      (bytes, total) => { telemetry.downloadBytes = bytes; progress(bytes, total); });
+    const total = manifest.size + (sprites?.size ?? 0);
+    await api.install(store, manifest, () => fetchAsset(manifest),
+      bytes => { telemetry.downloadBytes = bytes; progress(bytes, total); });
+    if (sprites) await withSpriteStore(async disk => {
+      if (!disk) throw new Error('Persistent storage is unavailable. Use Play to load without installation.');
+      await api.install(disk, sprites, () => fetchAsset(sprites), bytes => progress(manifest.size + bytes, total));
+    });
     current = 'installed';
     message('Game data installed successfully. Your adventure is ready.');
   }
@@ -154,7 +226,9 @@
   });
   el('launcher-cancel-remove').addEventListener('click', () => { el('launcher-confirm').hidden = true; });
   el('launcher-confirm-remove').addEventListener('click', () => task(async () => {
-    await store.remove(); current = 'missing'; message('Game data removed. Your saved settings were kept.');
+    await store.remove();
+    if (sprites) await withSpriteStore(disk => disk?.remove());
+    current = 'missing'; message('Game data removed. Your saved settings were kept.');
   }));
   el('launcher-play').addEventListener('click', () => {
     if (running || engineStarted) return;
@@ -182,7 +256,7 @@
       telemetry.cacheIntegrityMode = 'download';
       const downloadStarted = performance.now();
       data = await api.fetchPackage(store, manifest,
-        () => fetch(manifest.file, { cache: 'no-cache', credentials: 'same-origin' }),
+        () => fetchAsset(manifest),
         (bytes, total) => {
           telemetry.downloadBytes = bytes;
           const bar = el('splash-progress'); bar.max = total; bar.value = bytes;
@@ -240,6 +314,7 @@
     failed(text) {
       if (startupFailed) return;
       startupFailed = true; mode('error');
+      spritesRequest?.abort();
       if (cancelSplashFade) cancelSplashFade();
       current = 'error'; message(text, true);
       if (releasePreload) releasePreload();
@@ -265,6 +340,7 @@
       closeStore();
       if (finishStartup) { finishStartup(); finishStartup = null; }
       report();
+      void prepareSprites();
     },
     runtimeInitialized() {
       if (startupFailed || clientReady) return;
@@ -279,6 +355,7 @@
     window.location.reload();
   });
   window.addEventListener('pagehide', () => {
+    spritesRequest?.abort();
     closeStore();
     if (cancelSplashFade) cancelSplashFade();
     if (clientReady && !startupFailed) el('astra-launcher').hidden = true;
@@ -294,6 +371,10 @@
       try {
         store = await api.openStore(window.indexedDB, location.pathname, manifest.packageName);
         current = await api.state(store, manifest);
+        if (current === 'installed' && sprites) {
+          current = await withSpriteStore(disk => disk ? api.state(disk, sprites) : 'unavailable');
+          if (current === 'missing') current = 'outdated';
+        }
         message(current === 'installed' ? 'Game data installed successfully.' : 'Install once. Return to your world in a click.');
       } catch (_) {
         current = 'unavailable';

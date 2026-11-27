@@ -14,7 +14,7 @@ from aiohttp import WSMsgType, WSCloseCode, web
 class AstraPreview:
     ASSETS = {
         "astraclient.html", "astraclient.js", "astraclient.wasm", "astraclient.data",
-        "astraclient.worker.js", "asset-manifest.json", "asset-cache.js", "bootstrap.js",
+        "astraclient.worker.js", "asset-manifest.json", "asset-cache.js", "bootstrap.js", "tibia-860-sprites.data",
         "runtime.js", "security.js", "config.js", "launcher.js", "launcher.css",
         "launcher-background.png", "astra-client-emblem.png",
     }

@@ -13,9 +13,9 @@
     astraVerifiedSchema: 1, astraManifest: identity(m) });
   const matches = (meta, m) => meta && meta.uuid === m.uuid && meta.chunkCount === m.chunks.length &&
     (meta.size === undefined || meta.size === m.size);
-  function validateManifest(m) {
-    if (!m || m.schema !== 1 || m.version !== '8.60' || m.file !== 'astraclient.data' ||
-        typeof m.packageName !== 'string' || !m.packageName.endsWith('/astraclient.data') ||
+  function validateManifest(m, file = 'astraclient.data') {
+    if (!m || m.schema !== 1 || m.version !== '8.60' || m.file !== file ||
+        typeof m.packageName !== 'string' || !m.packageName.endsWith('/' + file) ||
         !/^sha256-[a-f0-9]{64}$/.test(m.uuid) || !Number.isSafeInteger(m.size) || m.size <= 0 ||
         m.size > 2147483648 || !Array.isArray(m.chunks) || m.chunks.length !== Math.ceil(m.size / CHUNK_SIZE))
       throw new Error('Invalid game data manifest. Rebuild or refresh the deployment.');
