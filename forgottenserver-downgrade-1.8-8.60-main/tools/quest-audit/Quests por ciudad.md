@@ -242,6 +242,21 @@ scout cruzó los dos portales y regresó con cuerda. [Prueba en Astra](https://g
 Rottin Wood (8.70), Thornfire (2011), Venore Daily Tasks y Goblin Merchant (9.80) son
 posteriores a 8.60. [Rottin Wood](https://tibia.gg/en/wiki/update-8-70) · [Thornfire](https://tibia.gg/en/wiki/thornfire-world-change) · [Venore Daily Tasks](https://tibia.gg/en/wiki/venore-daily-tasks) · [Goblin Merchant](https://tibia.gg/en/wiki/goblin-merchant)
 
+## Edron
+
+El primer lote combina el acceso desde el castillo con las cuevas clásicas.
+Después de la península, conviene agrupar cinco quests de la cueva de
+orcos porque comparten la entrada, la pala y la cuerda. Los recorridos de
+Cyclopolis y Hero Cave quedan en un lote posterior.
+
+| Orden | Zona y quests de 8.60 | Estado y siguiente comprobación |
+| --- | --- | --- |
+| 1 | Península de goblins · Edron Goblin Quest | Recorrido desde el castillo, dos cobros únicos y regreso con cuerda verificados en Astra. 258 pasos aprobados. [Ficha y recorrido](../quest-research/edron.md#edron-goblin-quest) |
+| 2 | Cueva de orcos · Barbarian Axe, Berserker Treasure, Dark Armor, Poison Daggers y Shaman Treasure | Ubicar las bifurcaciones, comprobar los premios y volver con un mismo scout. [Barbarian Axe](https://tibia-wiki.com/8.60/en/quests/Barbarian_Axe_Quest) · [Berserker Treasure](https://tibia-wiki.com/8.60/en/quests/Berserker_Treasure_Quest) · [Dark Armor](https://tibia-wiki.com/8.60/en/quests/Dark_Armor_Quest) · [Poison Daggers](https://tibia-wiki.com/8.60/en/quests/Poison_Daggers_Quest) · [Shaman Treasure](https://tibia-wiki.com/8.60/en/quests/Shaman_Treasure_Quest) |
+| 3 | Cyclopolis · Behemoth | Los cuatro cobros pasaron de forma aislada. Falta probar el acceso por la puerta nivel 80 y su recorrido desde Cyclopolis. |
+| 4 | Hero Cave · Demon Helmet y Annihilator | Pendientes las placas de Demon Helmet y el recorrido cooperativo de cuatro jugadores de Annihilator. |
+| 5 | Parchment Room | Cobro único y llave 6010 verificados. Pendientes la trampa en vivo y la puerta que usa la llave. |
+
 ## Después de Rookgaard
 
 Tras validar Rookgaard, continuar con Senja como primera localidad pequeña.

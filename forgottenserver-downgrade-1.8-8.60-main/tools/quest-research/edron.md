@@ -44,3 +44,29 @@ hasta los cofres, el combate y la puerta que usa la llave.
 Referencias: [Behemoth](https://www.tibiawiki.com.br/wiki/Behemoth_Quest),
 [Demon Helmet 8.60](https://tibia-wiki.com/8.60/en/quests/Demon_Helmet_Quest),
 [Parchment Room 8.60](https://tibia-wiki.com/8.60/en/quests/Parchment_Room_Quest).
+
+## Edron Goblin Quest
+
+Un scout de grupo jugador recorrió el túnel desde `33165,31828,7` hasta
+la península, descendió los tres pisos de la cueva y volvió al castillo.
+El cofre UID 9215 entregó Steel Shield y el 9216 entregó Silver Amulet.
+Ambos rechazaron el segundo uso y los objetos quedaron guardados.
+Astra aprobó 258 pasos en `24c0783cb26043c7ba3751f04f062594`.
+[Plan y evidencia](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/edron-goblin.md) · [Guía de 8.60](https://tibia-wiki.com/8.60/en/quests/Edron_Goblin_Quest)
+
+## Cueva de orcos · siguiente lote
+
+La entrada de referencia es `33173,31900,7` y la ruta de los apartamentos
+empieza en `33185,31840,7`. El OTBM ClientID conserva la palanca UID 9192
+en `33172,31896,8`. Falta confirmar su función y sentido de paso en Astra.
+[Península y entrada de Orc Cave](https://www.tibiawiki.com.br/index.php?stableid=201561&title=Barbarian_Axe_Quest)
+
+| Quest | Objetos encontrados en el OTBM | Pendiente en Astra |
+| --- | --- | --- |
+| Shaman Treasure | Restos UID 50042 en `33127,31885,9`, bolsa con Blank Runes. | Acceso al cadáver, entrega exacta y regreso. |
+| Poison Daggers | Cofre UID 9141 en `33155,31880,11`, mochila con Poison Daggers y Poison Arrows. | Bifurcación, 2 dagas, 30 flechas y cobro único. |
+| Berserker Treasure | Cofre UID 50041 en `33199,31923,11`, bolsa con White Pearl. | Cantidad de perlas, combate y salida. |
+| Barbarian Axe | Cofres UID 9147 y 9146 en `33184,31945,11` y `33185,31945,11`. | Barbarian Axe, Scimitar y regreso. |
+| Dark Armor | La guía ubica el cuerpo en el foso de la Giant Spider. | Identificar el cuerpo en el mapa y comprobar el premio. |
+
+[Shaman Treasure 8.60](https://tibia-wiki.com/8.60/en/quests/Shaman_Treasure_Quest) · [Poison Daggers 8.60](https://tibia-wiki.com/8.60/en/quests/Poison_Daggers_Quest) · [Berserker Treasure 8.60](https://tibia-wiki.com/8.60/en/quests/Berserker_Treasure_Quest) · [Dark Armor 8.60](https://tibia-wiki.com/8.60/en/quests/Dark_Armor_Quest)

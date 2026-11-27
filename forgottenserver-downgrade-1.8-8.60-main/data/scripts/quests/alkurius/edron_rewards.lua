@@ -42,6 +42,8 @@ local function verifyOutlawBag(bag)
 end
 
 local chests = {
+    [9215] = {quest = "edron-goblin", item = 3409, position = Position(33095, 31801, 10)},
+    [9216] = {quest = "edron-goblin", item = 3054, position = Position(33095, 31800, 10)},
     [9134] = {quest = "outlaw-camp", item = 2853, prepare = verifyOutlawBag, minLevel = 45,
         position = Position(32620, 32198, 10)},
     [3314] = {quest = "outlaw-camp", item = 2972, itemAction = 3304, position = Position(32623, 32187, 9)},
