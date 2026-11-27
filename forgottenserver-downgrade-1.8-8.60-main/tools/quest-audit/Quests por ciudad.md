@@ -173,6 +173,7 @@ pasan por otras ciudades conservan una sola ficha en el inventario general.
 | 3 | Voodoo Doll | Astra confirmó los dos descensos, el muñeco del rey, la Magic Light Wand y el regreso por ambas escaleras. Los premios fueron de cobro único y persistieron tras reiniciar. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-voodoo-doll.md) |
 | 4 | Skull of Ratha | Astra confirmó las dos bolsas de Witch Hill y la del sótano de Witch House, incluidos los 100 gp. Un solo scout cobró las tres una vez y regresó con ellas. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-skull-of-ratha.md) |
 | 5 | Time Ring | Astra comprobó la entrada por la muralla, los tres premios de cobro único y el regreso. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-time-ring.md) |
+| 6 | Dragon Tower | Astra confirmó cinco subidas, los premios exactos de las dos bolsas, el cobro único y el regreso a la entrada de Shadowthorn. 79 pasos aprobados. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-dragon-tower.md) |
 
 ### Pendientes de Venore en 8.60
 
@@ -182,7 +183,6 @@ cuenta una sola vez. [Índice de 8.60](https://tibia-wiki.com/8.60/en/quests) ·
 
 | Zona | Quest pendiente | Próxima comprobación |
 | --- | --- | --- |
-| Shadowthorn | Dragon Tower | Llegar a la cima y revisar las dos bolsas. Se ubicaron los cofres `33072,32169,2` y `33078,32169,2` en el OTBM. [Guía de 8.60](https://tibia-wiki.com/8.60/en/quests/Dragon_Tower_Quest) |
 | Shadowthorn | Heaven Blossom | Probar el barril UID 50067 en `33104,32154,8`, la flor y la salida. [Guía de 8.60](https://tibia-wiki.com/8.60/en/quests/Heaven_Blossom_Quest) |
 | Green Claw Swamp | Blood Herb | Verificar la pala, la cuerda, el machete, el árbol y el canje opcional con Wyda. [Guía de 8.60](https://tibia-wiki.com/8.60/en/quests/Blood_Herb_Quest) |
 | Green Claw Swamp | Silver Brooch | Verificar el descenso con pico, el ataúd, las gemas y el regreso. [Guía de 8.60](https://tibia-wiki.com/8.60/en/quests/Silver_Brooch_Quest) |

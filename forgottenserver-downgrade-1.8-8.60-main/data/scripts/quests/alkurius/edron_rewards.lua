@@ -58,6 +58,8 @@ local chests = {
     [50060] = {quest = "time-ring", item = 3076, position = Position(33038, 32171, 9)},
     [50061] = {quest = "time-ring", item = 3053, position = Position(33039, 32171, 9)},
     [50062] = {quest = "time-ring", item = 3082, position = Position(33040, 32171, 9)},
+    [50072] = {quest = "dragon-tower", item = 2854, position = Position(33072, 32169, 2)},
+    [50073] = {quest = "dragon-tower", item = 2854, position = Position(33078, 32169, 2)},
     [50031] = {quest = "fanfare", item = 2973, itemAction = 3520, position = Position(32376, 31802, 7)},
     [2282] = {quest = "fanfare", item = 2955, position = Position(32390, 31769, 9)},
     [9212] = {quest = "alawar-vault", item = 3026, position = Position(32105, 31567, 9)},
