@@ -1,4 +1,32 @@
+local powerBoltsBonesAid = 57079
+local powerBoltsSwordPosition = Position(32818, 32283, 8)
+
+local powerBoltsBones = GlobalEvent("PowerBoltsBones")
+function powerBoltsBones.onStartup()
+    local tile = Tile(powerBoltsSwordPosition)
+    local sword = tile and tile:getItemById(3265)
+    if not sword or not sword:isLoadedFromMap() or tile:getItemById(4024) then
+        return true
+    end
+
+    local bones = Game.createItem(4024, 1, powerBoltsSwordPosition)
+    if not bones then return false end
+    if not bones:setActionId(powerBoltsBonesAid) or not sword:remove() then
+        bones:remove()
+        return false
+    end
+    bones:setAttribute(ITEM_ATTRIBUTE_DECAYSTATE, DECAYING_FALSE)
+    return true
+end
+powerBoltsBones:register()
+
 local rewards = {
+    [powerBoltsBonesAid] = {
+        position = powerBoltsSwordPosition,
+        quest = "power-bolts-sword",
+        itemId = 3265,
+        count = 1,
+    },
     [5639] = {
         position = Position(32084, 32181, 8),
         quest = "rookgaard-doublet",

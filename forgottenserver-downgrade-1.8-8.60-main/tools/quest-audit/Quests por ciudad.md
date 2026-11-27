@@ -204,14 +204,14 @@ Havoc. Falta localizar el libro citado en la guía. [Prueba en Astra](https://gi
 Talon y los 100 gp, con los tres cobros únicos y regreso a la superficie.
 [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-poh.md)
 
-**Ornamented Shield, parcial.** Astra confirmó el acceso con pala y pico, el
-fuego de Krendorak, la bolsa de la primera etapa y la vuelta con cuerda.
-Faltan el activador de los dos jugadores y el cofre de la bolsa roja.
-[Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-poh.md)
+**Ornamented Shield.** Astra confirmó la bolsa de Krendorak con pala, pico y
+Destroy Field, y probó la bolsa roja, el paso cooperativo y su cierre tras
+retirar al ayudante. Con el paso cerrado, la cuerda y la reja llevan de vuelta
+a la sala de dragones. Queda pendiente la variante hacia Necromant House. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-poh-rewards.md)
 
-**Power Bolts, inspección.** Se ubicaron los dos cuerpos, el portal y la espada
-en el suelo del mapa convertido. Queda pendiente validar el cobro de los cuerpos
-y restaurar o localizar la pila de huesos de la espada. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-poh.md)
+**Power Bolts.** Astra confirmó el libro con texto, los cinco Power Bolts y
+doce Burst Arrows, la Two Handed Sword de los huesos y el cobro único. El
+scout cruzó los dos portales y regresó con cuerda. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-poh-rewards.md)
 
 Rottin Wood (8.70), Thornfire (2011), Venore Daily Tasks y Goblin Merchant (9.80) son
 posteriores a 8.60. [Rottin Wood](https://tibia.gg/en/wiki/update-8-70) · [Thornfire](https://tibia.gg/en/wiki/thornfire-world-change) · [Venore Daily Tasks](https://tibia.gg/en/wiki/venore-daily-tasks) · [Goblin Merchant](https://tibia.gg/en/wiki/goblin-merchant)
