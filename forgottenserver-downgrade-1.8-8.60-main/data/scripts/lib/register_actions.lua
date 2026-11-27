@@ -11,6 +11,7 @@ local plagueApproachHole = Position(32204, 31887, 14)
 local plagueEntranceHole = Position(32165, 31890, 14)
 local foldaVaultHole = Position(32040, 31636, 8)
 local silverBroochHole = Position(32775, 32012, 10)
+local ornamentedShieldHole = Position(32774, 32289, 10)
 local sandIds = {231} -- desert sand
 
 local holeId = {
@@ -123,7 +124,8 @@ function onUsePick(player, item, fromPosition, target, toPosition, isHotkey)
 	local isBansheeHole = ground.actionid == 101
 		and (toPosition == hiddenSealHole or toPosition == plagueApproachHole or toPosition == plagueEntranceHole)
 	local isSilverBroochHole = ground.actionid == 127 and toPosition == silverBroochHole
-	local isClassicHole = isBearRoomKeyHole or isFoldaVaultHole or isBansheeHole or isSilverBroochHole
+	local isOrnamentedShieldHole = ground.actionid == 101 and toPosition == ornamentedShieldHole
+	local isClassicHole = isBearRoomKeyHole or isFoldaVaultHole or isBansheeHole or isSilverBroochHole or isOrnamentedShieldHole
 	local isPickHole = ground.actionid == actionIds.pickHole or isClassicHole
 	if table.contains(groundIds, ground.itemid) and isPickHole then
 		ground:transform(isClassicHole and 394 or 392)

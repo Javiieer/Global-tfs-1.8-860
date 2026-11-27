@@ -4,6 +4,38 @@ The Twinkiller rune is overdue. Send it so I can test it before placing another 
 
 Ferumbras]]
 
+local krendorakPosition = Position(32778, 32282, 11)
+local krendorakUid = 9202
+local krendorakCorpse = 4024
+local krendorakFire = 2123
+
+local function prepareKrendorakBag(bag)
+    for _, item in ipairs(bag:getItems()) do
+        local id = item:getId()
+        if (id == 3053 or id == 3083) and not item:remove() then
+            return false
+        end
+    end
+
+    for _, id in ipairs({3351, 3509}) do
+        if bag:getItemCountById(id) == 0 and not bag:addItem(id, 1) then
+            return false
+        end
+    end
+    return true
+end
+
+local fire = GlobalEvent("KrendorakCorpseFire")
+function fire.onStartup()
+    local tile = Tile(krendorakPosition)
+    local corpse = tile and tile:getItemById(krendorakCorpse)
+    if corpse and corpse:getUniqueId() == krendorakUid and not tile:getItemByType(ITEM_TYPE_MAGICFIELD) then
+        Game.createItem(krendorakFire, 1, krendorakPosition)
+    end
+    return true
+end
+fire:register()
+
 local chests = {
     [1296] = {quest = "behemoth", item = 3360, position = Position(33298, 31658, 13)},
     [1297] = {quest = "behemoth", item = 3420, position = Position(33297, 31658, 13)},
@@ -28,6 +60,13 @@ local chests = {
     [9201] = {quest = "purple-tome", item = 2823, minLevel = 60, position = Position(32427, 31591, 15)},
     [64132] = {quest = "demona-ring", item = 3051, minLevel = 60, position = Position(32515, 31596, 14)},
     [64137] = {quest = "demona-ring", item = 3049, minLevel = 60, position = Position(32504, 31596, 14)},
+    [krendorakUid] = {
+        quest = "ornamented-shield", item = 2853, position = krendorakPosition,
+        prepare = prepareKrendorakBag,
+    },
+    [9221] = {quest = "giant-smithhammer", item = 3031, position = Position(32778, 32253, 8)},
+    [9222] = {quest = "giant-smithhammer", item = 3208, position = Position(32776, 32253, 8)},
+    [9223] = {quest = "giant-smithhammer", item = 3034, position = Position(32774, 32253, 8)},
     [9180] = {quest = "iron-helmet", item = 2854, position = Position(32769, 32225, 7)},
     [9158] = {quest = "desert-dungeon", item = 3035, position = Position(32668, 32069, 8)},
     [9159] = {quest = "desert-dungeon", item = 2857, position = Position(32675, 32069, 8)},
@@ -82,6 +121,10 @@ local function cloneReward(chest, reward)
         if not template or template:getId() ~= reward.item then return nil end
         if reward.itemAction and template:getActionId() ~= reward.itemAction then return nil end
         local item = template:clone()
+        if item and reward.prepare and not reward.prepare(item) then
+            item:remove()
+            return nil
+        end
         if item and reward.missingMapItem then
             if not item:isContainer() or (item:getItemCountById(reward.missingMapItem) == 0
                 and not item:addItem(reward.missingMapItem, 1)) then
@@ -149,6 +192,12 @@ function action.onUse(player, chest)
     local key = tostring(uid)
     if progress:get(key) then
         player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have already claimed this reward.")
+        return true
+    end
+
+    local tile = uid == krendorakUid and Tile(krendorakPosition)
+    if tile and tile:getItemById(krendorakFire) then
+        player:sendCancelMessage("Use a Destroy Field Rune to clear the fire covering the corpse.")
         return true
     end
 

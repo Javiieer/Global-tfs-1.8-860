@@ -200,6 +200,19 @@ cobro único y el regreso. La carta sellada del OTBM carece de texto.
 a druids, las dos esmeraldas de cobro único y la vuelta a Plains of
 Havoc. Falta localizar el libro citado en la guía. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-isle-of-the-mists.md)
 
+**Giant Smithhammer.** Astra confirmó la escalera del campamento, el martillo, el
+Talon y los 100 gp, con los tres cobros únicos y regreso a la superficie.
+[Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-poh.md)
+
+**Ornamented Shield, parcial.** Astra confirmó el acceso con pala y pico, el
+fuego de Krendorak, la bolsa de la primera etapa y la vuelta con cuerda.
+Faltan el activador de los dos jugadores y el cofre de la bolsa roja.
+[Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-poh.md)
+
+**Power Bolts, inspección.** Se ubicaron los dos cuerpos, el portal y la espada
+en el suelo del mapa convertido. Queda pendiente validar el cobro de los cuerpos
+y restaurar o localizar la pila de huesos de la espada. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-poh.md)
+
 Rottin Wood (8.70), Thornfire (2011), Venore Daily Tasks y Goblin Merchant (9.80) son
 posteriores a 8.60. [Rottin Wood](https://tibia.gg/en/wiki/update-8-70) · [Thornfire](https://tibia.gg/en/wiki/thornfire-world-change) · [Venore Daily Tasks](https://tibia.gg/en/wiki/venore-daily-tasks) · [Goblin Merchant](https://tibia.gg/en/wiki/goblin-merchant)
 
