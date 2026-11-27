@@ -19,6 +19,7 @@ local rewards = {
     },
     [5558] = {
         position = Position(32813, 31964, 7),
+        alternatePosition = Position(32800, 31959, 7),
         quest = "black-knight",
         itemId = 2969,
         count = 1,
@@ -27,6 +28,18 @@ local rewards = {
 }
 
 local uniqueRewards = {
+    [3027] = {
+        position = Position(32868, 31955, 11),
+        quest = "black-knight-crown-shield",
+        itemId = 3419,
+        count = 1,
+    },
+    [9055] = {
+        position = Position(32880, 31955, 11),
+        quest = "black-knight-crown-armor",
+        itemId = 3381,
+        count = 1,
+    },
     [2286] = {
         position = Position(32248, 31866, 8),
         quest = "white-raven-monastery",
@@ -53,7 +66,12 @@ local action = Action()
 
 function action.onUse(player, source)
     local reward = uniqueRewards[source:getUniqueId()] or rewards[source:getActionId()]
-    if not reward or source:getPosition() ~= reward.position then
+    if not reward then
+        return false
+    end
+
+    local position = source:getPosition()
+    if position ~= reward.position and position ~= reward.alternatePosition then
         return false
     end
 

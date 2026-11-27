@@ -18,7 +18,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 
 - Senja y Triangle Tower ya tienen pruebas parciales. Hacer recorridos a pie y confirmar los accesos antes de cerrar.
 - Desert Dungeon requiere cuatro vocaciones conectadas. Behemoth y Demon Helmet requieren validar los accesos previos.
-- Black Knight y Parchment Room necesitan probar el uso de sus llaves. Annihilator requiere una ronda con cuatro jugadores normales.
+- Parchment Room necesita probar el uso de su llave. Annihilator requiere una ronda con cuatro jugadores normales.
 - Mantener Crocodiles pendiente hasta verificar el disparador del jefe, el contador y el flujo en Mateuz.
 
 ## Resultado del repaso automatizado
@@ -78,7 +78,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☑ | Alawar's Vault Quest | Carlin, Senja y Folda. Palanca AID 4210 en `32180,31633,8`. [Ficha](../quest-research/alawar.md) | Se verificaron en Astra la ida, los requisitos, los cobros únicos y la vuelta de ambas rutas. La ruta larga se completó de Carlin a Folda y de vuelta por Senja con un solo scout. |
 | ☐ | Annihilator | Grupo «annihilator» (Edron), 2 sitios. Punto: 33216,31671,13. [Ficha](../quest-research/desert-y-persistencia.md) | Probar cuatro jugadores sin privilegios, requisitos, palanca, demonios, escape y elección excluyente entre los cuatro cofres. Existe evidencia del cobro de Magic Sword. |
 | ☐ | Behemoth Quest | Grupo «behemoth» (Edron), 1 sitio. Punto: 33290,31715,12. [Ficha](../quest-research/edron.md) | Verificar el recorrido de Edron, puerta de nivel 80, acceso a la sala y combate antes de los cuatro cofres. |
-| ☐ | Black Knight Quest | Grupo «Black Knight» (Venore), 1 sitio. Punto: 32813,31964,7. [Ficha](../quest-research/resultados/pruebas-recompensas/clasificacion.csv) | Obtener la llave en el recorrido normal, usarla en la puerta de la villa, entrar, combatir y cobrar los premios finales. |
+| ☑ | Black Knight Quest | Villa Scapula, Venore. Llave 5010 en `32800,31959,7` y `32813,31964,7`. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-black-knight.md) | Acceso, combate, Crown Shield y Crown Armor de cobro único, y vuelta a Venore comprobados. |
 | ☐ | Demon Helmet Quest | Grupo «demon helmet» (Edron), 1 sitio. Punto: 33330,31574,15. [Ficha](../quest-research/edron.md) | Localizar las placas originales AID 980, validar puerta de nivel 100 y recorrido hasta la palanca y sus tres cofres. |
 | ☐ | The Desert Dungeon Quest | Grupo «The Desert Dungeon» (Desert), 1 sitio. Punto: 32673,32086,8. [Ficha](../quest-research/desert-y-persistencia.md) | Reunir cuatro jugadores reales de nivel y vocación válidos con sus ofrendas. Probar traslado, ambos cofres, salida y rechazo con una ofrenda faltante. |
 | ☐ | Parchment Room Quest | Grupo «Parchment Room» (Edron), 1 sitio. Punto: 33063,31624,15. [Ficha](../quest-research/edron.md) | Disparar la trampa en vivo, observar los cuatro monstruos y localizar/probar la puerta que consume la llave AID 6010. |

@@ -161,6 +161,23 @@ principal lleva a `32392,31788,8`. Astra también confirmó la llave, el cobro �
 
 [White Raven Monastery 8.60](https://tibia-wiki.com/8.60/en/quests/The_White_Raven_Monastery_Quest)
 
+## Venore
+
+El primer bloque cubre la ciudad y Green Claw Swamp. Las cadenas que
+pasan por otras ciudades conservan una sola ficha en el inventario general.
+
+| Orden | Quest | Estado y siguiente comprobación |
+| --- | --- | --- |
+| 1 | Black Knight | Astra comprobó la llave 5010, la puerta de nivel 50, el combate, los dos premios de cobro único y el regreso. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-black-knight.md) |
+| 2 | Plate Armor | El cobro del ataúd y su persistencia ya se probaron. Falta probar el abordaje desde Captain Fearless en `32955,32020,6`, el cobro y la salida a Darashia. El diálogo actual cobra 60 gp y elige el barco fantasma en uno de cada diez viajes. [Guía 8.60](https://tibia-wiki.com/8.60/en/quests/Plate_Armor_Quest) |
+| 3 | Voodoo Doll | Comprobar el agujero reportado en `32739,31952,7` y los dos premios, Voodoo Doll (King) y Magic Light Wand. [Guía 8.60](https://tibia-wiki.com/8.60/en/quests/Voodoo_Doll_Quest) · [Referencia del acceso](https://tibiawiki.com.br/wiki/Voodoo_Doll_Quest) |
+| 4 | Skull of Ratha | Verificar las dos bolsas de Witch Hill y el cofre bajo la casa de las brujas en el Amazon Camp. [Guía 8.60](https://tibia-wiki.com/8.60/en/quests/Skull_of_Ratha_Quest) |
+
+La rama AVIN de Secret Service comparte la villa y se sigue en su cadena
+global. La mochila de Sam empieza en Orc Fortress y continúa con Sam en
+Thais y Kroox en Kazordoon. Dreamer’s Challenge se seguirá desde
+Plains of Havoc. [Secret Service](https://tibia-wiki.com/8.60/en/quests/Secret_Service_Quest) · [Mochila de Sam](https://tibia-wiki.com/8.60/en/quests/Sams_Old_Backpack_Quest) · [Dreamer’s Challenge](https://tibia-wiki.com/8.60/en/quests/Dreamers_Challenge_Quest)
+
 ## Después de Rookgaard
 
 Tras validar Rookgaard, continuar con Senja como primera localidad pequeña.
