@@ -36,7 +36,14 @@ function fire.onStartup()
 end
 fire:register()
 
+local function verifyOutlawBag(bag)
+    return bag:isContainer() and bag:getSize() == 2
+        and bag:getItemCountById(3295) == 1 and bag:getItemCountById(3039) == 1
+end
+
 local chests = {
+    [9134] = {quest = "outlaw-camp", item = 2853, prepare = verifyOutlawBag, minLevel = 45,
+        position = Position(32620, 32198, 10)},
     [3314] = {quest = "outlaw-camp", item = 2972, itemAction = 3304, position = Position(32623, 32187, 9)},
     [1296] = {quest = "behemoth", item = 3360, position = Position(33298, 31658, 13)},
     [1297] = {quest = "behemoth", item = 3420, position = Position(33297, 31658, 13)},
@@ -210,6 +217,19 @@ function action.onUse(player, chest)
         local oven = ovenTile and (ovenTile:getItemById(2535) or ovenTile:getItemById(2536))
         if not oven or not oven:isLoadedFromMap() then
             player:sendCancelMessage("Move the oven before opening the chest.")
+            return true
+        end
+    end
+
+    if uid == 9134 then
+        local burner = Tile(Position(32616, 32222, 10))
+        local door = Tile(Position(32620, 32199, 10))
+        if not burner or not burner:getItemById(2773) then
+            player:sendCancelMessage("Activate the burner before claiming this reward.")
+            return true
+        end
+        if not door or not door:getItemById(6253) then
+            player:sendCancelMessage("Unlock the reward room with the Golden Key.")
             return true
         end
     end

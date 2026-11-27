@@ -45,15 +45,16 @@ local outlawDoors = {
     {position = Position(32614, 32175, 9), aid = 3303},
     {position = Position(32619, 32241, 8), aid = 3301},
     {position = Position(32619, 32240, 8), aid = 3302},
+    {position = Position(32620, 32199, 10), aid = 3304, closed = 6252, locked = 6251},
 }
 
 local outlawFixtures = GlobalEvent("OutlawCampDoors")
 function outlawFixtures.onStartup()
     for _, entry in ipairs(outlawDoors) do
         local tile = Tile(entry.position)
-        local door = tile and tile:getItemById(1632)
+        local door = tile and tile:getItemById(entry.closed or 1632)
         if door and door:isLoadedFromMap() and door:getActionId() == entry.aid then
-            if not door:transform(1631) or not door:setActionId(entry.aid) then
+            if not door:transform(entry.locked or 1631) or not door:setActionId(entry.aid) then
                 return false
             end
         end

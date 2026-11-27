@@ -163,8 +163,21 @@ principal lleva a `32392,31788,8`. Astra también confirmó la llave, el cobro �
 
 ## Venore
 
-El bloque de Venore y sus alrededores tiene 12 quests verificadas en Astra.
-El inventario también registra 8 cadenas compartidas y 9 quests de la región vecina.
+El 27 de noviembre de 2026, el inventario de 8.60 registra **12/12 quests
+locales con su recorrido principal verificado en Astra (100 %)**. Al
+incluir cadenas compartidas y la región vecina, hay **15/29 (51,7 %)**.
+
+| Alcance | Verificadas | Inventariadas |
+| --- | ---: | ---: |
+| Lista local de Venore y sus accesos inmediatos | 12 | 12 |
+| Cadenas con tramos en Venore | 0 | 8 |
+| Plains of Havoc y Outlaw Camp | 3 | 9 |
+| Total ampliado | **15** | **29** |
+
+El recuento usa las fichas ☑ del [inventario de 8.60](Inventario%20de%20quests%208.60.md).
+En la región vecina cuentan Ornamented Shield, Giant Smithhammer y Power
+Bolts. Las pruebas parciales conservan su ficha pendiente. Panpipe se
+registra en Jakundaf Desert.
 
 | Orden | Quest | Estado y siguiente comprobación |
 | --- | --- | --- |
@@ -192,10 +205,13 @@ Dreamer’s Challenge, The Outlaw Camp, The Demon Oak, The Pits of Inferno,
 Iron Helmet, Ornamented Shield, Isle of the Mists, Giant Smithhammer y
 Power Bolts. [Ubicaciones regionales](https://tibia.gg/en/wiki/venore) · [Índice de 8.60](https://tibia-wiki.com/8.60/en/quests)
 
-**Outlaw Camp, parcial.** Astra confirmó las llaves 3301–3304,
-el horno, el envío del anillo, el barril, el quemador y el paso que
-abre. Quedan la variante de dos anillos, el traslado completo del
-barril y el acceso a Bright Sword y Red Gem. [Plan y evidencia](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-outlaw-circuit.md)
+**Outlaw Camp, parcial.** Astra confirmó las llaves 3301–3304, el horno,
+el circuito del anillo, el quemador y su paso, la puerta 3304 y el cofre
+con Bright Sword y Red Gem de cobro único. Un scout llevó el barril
+original de la superficie hasta `32598,32200,8` después de probar la
+caída y recuperación con cuerda. Quedan la transferencia por la torre
+hasta el circuito y la variante de dos anillos.
+[Planes y pruebas](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-outlaw-barrel.md)
 
 **Iron Helmet.** Astra confirmó los seis objetos de la mochila, el
 cobro único y el regreso. La carta sellada del OTBM carece de texto.
