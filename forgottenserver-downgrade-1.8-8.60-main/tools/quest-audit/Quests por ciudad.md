@@ -178,17 +178,8 @@ pasan por otras ciudades conservan una sola ficha en el inventario general.
 | 8 | Longsword | Astra comprobó la pala, la cuerda y los tres cofres. La bolsa incluye el espejo, tres runas, la muñeca y 76 gp. 151 pasos aprobados. [Lote en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-caves.md) |
 | 9 | Orc Shaman | Astra confirmó dos descensos, la bolsa con tres premios, el cobro único y dos subidas con cuerda. 49 pasos aprobados. [Lote en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-caves.md) |
 | 10 | Orc Fortress | Astra comprobó dos descensos, el acceso por la puerta de nivel 40, tres premios de cobro único y el regreso a la superficie con el mismo scout en dos ejecuciones. [Lote en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-caves.md) |
-
-### Pendientes de Venore en 8.60
-
-La revisión amplía el bloque inicial de cuatro quests al corredor de
-Shadowthorn, Green Claw Swamp y los accesos orcos. Cada entrada se
-cuenta una sola vez. [Índice de 8.60](https://tibia-wiki.com/8.60/en/quests) · [Zonas de Venore](https://tibia.gg/en/wiki/venore)
-
-| Zona | Quest pendiente | Próxima comprobación |
-| --- | --- | --- |
-| Green Claw Swamp | Blood Herb | Árbol UID 50032 en `32769,31968,7`. Probar herramientas, cobro único y canje opcional con Wyda. [Guía de 8.60](https://tibia-wiki.com/8.60/en/quests/Blood_Herb_Quest) |
-| Green Claw Swamp | Silver Brooch | Pico AID 127 en `32775,32012,10` y ataúd UID 9185 en `32775,32006,11`. Probar descenso, premios y salida. [Guía de 8.60](https://tibia-wiki.com/8.60/en/quests/Silver_Brooch_Quest) |
+| 11 | Blood Herb | Astra comprobó el machete, la pala, el árbol de cobro único y el canje opcional con Wyda. 180 pasos aprobados. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-green-claw.md) |
+| 12 | Silver Brooch | Astra comprobó cuatro descensos, la bolsa con el broche y cinco gemas, el cobro único y el regreso. 171 pasos aprobados. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-green-claw.md) |
 
 **Cadenas con tramos en Venore.** Secret Service (AVIN con Uncle),
 Beggar Outfits (Hugo y Simon), The Thieves Guild, The Explorer Society,

@@ -10,6 +10,7 @@ local hiddenSealHole = Position(32266, 31892, 12)
 local plagueApproachHole = Position(32204, 31887, 14)
 local plagueEntranceHole = Position(32165, 31890, 14)
 local foldaVaultHole = Position(32040, 31636, 8)
+local silverBroochHole = Position(32775, 32012, 10)
 local sandIds = {231} -- desert sand
 
 local holeId = {
@@ -121,9 +122,11 @@ function onUsePick(player, item, fromPosition, target, toPosition, isHotkey)
 	local isFoldaVaultHole = ground.actionid == 131 and toPosition == foldaVaultHole
 	local isBansheeHole = ground.actionid == 101
 		and (toPosition == hiddenSealHole or toPosition == plagueApproachHole or toPosition == plagueEntranceHole)
-	local isPickHole = ground.actionid == actionIds.pickHole or isBearRoomKeyHole or isFoldaVaultHole or isBansheeHole
+	local isSilverBroochHole = ground.actionid == 127 and toPosition == silverBroochHole
+	local isClassicHole = isBearRoomKeyHole or isFoldaVaultHole or isBansheeHole or isSilverBroochHole
+	local isPickHole = ground.actionid == actionIds.pickHole or isClassicHole
 	if table.contains(groundIds, ground.itemid) and isPickHole then
-		ground:transform((isBearRoomKeyHole or isFoldaVaultHole or isBansheeHole) and 394 or 392)
+		ground:transform(isClassicHole and 394 or 392)
 		ground:decay()
 		toPosition:sendMagicEffect(CONST_ME_POFF)
 
