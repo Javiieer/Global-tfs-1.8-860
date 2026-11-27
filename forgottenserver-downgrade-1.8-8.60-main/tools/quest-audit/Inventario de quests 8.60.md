@@ -1,8 +1,8 @@
 # Inventario y lista de cierre de quests — Mateuz TFS 1.8 / Tibia 8.60
 
-El corte histórico es la actualización 8.60 del 30 de junio de 2010. El recuento global del 25 de noviembre de 2026 incorpora las pruebas de Griffin Shield y de las tres ramas de Demona del día 26. Las fichas incorporan las pruebas posteriores cuando están documentadas.
+El corte histórico es la actualización 8.60 del 30 de junio de 2010. El recuento global del 25 de noviembre de 2026 incorpora las pruebas de Griffin Shield, las tres ramas de Demona y Barbarian Outfits del día 26. Las fichas incorporan las pruebas posteriores cuando están documentadas.
 
-**203 fichas en el inventario.** 24 con su mecánica central comprobada, 10 con avance comprobado, 50 con referencia local pendiente y 119 por ubicar en el servidor. El apéndice incluye eventos y grupos adicionales fuera de ese conteo.
+**203 fichas en el inventario.** 25 con su mecánica central comprobada, 10 con avance comprobado, 50 con referencia local pendiente y 118 por ubicar en el servidor. El apéndice incluye eventos y grupos adicionales fuera de ese conteo.
 
 Una casilla ☑ marca una mecánica terminada según la evidencia disponible. Para cadenas, la casilla se marca tras probar entrada, requisitos, estado, premio y salida. Los recorridos con teletransporte directo solo acreditan los pasos observados. Un storage de Alkurius es una referencia de investigación; el estado persistente definitivo se verifica en Mateuz.
 
@@ -41,7 +41,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 
 ## Lista por quest
 
-### Completada · 24
+### Completada · 25
 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
@@ -53,6 +53,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☑ | Crystal Wand Quest | Cofres UID 9144 y 9143 en `32479,31611,15` y `32481,31611,15`. [Prueba en Astra](../quest-research/demona-treasures-astra.md) | Astra confirmó la varita, el emblema, el cobro único y la salida. La bolsa y el libro adicional de la guía quedan por cotejar. |
 | ☑ | Demona Ring Quest | Cofres UID 64137 y 64132 en `32504,31596,14` y `32515,31596,14`. [Prueba en Astra](../quest-research/demona-treasures-astra.md) | Astra confirmó ambos anillos, su cobro único, los cambios de piso y la salida. |
 | ☑ | Purple Tome Quest | Estanterías UID 9188, 9201 y 9200 en el piso 15 de Demona. [Prueba en Astra](../quest-research/demona-treasures-astra.md) | Astra confirmó el cobro único de los dos mapas y del tomo, y el regreso a superficie. |
+| ☑ | Barbarian Outfits Quest | Bron en `32366,31628,7` y Ajax en `32417,31583,7`. [Prueba en Astra](../quest-research/barbarian-outfits-astra.md) | Ambos complementos, consumo de los materiales, dos temporizadores y logro registrados. Los materiales se suministraron en QA. |
 | ☑ | Captain Iglues Treasure Quest | UID 64118 en `32039,32121,13` y cofre diario en `32038,32121,13`. [Prueba en Astra](../quest-research/captain-iglues-astra.md) | Astra comprobó la torre, el cruce del gas, el cobro único de 2 Salmon y el regreso a Amber. El canje consumió un salmón y enseñó `pixo`. |
 | ☑ | Combat Knife Quest | Cofre UID 64119 en `32102,32235,8`. [Ficha](../quest-research/tesoros-rookgaard.md) | Astra confirmó entrega y bloqueo del segundo cobro. El explorador llegó por teletransporte. |
 | ☑ | Doublet Quest | Grupo «doublet» (Rookgaard), 1 sitio. Punto: 32084,32181,8. [Ficha](../quest-research/rookgaard.md) | Mecánica cerrada en Astra: usar la tabla de Rookgaard y verificar el bloqueo del segundo cobro. |
@@ -140,7 +141,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | What a Foolish Quest | Grupo «What a foolish Quest» (Tibia), storage de origen 3900 | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. La referencia enumera 12 misiones. Referencia para la búsqueda: Jester Outfit. |
 | ☐ | Wrath of the Emperor Quest | Grupo «Wrath of the Emperor» (Farmine), storage de origen 12350, 80 sitios. Punto: 32801,32641,15 | Probar la cadena de Zao desde prerrequisitos, misiones y accesos hasta jefes, cobro y cierre del diario. |
 
-### Por localizar · 119
+### Por localizar · 118
 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
@@ -149,7 +150,6 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | An Interest In Botany Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Sedge Hat. |
 | ☐ | Arito's Task Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Platinum Coin. |
 | ☐ | Barbarian Axe Quest | Sin cruce en el inventario actual | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Barbarian Axe. |
-| ☐ | Barbarian Outfits Quest | Sin cruce en el inventario actual | Ubicar al NPC de este atuendo, validar cada complemento, sus insumos y la aplicación del look para ambos sexos. Referencia para la búsqueda: Barbarian Outfit - Addon 1. |
 | ☐ | Battle Axe Quest | Sin cruce en el inventario actual | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Battle Axe. |
 | ☐ | Berserk Potion Quest | Sin cruce en el inventario actual | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Berserk Potion. |
 | ☐ | Berserker Treasure Quest | Sin cruce en el inventario actual | Ubicar la entrada y destino de esta ruta; comprobar el acceso, los objetos de premio y la salida con un personaje normal. Referencia para la búsqueda: White Pearl. |
