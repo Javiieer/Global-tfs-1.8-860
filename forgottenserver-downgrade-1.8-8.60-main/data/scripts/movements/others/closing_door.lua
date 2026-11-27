@@ -22,7 +22,8 @@ function closingDoor.onStepIn(creature, item, position, fromPosition)
 
     for index, value in ipairs(QuestDoorTable) do
 		 if value.openDoor == item.itemid then
-			if player:getStorageValue(item.actionid) ~= -1 then
+			local access = getBansheeDoorAccess(player, item)
+			if access == true or (access == nil and player:getStorageValue(item.actionid) ~= -1) then
 				return true
 			else
 				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The door seems to be sealed against unwanted intruders.")
@@ -45,10 +46,14 @@ function closingDoor.onStepIn(creature, item, position, fromPosition)
 
 	for index, value in ipairs(LevelDoorTable) do
 		 if value.openDoor == item.itemid then
-			if item.actionid > 0 and player:getLevel() >= item.actionid - 1000 then
+			local wardedAccess = getWhiteRavenDoorAccess(player, item)
+			local levelAccess = item.actionid > 0 and player:getLevel() >= item.actionid - 1000
+			if wardedAccess == true or (wardedAccess == nil and levelAccess) then
 				return true
 			else
-				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "Only the worthy may pass.")
+				local message = wardedAccess == false and "The door seems to be sealed against unwanted intruders."
+					or "Only the worthy may pass."
+				player:sendTextMessage(MESSAGE_EVENT_ADVANCE, message)
 				player:teleportTo(fromPosition, true, CONST_ME_NONE)
 				return false
 			end

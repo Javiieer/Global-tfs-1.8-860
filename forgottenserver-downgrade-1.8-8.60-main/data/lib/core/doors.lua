@@ -1,6 +1,47 @@
 -- Door tables adapted from Crystal Server 15.x
 -- Replaces the old flat door ID lists that were in global.lua
 
+-- Return nil for doors that use the generic Action ID storage.
+function getBansheeDoorAccess(player, item)
+	local position = item:getPosition()
+	if position.z ~= 14 then
+		return nil
+	end
+
+	local id, aid = item:getId(), item:getActionId()
+	local storageName
+	if aid == 50021 and (id == 5113 or id == 5114) and position.x == 32246
+		and (position.y == 31861 or position.y == 31862) then
+		storageName = "BansheeDoor"
+	elseif aid == 50020 and (id == 5104 or id == 5105) and position.x == 32223
+		and position.y >= 31872 and position.y <= 31890 and (position.y - 31872) % 3 == 0 then
+		storageName = "LastSealDoor"
+	end
+	if not storageName then
+		return nil
+	end
+
+	local seals = Storage.Quest.U7_2.TheQueenOfTheBanshees
+	return player:getStorageValue(seals[storageName]) == 1
+		and not player:questKV("queen-of-the-banshees"):get("left-reward-room")
+end
+
+function getWhiteRavenDoorAccess(player, item)
+	if item:getActionId() ~= 1020 then
+		return nil
+	end
+
+	local position, id = item:getPosition(), item:getId()
+	local eastGate = position.x == 32171 and position.y == 31936 and (id == 1646 or id == 1647)
+	local northGate = position.x == 32169 and position.y == 31933 and (id == 1648 or id == 1649)
+	if position.z ~= 7 or not (eastGate or northGate) then
+		return nil
+	end
+
+	return player:getGroup():getAccess()
+		or player:questKV("white-raven-monastery"):get("investigation") == true
+end
+
 -- ID of the keys
 keysID = { 2967, 2968, 2969, 2970, 2971, 2972, 2973, 21392 }
 

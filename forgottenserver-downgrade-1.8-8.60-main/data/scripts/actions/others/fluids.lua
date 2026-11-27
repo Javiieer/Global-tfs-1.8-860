@@ -27,7 +27,53 @@ local fluidMessage = {
 
 local distillery = {[5512] = 5468, [5513] = 5469}
 
+local sacrificeAltar = Position(32243, 31892, 14)
+local sacrificeSlabs = {
+	Position(32242, 31891, 14), Position(32243, 31891, 14),
+	Position(32242, 31893, 14), Position(32243, 31893, 14),
+}
+
+local function offerSacrificeBlood(player, item)
+	if item.type == FLUID_NONE then
+		player:sendTextMessage(MESSAGE_STATUS_SMALL, "It is empty.")
+		return true
+	end
+	if item.type ~= FLUID_BLOOD then
+		player:sendCancelMessage("The altar requires blood.")
+		return true
+	end
+
+	local progress = player:questKV("banshees-sacrifice")
+	if player:getStorageValue(Storage.Quest.U7_2.TheQueenOfTheBanshees.FourthSeal) >= 1
+		or progress:get("blood-offered") then
+		player:sendCancelMessage("You have already offered blood.")
+		return true
+	end
+
+	local pool = Game.createItem(2886, FLUID_BLOOD, sacrificeAltar)
+	if not pool then
+		player:sendCancelMessage("The altar is unavailable.")
+		return true
+	end
+	item:transform(item:getId(), FLUID_NONE)
+	progress:set("blood-offered", true)
+	pool:decay()
+	for _, position in ipairs(sacrificeSlabs) do
+		position:sendMagicEffect(CONST_ME_DRAWBLOOD, player:getInstanceId())
+	end
+	player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The altar accepts your blood offering.")
+	return true
+end
+
 function action.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if toPosition == sacrificeAltar then
+		local tile = Tile(toPosition)
+		local ground = tile and tile:getGround()
+		if ground and ground:getUniqueId() == 50013 then
+			return offerSacrificeBlood(player, item)
+		end
+	end
+
 	local targetItemType = ItemType(target.itemid)
 	if targetItemType and targetItemType:isFluidContainer() then
 		if target.type == FLUID_NONE and item.type ~= FLUID_NONE then

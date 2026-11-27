@@ -1,3 +1,9 @@
+local twinkillerLetter = [[Gelunidas,
+
+The Twinkiller rune is overdue. Send it so I can test it before placing another order. Tell the council I am still alive. If I have to come to Demona myself, I will bring company.
+
+Ferumbras]]
+
 local chests = {
     [1296] = {quest = "behemoth", item = 3360, position = Position(33298, 31658, 13)},
     [1297] = {quest = "behemoth", item = 3420, position = Position(33297, 31658, 13)},
@@ -6,6 +12,19 @@ local chests = {
     [2212] = {quest = "demon-helmet", item = 3420, position = Position(33313, 31576, 15)},
     [2213] = {quest = "demon-helmet", item = 3387, position = Position(33313, 31575, 15)},
     [2214] = {quest = "demon-helmet", item = 3554, position = Position(33313, 31574, 15)},
+    [9131] = {quest = "griffin-shield", item = 3433, minLevel = 30, position = Position(32498, 31721, 15)},
+    [9132] = {quest = "griffin-shield", item = 3313, minLevel = 30, position = Position(32500, 31721, 15)},
+    [9133] = {quest = "griffin-shield", item = 3323, minLevel = 30, position = Position(32503, 31724, 15)},
+    [9143] = {
+        quest = "crystal-wand", item = 11609, minLevel = 60, position = Position(32481, 31611, 15),
+        letter = twinkillerLetter,
+    },
+    [9144] = {quest = "crystal-wand", item = 3068, minLevel = 60, position = Position(32479, 31611, 15)},
+    [9188] = {quest = "purple-tome", item = 2822, minLevel = 60, position = Position(32424, 31591, 15)},
+    [9200] = {quest = "purple-tome", item = 2848, minLevel = 60, position = Position(32421, 31594, 15)},
+    [9201] = {quest = "purple-tome", item = 2823, minLevel = 60, position = Position(32427, 31591, 15)},
+    [64132] = {quest = "demona-ring", item = 3051, minLevel = 60, position = Position(32515, 31596, 14)},
+    [64137] = {quest = "demona-ring", item = 3049, minLevel = 60, position = Position(32504, 31596, 14)},
     [9158] = {quest = "desert-dungeon", item = 3035, position = Position(32668, 32069, 8)},
     [9159] = {quest = "desert-dungeon", item = 2857, position = Position(32675, 32069, 8)},
     [64114] = {quest = "bear-room", item = 3358, position = Position(32141, 32097, 11)},
@@ -45,6 +64,14 @@ local function cloneReward(chest, reward)
         if not template or template:getId() ~= reward.item then return nil end
         if reward.itemAction and template:getActionId() ~= reward.itemAction then return nil end
         local item = template:clone()
+        if item and reward.letter then
+            local bag = Game.createItem(2853, 1)
+            local letter = bag and bag:addItem(2819, 1)
+            if not letter or not letter:setText(reward.letter) or bag:addItemEx(item) ~= RETURNVALUE_NOERROR then
+                return nil
+            end
+            return bag
+        end
         if not item or not reward.milkVial then
             return item
         end
@@ -86,6 +113,11 @@ function action.onUse(player, chest)
     local reward = chests[uid]
     if not reward or chest:getPosition() ~= reward.position or not chest:isContainer() then
         return false
+    end
+
+    if reward.minLevel and player:getLevel() < reward.minLevel and not player:getGroup():getAccess() then
+        player:sendCancelMessage("You must be level " .. reward.minLevel .. " to claim this reward.")
+        return true
     end
 
     local progress = player:questKV(reward.quest):scoped("chest")

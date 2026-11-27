@@ -118,20 +118,20 @@ quest una vez en el inventario global.
 
 | Zona | Quest | Estado en Mateuz |
 | --- | --- | --- |
-| Carlin | Fanfare Quest | Cerrada con la ruta principal en Astra. Queda el repaso de la salida alternativa. [Guía](https://tibia-wiki.com/8.60/en/quests/Fanfare_Quest) |
+| Carlin | Fanfare Quest | Cerrada en Astra. Se comprobaron la ruta principal y la alternativa por la puerta sur. [Guía](https://tibia-wiki.com/8.60/en/quests/Fanfare_Quest) |
 | Carlin | The Exterminator Quest | Cerrada en Astra. El frasco, el diario, la ida y vuelta por las alcantarillas y el cobro único de las cuatro gemas quedaron comprobados. [Prueba en Astra](../quest-research/exterminator-astra.md) |
 | Carlin y Femor Hills | Tower Defence Quest | Cerrada en Astra. Entrega, Fire Bug, Goblin Leader, contraseña y cobro único de 200 flechas verificados. [Prueba en Astra](../quest-research/tower-defence-astra.md) |
-| Ghostlands e Isle of the Kings | The White Raven Monastery Quest | Parcial. Acceso, diario y Blessed Ankh probados. Quedan las puertas consagradas. [Guía](https://tibia-wiki.com/8.60/en/quests/The_White_Raven_Monastery_Quest) |
-| Ghostlands e Isle of the Kings | The Queen of the Banshees Quest | Siete sellos auditados en Astra. Las ofrendas y palancas se pueden usar y la Reina responde. Quedan los eventos de progreso, los traslados y el beso. [Pruebas por sello](../quest-research/banshees-astra.md) |
-| Senja y Folda | Alawar’s Vault Quest | Ruta corta aprobada en Astra. En Folda ya se probaron la puerta 4503, el descenso, la bolsa de 33 gp y el regreso a Carlin. Queda unir los tramos desde el ferry de ida. [Pruebas](../quest-research/alawar.md#ruta-larga-por-folda) |
+| Ghostlands e Isle of the Kings | The White Raven Monastery Quest | Cerrada en Astra. El broche, el diario, el Blessed Ankh y el regreso están verificados. Ambas puertas consagradas exigen aceptar el encargo de Costello. [Pruebas](../quest-research/white-raven-astra.md) |
+| Ghostlands e Isle of the Kings | The Queen of the Banshees Quest | Cerrada en Astra con un solo scout. Ganó los seis sellos, recibió el beso, volvió por Ghostlands y cruzó los muros y las puertas. Cobró una vez cada uno de los seis premios y salió por el portal final. [Pruebas](../quest-research/banshees-astra.md) |
+| Senja y Folda | Alawar’s Vault Quest | Cerrada en Astra. Las rutas corta y larga se comprobaron desde el ferry de ida. Un mismo scout completó Folda, cobró la bolsa de 33 gp y volvió a Carlin por Senja. [Pruebas](../quest-research/alawar.md#ruta-larga-por-folda) |
 | Femor Hills | Power Ring Quest | Cerrada en Astra. El plan JSON completó la ida y vuelta y el cobro único de los dos cofres. [Prueba en Astra](../quest-research/power-ring-astra.md) |
-| Northport | Barbarian Outfits Quest | Pendiente. Bron inicia los encargos de los dos complementos. [Guía](https://tibia-wiki.com/8.60/en/quests/Barbarian_Outfits_Quest) |
-| Maze of Lost Souls | Griffin Shield Quest | Pendiente. Registrar los tres premios antes de entrar a Demona. [Guía](https://tibia-wiki.com/8.60/en/quests/Griffin_Shield_Quest) |
-| Demona | Crystal Wand Quest | Pendiente. Reutilizar la ruta de acceso y cotejar los cofres de la sala de Warlocks. [Guía](https://tibia-wiki.com/8.60/en/quests/Crystal_Wand_Quest) |
-| Demona | Demona Ring Quest | Pendiente. Localizar los dos cofres de anillos. [Guía](https://tibia-wiki.com/8.60/en/quests/Demona_Ring_Quest) |
-| Demona | Purple Tome Quest | Pendiente. Localizar las estanterías de la biblioteca y probar la salida. [Guía](https://tibia-wiki.com/8.60/en/quests/Purple_Tome_Quest) |
+| Northport | Barbarian Outfits Quest | Mecánica principal comprobada en Astra. Bron y Ajax consumieron los materiales y concedieron ambos complementos con las esperas de una y dos horas. [Prueba](../quest-research/barbarian-outfits-astra.md) |
+| Maze of Lost Souls | Griffin Shield Quest | Cerrada en Astra. Pala, palanca, puerta de nivel 30, tres premios de cobro único y dos regresos a superficie. [Prueba en Astra](../quest-research/griffin-shield-astra.md) |
+| Demona | Crystal Wand Quest | Comprobada en Astra. Crystal Wand y bolsa con Silver Rune Emblem y pergamino de Twinkiller, con cobro único por cofre. [Prueba en Astra](../quest-research/crystal-wand-bag-astra.md) [Guía](https://tibia-wiki.com/8.60/en/quests/Crystal_Wand_Quest) |
+| Demona | Demona Ring Quest | Cerrada en Astra. Stealth Ring y Energy Ring de cobro único, ida y vuelta desde el pentagrama y salida. [Prueba en Astra](../quest-research/demona-treasures-astra.md) [Guía](https://tibia-wiki.com/8.60/en/quests/Demona_Ring_Quest) |
+| Demona | Purple Tome Quest | Cerrada en Astra. Dos mapas y Purple Tome de cobro único, con regreso por el portal. [Prueba en Astra](../quest-research/demona-treasures-astra.md) [Guía](https://tibia-wiki.com/8.60/en/quests/Purple_Tome_Quest) |
 
-**Avance del bloque base.** Cuatro cerradas, tres con verificación parcial y cinco pendientes de prueba integral. Son 7 de 12 con evidencia en Astra, aproximadamente 58 por ciento.
+**Cierre del bloque base.** 12 de 12 quests con la mecánica principal comprobada en Astra (100 %). El seguimiento de Crystal Wand incluye la bolsa y el pergamino.
 
 Se usa una ficha para cada uno de los cuatro objetivos que el índice
 8.60 distingue en Demona. Dark Helmet se sigue como cobro de la ruta
@@ -149,15 +149,15 @@ Warrior Outfits. Esos tramos se cuentan en su cadena global. [Índice histórico
 | Tower Defence | Astra confirmó entrega, combate, contraseña en el diario, rechazo de contraseña incorrecta y premio único. [Prueba en Astra](../quest-research/tower-defence-astra.md) | Bunny desde `32319,31751,5`, Thanita cerca de `32535,31773,1` y cama de paja en `32606,31756,9`. La asignación de crédito en grupo se comprobó en Lua. |
 | Power Ring | El plan JSON pasó en Astra. Los cofres rechazaron el cobro repetido y ambos premios volvieron al río en la mochila. [Prueba en Astra](../quest-research/power-ring-astra.md) | Cuerda en `32576,31797,7`. Power Ring en `32599,31776,9` y Bronze Amulet en `32601,31776,9`. |
 | White Raven Monastery · acceso | Astra confirmó el cobro único del broche, el viaje por 10 gp y el regreso gratuito a Carlin con el mismo personaje. [Prueba en Astra](../quest-research/white-raven-astra.md) | Entrada de Ghostlands en `32218,31767,7`. Family Brooch en `32248,31866,8`, UID 2286. Dalbrect acepta `hi → brooch → yes → yes` y `passage → yes`. Captain Jack usa `hi → tibia → yes`. |
-| White Raven Monastery · investigación | Astra confirmó el encargo de Costello, el recorrido a pie, las palancas con apoyo, el cobro único de la mochila con el diario, el canje por un Blessed Ankh y el regreso a Carlin. | Cadáver UID 51003 en `32262,31861,11`. Palancas UID 49999 y 49998 con 100 segundos por muro. Queda comprobar las puertas consagradas de la isla. [Coordenadas y evidencia](../quest-research/white-raven-astra.md#investigación-del-diario) |
+| White Raven Monastery · investigación | Astra confirmó el encargo de Costello, las puertas consagradas, el recorrido a pie, las palancas con apoyo, el cobro único de la mochila con el diario, el canje por un Blessed Ankh y el regreso a Carlin. | Cadáver UID 51003 en `32262,31861,11`. Palancas UID 49999 y 49998 con 100 segundos por muro. Las puertas de la isla están en `32171,31936,7` y `32169,31933,7`. [Coordenadas y evidencia](../quest-research/white-raven-astra.md) |
 | Alawar’s Vault · Senja | Astra confirmó ida y vuelta desde el muelle de Carlin, Destroy Field, palanca de uso único, tres White Pearls y una Broadsword. | Ferry con Nielson por 20 gp. Entrada del castillo en `32188,31639,7` y palanca AID 4210 en `32180,31633,8`. Regreso gratuito con Anderson. [Coordenadas y evidencia](../quest-research/alawar.md) |
-| Alawar’s Vault · Folda | Dos recorridos en Astra confirmaron la puerta 4503, la caída con pico, la bolsa UID 9211 de 33 gp, la puerta 4502 y el ferry de regreso. | Usar el OTBM corregido para la prueba de 33 gp. [Ruta larga](../quest-research/alawar.md#ruta-larga-por-folda) |
+| Alawar’s Vault · Folda | Un scout completó el ferry de ida, la puerta 4503, la caída con pico, la bolsa UID 9211 de 33 gp, la puerta 4502 y el regreso gratis. | El resultado se verificó en el OTBM corregido. [Ruta larga](../quest-research/alawar.md#ruta-larga-por-folda) |
 
 La inspección de Fanfare con los flags de colisión de Mateuz encontró
 una segunda ruta que pasa por la puerta `32398,31804,8` y el agujero
 `32389,31802,8`. Ambas rutas necesitan abrir una puerta con la llave
 3520 cuando todas están cerradas. El regreso con cuerda por la ruta
-principal lleva a `32392,31788,8`. Queda por repetir esa ruta alternativa en Astra.
+principal lleva a `32392,31788,8`. Astra también confirmó la llave, el cobro único y el regreso con cuerda por la ruta alternativa. [Ejecución 58bab033](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/c3d289c445e7541886a06931437c8c081a4223b6/assets/qa/carlin-scouts.md)
 
 [White Raven Monastery 8.60](https://tibia-wiki.com/8.60/en/quests/The_White_Raven_Monastery_Quest)
 

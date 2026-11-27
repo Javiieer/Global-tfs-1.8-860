@@ -66,7 +66,7 @@ En una segunda prueba con el mapa corregido, el cofre UID 9211 dio 33 gp, Dark H
 
 La revisión del mapa que debe cargarse para reproducir los 33 gp está en el repositorio del mapa. Su SHA-256 es `cf179ee0a6cd8a3685677e53d2dd676c87c19a66e434840b52b2fc60bda0da45`. El tesoro de este servidor clona el contenido del OTBM, por lo que cada instalación obtiene la cantidad de la revisión que cargue. [Mapa corregido](https://github.com/Javiieer/Global-tfs-1.8-860-map/commit/50b6225560c08296ba9e495bf35ebb68d94567b9) · [Planes y evidencia en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/8fa07d9/assets/qa/folda-repo.md)
 
-Los dos escenarios cubrieron 349 pasos. Queda integrar el ferry de ida y ambos tramos en un recorrido continuo con el mismo personaje.
+Los dos escenarios cubrieron 349 pasos. El 26 de noviembre, un solo scout de grupo 1 completó el recorrido continuo con ese mapa en 680 comprobaciones de Astra. Tomó el ferry de Nielson por 20 gp, se internó en Folda, obtuvo las llaves 4503 y 4501 y llegó con pico al cofre del Dark Helmet. La bolsa tuvo 33 gp y rechazó un segundo cobro. La 4502 de la bolsa abrió la puerta del tesoro. El scout cobró las tres perlas y la Broadsword, salió por Senja y volvió gratis con Anderson a `32235,31674,7`, donde conservó los 33 gp y los premios principales. [Plan y evidencia de la ruta larga](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/qa-transiciones/assets/qa/folda-repo.md#recorrido-completo-desde-carlin)
 
 ## Evidencia en Astra
 
