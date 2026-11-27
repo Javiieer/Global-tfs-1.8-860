@@ -170,7 +170,7 @@ pasan por otras ciudades conservan una sola ficha en el inventario general.
 | --- | --- | --- |
 | 1 | Black Knight | Astra comprobó la llave 5010, la puerta de nivel 50, el combate, los dos premios de cobro único y el regreso. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-black-knight.md) |
 | 2 | Plate Armor | Astra completó el viaje desde Captain Fearless, el regreso por Petros tras una llegada directa a Darashia, el abordaje posterior, el cobro único y el portal de salida. 33 pasos aprobados. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-plate-armor.md) |
-| 3 | Voodoo Doll | Comprobar el agujero reportado en `32739,31952,7` y los dos premios, Voodoo Doll (King) y Magic Light Wand. [Guía 8.60](https://tibia-wiki.com/8.60/en/quests/Voodoo_Doll_Quest) · [Referencia del acceso](https://tibiawiki.com.br/wiki/Voodoo_Doll_Quest) |
+| 3 | Voodoo Doll | Astra confirmó los dos descensos, el muñeco del rey, la Magic Light Wand y el regreso por ambas escaleras. Los premios fueron de cobro único y persistieron tras reiniciar. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-voodoo-doll.md) |
 | 4 | Skull of Ratha | Verificar las dos bolsas de Witch Hill y el cofre bajo la casa de las brujas en el Amazon Camp. [Guía 8.60](https://tibia-wiki.com/8.60/en/quests/Skull_of_Ratha_Quest) |
 
 La rama AVIN de Secret Service comparte la villa y se sigue en su cadena

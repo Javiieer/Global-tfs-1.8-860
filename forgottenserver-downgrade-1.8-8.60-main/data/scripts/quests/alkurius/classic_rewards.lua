@@ -60,6 +60,18 @@ local uniqueRewards = {
         subtype = 200,
         preferBackpack = true,
     },
+    [50058] = {
+        position = Position(32757, 31953, 9),
+        quest = "green-claw-voodoo-doll",
+        itemId = 3209,
+        count = 1,
+    },
+    [50059] = {
+        position = Position(32757, 31957, 9),
+        quest = "green-claw-magic-light-wand",
+        itemId = 3046,
+        count = 1,
+    },
 }
 
 local action = Action()
