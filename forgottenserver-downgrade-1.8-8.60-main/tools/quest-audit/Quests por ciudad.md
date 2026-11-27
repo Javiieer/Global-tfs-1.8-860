@@ -163,8 +163,8 @@ principal lleva a `32392,31788,8`. Astra también confirmó la llave, el cobro �
 
 ## Venore
 
-El primer bloque cubre la ciudad y Green Claw Swamp. Las cadenas que
-pasan por otras ciudades conservan una sola ficha en el inventario general.
+El bloque de Venore y sus alrededores tiene 12 quests verificadas en Astra.
+El inventario también registra 8 cadenas compartidas y 9 quests de la región vecina.
 
 | Orden | Quest | Estado y siguiente comprobación |
 | --- | --- | --- |
@@ -187,10 +187,14 @@ The Postman Missions, The Blessed Stake, The Ultimate Booze y Sam’s Old Backpa
 sus fichas globales. En Sam’s Old Backpack, la obtención en Ulderek’s Rock
 se conecta con Thais y Kazordoon. [AVIN](https://tibia-wiki.com/8.60/en/quests/Secret_Service_Quest) · [Beggar Outfits](https://tibia-wiki.com/8.60/en/quests/Beggar_Outfits_Quest) · [Mochila de Sam](https://tibia-wiki.com/8.60/en/quests/Sams_Old_Backpack_Quest) · [The Ultimate Booze](https://tibia-wiki.com/8.60/en/quests/The_Ultimate_Booze_Quest)
 
-**Región vecina.** Plains of Havoc y Outlaw Camp se recorren como un
-bloque regional. Ahí quedan Dreamer’s Challenge, The Outlaw Camp,
-The Demon Oak, The Pits of Inferno, Iron Helmet, Ornamented Shield,
-Isle of the Mists, Giant Smithhammer y Power Bolts. [Ubicaciones regionales](https://tibia.gg/en/wiki/venore) · [Índice de 8.60](https://tibia-wiki.com/8.60/en/quests)
+**Región vecina.** El bloque de Plains of Havoc y Outlaw Camp reúne
+Dreamer’s Challenge, The Outlaw Camp, The Demon Oak, The Pits of Inferno,
+Iron Helmet, Ornamented Shield, Isle of the Mists, Giant Smithhammer y
+Power Bolts. [Ubicaciones regionales](https://tibia.gg/en/wiki/venore) · [Índice de 8.60](https://tibia-wiki.com/8.60/en/quests)
+
+**Isle of the Mists, parcial.** Astra comprobó el portal reservado
+a druids, las dos esmeraldas de cobro único y la vuelta a Plains of
+Havoc. Falta localizar el libro citado en la guía. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-isle-of-the-mists.md)
 
 Rottin Wood (8.70), Thornfire (2011), Venore Daily Tasks y Goblin Merchant (9.80) son
 posteriores a 8.60. [Rottin Wood](https://tibia.gg/en/wiki/update-8-70) · [Thornfire](https://tibia.gg/en/wiki/thornfire-world-change) · [Venore Daily Tasks](https://tibia.gg/en/wiki/venore-daily-tasks) · [Goblin Merchant](https://tibia.gg/en/wiki/goblin-merchant)
