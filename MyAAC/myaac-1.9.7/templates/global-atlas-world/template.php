@@ -4,6 +4,9 @@ defined('MYAAC') or die('Direct access not allowed!');
 $e = static fn ($value): string => htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 $link = static fn (string $page): string => $e(getLink($page));
 $assets = $e(BASE_URL . $template_path);
+$crest = BASE_URL . $template_path . '/assets/global-860-crest.webp';
+$flags = $e(BASE_URL . 'images/flags/');
+setting(['core.meta_favicon', $crest]);
 $section = PAGE === 'news' ? ($_GET['atlas'] ?? '') : '';
 $mapPage = $section === 'mapa';
 $playPage = $section === 'jugar';
@@ -74,11 +77,10 @@ $archive = $link('news/archive');
     <?= template_place_holder('head_start') ?>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#151b16">
-    <link rel="icon" type="image/webp" href="<?= $assets ?>/assets/sello.webp">
     <?php if (!$worldPage && !$playPage && !$browserPage && !$streamsPage): ?>
         <link rel="stylesheet" href="<?= $e(BASE_URL . 'templates/kathrine/style.css') ?>">
     <?php endif; ?>
-    <link rel="stylesheet" href="<?= $assets ?>/assets/atlas.css?v=6">
+    <link rel="stylesheet" href="<?= $assets ?>/assets/atlas.css?v=7">
     <script src="<?= $e(BASE_URL . 'tools/basic.js') ?>"></script>
     <script src="<?= $assets ?>/assets/site-menu.js" defer></script>
     <?php if ($worldPage): ?>
@@ -96,13 +98,14 @@ $archive = $link('news/archive');
     <header class="site-header" data-site-header>
         <div class="wrap header-inner">
             <a class="brand" href="<?= $link('news') ?>">
-                <img src="<?= $assets ?>/assets/sello.webp" alt="" width="44" height="44">
-                <span>Global <small><?= $t('EL ATLAS DEL REINO') ?></small></span>
+                <img class="brand-crest" src="<?= $e($crest) ?>" alt="" width="52" height="52">
+                <span class="brand-wordmark">Global <small>8.60</small></span>
             </a>
             <div class="header-actions">
                 <a class="account-link" href="<?= $link('account/manage') ?>"><span><?= $logged ? $t('Mi cuenta') : $t('Entrar') ?></span></a>
-                <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle hidden>
-                    <span class="menu-icon" aria-hidden="true"></span><?= $t('Menú') ?>
+                <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu"
+                    aria-label="<?= $e($t('Menú')) ?>" data-menu-toggle hidden>
+                    <span class="menu-icon" aria-hidden="true"></span><span class="menu-label"><?= $t('Menú') ?></span>
                 </button>
             </div>
         </div>
@@ -114,8 +117,11 @@ $archive = $link('news/archive');
                     <?php endforeach; ?>
                 </nav>
                 <nav class="language-switch" aria-label="<?= $e($t('Idioma')) ?>">
-                    <?php foreach (['en' => 'English', 'es' => 'Español'] as $code => $languageName): ?>
-                        <a href="<?= $e($languageLink($code)) ?>" lang="<?= $code ?>" hreflang="<?= $code ?>" aria-label="<?= $languageName ?>"<?= $atlasLanguage === $code ? ' aria-current="true"' : '' ?>><?= strtoupper($code) ?></a>
+                    <?php foreach (['en' => ['English', 'us'], 'es' => ['Español', 'mx']] as $code => [$languageName, $country]): ?>
+                        <a href="<?= $e($languageLink($code)) ?>" lang="<?= $code ?>" hreflang="<?= $code ?>"
+                            aria-label="<?= $e($languageName) ?>" title="<?= $e($languageName) ?>"<?= $atlasLanguage === $code ? ' aria-current="true"' : '' ?>>
+                            <img src="<?= $flags . $country ?>.gif" alt="" width="24" height="16">
+                        </a>
                     <?php endforeach; ?>
                 </nav>
             </div>
@@ -220,7 +226,10 @@ $archive = $link('news/archive');
     <footer class="site-footer">
         <div class="wrap">
             <div class="footer-top">
-                <a class="footer-brand" href="<?= $link('news') ?>">Global</a>
+                <a class="footer-brand" href="<?= $link('news') ?>">
+                    <img class="brand-crest" src="<?= $e($crest) ?>" alt="" width="30" height="30">
+                    <span>Global 8.60</span>
+                </a>
                 <div class="inline-links">
                     <a href="<?= $link('downloads') ?>"><?= $t('Descargas') ?></a>
                     <a href="<?= $link('rules') ?>"><?= $t('Reglas') ?></a>

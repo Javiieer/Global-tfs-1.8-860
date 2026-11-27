@@ -14,7 +14,13 @@ Abre `http://127.0.0.1:8096/`. El comando usa PHP del PATH o del MyAAC que escuc
 
 ## Idiomas
 
-El portal abre en inglés y el selector EN/ES guarda el idioma en una cookie. Los catálogos de `templates/global-atlas-world/locale/` cubren la plantilla, los controles del mapa, las páginas de MyAAC y el lanzador web. Para traducir una nueva noticia o un aviso, añade cada par de textos español-inglés a `locale/content.json`. Los nombres propios de personajes, ciudades y criaturas conservan su forma original.
+El portal abre en inglés y el selector con banderas guarda el idioma en una cookie. Los catálogos de `templates/global-atlas-world/locale/` cubren la plantilla, los controles del mapa, las páginas de MyAAC y el lanzador web. Para traducir una nueva noticia o un aviso, añade cada par de textos español-inglés a `locale/content.json`. Los nombres propios de personajes, ciudades y criaturas conservan su forma original.
+
+## Emblema de Global 8.60
+
+El emblema `templates/global-atlas-world/assets/global-860-crest.webp` se generó con el modo integrado de ImageGen. La web compone el nombre y la versión como texto para que sigan legibles en el encabezado móvil.
+
+> Create a single original pixel-art heraldic icon for the brand Global 8.60, a classic medieval online RPG website. The emblem is a broad moss-green heater shield bearing a simple gray stone gate with two crenellated towers and a glowing amber arched doorway. Thick stepped antique-gold edging, tiny bronze corner rivets, a dark charcoal edge, restrained 12-color palette. Look like a hand-pixelled 32-by-32 inventory sprite from a 2000s PC fantasy RPG. Use chunky square pixels, hard stair-step edges, stepped planar shadows, and a strong recognizable silhouette at 32 CSS pixels. Single emblem perfectly centered and fills nearly the entire square canvas with a small even transparent margin. True transparent background throughout outside the icon. No letters, text, numbers, banner, gradients, glow outside the emblem, scene, mockup, or copyrighted game marks.
 
 ## Astra en el navegador
 
