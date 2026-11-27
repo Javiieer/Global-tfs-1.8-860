@@ -37,6 +37,7 @@ end
 fire:register()
 
 local chests = {
+    [3314] = {quest = "outlaw-camp", item = 2972, itemAction = 3304, position = Position(32623, 32187, 9)},
     [1296] = {quest = "behemoth", item = 3360, position = Position(33298, 31658, 13)},
     [1297] = {quest = "behemoth", item = 3420, position = Position(33297, 31658, 13)},
     [1298] = {quest = "behemoth", item = 2853, position = Position(33294, 31658, 13)},
@@ -202,6 +203,15 @@ function action.onUse(player, chest)
     if tile and tile:getItemById(krendorakFire) then
         player:sendCancelMessage("Use a Destroy Field Rune to clear the fire covering the corpse.")
         return true
+    end
+
+    if uid == 3314 then
+        local ovenTile = Tile(Position(32623, 32189, 9))
+        local oven = ovenTile and (ovenTile:getItemById(2535) or ovenTile:getItemById(2536))
+        if not oven or not oven:isLoadedFromMap() then
+            player:sendCancelMessage("Move the oven before opening the chest.")
+            return true
+        end
     end
 
     local item = cloneReward(chest, reward)

@@ -193,9 +193,9 @@ Iron Helmet, Ornamented Shield, Isle of the Mists, Giant Smithhammer y
 Power Bolts. [Ubicaciones regionales](https://tibia.gg/en/wiki/venore) · [Índice de 8.60](https://tibia-wiki.com/8.60/en/quests)
 
 **Outlaw Camp, parcial.** Astra confirmó las llaves 3301–3303 y sus
-puertas. El mapa corregido conserva un solo árbol para la llave 3303.
-El horno, la llave 3304 y la máquina del barril y el Power Ring quedan
-pendientes. [Plan y evidencia](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-outlaw-camp-keys.md)
+puertas, el horno móvil, el cobro único de la Golden Key 3304 y el
+regreso a la superficie. Faltan el circuito del anillo y el barril,
+la puerta y el cofre final. [Plan y evidencia](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-outlaw-oven.md)
 
 **Iron Helmet.** Astra confirmó los seis objetos de la mochila, el
 cobro único y el regreso. La carta sellada del OTBM carece de texto.
