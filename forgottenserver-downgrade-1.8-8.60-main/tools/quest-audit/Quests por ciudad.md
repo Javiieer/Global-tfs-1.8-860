@@ -172,11 +172,37 @@ pasan por otras ciudades conservan una sola ficha en el inventario general.
 | 2 | Plate Armor | Astra completó el viaje desde Captain Fearless, el regreso por Petros tras una llegada directa a Darashia, el abordaje posterior, el cobro único y el portal de salida. 33 pasos aprobados. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-plate-armor.md) |
 | 3 | Voodoo Doll | Astra confirmó los dos descensos, el muñeco del rey, la Magic Light Wand y el regreso por ambas escaleras. Los premios fueron de cobro único y persistieron tras reiniciar. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-voodoo-doll.md) |
 | 4 | Skull of Ratha | Astra confirmó las dos bolsas de Witch Hill y la del sótano de Witch House, incluidos los 100 gp. Un solo scout cobró las tres una vez y regresó con ellas. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-skull-of-ratha.md) |
+| 5 | Time Ring | Astra comprobó la entrada por la muralla, los tres premios de cobro único y el regreso. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-time-ring.md) |
 
-La rama AVIN de Secret Service comparte la villa y se sigue en su cadena
-global. La mochila de Sam empieza en Orc Fortress y continúa con Sam en
-Thais y Kroox en Kazordoon. Dreamer’s Challenge se seguirá desde
-Plains of Havoc. [Secret Service](https://tibia-wiki.com/8.60/en/quests/Secret_Service_Quest) · [Mochila de Sam](https://tibia-wiki.com/8.60/en/quests/Sams_Old_Backpack_Quest) · [Dreamer’s Challenge](https://tibia-wiki.com/8.60/en/quests/Dreamers_Challenge_Quest)
+### Pendientes de Venore en 8.60
+
+La revisión amplía el bloque inicial de cuatro quests al corredor de
+Shadowthorn, Green Claw Swamp y los accesos orcos. Cada entrada se
+cuenta una sola vez. [Índice de 8.60](https://tibia-wiki.com/8.60/en/quests) · [Zonas de Venore](https://tibia.gg/en/wiki/venore)
+
+| Zona | Quest pendiente | Próxima comprobación |
+| --- | --- | --- |
+| Shadowthorn | Dragon Tower | Llegar a la cima y revisar las dos bolsas. Se ubicaron los cofres `33072,32169,2` y `33078,32169,2` en el OTBM. [Guía de 8.60](https://tibia-wiki.com/8.60/en/quests/Dragon_Tower_Quest) |
+| Shadowthorn | Heaven Blossom | Probar el barril UID 50067 en `33104,32154,8`, la flor y la salida. [Guía de 8.60](https://tibia-wiki.com/8.60/en/quests/Heaven_Blossom_Quest) |
+| Green Claw Swamp | Blood Herb | Verificar la pala, la cuerda, el machete, el árbol y el canje opcional con Wyda. [Guía de 8.60](https://tibia-wiki.com/8.60/en/quests/Blood_Herb_Quest) |
+| Green Claw Swamp | Silver Brooch | Verificar el descenso con pico, el ataúd, las gemas y el regreso. [Guía de 8.60](https://tibia-wiki.com/8.60/en/quests/Silver_Brooch_Quest) |
+| Dusalk’s Troll Clan Cave, al este de Dwarf Bridge | Longsword | Localizar los recipientes y probar la ruta de ida y vuelta. [Guía de 8.60](https://tibia-wiki.com/8.60/en/quests/Longsword_Quest) |
+| Venore Orc Cave | Orc Shaman | Verificar Magic Light Wand, Axe Ring y Blank Rune. [Guía de 8.60](https://tibia-wiki.com/8.60/en/quests/Orc_Shaman_Quest) |
+| Ulderek’s Rock, compartida con Ab’Dendriel | Orc Fortress | Verificar la puerta de nivel 40, los cofres y el regreso por la fortaleza. [Guía de 8.60](https://tibia-wiki.com/8.60/en/quests/Orc_Fortress_Quest) |
+
+**Cadenas con tramos en Venore.** Secret Service (AVIN con Uncle),
+Beggar Outfits (Hugo y Simon), The Thieves Guild, The Explorer Society,
+The Postman Missions, The Blessed Stake, The Ultimate Booze y Sam’s Old Backpack conservan
+sus fichas globales. En Sam’s Old Backpack, la obtención en Ulderek’s Rock
+se conecta con Thais y Kazordoon. [AVIN](https://tibia-wiki.com/8.60/en/quests/Secret_Service_Quest) · [Beggar Outfits](https://tibia-wiki.com/8.60/en/quests/Beggar_Outfits_Quest) · [Mochila de Sam](https://tibia-wiki.com/8.60/en/quests/Sams_Old_Backpack_Quest) · [The Ultimate Booze](https://tibia-wiki.com/8.60/en/quests/The_Ultimate_Booze_Quest)
+
+**Región vecina.** Plains of Havoc y Outlaw Camp se recorren como un
+bloque regional. Ahí quedan Dreamer’s Challenge, The Outlaw Camp,
+The Demon Oak, The Pits of Inferno, Iron Helmet, Ornamented Shield,
+Isle of the Mists, Giant Smithhammer y Power Bolts. [Ubicaciones regionales](https://tibia.gg/en/wiki/venore) · [Índice de 8.60](https://tibia-wiki.com/8.60/en/quests)
+
+Rottin Wood (8.70), Thornfire (2011), Venore Daily Tasks y Goblin Merchant (9.80) son
+posteriores a 8.60. [Rottin Wood](https://tibia.gg/en/wiki/update-8-70) · [Thornfire](https://tibia.gg/en/wiki/thornfire-world-change) · [Venore Daily Tasks](https://tibia.gg/en/wiki/venore-daily-tasks) · [Goblin Merchant](https://tibia.gg/en/wiki/goblin-merchant)
 
 ## Después de Rookgaard
 
