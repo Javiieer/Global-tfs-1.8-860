@@ -127,11 +127,11 @@ quest una vez en el inventario global.
 | Femor Hills | Power Ring Quest | Cerrada en Astra. El plan JSON completó la ida y vuelta y el cobro único de los dos cofres. [Prueba en Astra](../quest-research/power-ring-astra.md) |
 | Northport | Barbarian Outfits Quest | Mecánica principal comprobada en Astra. Bron y Ajax consumieron los materiales y concedieron ambos complementos con las esperas de una y dos horas. [Prueba](../quest-research/barbarian-outfits-astra.md) |
 | Maze of Lost Souls | Griffin Shield Quest | Cerrada en Astra. Pala, palanca, puerta de nivel 30, tres premios de cobro único y dos regresos a superficie. [Prueba en Astra](../quest-research/griffin-shield-astra.md) |
-| Demona | Crystal Wand Quest | Premios principales comprobados en Astra. Crystal Wand y Silver Rune Emblem por personaje. Queda cotejar la bolsa y el libro adicional de la guía. [Prueba en Astra](../quest-research/demona-treasures-astra.md) [Guía](https://tibia-wiki.com/8.60/en/quests/Crystal_Wand_Quest) |
+| Demona | Crystal Wand Quest | Comprobada en Astra. Crystal Wand y bolsa con Silver Rune Emblem y pergamino de Twinkiller, con cobro único por cofre. [Prueba en Astra](../quest-research/crystal-wand-bag-astra.md) [Guía](https://tibia-wiki.com/8.60/en/quests/Crystal_Wand_Quest) |
 | Demona | Demona Ring Quest | Cerrada en Astra. Stealth Ring y Energy Ring de cobro único, ida y vuelta desde el pentagrama y salida. [Prueba en Astra](../quest-research/demona-treasures-astra.md) [Guía](https://tibia-wiki.com/8.60/en/quests/Demona_Ring_Quest) |
 | Demona | Purple Tome Quest | Cerrada en Astra. Dos mapas y Purple Tome de cobro único, con regreso por el portal. [Prueba en Astra](../quest-research/demona-treasures-astra.md) [Guía](https://tibia-wiki.com/8.60/en/quests/Purple_Tome_Quest) |
 
-**Cierre del bloque base.** 12 de 12 quests con la mecánica principal comprobada en Astra (100 %). En Crystal Wand queda por cotejar la bolsa y el libro adicional de la guía.
+**Cierre del bloque base.** 12 de 12 quests con la mecánica principal comprobada en Astra (100 %). El seguimiento de Crystal Wand incluye la bolsa y el pergamino.
 
 Se usa una ficha para cada uno de los cuatro objetivos que el índice
 8.60 distingue en Demona. Dark Helmet se sigue como cobro de la ruta

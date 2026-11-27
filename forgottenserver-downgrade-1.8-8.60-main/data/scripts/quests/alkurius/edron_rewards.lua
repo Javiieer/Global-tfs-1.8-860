@@ -1,3 +1,9 @@
+local twinkillerLetter = [[Gelunidas,
+
+The Twinkiller rune is overdue. Send it so I can test it before placing another order. Tell the council I am still alive. If I have to come to Demona myself, I will bring company.
+
+Ferumbras]]
+
 local chests = {
     [1296] = {quest = "behemoth", item = 3360, position = Position(33298, 31658, 13)},
     [1297] = {quest = "behemoth", item = 3420, position = Position(33297, 31658, 13)},
@@ -9,7 +15,10 @@ local chests = {
     [9131] = {quest = "griffin-shield", item = 3433, minLevel = 30, position = Position(32498, 31721, 15)},
     [9132] = {quest = "griffin-shield", item = 3313, minLevel = 30, position = Position(32500, 31721, 15)},
     [9133] = {quest = "griffin-shield", item = 3323, minLevel = 30, position = Position(32503, 31724, 15)},
-    [9143] = {quest = "crystal-wand", item = 11609, minLevel = 60, position = Position(32481, 31611, 15)},
+    [9143] = {
+        quest = "crystal-wand", item = 11609, minLevel = 60, position = Position(32481, 31611, 15),
+        letter = twinkillerLetter,
+    },
     [9144] = {quest = "crystal-wand", item = 3068, minLevel = 60, position = Position(32479, 31611, 15)},
     [9188] = {quest = "purple-tome", item = 2822, minLevel = 60, position = Position(32424, 31591, 15)},
     [9200] = {quest = "purple-tome", item = 2848, minLevel = 60, position = Position(32421, 31594, 15)},
@@ -55,6 +64,14 @@ local function cloneReward(chest, reward)
         if not template or template:getId() ~= reward.item then return nil end
         if reward.itemAction and template:getActionId() ~= reward.itemAction then return nil end
         local item = template:clone()
+        if item and reward.letter then
+            local bag = Game.createItem(2853, 1)
+            local letter = bag and bag:addItem(2819, 1)
+            if not letter or not letter:setText(reward.letter) or bag:addItemEx(item) ~= RETURNVALUE_NOERROR then
+                return nil
+            end
+            return bag
+        end
         if not item or not reward.milkVial then
             return item
         end
