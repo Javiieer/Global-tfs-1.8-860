@@ -55,6 +55,13 @@ local chests = {
     [9211] = {quest = "alawar-vault", item = 2853, position = Position(32201, 31571, 10)},
     [9214] = {quest = "alawar-vault", item = 2970, itemAction = 4503, position = Position(32030, 31688, 8)},
     [9230] = {quest = "alawar-vault", item = 2970, itemAction = 4501, position = Position(32172, 31602, 10)},
+    [21996] = {quest = "longsword", item = 3285, position = Position(32649, 31969, 9)},
+    [21997] = {quest = "longsword", item = 3004, position = Position(32650, 31969, 9)},
+    [21998] = {quest = "longsword", item = 2853, missingMapItem = 3463, position = Position(32651, 31969, 9)},
+    [50035] = {quest = "orc-fortress", item = 3318, minLevel = 40, position = Position(32980, 31727, 9)},
+    [50036] = {quest = "orc-fortress", item = 3370, minLevel = 40, position = Position(32981, 31727, 9)},
+    [50037] = {quest = "orc-fortress", item = 3280, minLevel = 40, position = Position(32985, 31727, 9)},
+    [50048] = {quest = "orc-shaman", item = 2853, position = Position(33089, 32030, 9)},
     [50060] = {quest = "time-ring", item = 3076, position = Position(33038, 32171, 9)},
     [50061] = {quest = "time-ring", item = 3053, position = Position(33039, 32171, 9)},
     [50062] = {quest = "time-ring", item = 3082, position = Position(33040, 32171, 9)},
@@ -73,6 +80,13 @@ local function cloneReward(chest, reward)
         if not template or template:getId() ~= reward.item then return nil end
         if reward.itemAction and template:getActionId() ~= reward.itemAction then return nil end
         local item = template:clone()
+        if item and reward.missingMapItem then
+            if not item:isContainer() or (item:getItemCountById(reward.missingMapItem) == 0
+                and not item:addItem(reward.missingMapItem, 1)) then
+                item:remove()
+                return nil
+            end
+        end
         if item and reward.letter then
             local bag = Game.createItem(2853, 1)
             local letter = bag and bag:addItem(2819, 1)

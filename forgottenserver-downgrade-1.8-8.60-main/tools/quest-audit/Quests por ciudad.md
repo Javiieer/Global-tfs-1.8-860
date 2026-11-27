@@ -175,6 +175,9 @@ pasan por otras ciudades conservan una sola ficha en el inventario general.
 | 5 | Time Ring | Astra comprobó la entrada por la muralla, los tres premios de cobro único y el regreso. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-time-ring.md) |
 | 6 | Dragon Tower | Astra confirmó cinco subidas, los premios exactos de las dos bolsas, el cobro único y el regreso a la entrada de Shadowthorn. 79 pasos aprobados. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-dragon-tower.md) |
 | 7 | Heaven Blossom | Astra confirmó el descenso, una Heaven Blossom del barril de 8.60, el cobro único y el regreso a la entrada. 50 pasos aprobados. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-heaven-blossom.md) |
+| 8 | Longsword | Astra comprobó la pala, la cuerda y los tres cofres. La bolsa incluye el espejo, tres runas, la muñeca y 76 gp. 151 pasos aprobados. [Lote en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-caves.md) |
+| 9 | Orc Shaman | Astra confirmó dos descensos, la bolsa con tres premios, el cobro único y dos subidas con cuerda. 49 pasos aprobados. [Lote en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-caves.md) |
+| 10 | Orc Fortress | Astra comprobó dos descensos, el acceso por la puerta de nivel 40, tres premios de cobro único y el regreso a la superficie con el mismo scout en dos ejecuciones. [Lote en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-caves.md) |
 
 ### Pendientes de Venore en 8.60
 
@@ -184,11 +187,8 @@ cuenta una sola vez. [Índice de 8.60](https://tibia-wiki.com/8.60/en/quests) ·
 
 | Zona | Quest pendiente | Próxima comprobación |
 | --- | --- | --- |
-| Green Claw Swamp | Blood Herb | Verificar la pala, la cuerda, el machete, el árbol y el canje opcional con Wyda. [Guía de 8.60](https://tibia-wiki.com/8.60/en/quests/Blood_Herb_Quest) |
-| Green Claw Swamp | Silver Brooch | Verificar el descenso con pico, el ataúd, las gemas y el regreso. [Guía de 8.60](https://tibia-wiki.com/8.60/en/quests/Silver_Brooch_Quest) |
-| Dusalk’s Troll Clan Cave, al este de Dwarf Bridge | Longsword | Localizar los recipientes y probar la ruta de ida y vuelta. [Guía de 8.60](https://tibia-wiki.com/8.60/en/quests/Longsword_Quest) |
-| Venore Orc Cave | Orc Shaman | Verificar Magic Light Wand, Axe Ring y Blank Rune. [Guía de 8.60](https://tibia-wiki.com/8.60/en/quests/Orc_Shaman_Quest) |
-| Ulderek’s Rock, compartida con Ab’Dendriel | Orc Fortress | Verificar la puerta de nivel 40, los cofres y el regreso por la fortaleza. [Guía de 8.60](https://tibia-wiki.com/8.60/en/quests/Orc_Fortress_Quest) |
+| Green Claw Swamp | Blood Herb | Árbol UID 50032 en `32769,31968,7`. Probar herramientas, cobro único y canje opcional con Wyda. [Guía de 8.60](https://tibia-wiki.com/8.60/en/quests/Blood_Herb_Quest) |
+| Green Claw Swamp | Silver Brooch | Pico AID 127 en `32775,32012,10` y ataúd UID 9185 en `32775,32006,11`. Probar descenso, premios y salida. [Guía de 8.60](https://tibia-wiki.com/8.60/en/quests/Silver_Brooch_Quest) |
 
 **Cadenas con tramos en Venore.** Secret Service (AVIN con Uncle),
 Beggar Outfits (Hugo y Simon), The Thieves Guild, The Explorer Society,
