@@ -192,10 +192,10 @@ Dreamer’s Challenge, The Outlaw Camp, The Demon Oak, The Pits of Inferno,
 Iron Helmet, Ornamented Shield, Isle of the Mists, Giant Smithhammer y
 Power Bolts. [Ubicaciones regionales](https://tibia.gg/en/wiki/venore) · [Índice de 8.60](https://tibia-wiki.com/8.60/en/quests)
 
-**Outlaw Camp, parcial.** Astra confirmó las llaves 3301–3303 y sus
-puertas, el horno móvil, el cobro único de la Golden Key 3304 y el
-regreso a la superficie. Faltan el circuito del anillo y el barril,
-la puerta y el cofre final. [Plan y evidencia](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-outlaw-oven.md)
+**Outlaw Camp, parcial.** Astra confirmó las llaves 3301–3304,
+el horno, el envío del anillo, el barril, el quemador y el paso que
+abre. Quedan la variante de dos anillos, el traslado completo del
+barril y el acceso a Bright Sword y Red Gem. [Plan y evidencia](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-outlaw-circuit.md)
 
 **Iron Helmet.** Astra confirmó los seis objetos de la mochila, el
 cobro único y el regreso. La carta sellada del OTBM carece de texto.
