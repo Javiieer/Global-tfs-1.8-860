@@ -192,6 +192,10 @@ Dreamer’s Challenge, The Outlaw Camp, The Demon Oak, The Pits of Inferno,
 Iron Helmet, Ornamented Shield, Isle of the Mists, Giant Smithhammer y
 Power Bolts. [Ubicaciones regionales](https://tibia.gg/en/wiki/venore) · [Índice de 8.60](https://tibia-wiki.com/8.60/en/quests)
 
+**Iron Helmet.** Astra confirmó los seis objetos de la mochila, el
+cobro único y el regreso. La carta sellada del OTBM carece de texto.
+[Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-iron-helmet.md)
+
 **Isle of the Mists, parcial.** Astra comprobó el portal reservado
 a druids, las dos esmeraldas de cobro único y la vuelta a Plains of
 Havoc. Falta localizar el libro citado en la guía. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-isle-of-the-mists.md)

@@ -28,6 +28,7 @@ local chests = {
     [9201] = {quest = "purple-tome", item = 2823, minLevel = 60, position = Position(32427, 31591, 15)},
     [64132] = {quest = "demona-ring", item = 3051, minLevel = 60, position = Position(32515, 31596, 14)},
     [64137] = {quest = "demona-ring", item = 3049, minLevel = 60, position = Position(32504, 31596, 14)},
+    [9180] = {quest = "iron-helmet", item = 2854, position = Position(32769, 32225, 7)},
     [9158] = {quest = "desert-dungeon", item = 3035, position = Position(32668, 32069, 8)},
     [9159] = {quest = "desert-dungeon", item = 2857, position = Position(32675, 32069, 8)},
     [64114] = {quest = "bear-room", item = 3358, position = Position(32141, 32097, 11)},
