@@ -20,7 +20,35 @@ function powerBoltsBones.onStartup()
 end
 powerBoltsBones:register()
 
+local panpipeKeyAid = 57081
+local panpipeRockPosition = Position(32652, 32107, 7)
+
+local panpipeFixtures = GlobalEvent("PanpipeFixtures")
+function panpipeFixtures.onStartup()
+    local rockTile = Tile(panpipeRockPosition)
+    local rock = rockTile and rockTile:getItemById(1777)
+    if rock and rock:isLoadedFromMap() and rock:getActionId() == 0 then
+        rock:setActionId(panpipeKeyAid)
+    end
+
+    local doorTile = Tile(Position(32643, 32128, 8))
+    local door = doorTile and doorTile:getItemById(1632)
+    if door and door:isLoadedFromMap() and (door:getActionId() == 0 or door:getActionId() == 4055) then
+        if not door:transform(1631) then return false end
+        return door:setActionId(4055)
+    end
+    return true
+end
+panpipeFixtures:register()
+
 local rewards = {
+    [panpipeKeyAid] = {
+        position = panpipeRockPosition,
+        quest = "panpipe-key",
+        itemId = 2969,
+        count = 1,
+        keyActionId = 4055,
+    },
     [powerBoltsBonesAid] = {
         position = powerBoltsSwordPosition,
         quest = "power-bolts-sword",

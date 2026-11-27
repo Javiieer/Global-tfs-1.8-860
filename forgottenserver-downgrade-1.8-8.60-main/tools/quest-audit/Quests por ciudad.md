@@ -198,7 +198,11 @@ cobro único y el regreso. La carta sellada del OTBM carece de texto.
 
 **Isle of the Mists, parcial.** Astra comprobó el portal reservado
 a druids, las dos esmeraldas de cobro único y la vuelta a Plains of
-Havoc. Falta localizar el libro citado en la guía. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-isle-of-the-mists.md)
+Havoc. Identificado el libro negro (Client ID 2821). Su contenedor exacto sigue pendiente. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-isle-of-the-mists.md)
+
+**Panpipe, en Jakundaf Desert.** Astra confirmó la llave 4055, la puerta, la
+bolsa con Panpipes, Power Ring y dos Small Amethysts y la salida al templo
+de Adrenius. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-panpipe.md)
 
 **Giant Smithhammer.** Astra confirmó la escalera del campamento, el martillo, el
 Talon y los 100 gp, con los tres cobros únicos y regreso a la superficie.

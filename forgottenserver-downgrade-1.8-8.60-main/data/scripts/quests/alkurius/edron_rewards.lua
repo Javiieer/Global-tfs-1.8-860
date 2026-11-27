@@ -69,6 +69,7 @@ local chests = {
     [9223] = {quest = "giant-smithhammer", item = 3034, position = Position(32774, 32253, 8)},
     [9178] = {quest = "power-bolts", item = 2853, position = Position(32816, 32279, 8)},
     [9179] = {quest = "power-bolts", item = 2821, position = Position(32814, 32281, 8)},
+    [19912] = {quest = "panpipe", item = 2853, position = Position(32644, 32131, 8)},
     [9180] = {quest = "iron-helmet", item = 2854, position = Position(32769, 32225, 7)},
     [9158] = {quest = "desert-dungeon", item = 3035, position = Position(32668, 32069, 8)},
     [9159] = {quest = "desert-dungeon", item = 2857, position = Position(32675, 32069, 8)},
