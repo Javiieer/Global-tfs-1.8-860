@@ -209,7 +209,8 @@ Destroy Field, y probó la bolsa roja, el paso cooperativo y su cierre tras
 retirar al ayudante. Con el paso cerrado, la cuerda y la reja llevan de vuelta
 a la sala de dragones. Queda pendiente la variante hacia Necromant House. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-poh-rewards.md)
 
-**Power Bolts.** Astra confirmó el libro con texto, los cinco Power Bolts y
+**Power Bolts.** La pila de huesos UID 9224 en `32818,32283,8` quedó en el OTBM
+ClientID y se verificó en NexaMap. Astra confirmó el libro con texto, los cinco Power Bolts y
 doce Burst Arrows, la Two Handed Sword de los huesos y el cobro único. El
 scout cruzó los dos portales y regresó con cuerda. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-poh-rewards.md)
 

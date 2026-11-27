@@ -56,6 +56,12 @@ local rewards = {
 }
 
 local uniqueRewards = {
+    [9224] = {
+        position = powerBoltsSwordPosition,
+        quest = "power-bolts-sword",
+        itemId = 3265,
+        count = 1,
+    },
     [3027] = {
         position = Position(32868, 31955, 11),
         quest = "black-knight-crown-shield",
