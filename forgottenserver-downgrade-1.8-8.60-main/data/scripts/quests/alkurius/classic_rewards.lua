@@ -41,6 +41,27 @@ function panpipeFixtures.onStartup()
 end
 panpipeFixtures:register()
 
+local outlawDoors = {
+    {position = Position(32614, 32175, 9), aid = 3303},
+    {position = Position(32619, 32241, 8), aid = 3301},
+    {position = Position(32619, 32240, 8), aid = 3302},
+}
+
+local outlawFixtures = GlobalEvent("OutlawCampDoors")
+function outlawFixtures.onStartup()
+    for _, entry in ipairs(outlawDoors) do
+        local tile = Tile(entry.position)
+        local door = tile and tile:getItemById(1632)
+        if door and door:isLoadedFromMap() and door:getActionId() == entry.aid then
+            if not door:transform(1631) or not door:setActionId(entry.aid) then
+                return false
+            end
+        end
+    end
+    return true
+end
+outlawFixtures:register()
+
 local rewards = {
     [panpipeKeyAid] = {
         position = panpipeRockPosition,
@@ -84,6 +105,12 @@ local rewards = {
 }
 
 local uniqueRewards = {
+    [3311] = {position = Position(32617, 32250, 7), quest = "outlaw-key-3301",
+        itemId = 2970, count = 1, keyActionId = 3301},
+    [3312] = {position = Position(32609, 32244, 7), quest = "outlaw-key-3302",
+        itemId = 2969, count = 1, keyActionId = 3302},
+    [3313] = {position = Position(32651, 32244, 7), quest = "outlaw-key-3303",
+        itemId = 2970, count = 1, keyActionId = 3303},
     [9224] = {
         position = powerBoltsSwordPosition,
         quest = "power-bolts-sword",
