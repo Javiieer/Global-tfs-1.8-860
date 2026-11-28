@@ -18,7 +18,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 
 - Senja y Triangle Tower ya tienen pruebas parciales. Hacer recorridos a pie y confirmar los accesos antes de cerrar.
 - Desert Dungeon requiere cuatro vocaciones conectadas.
-- Parchment Room necesita probar su trampa en vivo. [Avance de Edron](Edron%208.60.md).
+- El último recuento local de Edron está en el [seguimiento de Edron](Edron%208.60.md).
 - Mantener Crocodiles pendiente hasta verificar el disparador del jefe, el contador y el flujo en Mateuz.
 
 ## Resultado del repaso automatizado
@@ -81,7 +81,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☑ | Black Knight Quest | Villa Scapula, Venore. Llave 5010 en `32800,31959,7` y `32813,31964,7`. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-black-knight.md) | Acceso, combate, Crown Shield y Crown Armor de cobro único, y vuelta a Venore comprobados. |
 | ☑ | Demon Helmet Quest | Hero Cave. Palanca UID 2005 en `33330,31574,15`. [Pruebas en Astra](../quest-research/edron.md#demon-helmet-quest--hero-cave) | Recorrido completo en Astra desde el cofre de la llave 6010 hasta los tres premios y la vuelta a superficie. |
 | ☐ | The Desert Dungeon Quest | Grupo «The Desert Dungeon» (Desert), 1 sitio. Punto: 32673,32086,8. [Ficha](../quest-research/desert-y-persistencia.md) | Reunir cuatro jugadores reales de nivel y vocación válidos con sus ofrendas. Probar traslado, ambos cofres, salida y rechazo con una ofrenda faltante. |
-| ☐ | Parchment Room Quest | Grupo «Parchment Room» (Edron), 1 sitio. Punto: 33063,31624,15. [Ficha](../quest-research/edron.md) | La Golden Key AID 6010 abre la puerta de Demon Helmet y se conserva. Pendiente disparar la trampa y observar los cuatro monstruos en Astra. |
+| ☑ | Parchment Room Quest | Hero Cave. [Pruebas en Astra](../quest-research/edron.md#cinco-quests-de-hero-cave) | Pico sobre AID 142, portal, pergamino, cuatro Demons, bolsa y regreso verificados. |
 | ☑ | Plate Armor Quest | Ghostship, ruta Venore a Darashia. Ataúd AID 5556 en `33327,32182,7`. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-plate-armor.md) | Abordaje aleatorio, cobro único de Plate Armor y salida a Darashia comprobados con un solo scout. |
 | ☐ | Triangle Tower Quest | Grupo «Triangle Tower» (Desert), 1 sitio. Punto: 32573,32121,7. [Ficha](../quest-research/pasajes-clasicos.md) | Recorrer la entrada, accionar la palanca y subir hasta el cofre sin teletransporte. Verificar las tres piezas guardadas. |
 | ☑ | The White Raven Monastery Quest | Carlin y Ghostlands. Family Brooch UID 2286 y cadáver de Fugio UID 51003. [Pruebas en Astra](../quest-research/white-raven-astra.md) | Acceso, puertas consagradas, cruce asistido de los muros, mochila de cobro único, Blessed Ankh y regreso a Carlin verificados por etapas. |
@@ -145,7 +145,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
-| ☐ | Adorned UH Rune Quest | Sin cruce en el inventario actual | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Silver Rune Emblem (Ultimate Healing). |
+| ☑ | Adorned UH Rune Quest | Hero Cave. [Pruebas en Astra](../quest-research/edron.md#cinco-quests-de-hero-cave) | Emblema de Ultimate Healing, cobro único y regreso verificados. |
 | ☐ | Against the Spider Cult Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Terra Amulet. |
 | ☐ | An Interest In Botany Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Sedge Hat. |
 | ☐ | Arito's Task Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Platinum Coin. |
@@ -166,7 +166,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☑ | Dark Armor Quest | Edron Orc Cave. Cadáver original UID 50126 en `33178,31870,12`. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/edron-orc-cave.md) | Descenso al foso, Dark Armor de cobro único y salida por la rampa y con cuerda. |
 | ☐ | Dead Archer Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Bow. |
 | ☐ | Deeper Fibula Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Dwarven Ring. |
-| ☐ | Double Hero Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Club Ring. |
+| ☑ | Double Hero Quest | Hero Cave. [Pruebas en Astra](../quest-research/edron.md#cinco-quests-de-hero-cave) | Red Gem y Club Ring, cobros únicos y regreso verificados. |
 | ☑ | Dragon Tower Quest | Shadowthorn. Cofres UIDs 50072 y 50073 en `33072,32169,2` y `33078,32169,2`. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-dragon-tower.md) | Subida, dos bolsas de cobro único y regreso con todos los premios de 8.60. |
 | ☐ | Druid Outfits Quest on Rook | Sin cruce en el inventario actual | Ubicar al NPC de este atuendo, validar cada complemento, sus insumos y la aplicación del look para ambos sexos. |
 | ☑ | Edron Goblin Quest | Cofres UID 9215 y 9216 en `33095,31801,10` y `33095,31800,10`. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/edron-goblin.md) | Desde el castillo, túnel por el piso 11, tres descensos en la cueva, Steel Shield y Silver Amulet de cobro único y regreso con cuerda. 258 pasos aprobados. |
@@ -221,7 +221,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☑ | Poison Daggers Quest | Edron Orc Cave. UID 9141 en `33155,31880,11`. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/edron-orc-cave.md) | Dos Poison Daggers y 30 Poison Arrows de cobro único y regreso. |
 | ☑ | Power Bolts Quest | Cuerpos UID 9178/9179 cerca de `32815,32280,8` y huesos en `32818,32283,8`. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-poh-rewards.md) | Astra verificó 5 Power Bolts, 12 Burst Arrows, The Dreammaster, Two Handed Sword, cobro único, dos portales y regreso con cuerda. |
 | ☐ | Rest in Hallowed Ground Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Health Potion. |
-| ☐ | Ring Quest | Sin cruce en el inventario actual | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Sword Ring. |
+| ☑ | Ring Quest | Hero Cave. [Pruebas en Astra](../quest-research/edron.md#cinco-quests-de-hero-cave) | Time Ring y Sword Ring, cobros únicos y regreso verificados. |
 | ☐ | Scale Armor Quest | Sin cruce en el inventario actual | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Scale Armor. |
 | ☐ | The Scatterbrained Sorcerer Quest | Sin cruce en el inventario actual | Revisar el NPC de inicio, su lista de entregas y la progresión de cada encargo hasta el premio. |
 | ☐ | Serpentine Tower Quest | Sin cruce en el inventario actual | Identificar los pasos reproducibles y su alcance en 8.60; verificar los campos y mecanismos conocidos sin inventar una recompensa final. |
@@ -260,7 +260,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | Warrior Outfits Quest | Sin cruce en el inventario actual | Ubicar al NPC de este atuendo, validar cada complemento, sus insumos y la aplicación del look para ambos sexos. Referencia para la búsqueda: Warrior Outfit - Addon 1. |
 | ☐ | Waterskin of Mead Quest | Sin cruce en el inventario actual | Identificar en la guía el primer paso y el cierre de esta entrada; localizar el NPC u objeto en Nexa y registrar una prueba de extremo a extremo. Referencia para la búsqueda: Berserk Potion. |
 | ☐ | Wayfarer Outfits Quest | Sin cruce en el inventario actual | Verificar prerrequisitos de Wrath of the Emperor y la entrega del atuendo y complementos de 8.60. |
-| ☐ | Wedding Ring Quest | Sin cruce en el inventario actual | Ubicar la fuente de la recompensa de esta entrada y cotejar su Client ID; probar requisito, entrega y segundo intento. Referencia para la búsqueda: Dragon Necklace. |
+| ☑ | Wedding Ring Quest | Hero Cave. [Pruebas en Astra](../quest-research/edron.md#cinco-quests-de-hero-cave) | Dragon Necklace y Wedding Ring, cobros únicos y regreso verificados. |
 | ☐ | Wizard Outfits Quest | Sin cruce en el inventario actual | Ubicar al NPC de este atuendo, validar cada complemento, sus insumos y la aplicación del look para ambos sexos. Referencia para la búsqueda: Wizard Outfit - Addon 1. |
 | ☐ | Yalaharian Outfits Quest | Sin cruce en el inventario actual | Comprobar dependencia de In Service of Yalahar, elección final y obtención de los complementos correspondientes. |
 

@@ -29,8 +29,7 @@ Pruebas en la instancia aislada:
   inventario guardado contiene la llave dorada 2972 con ActionID 6010 dentro
   de la bolsa. La comprobación de arranque validó las cuatro solicitudes
   de aparición y el temporizador de la trampa usando un simulador de
-  aparición. Queda pendiente disparar la trampa y observar los cuatro
-  monstruos desde Astra. La primera comprobación de la bolsa asumía un índice
+  aparición. La prueba posterior observó los cuatro Demons en vivo. La primera comprobación de la bolsa asumía un índice
   fijo para la llave; la ronda de Astra y la lectura del inventario
   guardado confirmaron su presencia independientemente del orden.
 
@@ -92,6 +91,24 @@ retiraron y el explorador cruzó y regresó. El muro volvió a
 cerrarse a los 299,8 segundos.
 [Prueba de acceso en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/edron-demon-access.md)
 [Plan y evidencia del Tester Bot](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/edron-demon-helmet.md) · [Guía de 8.60](https://tibia-wiki.com/8.60/en/quests/Demon_Helmet_Quest)
+
+## Cinco quests de Hero Cave
+
+Cinco scouts de grupo jugador, nivel 2400 y equipo de QA recorrieron
+Parchment Room, Adorned UH Rune, Double Hero, Ring y Wedding Ring.
+El OTBM `deaa6d9` conserva sus cofres originales. Mateuz registra
+los siete cofres de las cuatro quests de tesoro por UID y
+coordenadas, y aplica el pico al suelo AID 142 de Parchment Room.
+
+Astra observó los ocho cobros, el rechazo al repetirlos y el regreso
+de los cinco scouts al piso 7. El pergamino de Parchment Room hizo
+aparecer cuatro Demons después de que el scout mató al Demon
+inicial. MariaDB guardó todas las marcas de cobro, los premios y la
+llave AID 6010. Los cinco scouts regresaron vivos. El informe
+incluye los reintentos por el corredor compartido, el agujero todavía
+abierto y las variantes de anillos equipados.
+
+[Recorrido y evidencia](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/adc73da1e8100703e400377c6b64765630c18bc5/assets/qa/edron-hero-wave.md) · [Avance de Edron](../quest-audit/Edron%208.60.md)
 
 ## Annihilator · Hero Cave
 

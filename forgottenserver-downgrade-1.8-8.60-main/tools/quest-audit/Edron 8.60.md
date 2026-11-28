@@ -8,8 +8,7 @@ con un tramo en Edron, como The Explorer Society y The Inquisition,
 se siguen como cadenas separadas en el inventario general.
 
 Una ficha queda cerrada cuando su mecánica principal, el premio y la
-salida tienen evidencia en Astra. Parchment Room sigue en verificación
-parcial por la trampa del pergamino.
+salida tienen evidencia en Astra.
 
 | Quest | Zona | Estado |
 | --- | --- | --- |
@@ -22,12 +21,12 @@ parcial por la trampa del pergamino.
 | Behemoth | Cyclopolis | Verificada |
 | Demon Helmet | Hero Cave | Verificada |
 | Annihilator | Hero Cave | [Verificada con cuatro scouts](../quest-research/edron.md#annihilator--hero-cave) |
-| Parchment Room | Hero Cave | Parcial. Llave y regreso verificados. Falta la trampa. |
-| Adorned UH Rune | Hero Cave | Pendiente |
-| Double Hero | Hero Cave | Pendiente |
-| Ring | Hero Cave | Pendiente |
+| Parchment Room | Hero Cave | [Pruebas en Astra](../quest-research/edron.md#cinco-quests-de-hero-cave) |
+| Adorned UH Rune | Hero Cave | [Pruebas en Astra](../quest-research/edron.md#cinco-quests-de-hero-cave) |
+| Double Hero | Hero Cave | [Pruebas en Astra](../quest-research/edron.md#cinco-quests-de-hero-cave) |
+| Ring | Hero Cave | [Pruebas en Astra](../quest-research/edron.md#cinco-quests-de-hero-cave) |
 | Strong Potions | Hero Cave | Pendiente |
-| Wedding Ring | Hero Cave | Pendiente |
+| Wedding Ring | Hero Cave | [Pruebas en Astra](../quest-research/edron.md#cinco-quests-de-hero-cave) |
 | Vampire Shield | Hero Cave | Pendiente |
 | Fire Axe | Edron Dragon Lair | Pendiente |
 | Against the Spider Cult | Edron Orc Cave | Pendiente |
@@ -37,8 +36,8 @@ parcial por la trampa del pergamino.
 | Sea of Light | Academia de Edron | Pendiente |
 | Elemental Spheres | Academia de Edron | Pendiente |
 
-**Avance de Edron al 28 de noviembre de 2026.** 9 de 23 verificadas
-(39,1 %), 1 parcial y 13 pendientes.
+**Avance de Edron al 28 de noviembre de 2026.** 14 de 23 verificadas
+(60,9 %) y 9 pendientes.
 
 Los premios menores y los nombres alternativos se cuentan una sola
 vez por ficha. Triple UH Rune se registra en Adorned UH Rune. Research
