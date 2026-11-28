@@ -316,7 +316,7 @@ def audit(args):
               "referencia_movement", "registros_literales_mateuz", "uid_duplicado"), records)
     status = {
         "annihilator": "implementacion Mateuz; verificacion completa pendiente",
-        "behemoth": "palanca y cuatro cofres adaptados; recorrido pendiente",
+        "behemoth": "palanca, puerta nivel 80, cuatro cofres y regreso verificados en Astra",
         "alawars vault": "palanca de Senja y dos cofres adaptados; ruta de Folda pendiente",
         "katana": "palanca y tres cobros comprobados; recorrido completo pendiente",
         "bearroom quest lever": "palanca, llave y tres cofres comprobados por tramos; recorrido completo pendiente",
@@ -371,7 +371,7 @@ def audit(args):
         "Annihilator: UID 2208; AID 2214 y 2215; cuatro cofres localizados.",
         "Black Knight: AID 5558 en 32813,31964,7; llave 2969 con AID 5010; puerta del mapa 6249 en 32824,31969,8; comprobar bloqueo inicial.",
         "Plate Armor: AID 5556 en 33327,32182,7; recompensa 3357; comprobar acceso con los NPC actuales de Mateuz.",
-        "Behemoth: UID 2007; cuatro cofres UID 1296–1299; recorrido completo pendiente.",
+        "Behemoth: UID 2007; cofres UID 1296–1299; puerta de nivel 80 y regreso verificados en Astra.",
         "Demon Helmet: UID 2005; tres cofres UID 2212–2214; revisar placas, acceso y puerta de la llave 6010.",
         "Parchment Room: cofre UID 3004 en 33063,31624,15; bolsa con llave 6010; verificar en Astra.",
     ])
