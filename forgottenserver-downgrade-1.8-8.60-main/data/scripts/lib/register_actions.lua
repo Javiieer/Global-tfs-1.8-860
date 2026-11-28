@@ -98,6 +98,9 @@ function onUseMachete(player, item, fromPosition, target, toPosition, isHotkey)
 end
 
 function onUsePick(player, item, fromPosition, target, toPosition, isHotkey)
+	if TibiaTales.mineSeaOfLightCrystal and TibiaTales.mineSeaOfLightCrystal(player, target, toPosition) then
+		return true
+	end
 	if target.itemid == 10310 then -- shiny stone refining
 		local chance = math.random(1, 100)
 		if chance == 1 then

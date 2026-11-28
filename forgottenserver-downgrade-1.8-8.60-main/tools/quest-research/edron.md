@@ -208,3 +208,19 @@ La acción genérica del huevo no registra el avance de Spider Cult.
 Falta identificar el cuarto huevo y probar la entrega.
 
 [Planes, recorridos y hallazgos](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/edron-ab-scouts.md)
+
+## Las cinco quests pendientes
+
+La ronda usa Mateuz TFS 1.8 y el OTBM Client ID `deaa6d9`. El servidor
+reconstruye las interacciones mediante los ítems, los NPC y los estados
+de Mateuz. El archivo OTBM conserva su huella original.
+
+| Quest | Resultado |
+| --- | --- |
+| Against the Spider Cult | Astra verificó los cuatro huevos, el premio único de Daniel y la salida de Orc Cave hasta `33172,31900,7`. El cuarto huevo se restaura en la alcoba oeste `33173,31869,12` cuando la telaraña y el cofre UID 1349 coinciden. |
+| Rest in Hallowed Ground | El scout que terminó White Raven obtuvo el agua de Costello, bendijo 15 tumbas únicas, volvió a Amanda y cobró una bolsa con 5 Health Potions y 5 Mana Potions. MariaDB confirmó el contenido. |
+| Troll Sabotage | El vórtice rechazó el acceso sin casco. Con el equipo correcto, el mismo scout pasó del vórtice al salto, consiguió el collar del Chief y volvió por la cueva hasta Jerom. Astra confirmó Elvenhair Rope y el bloqueo de un segundo cobro. |
+| Sea of Light | Se observaron el tiempo real de estudio, la extracción y el retorno de Lost Mines, el acceso a Vega, The Collector, el dispositivo lleno, el retorno por el portal y el cobro final. MariaDB guardó la etapa 10 y los 10 Small Diamonds y 1 Yellow Gem. |
+| Elemental Spheres | El Knight entró con 20 amatistas y cargó los ocho cristales. En un tramo con sustancias preparadas en QA, cuatro vocaciones entraron a la arena y cargaron las cuatro máquinas. |
+
+[Planes y evidencia del Tester Bot](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/edron-final.md)

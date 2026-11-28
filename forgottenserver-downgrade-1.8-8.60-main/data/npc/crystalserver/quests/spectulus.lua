@@ -103,7 +103,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			local timeStorage = player:getStorageValue(Storage.Quest.U8_54.SeaOfLight.StudyTimer)
 			if timeStorage > os.time() then
 				npcHandler:say("It will take some time to work out the initial problem of the device. Come back when I've found the component needed to finish it. Alright, B connects to D and another two nails marked with S go... hmmm.", npc, creature)
-			elseif timeStorage > 0 and timeStorage < os.time() then
+			elseif timeStorage > 0 then
 				npcHandler:say("...connects to N942. Alright!! That's it! I just finished a prototype device! And it looks like I figured out the initial failure. A very special crystal is needed for the device to work. Aren't you as curious as me to know what went wrong?", npc, creature)
 				npcHandler:setTopic(playerId, 2)
 			end

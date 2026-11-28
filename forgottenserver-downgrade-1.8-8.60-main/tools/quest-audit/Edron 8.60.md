@@ -29,15 +29,15 @@ salida tienen evidencia en Astra.
 | Wedding Ring | Hero Cave | [Pruebas en Astra](../quest-research/edron.md#cinco-quests-de-hero-cave) |
 | Vampire Shield | Hero Cave | [Verificada en Astra](../quest-research/edron.md#segunda-ronda-de-cinco-scouts) |
 | Fire Axe | Edron Dragon Lair | [Verificada en Astra](../quest-research/edron.md#segunda-ronda-de-cinco-scouts) |
-| Against the Spider Cult | Edron Orc Cave | [Prueba parcial en Astra](../quest-research/edron.md#tramos-de-la-ronda-de-siete-scouts). Encargo y tres huevos verificados. Falta el cuarto huevo y la entrega. |
+| Against the Spider Cult | Edron Orc Cave | [Verificada en Astra](../quest-research/edron.md#las-cinco-quests-pendientes). Cuatro huevos, Terra Amulet y salida de Orc Cave. |
 | Troll Cave | Edron Troll Cave | [Verificada en Astra](../quest-research/edron.md#segunda-ronda-de-cinco-scouts) |
-| Troll Sabotage | Edron | [Prueba parcial en Astra](../quest-research/edron.md#tramos-de-la-ronda-de-siete-scouts). Encargo de Jerom verificado. Falta completar el trayecto al Chief y la entrega. |
-| Rest in Hallowed Ground | Edron | [Prueba parcial en Astra](../quest-research/edron.md#tramos-de-la-ronda-de-siete-scouts). Encargo de Amanda y salida del templo verificados. Faltan agua bendita, tumbas y entrega. |
-| Sea of Light | Academia de Edron | [Prueba parcial en Astra](../quest-research/edron.md#tramos-de-la-ronda-de-siete-scouts). Planos entregados y estudio iniciado. Faltan Lost Mines y Vega. |
-| Elemental Spheres | Academia de Edron | [Prueba parcial en Astra](../quest-research/edron.md#tramos-de-la-ronda-de-siete-scouts). Encargo de Knight verificado. Faltan las cuatro esferas y la entrega. |
+| Troll Sabotage | Edron | [Verificada en Astra](../quest-research/edron.md#las-cinco-quests-pendientes). Vórtice, salto en los dos sentidos, collar, regreso y Elvenhair Rope. |
+| Rest in Hallowed Ground | Edron | [Verificada en Astra](../quest-research/edron.md#las-cinco-quests-pendientes). Agua de Costello, 15 tumbas, regreso a Amanda y las diez pociones. |
+| Sea of Light | Academia de Edron | [Verificada en Astra](../quest-research/edron.md#las-cinco-quests-pendientes). Lost Mines, Collector, salida de Vega y premio de Spectulus. |
+| Elemental Spheres | Academia de Edron | [Prueba parcial en Astra](../quest-research/edron.md#las-cinco-quests-pendientes). Entrada y cristales del Knight, grupo de cuatro y carga de máquinas. |
 
-**Avance de Edron al 28 de noviembre de 2026.** 18 de 23 verificadas
-(78,3 %) y 5 pendientes.
+**Avance de Edron al 28 de noviembre de 2026.** 22 de 23 verificadas
+(95,7 %) y Elemental Spheres con tramos pendientes.
 
 Los premios menores y los nombres alternativos se cuentan una sola
 vez por ficha. Triple UH Rune se registra en Adorned UH Rune. Research
