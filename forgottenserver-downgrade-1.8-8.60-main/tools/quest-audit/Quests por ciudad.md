@@ -244,6 +244,9 @@ posteriores a 8.60. [Rottin Wood](https://tibia.gg/en/wiki/update-8-70) · [Thor
 
 ## Edron
 
+9 de 23 quests verificadas en Astra (39,1 %). Una está parcial y 13
+siguen pendientes. [Ver conteo y fichas](Edron%208.60.md)
+
 El primer lote combina el acceso desde el castillo con las cuevas clásicas.
 Después de la península, conviene agrupar cinco quests de la cueva de
 orcos porque comparten la entrada, la pala y la cuerda. Los recorridos de
@@ -254,7 +257,7 @@ Cyclopolis y Hero Cave quedan en un lote posterior.
 | 1 | Península de goblins · Edron Goblin Quest | Recorrido desde el castillo, dos cobros únicos y regreso con cuerda verificados en Astra. 258 pasos aprobados. [Ficha y recorrido](../quest-research/edron.md#edron-goblin-quest) |
 | 2 | Cueva de orcos · Barbarian Axe, Berserker Treasure, Dark Armor, Poison Daggers y Shaman Treasure | Cinco quests verificadas. Palanca, seis cobros únicos y regreso a superficie en 775 pasos. [Ficha y coordenadas](../quest-research/edron.md#cueva-de-orcos--cinco-quests-verificadas) |
 | 3 | Cyclopolis · Behemoth | Verificada en Astra. Destroy Field y palanca, cinco rocas, puerta probada al nivel 79 y 80, cuatro premios y regreso a superficie. [Ficha y evidencia](../quest-research/edron.md#behemoth-quest--cyclopolis) |
-| 4 | Hero Cave · Demon Helmet y Annihilator | Demon Helmet verificada en una sesión de Astra, desde el cofre de la llave 6010 hasta el regreso con los tres premios. Pendiente la prueba de cuatro jugadores de Annihilator. [Ficha](../quest-research/edron.md#demon-helmet-quest--hero-cave) |
+| 4 | Hero Cave · Demon Helmet y Annihilator | Demon Helmet verificada en una sesión de Astra, desde el cofre de la llave 6010 hasta el regreso con los tres premios. Annihilator verificada con cuatro scouts, combate, cuatro elecciones excluyentes y vuelta a superficie. [Demon Helmet](../quest-research/edron.md#demon-helmet-quest--hero-cave) · [Annihilator](../quest-research/edron.md#annihilator--hero-cave) |
 | 5 | Parchment Room | Cobro único, llave 6010 y uso de la puerta verificados. Pendiente la trampa en vivo. |
 
 ## Después de Rookgaard

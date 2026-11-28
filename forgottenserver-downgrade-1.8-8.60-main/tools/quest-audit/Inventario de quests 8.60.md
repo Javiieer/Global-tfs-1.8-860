@@ -18,7 +18,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 
 - Senja y Triangle Tower ya tienen pruebas parciales. Hacer recorridos a pie y confirmar los accesos antes de cerrar.
 - Desert Dungeon requiere cuatro vocaciones conectadas.
-- Parchment Room necesita probar su trampa en vivo. Annihilator requiere una ronda con cuatro jugadores normales.
+- Parchment Room necesita probar su trampa en vivo. [Avance de Edron](Edron%208.60.md).
 - Mantener Crocodiles pendiente hasta verificar el disparador del jefe, el contador y el flujo en Mateuz.
 
 ## Resultado del repaso automatizado
@@ -76,7 +76,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | Marca | Quest | Cruce local | Qué verificar o cerrar |
 | --- | --- | --- | --- |
 | ☑ | Alawar's Vault Quest | Carlin, Senja y Folda. Palanca AID 4210 en `32180,31633,8`. [Ficha](../quest-research/alawar.md) | Se verificaron en Astra la ida, los requisitos, los cobros únicos y la vuelta de ambas rutas. La ruta larga se completó de Carlin a Folda y de vuelta por Senja con un solo scout. |
-| ☐ | Annihilator | Grupo «annihilator» (Edron), 2 sitios. Punto: 33216,31671,13. [Ficha](../quest-research/desert-y-persistencia.md) | Probar cuatro jugadores sin privilegios, requisitos, palanca, demonios, escape y elección excluyente entre los cuatro cofres. Existe evidencia del cobro de Magic Sword. |
+| ☑ | Annihilator | Hero Cave. Puerta AID 2214 en `33216,31671,13` y palanca UID 2208 en `33226,31671,13`. [Ficha](../quest-research/edron.md#annihilator--hero-cave) | Cuatro scouts, dos demonios del pasillo, premio excluyente por personaje y regreso a superficie verificados en Astra. |
 | ☑ | Behemoth Quest | Cyclopolis. Palanca UID 2007 en `33290,31715,12`. [Pruebas en Astra](../quest-research/edron.md#behemoth-quest--cyclopolis) | Fuego y palanca, cinco rocas, rechazo a nivel 79 y paso a nivel 80, cuatro cobros únicos y regreso a superficie. |
 | ☑ | Black Knight Quest | Villa Scapula, Venore. Llave 5010 en `32800,31959,7` y `32813,31964,7`. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-black-knight.md) | Acceso, combate, Crown Shield y Crown Armor de cobro único, y vuelta a Venore comprobados. |
 | ☑ | Demon Helmet Quest | Hero Cave. Palanca UID 2005 en `33330,31574,15`. [Pruebas en Astra](../quest-research/edron.md#demon-helmet-quest--hero-cave) | Recorrido completo en Astra desde el cofre de la llave 6010 hasta los tres premios y la vuelta a superficie. |

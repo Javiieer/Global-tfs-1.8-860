@@ -1,8 +1,8 @@
-﻿quest_o_grupo,storage_solo_referencia,misiones_de_diario,regiones,posiciones_con_aid_uid,referencias,estado,tibiawiki,version_verificada
+quest_o_grupo,storage_solo_referencia,misiones_de_diario,regiones,posiciones_con_aid_uid,referencias,estado,tibiawiki,version_verificada
 A Father's Burden,50203,9,Farmine,0,quest/Farmine/fathers burden/corpse.lua,sin implementar en esta migracion,https://www.tibiawiki.com.br/wiki/Quests,pendiente
 Alawar's Vault,,,Carlin,1,quest/Carlin/Alawar's Vault/senjaCastleLever.lua,palanca de Senja y dos cofres adaptados; ruta de Folda pendiente,https://tibia-wiki.com/8.60/en/quests/Alawars_Vault_Quest,6.5
 An Uneasy Alliance Quest,45220,1,,0,,sin implementar en esta migracion,https://www.tibiawiki.com.br/wiki/Quests,pendiente
-annihilator,,,Edron,2,quest/Edron/annihilator/door.lua | quest/Edron/annihilator/lever.lua,implementacion Mateuz; verificacion completa pendiente,https://www.tibiawiki.com.br/wiki/The_Annihilator_Quest,8.60 o anterior
+annihilator,,,Edron,2,quest/Edron/annihilator/door.lua | quest/Edron/annihilator/lever.lua,cuatro scouts y cuatro premios excluyentes verificados en Astra,https://www.tibiawiki.com.br/wiki/The_Annihilator_Quest,8.60 o anterior
 assassin outfit,,,,0,quests/assassin outfit/erayohouse.lua,sin implementar en esta migracion,https://www.tibiawiki.com.br/wiki/Quests,pendiente
 banana,,,Rookgaard,1,quest/Rookgaard/bananaQuest.lua,palmera adaptada; canje con Willie de Mateuz,https://tibia-wiki.com/8.60/en/quests/Studded_Shield_Quest,8.60 o anterior
 Barbarian Test Quest,12190,3,Svargrond,1,quest/Svargrond/barbarian test/horn.lua | quest/Svargrond/barbarian test/mead.lua,sin implementar en esta migracion,https://www.tibiawiki.com.br/wiki/Quests,pendiente

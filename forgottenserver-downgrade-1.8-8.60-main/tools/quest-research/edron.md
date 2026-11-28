@@ -93,6 +93,30 @@ cerrarse a los 299,8 segundos.
 [Prueba de acceso en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/edron-demon-access.md)
 [Plan y evidencia del Tester Bot](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/edron-demon-helmet.md) · [Guía de 8.60](https://tibia-wiki.com/8.60/en/quests/Demon_Helmet_Quest)
 
+## Annihilator · Hero Cave
+
+La prueba en Astra confirmó la palanca UID 2208 en `33226,31671,13`.
+El intento de un solo jugador recibió «You need 4 players.». Con los
+cuatro scouts en sus casillas, la palanca trasladó al equipo y generó
+seis Angry Demons. El líder eliminó a los dos del pasillo. Los otros
+cuatro seguían en la arena después de que el grupo salió.
+
+Cada scout eligió un premio distinto entre Demon Armor, Magic Sword,
+Stonecutter Axe y Present con Annihilation Bear. Cada personaje recibió
+cuatro rechazos al repetir su cofre y probar los otros tres. Todos
+regresaron por el portal `33236,31655,13 → 33213,31671,13` y subieron
+a superficie. MariaDB conservó las cuatro marcas, los premios y
+cero muertes.
+
+La puerta AID 2214 en `33216,31671,13` compartió su requisito de cobro
+entre la acción al usarla y el evento al pisarla. Antes del arreglo
+el segundo evento expulsaba al scout. El recorrido principal también
+registró una colisión entre scouts en el retorno. Axe terminó la subida
+en la misma cuenta desde su posición guardada. La ronda usó Knights de
+nivel 2400 con equipo y autocuración de QA.
+
+[Recorrido y evidencia en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/8be3ced38ca60d3512250e0845a849dca14983c7/assets/qa/edron-annihilator.md) · [Avance de Edron](../quest-audit/Edron%208.60.md)
+
 ## Edron Goblin Quest
 
 Un scout de grupo jugador recorrió el túnel desde `33165,31828,7` hasta
