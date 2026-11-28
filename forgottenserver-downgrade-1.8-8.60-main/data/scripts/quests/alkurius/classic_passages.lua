@@ -124,6 +124,7 @@ function classicQuestKeyDoors.onStartup()
         {position = Position(32400, 31788, 8), aid = 3520, closed = 6249, locked = 6248},
         {position = Position(32400, 31789, 8), aid = 3520, closed = 6249, locked = 6248},
         {position = Position(32398, 31804, 8), aid = 3520, closed = 6249, locked = 6248},
+        {position = Position(33211, 31634, 13), aid = 6010, closed = 5098, locked = 5097},
     }) do
         local tile = Tile(entry.position)
         local door = tile and tile:getItemById(entry.closed)

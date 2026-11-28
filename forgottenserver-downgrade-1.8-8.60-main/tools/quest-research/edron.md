@@ -34,13 +34,10 @@ Pruebas en la instancia aislada:
   fijo para la llave; la ronda de Astra y la lectura del inventario
   guardado confirmaron su presencia independientemente del orden.
 
-El OTBM convertido conserva las puertas de nivel. El inventario del mapa no
-encontró el AID 980 de las placas de Demon Helmet ni una puerta con AID 6010.
-El script original de las placas hace referencia a 33190–33191,31629,13 y el
-de la pared a 33210–33212,31630,13. Revisar esas posiciones en Nexa antes
-de decidir dónde vincular el acceso. En Astra, la puerta posterior de
-Demon Helmet abrió con uso normal en `33211,31634,13`. Sigue pendiente
-restaurar el acceso con la llave de Parchment Room y las placas.
+El OTBM conserva las puertas de nivel y ahora guarda el AID 6010 de
+Demon Helmet. La adaptación registra las placas en sus posiciones
+originales, `33190–33191,31629,13`, y los tres bloques del muro
+figuran en la revisión del mapa.
 
 Referencias: [Behemoth](https://www.tibiawiki.com.br/wiki/Behemoth_Quest),
 [Demon Helmet 8.60](https://tibia-wiki.com/8.60/en/quests/Demon_Helmet_Quest),
@@ -75,9 +72,16 @@ en Astra y conservó los tres premios. La ida desde superficie se
 comprobó por tramos. La prueba de combate usó scouts de QA de
 nivel 1200.
 
-La puerta posterior es una puerta común 5098 y abrió sin la llave
-6010. Las dos placas con AID 980 y el cierre cooperativo de la versión
-8.60 siguen pendientes.
+El mapa restaurado guarda AID 6010 en `33211,31634,13` y Mateuz
+aplica la variante cerrada 5097 al arrancar. En Astra, el uso directo
+y la llave 6009 fueron rechazados. La llave 6010 abrió, permitió
+cruzar y volvió a cerrar conservándose en el inventario.
+
+En las placas `33190,31629,13` y `33191,31629,13`, un scout solo
+dejó los tres bloques cerrados. Con dos jugadores simultáneos se
+retiraron y el explorador cruzó y regresó. El muro volvió a
+cerrarse a los 299,8 segundos.
+[Prueba de acceso en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/edron-demon-access.md)
 [Plan y evidencia del Tester Bot](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/edron-demon-helmet.md) · [Guía de 8.60](https://tibia-wiki.com/8.60/en/quests/Demon_Helmet_Quest)
 
 ## Edron Goblin Quest
