@@ -29,12 +29,12 @@ salida tienen evidencia en Astra.
 | Wedding Ring | Hero Cave | [Pruebas en Astra](../quest-research/edron.md#cinco-quests-de-hero-cave) |
 | Vampire Shield | Hero Cave | [Verificada en Astra](../quest-research/edron.md#segunda-ronda-de-cinco-scouts) |
 | Fire Axe | Edron Dragon Lair | [Verificada en Astra](../quest-research/edron.md#segunda-ronda-de-cinco-scouts) |
-| Against the Spider Cult | Edron Orc Cave | [Encargo verificado en Astra](../quest-research/edron.md#segunda-ronda-de-cinco-scouts). Faltan los huevos y la entrega. |
+| Against the Spider Cult | Edron Orc Cave | [Prueba parcial en Astra](../quest-research/edron.md#tramos-de-la-ronda-de-siete-scouts). Encargo y tres huevos verificados. Falta el cuarto huevo y la entrega. |
 | Troll Cave | Edron Troll Cave | [Verificada en Astra](../quest-research/edron.md#segunda-ronda-de-cinco-scouts) |
-| Troll Sabotage | Edron | Pendiente |
-| Rest in Hallowed Ground | Edron | Pendiente |
-| Sea of Light | Academia de Edron | Pendiente |
-| Elemental Spheres | Academia de Edron | Pendiente |
+| Troll Sabotage | Edron | [Prueba parcial en Astra](../quest-research/edron.md#tramos-de-la-ronda-de-siete-scouts). Encargo de Jerom verificado. Falta completar el trayecto al Chief y la entrega. |
+| Rest in Hallowed Ground | Edron | [Prueba parcial en Astra](../quest-research/edron.md#tramos-de-la-ronda-de-siete-scouts). Encargo de Amanda y salida del templo verificados. Faltan agua bendita, tumbas y entrega. |
+| Sea of Light | Academia de Edron | [Prueba parcial en Astra](../quest-research/edron.md#tramos-de-la-ronda-de-siete-scouts). Planos entregados y estudio iniciado. Faltan Lost Mines y Vega. |
+| Elemental Spheres | Academia de Edron | [Prueba parcial en Astra](../quest-research/edron.md#tramos-de-la-ronda-de-siete-scouts). Encargo de Knight verificado. Faltan las cuatro esferas y la entrega. |
 
 **Avance de Edron al 28 de noviembre de 2026.** 18 de 23 verificadas
 (78,3 %) y 5 pendientes.

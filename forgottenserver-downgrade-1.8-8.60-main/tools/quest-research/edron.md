@@ -189,3 +189,22 @@ reanudación del regreso.
 
 [Planes y registro de Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/edron-finish.md) ·
 [Avance de Edron](../quest-audit/Edron%208.60.md)
+
+## Tramos de la ronda de siete scouts
+
+Astra confirmó el encargo de Jerom en Troll Sabotage, el encargo de
+Amanda y la salida del templo en Rest in Hallowed Ground, y la misión
+de Knight con Arkulius en Elemental Spheres.
+
+En Sea of Light, el scout bajó de la Academia, pagó dos gp al Shoddy
+Beggar, obtuvo los planos y volvió a Spectulus. Spectulus consumió
+los planos y confirmó que estaba estudiándolos. Quedan el temporizador,
+Lost Mines y Vega.
+
+En Orc Cave, un scout abrió las tres telarañas y rompió los tres
+huevos identificados en el foso. El OTBM y el TSV coinciden en Client
+ID 233 en `33178,31862,12`, `33188,31868,12` y `33178,31873,12`.
+La acción genérica del huevo no registra el avance de Spider Cult.
+Falta identificar el cuarto huevo y probar la entrega.
+
+[Planes, recorridos y hallazgos](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/edron-ab-scouts.md)
