@@ -25,19 +25,19 @@ salida tienen evidencia en Astra.
 | Adorned UH Rune | Hero Cave | [Pruebas en Astra](../quest-research/edron.md#cinco-quests-de-hero-cave) |
 | Double Hero | Hero Cave | [Pruebas en Astra](../quest-research/edron.md#cinco-quests-de-hero-cave) |
 | Ring | Hero Cave | [Pruebas en Astra](../quest-research/edron.md#cinco-quests-de-hero-cave) |
-| Strong Potions | Hero Cave | Pendiente |
+| Strong Potions | Hero Cave | [Verificada en Astra](../quest-research/edron.md#segunda-ronda-de-cinco-scouts) |
 | Wedding Ring | Hero Cave | [Pruebas en Astra](../quest-research/edron.md#cinco-quests-de-hero-cave) |
-| Vampire Shield | Hero Cave | Pendiente |
-| Fire Axe | Edron Dragon Lair | Pendiente |
-| Against the Spider Cult | Edron Orc Cave | Pendiente |
-| Troll Cave | Edron Troll Cave | Pendiente |
+| Vampire Shield | Hero Cave | [Verificada en Astra](../quest-research/edron.md#segunda-ronda-de-cinco-scouts) |
+| Fire Axe | Edron Dragon Lair | [Verificada en Astra](../quest-research/edron.md#segunda-ronda-de-cinco-scouts) |
+| Against the Spider Cult | Edron Orc Cave | [Encargo verificado en Astra](../quest-research/edron.md#segunda-ronda-de-cinco-scouts). Faltan los huevos y la entrega. |
+| Troll Cave | Edron Troll Cave | [Verificada en Astra](../quest-research/edron.md#segunda-ronda-de-cinco-scouts) |
 | Troll Sabotage | Edron | Pendiente |
 | Rest in Hallowed Ground | Edron | Pendiente |
 | Sea of Light | Academia de Edron | Pendiente |
 | Elemental Spheres | Academia de Edron | Pendiente |
 
-**Avance de Edron al 28 de noviembre de 2026.** 14 de 23 verificadas
-(60,9 %) y 9 pendientes.
+**Avance de Edron al 28 de noviembre de 2026.** 18 de 23 verificadas
+(78,3 %) y 5 pendientes.
 
 Los premios menores y los nombres alternativos se cuentan una sola
 vez por ficha. Triple UH Rune se registra en Adorned UH Rune. Research

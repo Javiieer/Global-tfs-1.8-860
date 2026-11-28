@@ -166,3 +166,26 @@ armadura. Los otros cinco contenedores guardan sus recompensas en el
 mapa. El acceso alternativo desde Edron Flats queda como referencia
 histórica para una prueba independiente.
 [Entrada de Orc Cave](https://www.tibiawiki.com.br/index.php?stableid=201561&title=Barbarian_Axe_Quest) · [Dark Armor 8.60](https://tibia-wiki.com/8.60/en/quests/Dark_Armor_Quest)
+
+## Segunda ronda de cinco scouts
+
+Astra aprobó Fire Axe, Strong Potions, Troll Cave y Vampire Shield.
+Mateuz reconoce los ocho cofres por UID y coordenadas en el OTBM
+Client ID privado `deaa6d9`. Cada cofre rechazó el segundo cobro.
+MariaDB conservó los premios y las ocho marcas de cobro.
+
+| Quest | Evidencia del recorrido |
+| --- | --- |
+| Fire Axe | Puerta de nivel 60, bolsa UID 9218, Destroy Field, pico sobre el suelo AID 131 y Fire Axe del UID 9139. Regreso a `33097,31701,7`. |
+| Strong Potions | Bolsa verde UID 32177 con 5 Strong Mana Potions. Regreso a `33163,31637,7` desde Hero Cave. |
+| Troll Cave | Garlic Necklace y Brass Legs de los UID 9220 y 9219. Regreso a `33128,31811,7`. |
+| Vampire Shield | Bolsa UID 50030, puerta de nivel 70, Dragon Lance y Vampire Shield de los UID 2209 y 2210. El mismo scout terminó el regreso por el lado oeste tras dos pausas de movimiento. |
+| Against the Spider Cult | Daniel Steelsoul asignó la misión. Falta localizar y validar los cuatro huevos y la entrega del Terra Amulet. |
+
+El scout de Vampire Shield empezó en el piso 14 y el de Strong Potions
+comenzó en el acceso al piso 15. Las pruebas de puertas usaron personajes
+de nivel 2400. El registro conserva los informes originales de pasos y la
+reanudación del regreso.
+
+[Planes y registro de Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/edron-finish.md) ·
+[Avance de Edron](../quest-audit/Edron%208.60.md)
