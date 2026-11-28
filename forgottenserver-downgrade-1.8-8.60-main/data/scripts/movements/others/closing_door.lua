@@ -23,6 +23,9 @@ function closingDoor.onStepIn(creature, item, position, fromPosition)
     for index, value in ipairs(QuestDoorTable) do
 		 if value.openDoor == item.itemid then
 			local access = getBansheeDoorAccess(player, item)
+			if access == nil then
+				access = getAnnihilatorDoorAccess(player, item)
+			end
 			if access == true or (access == nil and player:getStorageValue(item.actionid) ~= -1) then
 				return true
 			else
