@@ -69,6 +69,10 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif MsgContains(message, "holy water") then
 		local cStorage = player:getStorageValue(Storage.Quest.U8_1.RestInHallowedGround.Questline)
 		if cStorage == 1 then
+			if not quest:get("diary-returned") then
+				npcHandler:say("Help us find Brother Fugio's diary before asking for holy water.", npc, creature)
+				return true
+			end
 			npcHandler:say("Who are you to demand holy water from the White Raven Monastery? Who sent you??", npc, creature)
 			npcHandler:setTopic(playerId, 3)
 		elseif cStorage == 2 then
@@ -82,7 +86,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		if npcHandler:getTopic(playerId) == 1 and quest:get("passage") then
 			quest:set("investigation", true)
 			npcHandler:setTopic(playerId, 0)
-			npcHandler:say("Thank you. Look for Fugio in the caves beneath the Ghostlands.", npc, creature)
+			npcHandler:say("Thank you. Look for Fugio in the caves beneath the Ghostlands. You may now open the warded doors to the catacombs.", npc, creature)
 		elseif npcHandler:getTopic(playerId) == 2 and quest:get("investigation") and not quest:get("diary-returned") then
 			local diaryCount = player:getItemCount(3212)
 			local exchanged = StdModule.exchangeItem(playerId, message, nil, {
@@ -105,7 +109,11 @@ local function creatureSayCallback(npc, creature, type, message)
 			return true
 		end
 
-		player:addItem(133, 1)
+		if not quest:get("diary-returned") or not player:addItem(133, 1, false) then
+			npcHandler:say("Make room for the holy water and ask me again.", npc, creature)
+			npcHandler:setTopic(playerId, 0)
+			return true
+		end
 		player:setStorageValue(Storage.Quest.U8_1.RestInHallowedGround.Questline, 2)
 		npcHandler:say("Ohh, why didn't you tell me before? Sure you get some holy water if it's for Amanda! Here you are.", npc, creature)
 		npcHandler:setTopic(playerId, 0)

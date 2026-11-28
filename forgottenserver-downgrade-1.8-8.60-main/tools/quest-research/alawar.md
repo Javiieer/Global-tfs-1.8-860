@@ -60,19 +60,13 @@ segmentación de catálogos superiores al límite de un paquete.
 | Cofre UID 9211 | `32201,31571,10` | Bolsa del mapa con Copper Key 4502 y los premios interiores. |
 | Puertas AID 4502 | `32107,31568,9` y `32108,31568,9` | Probar la llave y la salida a los dos cofres principales. |
 
-En el OTBM se cotejaron los tres cofres, las puertas y los dos pisos
-bajo el agujero. En Lua se probaron el descenso, los cierres de las
-puertas al arrancar, los tres premios y el reintento por falta de
-espacio. El cofre UID 9211 ya contiene 33 gp en las dos copias locales del
-OTBM. Se verificó que solo cambió la cantidad de la moneda. Queda
-recorrer Folda y comprobar en Astra el descenso de dos pisos, las
-puertas y la bolsa en una instancia que haya cargado el mapa corregido.
+En Astra, un scout recogió la Copper Key 4503 del cofre UID 9214, caminó hasta la puerta en `32035,31642,8`, la abrió y continuó hasta el agujero. El pico lo llevó a `32040,31636,10`. Un jugador sin llave comprobó antes el rechazo «It is locked.» La ruta hacia la puerta pasa por `x=31935` en el piso 8.
 
-El export de terreno ampliado al oeste y al norte permite trazar desde
-`32040,31636,10` hasta la sala de la llave 4501, seguir a la sala del
-Dark Helmet y subir hacia la puerta 4502 por `32108,31576,10`. El acceso
-desde el muelle a la cueva de la llave 4503 y la conexión de esa cueva
-con la puerta 4503 siguen por identificar en el mapa activo.
+En una segunda prueba con el mapa corregido, el cofre UID 9211 dio 33 gp, Dark Helmet, Copper Key 4502, 4 Throwing Knives y una Blank Rune. La bolsa se cobró una sola vez. Ese scout abrió la puerta 4502 en `32108,31568,9`, cobró las tres perlas y la Broadsword y utilizó el portal a Senja. Regresó con Anderson a `32235,31674,7` con los 33 gp intactos.
+
+La revisión del mapa que debe cargarse para reproducir los 33 gp está en el repositorio del mapa. Su SHA-256 es `cf179ee0a6cd8a3685677e53d2dd676c87c19a66e434840b52b2fc60bda0da45`. El tesoro de este servidor clona el contenido del OTBM, por lo que cada instalación obtiene la cantidad de la revisión que cargue. [Mapa corregido](https://github.com/Javiieer/Global-tfs-1.8-860-map/commit/50b6225560c08296ba9e495bf35ebb68d94567b9) · [Planes y evidencia en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/8fa07d9/assets/qa/folda-repo.md)
+
+Los dos escenarios cubrieron 349 pasos. El 26 de noviembre, un solo scout de grupo 1 completó el recorrido continuo con ese mapa en 680 comprobaciones de Astra. Tomó el ferry de Nielson por 20 gp, se internó en Folda, obtuvo las llaves 4503 y 4501 y llegó con pico al cofre del Dark Helmet. La bolsa tuvo 33 gp y rechazó un segundo cobro. La 4502 de la bolsa abrió la puerta del tesoro. El scout cobró las tres perlas y la Broadsword, salió por Senja y volvió gratis con Anderson a `32235,31674,7`, donde conservó los 33 gp y los premios principales. [Plan y evidencia de la ruta larga](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/qa-transiciones/assets/qa/folda-repo.md#recorrido-completo-desde-carlin)
 
 ## Evidencia en Astra
 

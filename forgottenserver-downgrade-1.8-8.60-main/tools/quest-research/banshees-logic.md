@@ -1,0 +1,7 @@
+# The Queen of the Banshees · Logic Seal
+
+Las seis palancas UID 50005 a 50010 alternan sus hogueras entre Client ID 1998 y 1996. La conversión del OTBM traduce los IDs clásicos 1423 y 1421 a esos valores. La combinación pide encender las cuatro hogueras en `x=32309` y `x=32311`, y apagar las dos en `x=32313`. Las tres columnas tienen hogueras en `y=31975` y `y=31976` del piso 13. [Código del sello](../../data/scripts/quests/alkurius/banshees_logic.lua) · [Combinación documentada](https://www.huxera.net/?subtopic=quests&view=Banshee+Quest)
+
+La llama UID 50011 en `32311,31978,13` valida la combinación. Lleva al personaje a `32261,31856,15` y guarda el `SixthSeal` que lee la Reina. El portal de regreso en `32259,31858,15` lo devuelve a `32312,31974,13`. La combinación queda preparada para los demás jugadores y cada personaje reclama su propio sello. [Guía de 8.60](https://tibia-wiki.com/8.60/en/quests/The_Queen_of_the_Banshees_Quest) · [Diálogo de la Reina](../../data/npc/crystalserver/quests/the_queen_of_the_banshees.lua)
+
+El 26 de noviembre de 2026, dos scouts de nivel 120 completaron 82 pasos y cuatro transiciones en Astra en la ejecución `a68e1396ee324330a0e595955613b44a`. Se comprobó el rechazo con las seis hogueras encendidas, la combinación compartida, el retorno y el rechazo de una segunda reclamación. MariaDB conservó `SixthSeal = 1` para los dos scouts. [Plan, evidencia y hashes](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/qa-transiciones/assets/qa/banshees-logic.md)

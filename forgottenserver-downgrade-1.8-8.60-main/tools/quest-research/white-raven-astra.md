@@ -45,9 +45,25 @@ y el equipo de pruebas repuesto. La prueba Lua comprobó el reintento con
 inventario lleno, el cierre por temporizador, la espera si el muro está
 ocupado y el cierre al bajar a la cámara.
 
-La guía histórica también menciona el acceso a las puertas consagradas de
-la isla al aceptar el encargo. Queda comprobar ese paso por separado.
-[Guía de 8.60](https://tibia-wiki.com/8.60/en/quests/The_White_Raven_Monastery_Quest)
+## Puertas consagradas
+
+La puerta este de `32171,31936,7` y la norte de `32169,31933,7`
+tenían AID 1020 en el OTBM de Mateuz. El control de Astra reprodujo que
+un jugador de nivel 80 podía abrir la este por nivel antes del encargo.
+El archivo histórico de 8.6 identifica ambas con AID 2018 y las asocia
+con el permiso concedido por Costello al aceptar la investigación de
+Brother Fugio. [Guía de 8.60](https://tibia-wiki.com/8.60/en/quests/The_White_Raven_Monastery_Quest)
+
+Mateuz comprueba el permiso de Costello al usar y al pisar las dos
+puertas. Un mismo scout obtuvo el broche, pagó el ferry, comprobó que
+ambas puertas estaban selladas y volvió a probar la este tras rechazar
+el encargo. Al aceptar, cruzó la puerta este y bajó por la escalera a
+`32167,31936,8`. Luego subió, cruzó la norte por ambos lados, volvió por
+la este y regresó a Carlin con Captain Jack sin pagar otro viaje. El
+permiso se conservó entre inicios de sesión y se verificó en MariaDB tras
+detener QA. El recorrido se reanudó
+en las posiciones guardadas cuando el tester se detuvo en el diálogo,
+en la escalera o al encontrar a Costello en el camino. [Plan, coordenadas y reportes](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/qa-transiciones/assets/qa/white-raven-warded-doors.md)
 
 ## Evidencia
 

@@ -52,10 +52,11 @@ end
 
 local function greetCallback(npc, creature)
 	local player = Player(creature)
-	local playerId = player:getId()
 
 	if player:getStorageValue(Storage.Quest.U7_8.BarbarianOutfits.BarbarianAddon) == 6 then
 		npcHandler:setMessage(MESSAGE_GREET, "Oh no! Was that really me? This is so embarassing, I have no idea what has gotten into me. Was that the fighting spirit you gave me?")
+	else
+		npcHandler:setMessage(MESSAGE_GREET, "Welcome to my humble hut, |PLAYERNAME|.")
 	end
 
 	return true
@@ -105,12 +106,12 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("Have you really managed to fulfil the task and brought me 50 pieces of red cloth and 50 pieces of green cloth?", npc, creature)
 			npcHandler:setTopic(playerId, 8)
 		end
-	elseif MsgContains(message, "rolls of spider silk") then
+	elseif MsgContains(message, "spider silk") then
 		if player:getStorageValue(Storage.Quest.U7_8.BarbarianOutfits.BarbarianAddon) == 8 then
 			npcHandler:say("Oh, did you bring 10 rolls of spool of yarn for me?", npc, creature)
 			npcHandler:setTopic(playerId, 9)
 		end
-	elseif MsgContains(message, "warriors sweat") then
+	elseif MsgContains(message, "warriors sweat") or MsgContains(message, "warrior's sweat") then
 		if player:getStorageValue(Storage.Quest.U7_8.BarbarianOutfits.BarbarianAddon) == 9 then
 			npcHandler:say("Were you able to get hold of a flask with pure warrior's sweat?", npc, creature)
 			npcHandler:setTopic(playerId, 10)

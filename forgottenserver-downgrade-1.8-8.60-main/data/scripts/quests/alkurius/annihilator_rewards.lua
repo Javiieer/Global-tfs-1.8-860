@@ -51,7 +51,11 @@ reward:register()
 local door = Action()
 
 function door.onUse(player, item)
-    if player:questKV("annihilator"):get("reward") then
+    local access = getAnnihilatorDoorAccess(player, item)
+    if access == nil then
+        return false
+    end
+    if not access then
         player:sendCancelMessage("The door is sealed.")
         return true
     end
