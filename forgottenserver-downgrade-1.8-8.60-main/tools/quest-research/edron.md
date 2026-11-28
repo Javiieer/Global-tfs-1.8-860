@@ -38,8 +38,9 @@ El OTBM convertido conserva las puertas de nivel. El inventario del mapa no
 encontró el AID 980 de las placas de Demon Helmet ni una puerta con AID 6010.
 El script original de las placas hace referencia a 33190–33191,31629,13 y el
 de la pared a 33210–33212,31630,13. Revisar esas posiciones en Nexa antes
-de decidir dónde vincular el acceso. Quedan pendientes el recorrido y el
-combate de Demon Helmet y la puerta que usa la llave de Parchment Room.
+de decidir dónde vincular el acceso. En Astra, la puerta posterior de
+Demon Helmet abrió con uso normal en `33211,31634,13`. Sigue pendiente
+restaurar el acceso con la llave de Parchment Room y las placas.
 
 Referencias: [Behemoth](https://www.tibiawiki.com.br/wiki/Behemoth_Quest),
 [Demon Helmet 8.60](https://tibia-wiki.com/8.60/en/quests/Demon_Helmet_Quest),
@@ -60,6 +61,24 @@ a `33250,31698,7` con los premios.
 MariaDB conservó sus cuatro cobros y las cantidades tras el apagado
 de QA. Se usó el OTBM `176b637`.
 [Planes y evidencia de Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/edron-behemoth.md) · [Guía de 8.60](https://tibia-wiki.com/8.60/en/quests/Behemoth_Quest)
+
+## Demon Helmet Quest · Hero Cave
+
+En el OTBM ClientID `176b637`, Astra rechazó al scout de nivel 99
+y dejó cruzar al de nivel 100 en ambos sentidos. La palanca UID 2005
+retiró la roca y activó el portal de salida, que lleva de
+`33316,31574,15` a `33322,31592,14`. Los cofres UID 2212–2214
+dieron Demon Shield, Demon Helmet y Steel Boots una vez por personaje.
+
+El regreso desde el piso 14 hasta `33163,31637,7` pasó 491 pasos
+en Astra y conservó los tres premios. La ida desde superficie se
+comprobó por tramos. La prueba de combate usó scouts de QA de
+nivel 1200.
+
+La puerta posterior es una puerta común 5098 y abrió sin la llave
+6010. Las dos placas con AID 980 y el cierre cooperativo de la versión
+8.60 siguen pendientes.
+[Plan y evidencia del Tester Bot](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/edron-demon-helmet.md) · [Guía de 8.60](https://tibia-wiki.com/8.60/en/quests/Demon_Helmet_Quest)
 
 ## Edron Goblin Quest
 

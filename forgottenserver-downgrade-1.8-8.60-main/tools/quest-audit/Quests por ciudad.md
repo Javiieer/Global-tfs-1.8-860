@@ -254,7 +254,7 @@ Cyclopolis y Hero Cave quedan en un lote posterior.
 | 1 | Península de goblins · Edron Goblin Quest | Recorrido desde el castillo, dos cobros únicos y regreso con cuerda verificados en Astra. 258 pasos aprobados. [Ficha y recorrido](../quest-research/edron.md#edron-goblin-quest) |
 | 2 | Cueva de orcos · Barbarian Axe, Berserker Treasure, Dark Armor, Poison Daggers y Shaman Treasure | Cinco quests verificadas. Palanca, seis cobros únicos y regreso a superficie en 775 pasos. [Ficha y coordenadas](../quest-research/edron.md#cueva-de-orcos--cinco-quests-verificadas) |
 | 3 | Cyclopolis · Behemoth | Verificada en Astra. Destroy Field y palanca, cinco rocas, puerta probada al nivel 79 y 80, cuatro premios y regreso a superficie. [Ficha y evidencia](../quest-research/edron.md#behemoth-quest--cyclopolis) |
-| 4 | Hero Cave · Demon Helmet y Annihilator | Pendientes las placas de Demon Helmet y el recorrido cooperativo de cuatro jugadores de Annihilator. |
+| 4 | Hero Cave · Demon Helmet y Annihilator | Demon Helmet verificada por tramos en Astra, con regreso a superficie. Pendientes la llave 6010, las placas de Demon Helmet y la prueba de cuatro jugadores de Annihilator. [Ficha](../quest-research/edron.md#demon-helmet-quest--hero-cave) |
 | 5 | Parchment Room | Cobro único y llave 6010 verificados. Pendientes la trampa en vivo y la puerta que usa la llave. |
 
 ## Después de Rookgaard

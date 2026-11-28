@@ -17,7 +17,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 ## Cierre prioritario
 
 - Senja y Triangle Tower ya tienen pruebas parciales. Hacer recorridos a pie y confirmar los accesos antes de cerrar.
-- Desert Dungeon requiere cuatro vocaciones conectadas. Demon Helmet requiere validar los accesos previos.
+- Desert Dungeon requiere cuatro vocaciones conectadas. Demon Helmet necesita recuperar el requisito de llave 6010 y las dos placas cooperativas.
 - Parchment Room necesita probar el uso de su llave. Annihilator requiere una ronda con cuatro jugadores normales.
 - Mantener Crocodiles pendiente hasta verificar el disparador del jefe, el contador y el flujo en Mateuz.
 
@@ -79,7 +79,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 | ☐ | Annihilator | Grupo «annihilator» (Edron), 2 sitios. Punto: 33216,31671,13. [Ficha](../quest-research/desert-y-persistencia.md) | Probar cuatro jugadores sin privilegios, requisitos, palanca, demonios, escape y elección excluyente entre los cuatro cofres. Existe evidencia del cobro de Magic Sword. |
 | ☑ | Behemoth Quest | Cyclopolis. Palanca UID 2007 en `33290,31715,12`. [Pruebas en Astra](../quest-research/edron.md#behemoth-quest--cyclopolis) | Fuego y palanca, cinco rocas, rechazo a nivel 79 y paso a nivel 80, cuatro cobros únicos y regreso a superficie. |
 | ☑ | Black Knight Quest | Villa Scapula, Venore. Llave 5010 en `32800,31959,7` y `32813,31964,7`. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-black-knight.md) | Acceso, combate, Crown Shield y Crown Armor de cobro único, y vuelta a Venore comprobados. |
-| ☐ | Demon Helmet Quest | Grupo «demon helmet» (Edron), 1 sitio. Punto: 33330,31574,15. [Ficha](../quest-research/edron.md) | Localizar las placas originales AID 980, validar puerta de nivel 100 y recorrido hasta la palanca y sus tres cofres. |
+| ☐ | Demon Helmet Quest | Hero Cave. Palanca UID 2005 en `33330,31574,15`. [Pruebas en Astra](../quest-research/edron.md#demon-helmet-quest--hero-cave) | Puerta al nivel 100, palanca, tres cofres únicos, portal de salida y regreso a superficie. Pendientes la llave 6010 y el paso cooperativo de 8.60. |
 | ☐ | The Desert Dungeon Quest | Grupo «The Desert Dungeon» (Desert), 1 sitio. Punto: 32673,32086,8. [Ficha](../quest-research/desert-y-persistencia.md) | Reunir cuatro jugadores reales de nivel y vocación válidos con sus ofrendas. Probar traslado, ambos cofres, salida y rechazo con una ofrenda faltante. |
 | ☐ | Parchment Room Quest | Grupo «Parchment Room» (Edron), 1 sitio. Punto: 33063,31624,15. [Ficha](../quest-research/edron.md) | Disparar la trampa en vivo, observar los cuatro monstruos y localizar/probar la puerta que consume la llave AID 6010. |
 | ☑ | Plate Armor Quest | Ghostship, ruta Venore a Darashia. Ataúd AID 5556 en `33327,32182,7`. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-plate-armor.md) | Abordaje aleatorio, cobro único de Plate Armor y salida a Darashia comprobados con un solo scout. |
