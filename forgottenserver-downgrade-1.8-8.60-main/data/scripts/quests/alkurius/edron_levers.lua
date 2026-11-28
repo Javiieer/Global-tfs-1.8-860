@@ -96,3 +96,34 @@ function demonHelmet.onUse(player, lever)
 end
 demonHelmet:uid(2005)
 demonHelmet:register()
+
+local orcLeverPosition = Position(33172, 31896, 8)
+local orcPassagePosition = Position(33172, 31897, 8)
+
+local orcs = Action()
+function orcs.onUse(player, lever)
+    if lever:getPosition() ~= orcLeverPosition or not lever:isLoadedFromMap() then
+        return false
+    end
+    if lever:getId() == openLever then
+        player:sendCancelMessage("The passage is already open.")
+        return true
+    end
+    if lever:getId() ~= closedLever then
+        return false
+    end
+
+    local tile = Tile(orcPassagePosition)
+    local rock = tile and tile:getItemById(1791)
+    if not rock or not rock:isLoadedFromMap() or not lever:transform(openLever) then
+        player:sendCancelMessage("The passage is unavailable.")
+        return true
+    end
+    if not rock:remove() then
+        lever:transform(closedLever)
+        player:sendCancelMessage("The passage is unavailable.")
+    end
+    return true
+end
+orcs:uid(9192)
+orcs:register()

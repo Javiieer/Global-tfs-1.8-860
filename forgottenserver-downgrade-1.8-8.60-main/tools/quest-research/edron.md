@@ -54,19 +54,26 @@ Ambos rechazaron el segundo uso y los objetos quedaron guardados.
 Astra aprobó 258 pasos en `24c0783cb26043c7ba3751f04f062594`.
 [Plan y evidencia](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/edron-goblin.md) · [Guía de 8.60](https://tibia-wiki.com/8.60/en/quests/Edron_Goblin_Quest)
 
-## Cueva de orcos · siguiente lote
+## Cueva de orcos · cinco quests verificadas
 
-La entrada de referencia es `33173,31900,7` y la ruta de los apartamentos
-empieza en `33185,31840,7`. El OTBM ClientID conserva la palanca UID 9192
-en `33172,31896,8`. Falta confirmar su función y sentido de paso en Astra.
-[Península y entrada de Orc Cave](https://www.tibiawiki.com.br/index.php?stableid=201561&title=Barbarian_Axe_Quest)
+Dos scouts entraron por la escalera de la colina `33173,31900,7`.
+La palanca UID 9192 en `33172,31896,8` retiró la roca de
+`33172,31897,8`. Ambos volvieron a `33172,31900,7` por la misma
+escalera tras salir de los pisos inferiores con cuerda. Astra
+aprobó 775 pasos y MariaDB conservó los seis cobros y sus premios.
+[Planes y evidencia](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/edron-orc-cave.md)
 
-| Quest | Objetos encontrados en el OTBM | Pendiente en Astra |
+| Quest | Coordenadas y UID | Premio verificado |
 | --- | --- | --- |
-| Shaman Treasure | Restos UID 50042 en `33127,31885,9`, bolsa con Blank Runes. | Acceso al cadáver, entrega exacta y regreso. |
-| Poison Daggers | Cofre UID 9141 en `33155,31880,11`, mochila con Poison Daggers y Poison Arrows. | Bifurcación, 2 dagas, 30 flechas y cobro único. |
-| Berserker Treasure | Cofre UID 50041 en `33199,31923,11`, bolsa con White Pearl. | Cantidad de perlas, combate y salida. |
-| Barbarian Axe | Cofres UID 9147 y 9146 en `33184,31945,11` y `33185,31945,11`. | Barbarian Axe, Scimitar y regreso. |
-| Dark Armor | La guía ubica el cuerpo en el foso de la Giant Spider. | Identificar el cuerpo en el mapa y comprobar el premio. |
+| Shaman Treasure | `33127,31885,9`, UID 50042 | Bolsa con 3 Blank Runes |
+| Poison Daggers | `33155,31880,11`, UID 9141 | Mochila con 2 Poison Daggers y 30 Poison Arrows |
+| Dark Armor | `33178,31870,12`, UID 50126 | 1 Dark Armor del cadáver original en el foso |
+| Berserker Treasure | `33199,31923,11`, UID 50041 | Bolsa con 3 White Pearls y 175 gp |
+| Barbarian Axe | `33184,31945,11`, UID 9147 y `33185,31945,11`, UID 9146 | 1 Barbarian Axe y 1 Scimitar |
 
-[Shaman Treasure 8.60](https://tibia-wiki.com/8.60/en/quests/Shaman_Treasure_Quest) · [Poison Daggers 8.60](https://tibia-wiki.com/8.60/en/quests/Poison_Daggers_Quest) · [Berserker Treasure 8.60](https://tibia-wiki.com/8.60/en/quests/Berserker_Treasure_Quest) · [Dark Armor 8.60](https://tibia-wiki.com/8.60/en/quests/Dark_Armor_Quest)
+El OTBM conserva el cuerpo de Dark Armor vacío. La lógica de cobro lo
+reconoce por Client ID 4311, UID 50126 y AID 2001 para entregar la
+armadura. Los otros cinco contenedores guardan sus recompensas en el
+mapa. El acceso alternativo desde Edron Flats queda como referencia
+histórica para una prueba independiente.
+[Entrada de Orc Cave](https://www.tibiawiki.com.br/index.php?stableid=201561&title=Barbarian_Axe_Quest) · [Dark Armor 8.60](https://tibia-wiki.com/8.60/en/quests/Dark_Armor_Quest)

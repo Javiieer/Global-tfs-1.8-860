@@ -42,6 +42,16 @@ local function verifyOutlawBag(bag)
 end
 
 local chests = {
+    [50042] = {quest = "edron-shaman-treasure", item = 2853, bundle = {[3147] = 3},
+        position = Position(33127, 31885, 9)},
+    [9141] = {quest = "edron-poison-daggers", item = 2854, bundle = {[3299] = 2, [3448] = 30},
+        position = Position(33155, 31880, 11)},
+    [50041] = {quest = "edron-berserker-treasure", item = 2853, bundle = {[3026] = 3, [3031] = 175},
+        position = Position(33199, 31923, 11)},
+    [9147] = {quest = "edron-barbarian-axe", item = 3317, position = Position(33184, 31945, 11)},
+    [9146] = {quest = "edron-barbarian-axe", item = 3307, position = Position(33185, 31945, 11)},
+    [50126] = {quest = "edron-dark-armor", item = 3383, emptyCorpse = 4311,
+        position = Position(33178, 31870, 12)},
     [9215] = {quest = "edron-goblin", item = 3409, position = Position(33095, 31801, 10)},
     [9216] = {quest = "edron-goblin", item = 3054, position = Position(33095, 31800, 10)},
     [9134] = {quest = "outlaw-camp", item = 2853, prepare = verifyOutlawBag, minLevel = 45,
@@ -128,11 +138,39 @@ local chests = {
     [9213] = {quest = "alawar-vault", item = 3301, position = Position(32109, 31567, 9)},
 }
 
+local function hasExpectedContents(container, expected)
+    if not container:isContainer() then
+        return false
+    end
+    local counts = {}
+    for _, item in ipairs(container:getItems()) do
+        local id = item:getId()
+        if not expected[id] then
+            return false
+        end
+        local count = ItemType(id):isStackable() and item:getCount() or 1
+        counts[id] = (counts[id] or 0) + count
+    end
+    for id, count in pairs(expected) do
+        if counts[id] ~= count then
+            return false
+        end
+    end
+    return true
+end
+
 local function cloneReward(chest, reward)
+    if reward.emptyCorpse and chest:getSize() == 0 then
+        if chest:getId() == reward.emptyCorpse and chest:getActionId() == 2001 and chest:isLoadedFromMap() then
+            return Game.createItem(reward.item, 1)
+        end
+        return nil
+    end
     if not reward.contents then
         local template = chest:getSize() == 1 and chest:getItem(0)
         if not template or template:getId() ~= reward.item then return nil end
         if reward.itemAction and template:getActionId() ~= reward.itemAction then return nil end
+        if reward.bundle and not hasExpectedContents(template, reward.bundle) then return nil end
         local item = template:clone()
         if item and reward.prepare and not reward.prepare(item) then
             item:remove()
