@@ -61,6 +61,15 @@ de QA. Se usó el OTBM `176b637`.
 
 ## Demon Helmet Quest · Hero Cave
 
+Astra completó en una sesión el recorrido con el OTBM restaurado
+`deaa6d9`. El mismo scout sacó la llave 6010 del cofre de Parchment
+Room, pasó las puertas, accionó la palanca de la sala, cobró Steel
+Boots, Demon Helmet y Demon Shield, y regresó a `33163,31637,7`.
+El muro se cerró durante el combate y un relevo de dos scouts lo
+reabrió para la vuelta. El explorador aprobó 848 pasos y 14
+transiciones. MariaDB guardó los cuatro objetos y las cuatro marcas
+de cobro. [Recorrido y evidencia de Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/7547a03d1a77a584a04f2ee20b9b2c4471683a58/assets/qa/edron-demon-full.md)
+
 En el OTBM ClientID `176b637`, Astra rechazó al scout de nivel 99
 y dejó cruzar al de nivel 100 en ambos sentidos. La palanca UID 2005
 retiró la roca y activó el portal de salida, que lleva de
