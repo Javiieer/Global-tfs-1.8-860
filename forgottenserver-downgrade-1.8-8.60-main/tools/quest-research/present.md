@@ -11,7 +11,7 @@ La guía histórica ubica el cofre junto a la palanca de Bear Room y describe el
 
 La primera ronda en Astra confirmó el cobro único. La mochila quedó en la ranura 10 y el siguiente intento comprobó que el bot podía abrirla. Seymour empieza con la oferta de inscribirse como estudiante. El perfil envía una palabra preliminar antes de pedir el canje, como describe la guía. [Primera ronda](resultados/prueba-present/primera-ronda/observaciones.jsonl)
 
-En la ronda final, el mismo personaje volvió a intentar el cofre en una sesión nueva y recibió el aviso de que ya lo había cobrado. Seymour aceptó el Present y el perfil comprobó que desapareció del inventario y apareció el Legion Helmet. El bot se trasladó por teletransporte al cofre y a la Academia. Queda pendiente comprobar el trayecto a pie. [Ronda de canje](resultados/prueba-present/observaciones.jsonl)
+En la ronda final, el mismo personaje volvió a intentar el cofre en una sesión nueva y recibió el aviso de que ya lo había cobrado. Seymour aceptó el Present y el perfil comprobó que desapareció del inventario y apareció el Legion Helmet. El bot se trasladó por teletransporte al cofre y a la Academia. [Ronda de canje](resultados/prueba-present/observaciones.jsonl)
 
 ## Revisión del mapa de Mateuz · 24 de noviembre de 2026
 
@@ -24,3 +24,9 @@ La evidencia de Astra corresponde a las dos sesiones previas de Quest Scout
 Eight. La primera confirmó la entrega y el bloqueo del segundo cobro. La
 segunda confirmó que el canje retiró el Present y entregó el casco. En esta
 revisión se cotejaron esos registros con el mapa y los scripts del servidor.
+
+## Recorrido de las ruinas a la Academia
+
+Astra confirmó el contenido del cofre, el camino de vuelta y el canje con
+Seymour. Con 10 oz libres, el NPC conservó el regalo y aceptó el mismo
+canje después de liberar capacidad. [Evidencia](bear-room-y-present-astra.md#present-quest)

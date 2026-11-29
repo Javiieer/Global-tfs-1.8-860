@@ -17,19 +17,38 @@ slots equipados además de la mochila. La [segunda ronda](resultados/prueba-will
 confirmó que la palmera seguía bloqueada y que Willie cambió la banana
 por el Studded Shield. El escudo quedó guardado en el inventario.
 
-Wasp Tower tiene como entrada de referencia `32000,32139,7`. Tras subir con
-cuerda, Mateuz conserva la Honey Flower (2984) dentro del cofre UID 64131,
-AID 2000, en `32005,32139,3`. El cofre ya está registrado para cobro único.
-La guía clásica describe una planta en el último piso. Queda pendiente
-validar el aspecto de ese punto en Nexa si se quiere recuperar la planta.
-
-Lee’Delle (`32024,32196,7`) ya tiene el canje de Honey Flower (2984) por Studded Legs (3362).
-El canje conserva la flor cuando el premio no cabe y admite una entrega
-por cada flor. En Astra queda probar la subida, la recogida, el canje con
-espacio y sin espacio, y un segundo canje con otra flor.
-
-[Wasp Tower](https://www.tibiawiki.com.br/wiki/Wasp_Tower)
-· [Studded Legs 8.60](https://tibia-wiki.com/8.60/en/quests/Studded_Legs_Quest)
-
 [Doublet 8.60](https://tibia-wiki.com/8.60/en/quests/Doublet_Quest)
 · [Studded Shield 8.60](https://tibia-wiki.com/8.60/en/quests/Studded_Shield_Quest)
+
+## Studded Legs
+
+El 25 de noviembre de 2026, un personaje Premium de grupo 1 y sin vocación
+subió en Astra desde `32000,32140,7` con una cuerda (`3003`). La prueba
+usó la copia aislada de Mateuz con el mapa ClientID y el `items.otb` del
+proyecto.
+
+| Punto de cuerda | Llegada |
+| --- | --- |
+| `32000,32139,7` | `32000,32140,6` |
+| `32000,32137,6` | `32000,32138,5` |
+| `32002,32140,5` | `32002,32141,4` |
+| `32000,32140,4` | `32000,32141,3` |
+
+En la cima, Mateuz entrega una Honey Flower (`2984`) en el cofre
+`2472`, UID `64131`, AID `2000`, en `32005,32139,3`. Astra
+confirmó que la flor entró al inventario y que el segundo uso se rechazó.
+El mismo personaje bajó los cuatro pisos y regresó a `32000,32140,7`
+con la flor. La guía de 8.60 ubica la flor en una planta de la cima.
+[Guía de Studded Legs 8.60](https://tibia-wiki.com/8.60/en/quests/Studded_Legs_Quest)
+
+Lee’Delle aparece en `32024,32196,7`. El canje se probó desde
+`32026,32195,7`. Con 1 oz libre, conservó las dos flores del personaje de prueba.
+Al soltar el escudo, cada `honey flower` entregó un par de Studded Legs
+(`3362`) y descontó una flor. Al agotarlas, el siguiente intento no
+entregó otro par.
+
+El personaje que subió a la torre volvió a entrar junto a Lee’Delle con
+la flor que había guardado. En Astra, `hi → honey flower → bye` retiró esa flor,
+entregó las Studded Legs y cerró el diálogo. Queda por recorrer a pie
+el tramo entre la base de la torre y la tienda.
+[Registro de Astra y TFS](resultados/studded-legs/evidencia.txt)

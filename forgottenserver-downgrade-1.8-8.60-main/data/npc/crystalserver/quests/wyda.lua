@@ -73,14 +73,15 @@ local function creatureSayCallback(npc, creature, type, message)
 		}, npc, creature)
 		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message, "bloodherb") or MsgContains(message, "blood herb") then
-		if player:getStorageValue(Storage.BloodHerbQuest) == 1 then
-			npcHandler:say("Arrr... here we go again.... do you have a #$*§# blood herb for me?", npc, creature)
+		local progress = player:questKV("blood-herb")
+		if progress:get("exchanged") then
+			npcHandler:say("I already gave you my witchesbroom.", npc, creature)
+			npcHandler:setTopic(playerId, 0)
+		elseif progress:get("claimed") then
+			npcHandler:say("Would you trade your blood herb for a witchesbroom?", npc, creature)
 			npcHandler:setTopic(playerId, 2)
 		else
-			npcHandler:say({
-				"The blood herb is very rare. This plant would be very useful for me, but I don't know any accessible places to find it.",
-				"To be honest, I'm drowning in blood herbs by now. But if it helps you, well yes.. I guess I could use another blood herb...",
-			}, npc, creature)
+			npcHandler:say("Look for a blood herb near the dead trees in the swamp.", npc, creature)
 			npcHandler:setTopic(playerId, 0)
 		end
 	elseif MsgContains(message, "yes") then
@@ -102,23 +103,30 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:removeInteraction(npc, creature)
 			npcHandler:resetNpc(creature)
 		elseif npcHandler:getTopic(playerId) == 2 then
-			if player:removeItem(3734, 1) then
-				player:setStorageValue(Storage.BloodHerbQuest, 2)
-				player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
-				local TornTeddyRand = math.random(1, 100)
-				if TornTeddyRand <= 70 then
-					player:addItem(3454, 1) -- witchesbroom
-					npcHandler:say("Thank you -SOOO- much! No, I really mean it! Really! Here, let me give you a reward...", npc, creature)
-					npcHandler:setTopic(playerId, 0)
-				else
-					player:addItem(12617, 1) -- torn teddy
-					npcHandler:say("Thank you -SOOO- much! No, I really mean it! Really! Ah, you know what, you can have this old thing...", npc, creature)
-					npcHandler:setTopic(playerId, 0)
-				end
-			else
-				npcHandler:say("No, you don't have any...", npc, creature)
-				npcHandler:setTopic(playerId, 0)
+			npcHandler:setTopic(playerId, 0)
+			local progress = player:questKV("blood-herb")
+			if not progress:get("claimed") or progress:get("exchanged") or player:getItemCount(3734) == 0 then
+				npcHandler:say("You have no blood herb to trade.", npc, creature)
+				return true
 			end
+
+			local broom = Game.createItem(3211, 1)
+			if not broom then
+				return true
+			end
+			if player:addItemEx(broom, false) ~= RETURNVALUE_NOERROR then
+				broom:remove()
+				npcHandler:say("Make room for the witchesbroom and ask me again.", npc, creature)
+				return true
+			end
+			if not player:removeItem(3734, 1) then
+				broom:remove()
+				return true
+			end
+
+			progress:set("exchanged", true)
+			player:getPosition():sendMagicEffect(CONST_ME_MAGIC_GREEN)
+			npcHandler:say("Thank you. Take this witchesbroom in exchange.", npc, creature)
 		end
 	elseif MsgContains(message, "no") then
 		if npcHandler:getTopic(playerId) == 1 or npcHandler:getTopic(playerId) == 2 then

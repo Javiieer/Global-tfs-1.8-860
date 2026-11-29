@@ -65,9 +65,9 @@ monster.loot = {
 }
 
 monster.defenses = {
-	defense = 5,
-	armor = 10,
-	mitigation = 0.01,
+	defense = 0,
+	armor = 0,
+	mitigation = 0,
 }
 
 monster.elements = {

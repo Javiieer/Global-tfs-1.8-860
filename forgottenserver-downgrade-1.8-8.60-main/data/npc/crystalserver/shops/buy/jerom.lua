@@ -72,10 +72,23 @@ local function creatureSayCallback(npc, creature, type, message)
 				"Could you look for this mean beast, find out why he did and either get me some money ormy necklace to rebuild my business?",
 			}, npc, creature)
 			npcHandler:setTopic(playerId, 1)
-		elseif player:getStorageValue(Storage.Quest.U8_2.TrollSabotageQuest.Questline) == 2 and player:removeItem(7754, 1) then
-			npcHandler:say("Thank you sooo much <sniffs>. Well, you know I lost everything, but recently I found this strange rope here. I don't need it, here take it!", npc, creature)
+		elseif player:getStorageValue(Storage.Quest.U8_2.TrollSabotageQuest.Questline) == 2 then
+			if player:getItemCount(7754) > 0 then
+				if not player:addItem(646, 1, false) then
+					npcHandler:say("Please make room for my reward and ask me again.", npc, creature)
+					return true
+				end
+				player:removeItem(7754, 1)
+				npcHandler:say("Thank you sooo much <sniffs>. Well, you know I lost everything, but recently I found this strange rope here. I don't need it, here take it!", npc, creature)
+			elseif player:addMoney(200) then
+				npcHandler:say("Thank you for helping. Please take these 200 gold coins.", npc, creature)
+			else
+				npcHandler:say("Please make room for my reward and ask me again.", npc, creature)
+				return true
+			end
 			player:setStorageValue(Storage.Quest.U8_2.TrollSabotageQuest.Questline, 3)
-			player:addItem(646, 1)
+		elseif player:getStorageValue(Storage.Quest.U8_2.TrollSabotageQuest.Questline) == 3 then
+			npcHandler:say("You have already received my reward. Thank you again.", npc, creature)
 		end
 	elseif MsgContains(message, "yes") then
 		if npcHandler:getTopic(playerId) == 1 then

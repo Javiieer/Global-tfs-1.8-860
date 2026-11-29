@@ -25,6 +25,8 @@ npcConfig.flags = {
 
 local keywordHandler = KeywordHandler:new()
 local npcHandler = NpcHandler:new(keywordHandler)
+local progressKey = PlayerStorageKeys.towerDefence
+local passwordKey = PlayerStorageKeys.towerDefencePassword
 
 npcType.onThink = function(npc, interval)
 	npcHandler:onThink(npc, interval)
@@ -52,29 +54,37 @@ end
 
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
-	local playerId = player:getId()
 
 	-- Check if NPC can interact with the creature
 	if not npcHandler:checkInteraction(npc, creature) then
 		return false
 	end
 
-	-- Check if the message contains "mission"
 	if MsgContains(message, "mission") then
-		if player:getStorageValue(Storage.Quest.U8_1.TowerDefenceQuest.Questline) == 1 and player:removeItem(140, 1) then
+		local progress = player:getStorageValue(progressKey, 0)
+		if progress == 1 then
+			if not player:removeItem(140, 1) then
+				npcHandler:say("Please bring me the parcel from Bunny Bonecrusher.", npc, creature)
+				return true
+			end
 			npcHandler:say({
 				"Oh great! Supplies from Carlin! Let me see ...<she digs into the parcel>...ahh, nothing meaningful at all, like always. Well, before I give you the password for the delivery, you have to help me! ...",
 				"I have massive problems with the goblin tribe that lives here. You look strong enough to face their leader but you need to be smart to lure him out. ...",
 				"I heard they don't like fire very much, maybe that's worth a try. Their beds are mostly made of straw which is known as easily inflammable. ...",
 				"The entrance to their cave is at the pond south east of here.",
 			}, npc, creature)
-			player:setStorageValue(Storage.Quest.U8_1.TowerDefenceQuest.Questline, 2)
-			player:setStorageValue(Storage.Quest.U8_1.TowerDefenceQuest.Door, 2)
-			npcHandler:setTopic(playerId, 0)
-		elseif player:getStorageValue(Storage.Quest.U8_1.TowerDefenceQuest.Questline) == 3 then
-			npcHandler:say("Impressive!! I could need someone like you here at the watchtower! Okay, the password you need to tell Bunny is ' password* '. Come back and visit me if you like to!", npc, creature)
-			player:setStorageValue(Storage.Quest.U8_1.TowerDefenceQuest.Questline, 4)
-			npcHandler:setTopic(playerId, 0)
+			player:setStorageValue(progressKey, 2)
+		elseif progress == 2 then
+			npcHandler:say("I told you all I know about the goblins. Kill their leader and return to the watchtower.", npc, creature)
+		elseif progress == 3 or progress == 4 then
+			local passwords = TibiaTales.towerDefencePasswords
+			local index = player:getStorageValue(passwordKey, 0)
+			if not passwords[index] then
+				index = math.random(#passwords)
+				player:setStorageValue(passwordKey, index)
+			end
+			player:setStorageValue(progressKey, 4)
+			npcHandler:say("Impressive! The password you need to tell Bunny is '" .. passwords[index] .. "'. Come back and visit me if you like to!", npc, creature)
 		end
 	end
 

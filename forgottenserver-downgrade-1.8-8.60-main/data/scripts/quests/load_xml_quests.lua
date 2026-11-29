@@ -1,11 +1,11 @@
--- If you don't intend to use quests.xml, you can delete this file.
+-- Load XML entries first to keep the quest IDs stable.
 local xmlQuest = GlobalEvent("Load XML Quests")
 
 function xmlQuest.onStartup()
 	local questDoc = XMLDocument("data/XML/quests.xml")
 	if not questDoc then
 		io.write("[Warning - GlobalEvent::onStartup] Could not load quests.xml.\n")
-		return true
+		return TibiaTales.registerQuest()
 	end
 
 	local quests = questDoc:child("quests")
@@ -40,7 +40,7 @@ function xmlQuest.onStartup()
 			missions = missions
 		}):register()
 	end
-	return true
+	return TibiaTales.registerQuest()
 end
 
 xmlQuest:register()

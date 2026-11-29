@@ -1,0 +1,354 @@
+25 de noviembre de 2026. Extractos de Astra, Mateuz TFS 1.8 y ClientID. Grupo 1, nivel 8.
+
+Ronda 3. Student Book, Torch, Dragon Corpse, Minotaur Hell y Captain Iglues.
+ROOK5 Rook Test Scholar start 32096,32191,7
+ROOK5 Rook Test Scholar OK open backpack position=32096,32191,7
+ROOK5 Rook Test Scholar OK walk via 32096,32190,7 => 32096,32191,8 position=32096,32191,8
+ROOK5 Rook Test Scholar OK walk via 32097,32188,8 => 32097,32188,8 position=32097,32188,8
+ROOK5 Rook Test Scholar message You have found your student book.
+ROOK5 Rook Test Scholar OK reward 7879 at 32097,32187,8 position=32097,32188,8
+ROOK5 Rook Test Scholar message You have already claimed this reward.
+ROOK5 Rook Test Scholar OK repeat denied 7879 at 32097,32187,8 position=32097,32188,8
+ROOK5 Rook Test Scholar OK walk via 32096,32191,8 => 32096,32191,8 position=32096,32191,8
+ROOK5 Rook Test Scholar OK walk via 32096,32190,8 => 32096,32189,7 position=32096,32189,7
+ROOK5 Rook Test Scholar PASS position=32096,32189,7 health=185
+ROOK5 Rook Test Reader start 32097,32188,8
+ROOK5 Rook Test Reader message There is not enough room.
+ROOK5 Rook Test Reader OK book rejected below 9 oz position=32097,32188,8
+ROOK5 Rook Test Reader PASS position=32097,32188,8 health=185
+ROOK5 Rook Test Torch start 32096,32191,7
+ROOK5 Rook Test Torch OK open backpack position=32096,32191,7
+ROOK5 Rook Test Torch OK walk via 32096,32190,7 => 32096,32191,8 position=32096,32191,8
+ROOK5 Rook Test Torch OK walk via 32095,32187,8 => 32095,32187,8 position=32095,32187,8
+ROOK5 Rook Test Torch OK walk via 32095,32186,8 => 32095,32186,8 position=32095,32186,8
+ROOK5 Rook Test Torch OK walk via 32095,32181,8 => 32095,32181,8 position=32095,32181,8
+ROOK5 Rook Test Torch OK walk via 32095,32180,8 => 32095,32180,8 position=32095,32180,8
+ROOK5 Rook Test Torch OK walk via 32095,32170,8 => 32095,32170,8 position=32095,32170,8
+ROOK5 Rook Test Torch OK wall blocks movement before pulling lever position=32095,32170,8
+ROOK5 Rook Test Torch OK lever opens passage position=32095,32170,8
+ROOK5 Rook Test Torch OK walk via 32095,32169,8 => 32095,32169,8 position=32095,32169,8
+ROOK5 Rook Test Torch OK walk via 32095,32165,8 => 32095,32165,8 position=32095,32165,8
+ROOK5 Rook Test Torch OK walk via 32095,32164,8 => 32095,32164,8 position=32095,32164,8
+ROOK5 Rook Test Torch OK walk via 32093,32163,8 => 32093,32163,8 position=32093,32163,8
+ROOK5 Rook Test Torch message You have found torch.
+ROOK5 Rook Test Torch OK reward 2920 at 32092,32162,8 position=32093,32163,8
+ROOK5 Rook Test Torch message You have already claimed this reward.
+ROOK5 Rook Test Torch OK repeat denied 2920 at 32092,32162,8 position=32093,32163,8
+ROOK5 Rook Test Torch OK walk via 32095,32165,8 => 32095,32165,8 position=32095,32165,8
+ROOK5 Rook Test Torch OK walk via 32095,32170,8 => 32095,32170,8 position=32095,32170,8
+ROOK5 Rook Test Torch OK walk via 32095,32181,8 => 32095,32181,8 position=32095,32181,8
+ROOK5 Rook Test Torch OK walk via 32095,32187,8 => 32095,32187,8 position=32095,32187,8
+ROOK5 Rook Test Torch OK walk via 32096,32191,8 => 32096,32191,8 position=32096,32191,8
+ROOK5 Rook Test Torch OK walk via 32096,32190,8 => 32096,32189,7 position=32096,32189,7
+ROOK5 Rook Test Torch PASS position=32096,32189,7 health=185
+ROOK5 Rook Test Hunter start 32178,32224,9
+ROOK5 Rook Test Hunter OK open backpack position=32178,32224,9
+ROOK5 Rook Test Hunter message You have found bag.
+ROOK5 Rook Test Hunter OK reward 2853 at 32179,32224,9 position=32178,32224,9
+ROOK5 Rook Test Hunter container 3374 x1
+ROOK5 Rook Test Hunter container 3430 x1
+ROOK5 Rook Test Hunter OK reward contents 2853 position=32178,32224,9
+ROOK5 Rook Test Hunter message You have already claimed this reward.
+ROOK5 Rook Test Hunter OK repeat denied 2853 at 32179,32224,9 position=32178,32224,9
+ROOK5 Rook Test Hunter PASS position=32178,32224,9 health=185
+ROOK5 Rook Test Minotaur start 32126,32064,12
+ROOK5 Rook Test Minotaur OK open backpack position=32126,32064,12
+ROOK5 Rook Test Minotaur message You lose 11 hitpoints due to an attack by a minotaur.
+ROOK5 Rook Test Minotaur message You lose 27 hitpoints due to an attack by a minotaur.
+ROOK5 Rook Test Minotaur message You have found carlin sword.
+ROOK5 Rook Test Minotaur OK reward 3283 at 32124,32064,12 position=32125,32063,12
+ROOK5 Rook Test Minotaur message You have already claimed this reward.
+ROOK5 Rook Test Minotaur message You lose 10 hitpoints due to an attack by a wolf.
+ROOK5 Rook Test Minotaur OK repeat denied 3283 at 32124,32064,12 position=32125,32063,12
+ROOK5 Rook Test Minotaur message You lose 14 hitpoints due to an attack by a minotaur.
+ROOK5 Rook Test Minotaur OK walk via 32127,32064,12 => 32127,32064,12 position=32127,32064,12
+ROOK5 Rook Test Minotaur message You lose 6 hitpoints due to an attack by a wolf.
+ROOK5 Rook Test Minotaur message You have found bag.
+ROOK5 Rook Test Minotaur OK reward 2853 at 32127,32065,12 position=32127,32064,12
+ROOK5 Rook Test Minotaur message You lose 26 hitpoints due to an attack by a minotaur.
+ROOK5 Rook Test Minotaur container 3448 x4
+ROOK5 Rook Test Minotaur container 3447 x10
+ROOK5 Rook Test Minotaur OK reward contents 2853 position=32127,32064,12
+ROOK5 Rook Test Minotaur message You have already claimed this reward.
+ROOK5 Rook Test Minotaur message You lose 12 hitpoints due to an attack by a minotaur.
+ROOK5 Rook Test Minotaur OK repeat denied 2853 at 32127,32065,12 position=32127,32064,12
+ROOK5 Rook Test Minotaur message You lose 13 hitpoints due to an attack by a minotaur.
+ROOK5 Rook Test Minotaur OK walk via 32130,32065,12 => 32130,32065,12 position=32130,32065,12
+ROOK5 Rook Test Minotaur message You have found fishing rod.
+ROOK5 Rook Test Minotaur message You lose 24 hitpoints due to an attack by a minotaur.
+ROOK5 Rook Test Minotaur OK reward 3483 at 32130,32066,12 position=32130,32065,12
+ROOK5 Rook Test Minotaur message You have already claimed this reward.
+ROOK5 Rook Test Minotaur OK repeat denied 3483 at 32130,32066,12 position=32130,32065,12
+ROOK5 Rook Test Minotaur message You lose 1 hitpoint due to an attack by a wolf.
+ROOK5 Rook Test Minotaur OK walk via 32133,32065,12 => 32133,32065,12 position=32133,32065,12
+ROOK5 Rook Test Minotaur message You lose 5 hitpoints due to an attack by a minotaur.
+ROOK5 Rook Test Minotaur message You are dead.
+ROOK5 Rook Test Minotaur message You were downgraded from Level 8 to Level 7.
+ROOK5 Rook Test Minotaur FAIL walk via 32134,32065,12 => 32134,32066,11 timeout position=32133,32065,12 health=180
+ROOK5 Rook Test Captain start 32039,32122,13
+ROOK5 Rook Test Captain message You lose 2 hitpoints due to an attack by a skeleton.
+ROOK5 Rook Test Captain OK open backpack position=32039,32122,13
+ROOK5 Rook Test Captain message You have found bag.
+ROOK5 Rook Test Captain OK reward 2853 at 32039,32121,13 position=32039,32122,13
+ROOK5 Rook Test Captain container 3579 x2
+ROOK5 Rook Test Captain OK reward contents 2853 position=32039,32122,13
+ROOK5 Rook Test Captain message You lose 2 hitpoints due to an attack by a skeleton.
+ROOK5 Rook Test Captain message You lose 11 hitpoints due to an attack by a skeleton.
+ROOK5 Rook Test Captain message You have already claimed this reward.
+ROOK5 Rook Test Captain OK repeat denied 2853 at 32039,32121,13 position=32039,32122,13
+ROOK5 Rook Test Captain container 3579 x12
+ROOK5 Rook Test Captain container 3506 x1
+ROOK5 Rook Test Captain OK daily chest contents position=32039,32122,13
+ROOK5 Rook Test Captain PASS position=32039,32122,13 health=170
+
+Ronda 4. Reintento del libro, escalera de Minotaur Hell y comprobación del spawn de Torch.
+ROOK5 Rook Test Reader start 32097,32188,8
+ROOK5 Rook Test Reader message You have found your student book.
+ROOK5 Rook Test Reader OK reward 7879 at 32097,32187,8 position=32097,32188,8
+ROOK5 Rook Test Reader message You have already claimed this reward.
+ROOK5 Rook Test Reader OK repeat denied 7879 at 32097,32187,8 position=32097,32188,8
+ROOK5 Rook Test Reader PASS position=32097,32188,8 health=185
+ROOK5 Rook Test Sentinel start 32134,32066,11
+ROOK5 Rook Test Sentinel message You lose 8 hitpoints due to an attack by a minotaur.
+ROOK5 Rook Test Sentinel OK walk via 32134,32065,11 => 32134,32066,12 position=32134,32066,12
+ROOK5 Rook Test Sentinel message You lose 31 hitpoints due to an attack by a minotaur.
+ROOK5 Rook Test Sentinel OK walk via 32134,32065,12 => 32134,32064,11 position=32134,32064,11
+ROOK5 Rook Test Sentinel PASS position=32134,32064,11 health=146
+ROOK5 Rook Test Ember start 32095,32170,8
+ROOK5 Rook Test Ember OK open backpack position=32095,32170,8
+ROOK5 Rook Test Ember OK lever opens passage position=32095,32170,8
+ROOK5 Rook Test Ember OK walk via 32095,32169,8 => 32095,32169,8 position=32095,32169,8
+ROOK5 Rook Test Ember message Sorry, not possible.
+ROOK5 Rook Test Ember message You lose 1 hitpoint due to an attack by a rat.
+ROOK5 Rook Test Ember FAIL walk via 32095,32165,8 => 32095,32165,8 timeout position=32095,32166,8 health=184
+
+Ronda 5. Combate contra la rata recién añadida.
+ROOK5 Rook Test Cinder start 32095,32166,8
+ROOK5 Rook Test Cinder message You lose 4 hitpoints due to an attack by a rat.
+ROOK5 Rook Test Cinder OK open backpack position=32095,32166,8
+ROOK5 Rook Test Cinder rat at 32095,32165,8
+ROOK5 Rook Test Cinder message A rat loses 4 hitpoints due to your attack.
+ROOK5 Rook Test Cinder message You advanced to sword fighting level 11.
+ROOK5 Rook Test Cinder rat at 32095,32165,8
+ROOK5 Rook Test Cinder rat at 32095,32165,8
+ROOK5 Rook Test Cinder message A rat loses 2 hitpoints due to your attack.
+ROOK5 Rook Test Cinder message You advanced to sword fighting level 12.
+ROOK5 Rook Test Cinder rat at 32095,32165,8
+ROOK5 Rook Test Cinder rat at 32095,32165,8
+ROOK5 Rook Test Cinder message A rat loses 2 hitpoints due to your attack.
+ROOK5 Rook Test Cinder rat at 32095,32165,8
+ROOK5 Rook Test Cinder rat at 32095,32165,8
+ROOK5 Rook Test Cinder message A rat loses 10 hitpoints due to your attack.
+ROOK5 Rook Test Cinder message You advanced to sword fighting level 13.
+ROOK5 Rook Test Cinder rat at 32097,32165,8
+ROOK5 Rook Test Cinder rat at 32098,32165,8
+ROOK5 Rook Test Cinder rat at 32100,32165,8
+ROOK5 Rook Test Cinder rat at 32102,32165,8
+ROOK5 Rook Test Cinder rat at 32103,32165,8
+ROOK5 Rook Test Cinder FAIL defeat the rat by the torch room timeout position=32095,32166,8 health=181
+
+Ronda 6. Canje con Amber, cobro de otro personaje en Torch y recorrido de Dragon Corpse.
+ROOK5 Rook Test Amber start 32101,32182,8
+ROOK5 Rook Test Amber OK open backpack position=32101,32182,8
+ROOK5 Rook Test Amber Amber visible at 32101,32180,8
+ROOK5 Rook Test Amber OK move within two squares of Amber position=32101,32181,8
+ROOK5 Rook Test Amber Amber: Oh hello, nice to see you Rook Test Amber. Are you here to hear some stories of my {adventures} or do you need {help}?
+ROOK5 Rook Test Amber OK greet Amber position=32101,32181,8
+ROOK5 Rook Test Amber Amber: I don't have much to say about him. I think he sells {tools}.
+ROOK5 Rook Test Amber OK Al Dee still has his dialogue position=32101,32181,8
+ROOK5 Rook Test Amber Amber: Yeah! If you give me some salmon, I'll tell you another Orcish word. Okay?
+ROOK5 Rook Test Amber OK salmon no longer matches Al Dee position=32101,32181,8
+ROOK5 Rook Test Amber Amber: Ok, then I won't tell you another Orcish word.
+ROOK5 Rook Test Amber OK partial yes rejected position=32101,32181,8
+ROOK5 Rook Test Amber OK partial answer preserved both salmon position=32101,32181,8
+ROOK5 Rook Test Amber Amber: Yeah! If you give me some salmon, I'll tell you another Orcish word. Okay?
+ROOK5 Rook Test Amber OK offer salmon again position=32101,32181,8
+ROOK5 Rook Test Amber Amber: Thank you. Orcs call arrows 'pixo'.
+ROOK5 Rook Test Amber OK learn pixo position=32101,32181,8
+ROOK5 Rook Test Amber OK one salmon removed position=32101,32181,8
+ROOK5 Rook Test Amber Amber: Yeah! If you give me some salmon, I'll tell you another Orcish word. Okay?
+ROOK5 Rook Test Amber OK offer the remaining salmon position=32101,32181,8
+ROOK5 Rook Test Amber Amber: Thank you. Orcs call arrows 'pixo'.
+ROOK5 Rook Test Amber OK learn pixo again position=32101,32181,8
+ROOK5 Rook Test Amber OK remaining salmon removed position=32101,32181,8
+ROOK5 Rook Test Amber Amber: Yeah! If you give me some salmon, I'll tell you another Orcish word. Okay?
+ROOK5 Rook Test Amber OK request without salmon position=32101,32181,8
+ROOK5 Rook Test Amber Amber: You don't have any salmon!
+ROOK5 Rook Test Amber OK empty inventory rejected position=32101,32181,8
+ROOK5 Rook Test Amber PASS position=32101,32181,8 health=185
+ROOK5 Rook Test Cinder start 32095,32166,8
+ROOK5 Rook Test Cinder OK open backpack position=32095,32166,8
+ROOK5 Rook Test Cinder OK walk via 32095,32165,8 => 32095,32165,8 position=32095,32165,8
+ROOK5 Rook Test Cinder OK walk via 32095,32164,8 => 32095,32164,8 position=32095,32164,8
+ROOK5 Rook Test Cinder OK walk via 32093,32163,8 => 32093,32163,8 position=32093,32163,8
+ROOK5 Rook Test Cinder message You have found torch.
+ROOK5 Rook Test Cinder OK reward 2920 at 32092,32162,8 position=32093,32163,8
+ROOK5 Rook Test Cinder message You have already claimed this reward.
+ROOK5 Rook Test Cinder OK repeat denied 2920 at 32092,32162,8 position=32093,32163,8
+ROOK5 Rook Test Cinder PASS position=32093,32163,8 health=181
+ROOK5 Rook Test Drake start 32166,32217,8
+ROOK5 Rook Test Drake OK open backpack position=32166,32217,8
+ROOK5 Rook Test Drake message Using one of 2 shovels...
+ROOK5 Rook Test Drake OK shovel opens 32166,32216,8 position=32166,32217,8
+ROOK5 Rook Test Drake OK walk via 32166,32216,8 => 32166,32216,9 position=32166,32216,9
+ROOK5 Rook Test Drake OK walk via 32167,32216,9 => 32167,32216,9 position=32167,32216,9
+ROOK5 Rook Test Drake OK walk via 32168,32215,9 => 32168,32215,9 position=32168,32215,9
+ROOK5 Rook Test Drake OK walk via 32169,32214,9 => 32169,32214,9 position=32169,32214,9
+ROOK5 Rook Test Drake OK cut wheat 32170,32214,9 position=32169,32214,9
+ROOK5 Rook Test Drake OK walk via 32170,32214,9 => 32170,32214,9 position=32170,32214,9
+ROOK5 Rook Test Drake OK cut wheat 32171,32214,9 position=32170,32214,9
+ROOK5 Rook Test Drake OK walk via 32171,32214,9 => 32171,32214,9 position=32171,32214,9
+ROOK5 Rook Test Drake message Using the last scythe...
+ROOK5 Rook Test Drake OK cut wheat 32172,32214,9 position=32171,32214,9
+ROOK5 Rook Test Drake OK check health before fire fields position=32171,32214,9
+ROOK5 Rook Test Drake OK walk via 32172,32214,9 => 32172,32214,9 position=32172,32214,9
+ROOK5 Rook Test Drake OK walk via 32173,32213,9 => 32173,32213,9 position=32173,32213,9
+ROOK5 Rook Test Drake OK walk via 32174,32212,9 => 32174,32212,9 position=32174,32212,9
+ROOK5 Rook Test Drake OK walk via 32175,32211,9 => 32175,32211,9 position=32175,32211,9
+ROOK5 Rook Test Drake OK walk via 32176,32211,9 => 32176,32211,9 position=32176,32211,9
+ROOK5 Rook Test Drake OK walk via 32177,32212,9 => 32177,32212,9 position=32177,32212,9
+ROOK5 Rook Test Drake OK check health before fire fields position=32177,32212,9
+ROOK5 Rook Test Drake OK walk via 32177,32213,9 => 32177,32213,9 position=32177,32213,9
+ROOK5 Rook Test Drake message You lose 10 hitpoints.
+ROOK5 Rook Test Drake OK walk via 32178,32214,9 => 32178,32214,9 position=32178,32214,9
+ROOK5 Rook Test Drake OK walk via 32179,32214,9 => 32179,32214,9 position=32179,32214,9
+ROOK5 Rook Test Drake OK walk via 32180,32213,9 => 32180,32213,9 position=32180,32213,9
+ROOK5 Rook Test Drake OK walk via 32180,32212,9 => 32180,32212,9 position=32180,32212,9
+ROOK5 Rook Test Drake OK walk via 32181,32211,9 => 32181,32211,9 position=32181,32211,9
+ROOK5 Rook Test Drake OK check health before fire fields position=32181,32211,9
+ROOK5 Rook Test Drake OK walk via 32182,32211,9 => 32182,32211,9 position=32182,32211,9
+ROOK5 Rook Test Drake OK walk via 32183,32210,9 => 32183,32210,9 position=32183,32210,9
+ROOK5 Rook Test Drake OK walk via 32183,32209,9 => 32183,32209,9 position=32183,32209,9
+ROOK5 Rook Test Drake message You lose 10 hitpoints.
+ROOK5 Rook Test Drake message You lose 10 hitpoints.
+ROOK5 Rook Test Drake OK walk via 32183,32208,9 => 32183,32208,9 position=32183,32208,9
+ROOK5 Rook Test Drake OK walk via 32183,32207,9 => 32183,32207,9 position=32183,32207,9
+ROOK5 Rook Test Drake OK walk via 32183,32206,9 => 32183,32206,9 position=32183,32206,9
+ROOK5 Rook Test Drake OK check health before fire fields position=32183,32206,9
+ROOK5 Rook Test Drake OK walk via 32184,32205,9 => 32184,32205,9 position=32184,32205,9
+ROOK5 Rook Test Drake OK walk via 32185,32205,9 => 32185,32205,9 position=32185,32205,9
+ROOK5 Rook Test Drake OK walk via 32186,32205,9 => 32186,32205,9 position=32186,32205,9
+ROOK5 Rook Test Drake OK walk via 32187,32205,9 => 32187,32205,9 position=32187,32205,9
+ROOK5 Rook Test Drake message You lose 10 hitpoints.
+ROOK5 Rook Test Drake OK walk via 32188,32205,9 => 32188,32205,9 position=32188,32205,9
+ROOK5 Rook Test Drake OK walk via 32189,32205,9 => 32189,32205,9 position=32189,32205,9
+ROOK5 Rook Test Drake OK check health before fire fields position=32189,32205,9
+ROOK5 Rook Test Drake OK walk via 32190,32206,9 => 32190,32206,9 position=32190,32206,9
+ROOK5 Rook Test Drake message You lose 10 hitpoints.
+ROOK5 Rook Test Drake OK walk via 32190,32207,9 => 32190,32207,9 position=32190,32207,9
+ROOK5 Rook Test Drake OK walk via 32189,32208,9 => 32189,32208,9 position=32189,32208,9
+ROOK5 Rook Test Drake OK walk via 32188,32208,9 => 32188,32208,9 position=32188,32208,9
+ROOK5 Rook Test Drake OK walk via 32187,32208,9 => 32187,32208,9 position=32187,32208,9
+ROOK5 Rook Test Drake OK walk via 32186,32209,9 => 32186,32209,9 position=32186,32209,9
+ROOK5 Rook Test Drake message Using one of 8 small health potions...
+ROOK5 Rook Test Drake message You gained 50 hitpoints.
+ROOK5 Rook Test Drake OK check health before fire fields position=32186,32209,9
+ROOK5 Rook Test Drake message You lose 10 hitpoints.
+ROOK5 Rook Test Drake OK walk via 32186,32210,9 => 32186,32210,9 position=32186,32210,9
+ROOK5 Rook Test Drake OK walk via 32186,32211,9 => 32186,32211,9 position=32186,32211,9
+ROOK5 Rook Test Drake OK walk via 32187,32212,9 => 32187,32212,9 position=32187,32212,9
+ROOK5 Rook Test Drake OK walk via 32187,32213,9 => 32187,32213,9 position=32187,32213,9
+ROOK5 Rook Test Drake OK walk via 32186,32214,9 => 32186,32214,9 position=32186,32214,9
+ROOK5 Rook Test Drake message You lose 10 hitpoints.
+ROOK5 Rook Test Drake OK walk via 32185,32214,9 => 32185,32214,9 position=32185,32214,9
+ROOK5 Rook Test Drake OK check health before fire fields position=32185,32214,9
+ROOK5 Rook Test Drake OK walk via 32184,32215,9 => 32184,32215,9 position=32184,32215,9
+ROOK5 Rook Test Drake OK walk via 32184,32216,9 => 32184,32216,9 position=32184,32216,9
+ROOK5 Rook Test Drake OK walk via 32183,32217,9 => 32183,32217,9 position=32183,32217,9
+ROOK5 Rook Test Drake OK walk via 32183,32218,9 => 32183,32218,9 position=32183,32218,9
+ROOK5 Rook Test Drake OK walk via 32183,32219,9 => 32183,32219,9 position=32183,32219,9
+ROOK5 Rook Test Drake OK walk via 32183,32220,9 => 32183,32220,9 position=32183,32220,9
+ROOK5 Rook Test Drake OK check health before fire fields position=32183,32220,9
+ROOK5 Rook Test Drake OK walk via 32182,32221,9 => 32182,32221,9 position=32182,32221,9
+ROOK5 Rook Test Drake message You lose 10 hitpoints.
+ROOK5 Rook Test Drake OK walk via 32181,32221,9 => 32181,32221,9 position=32181,32221,9
+ROOK5 Rook Test Drake OK walk via 32180,32222,9 => 32180,32222,9 position=32180,32222,9
+ROOK5 Rook Test Drake OK walk via 32179,32223,9 => 32179,32223,9 position=32179,32223,9
+ROOK5 Rook Test Drake message You have found bag.
+ROOK5 Rook Test Drake OK reward 2853 at 32179,32224,9 position=32179,32223,9
+ROOK5 Rook Test Drake container 3374 x1
+ROOK5 Rook Test Drake container 3430 x1
+ROOK5 Rook Test Drake OK reward contents 2853 position=32179,32223,9
+ROOK5 Rook Test Drake message You have already claimed this reward.
+ROOK5 Rook Test Drake OK repeat denied 2853 at 32179,32224,9 position=32179,32223,9
+ROOK5 Rook Test Drake OK walk via 32180,32222,9 => 32180,32222,9 position=32180,32222,9
+ROOK5 Rook Test Drake message You lose 10 hitpoints.
+ROOK5 Rook Test Drake message You lose 10 hitpoints.
+ROOK5 Rook Test Drake OK walk via 32181,32221,9 => 32181,32221,9 position=32181,32221,9
+ROOK5 Rook Test Drake message Using one of 7 small health potions...
+ROOK5 Rook Test Drake message You gained 50 hitpoints.
+ROOK5 Rook Test Drake OK check health before fire fields position=32181,32221,9
+ROOK5 Rook Test Drake OK walk via 32182,32221,9 => 32182,32221,9 position=32182,32221,9
+ROOK5 Rook Test Drake OK walk via 32183,32220,9 => 32183,32220,9 position=32183,32220,9
+ROOK5 Rook Test Drake OK walk via 32183,32219,9 => 32183,32219,9 position=32183,32219,9
+ROOK5 Rook Test Drake OK walk via 32183,32218,9 => 32183,32218,9 position=32183,32218,9
+ROOK5 Rook Test Drake OK walk via 32183,32217,9 => 32183,32217,9 position=32183,32217,9
+ROOK5 Rook Test Drake OK walk via 32184,32216,9 => 32184,32216,9 position=32184,32216,9
+ROOK5 Rook Test Drake OK check health before fire fields position=32184,32216,9
+ROOK5 Rook Test Drake message You lose 10 hitpoints.
+ROOK5 Rook Test Drake OK walk via 32184,32215,9 => 32184,32215,9 position=32184,32215,9
+ROOK5 Rook Test Drake message You lose 10 hitpoints.
+ROOK5 Rook Test Drake OK walk via 32185,32214,9 => 32185,32214,9 position=32185,32214,9
+ROOK5 Rook Test Drake OK walk via 32186,32214,9 => 32186,32214,9 position=32186,32214,9
+ROOK5 Rook Test Drake OK walk via 32187,32213,9 => 32187,32213,9 position=32187,32213,9
+ROOK5 Rook Test Drake OK walk via 32187,32212,9 => 32187,32212,9 position=32187,32212,9
+ROOK5 Rook Test Drake OK walk via 32186,32211,9 => 32186,32211,9 position=32186,32211,9
+ROOK5 Rook Test Drake OK check health before fire fields position=32186,32211,9
+ROOK5 Rook Test Drake message You lose 10 hitpoints.
+ROOK5 Rook Test Drake OK walk via 32186,32210,9 => 32186,32210,9 position=32186,32210,9
+ROOK5 Rook Test Drake OK walk via 32186,32209,9 => 32186,32209,9 position=32186,32209,9
+ROOK5 Rook Test Drake OK walk via 32187,32208,9 => 32187,32208,9 position=32187,32208,9
+ROOK5 Rook Test Drake OK walk via 32188,32208,9 => 32188,32208,9 position=32188,32208,9
+ROOK5 Rook Test Drake OK walk via 32189,32208,9 => 32189,32208,9 position=32189,32208,9
+ROOK5 Rook Test Drake message You lose 10 hitpoints.
+ROOK5 Rook Test Drake OK walk via 32190,32207,9 => 32190,32207,9 position=32190,32207,9
+ROOK5 Rook Test Drake OK check health before fire fields position=32190,32207,9
+ROOK5 Rook Test Drake OK walk via 32190,32206,9 => 32190,32206,9 position=32190,32206,9
+ROOK5 Rook Test Drake OK walk via 32189,32205,9 => 32189,32205,9 position=32189,32205,9
+ROOK5 Rook Test Drake message You lose 10 hitpoints.
+ROOK5 Rook Test Drake OK walk via 32188,32205,9 => 32188,32205,9 position=32188,32205,9
+ROOK5 Rook Test Drake OK walk via 32187,32205,9 => 32187,32205,9 position=32187,32205,9
+ROOK5 Rook Test Drake OK walk via 32186,32205,9 => 32186,32205,9 position=32186,32205,9
+ROOK5 Rook Test Drake OK walk via 32185,32205,9 => 32185,32205,9 position=32185,32205,9
+ROOK5 Rook Test Drake message Using one of 6 small health potions...
+ROOK5 Rook Test Drake message You gained 50 hitpoints.
+ROOK5 Rook Test Drake OK check health before fire fields position=32185,32205,9
+ROOK5 Rook Test Drake OK walk via 32184,32205,9 => 32184,32205,9 position=32184,32205,9
+ROOK5 Rook Test Drake OK walk via 32183,32206,9 => 32183,32206,9 position=32183,32206,9
+ROOK5 Rook Test Drake OK walk via 32183,32207,9 => 32183,32207,9 position=32183,32207,9
+ROOK5 Rook Test Drake message You lose 10 hitpoints.
+ROOK5 Rook Test Drake OK walk via 32183,32208,9 => 32183,32208,9 position=32183,32208,9
+ROOK5 Rook Test Drake OK walk via 32183,32209,9 => 32183,32209,9 position=32183,32209,9
+ROOK5 Rook Test Drake OK walk via 32183,32210,9 => 32183,32210,9 position=32183,32210,9
+ROOK5 Rook Test Drake OK check health before fire fields position=32183,32210,9
+ROOK5 Rook Test Drake OK walk via 32182,32211,9 => 32182,32211,9 position=32182,32211,9
+ROOK5 Rook Test Drake OK walk via 32181,32211,9 => 32181,32211,9 position=32181,32211,9
+ROOK5 Rook Test Drake OK walk via 32180,32212,9 => 32180,32212,9 position=32180,32212,9
+ROOK5 Rook Test Drake OK walk via 32180,32213,9 => 32180,32213,9 position=32180,32213,9
+ROOK5 Rook Test Drake OK walk via 32179,32214,9 => 32179,32214,9 position=32179,32214,9
+ROOK5 Rook Test Drake message You lose 10 hitpoints.
+ROOK5 Rook Test Drake message You lose 10 hitpoints.
+ROOK5 Rook Test Drake OK walk via 32178,32214,9 => 32178,32214,9 position=32178,32214,9
+ROOK5 Rook Test Drake OK check health before fire fields position=32178,32214,9
+ROOK5 Rook Test Drake OK walk via 32177,32213,9 => 32177,32213,9 position=32177,32213,9
+ROOK5 Rook Test Drake OK walk via 32177,32212,9 => 32177,32212,9 position=32177,32212,9
+ROOK5 Rook Test Drake OK walk via 32176,32211,9 => 32176,32211,9 position=32176,32211,9
+ROOK5 Rook Test Drake OK walk via 32175,32211,9 => 32175,32211,9 position=32175,32211,9
+ROOK5 Rook Test Drake OK walk via 32174,32212,9 => 32174,32212,9 position=32174,32212,9
+ROOK5 Rook Test Drake OK walk via 32173,32213,9 => 32173,32213,9 position=32173,32213,9
+ROOK5 Rook Test Drake OK cut wheat 32172,32214,9 position=32173,32213,9
+ROOK5 Rook Test Drake OK check health before fire fields position=32173,32213,9
+ROOK5 Rook Test Drake message You lose 10 hitpoints.
+ROOK5 Rook Test Drake OK walk via 32172,32214,9 => 32172,32214,9 position=32172,32214,9
+ROOK5 Rook Test Drake OK cut wheat 32171,32214,9 position=32172,32214,9
+ROOK5 Rook Test Drake OK walk via 32171,32214,9 => 32171,32214,9 position=32171,32214,9
+ROOK5 Rook Test Drake OK cut wheat 32170,32214,9 position=32171,32214,9
+ROOK5 Rook Test Drake OK walk via 32170,32214,9 => 32170,32214,9 position=32170,32214,9
+ROOK5 Rook Test Drake OK walk via 32169,32214,9 => 32169,32214,9 position=32169,32214,9
+ROOK5 Rook Test Drake OK walk via 32168,32215,9 => 32168,32215,9 position=32168,32215,9
+ROOK5 Rook Test Drake OK walk via 32167,32216,9 => 32167,32216,9 position=32167,32216,9
+ROOK5 Rook Test Drake OK return using the ladder position=32166,32217,8
+ROOK5 Rook Test Drake PASS position=32166,32217,8 health=145
+
+Prueba en el motor de la función de reposición del cofre diario.
+[ROOK5] Captain Iglues daily chest restored to 12 Salmon and 1 Stamped Letter and is idempotent.

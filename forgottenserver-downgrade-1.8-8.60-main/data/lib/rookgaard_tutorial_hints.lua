@@ -41,6 +41,12 @@ local hints = {
     },
 }
 
+if getConfigInfo("rookgaardOnly") == true then
+    hints.village.text = "Try the sewers for rats, carry food to recover health, and ask villagers for quests."
+    hints.oracle.title = "Keep Exploring Rookgaard"
+    hints.oracle.text = "You've reached level 8! The passage to the Island of Destiny is closed during the beta. You can keep exploring Rookgaard and trying its quests."
+end
+
 return function(player, step)
     local seen = player:questKV("the-beginning"):scoped("hints")
     local automatic = step ~= nil

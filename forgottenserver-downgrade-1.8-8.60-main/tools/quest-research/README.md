@@ -1,5 +1,7 @@
 # Investigación de quests con Astra
 
+El [tester automatizado](astra-qa/README.md) reúne el inventario de todo el OTBM ClientID, el cálculo de rutas por zona y la verificación de interacciones en Astra. Bear Room y Present son el primer escenario compartido. Las herramientas descritas abajo sirven para observaciones puntuales y la revisión asistida de sus resultados.
+
 La cuenta local de pruebas tiene diez Quest Scout. El perfil QuestResearch usa
 el bot de Astra para observar diez puntos del mapa de Alkurius Compat Test en
 TFS Mateuz 1.8. Una sola instancia de Astra rota los personajes para reducir

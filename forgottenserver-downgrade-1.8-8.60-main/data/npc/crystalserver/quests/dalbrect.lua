@@ -50,90 +50,67 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
+local broochId = 3205
+local sailing = {
+	npcHandler = npcHandler,
+	premium = false,
+	msg = "Have a nice trip!",
+	cost = 10,
+	destination = Position(32190, 31957, 6),
+}
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
-	local playerId = player:getId()
-
-	if not npcHandler:checkInteraction(npc, creature) then
+	if not player or not npcHandler:checkInteraction(npc, creature) then
 		return false
 	end
 
-	if MsgContains(message, "brooch") then
-		if player:getStorageValue(Storage.Quest.U7_24.TheWhiteRavenMonastery.Passage) >= 2 then
-			npcHandler:say("You have recovered my brooch! I shall forever be in your debt, my friend!", npc, creature)
-			return true
+	message = message:lower():match("^%s*(.-)%s*$")
+	local progress = player:questKV("white-raven-monastery")
+	local topic = npcHandler:getTopic(player)
+	if message == "brooch" then
+		if progress:get("passage") then
+			npcHandler:setTopic(player, 0)
+			npcHandler:say("You have recovered my brooch. I am in your debt, my friend!", npc, creature)
+		else
+			npcHandler:setTopic(player, 1)
+			npcHandler:say("Would you like me to examine a brooch?", npc, creature)
 		end
-
-		npcHandler:say("What? You want me to examine a brooch?", npc, creature)
-		npcHandler:setTopic(playerId, 1)
-	elseif MsgContains(message, "yes") then
-		if npcHandler:getTopic(playerId) == 1 then
-			if player:getItemCount(3205) == 0 then
-				npcHandler:say("What are you talking about? I am too poor to be interested in jewelry.", npc, creature)
-				npcHandler:setTopic(playerId, 0)
-				return true
-			end
-
-			npcHandler:say(
-				"Can it be? I recognize my family's arms! You have found a treasure indeed! \z
-					I am poor and all I can offer you is my friendship, but ... please ... give that brooch to me",
-				npc,
-				creature
-			)
-			npcHandler:setTopic(playerId, 2)
-		elseif npcHandler:getTopic(playerId) == 2 then
-			npcHandler:setTopic(playerId, 0)
-			if not player:removeItem(3205, 1) then
-				npcHandler:say("I should have known better than to ask for an act of kindness in this cruel, selfish, world!", npc, creature)
-				return true
-			end
-
-			npcHandler:say(
-				"Thank you! I shall consider you my friend from now on! \z
-					Just let me know if you {need} something!",
-				npc,
-				creature
-			)
-			player:setStorageValue(Storage.Quest.U7_24.TheWhiteRavenMonastery.QuestLog, 1) -- Quest log
-			player:setStorageValue(Storage.Quest.U7_24.TheWhiteRavenMonastery.Passage, 2) -- Complete the quest (endValue = 2)
+	elseif message == "passage" then
+		if progress:get("passage") then
+			npcHandler:setTopic(player, 3)
+			npcHandler:say("I can sail you to the Isle of the Kings for 10 gold. Is that okay?", npc, creature)
+		else
+			npcHandler:setTopic(player, 0)
+			npcHandler:say("I dare not take strangers to the Isle of the Kings.", npc, creature)
 		end
-	elseif MsgContains(message, "no") then
-		if npcHandler:getTopic(playerId) == 1 then
-			npcHandler:say("Then stop being a fool. I am poor and I have to work the whole day through!", npc, creature)
-		elseif npcHandler:getTopic(playerId) == 2 then
-			npcHandler:say("I should have known better than to ask for an act of kindness in this cruel, selfish, world!", npc, creature)
+	elseif message == "no" and topic > 0 then
+		npcHandler:setTopic(player, 0)
+		npcHandler:say("Let me know if you change your mind.", npc, creature)
+	elseif message == "yes" and topic == 1 then
+		if player:getItemCount(broochId) > 0 then
+			npcHandler:setTopic(player, 2)
+			npcHandler:say("I recognize my family's arms! Will you give me the brooch?", npc, creature)
+		else
+			npcHandler:setTopic(player, 0)
+			npcHandler:say("I don't see my family's brooch.", npc, creature)
 		end
-		npcHandler:setTopic(playerId, 0)
+	elseif message == "yes" and topic == 2 then
+		npcHandler:setTopic(player, 0)
+		if player:removeItem(broochId, 1) then
+			progress:set("passage", true)
+			npcHandler:say("Thank you! I shall consider you my friend. Ask for a passage whenever you need it.", npc, creature)
+		else
+			npcHandler:say("Please bring the brooch with you before we speak again.", npc, creature)
+		end
+	elseif message == "yes" and topic == 3 and progress:get("passage") then
+		npcHandler:setTopic(player, 0)
+		return StdModule.travel(player:getId(), message, nil, sailing)
+	else
+		return false
 	end
 	return true
 end
-
-keywordHandler:addKeyword({ "passage" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "I have only sailed to the isle of the kings once or twice. \z
-				I dare not anger the monks by bringing travelers there without their permission.",
-}, function(player)
-	return player:getStorageValue(Storage.Quest.U7_24.TheWhiteRavenMonastery.Passage) < 2
-end)
-
-local travelNode = keywordHandler:addKeyword({ "passage" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "Since you are my friend now I will sail you to the isle of the kings for 10 gold. Is that okay for you?",
-}, function(player)
-	return player:getStorageValue(Storage.Quest.U7_24.TheWhiteRavenMonastery.Passage) >= 2
-end)
-travelNode:addChildKeyword({ "yes" }, StdModule.travel, {
-	npcHandler = npcHandler,
-	premium = false,
-	text = "Have a nice trip!",
-	cost = 10,
-	destination = Position(32190, 31957, 6),
-})
-travelNode:addChildKeyword({ "no" }, StdModule.say, {
-	npcHandler = npcHandler,
-	reset = true,
-	text = "Well, I'll be here if you change your mind.",
-})
 
 keywordHandler:addKeyword({ "name" }, StdModule.say, {
 	npcHandler = npcHandler,

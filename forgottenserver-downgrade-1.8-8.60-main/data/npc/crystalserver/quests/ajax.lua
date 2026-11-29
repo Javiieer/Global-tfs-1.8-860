@@ -52,15 +52,19 @@ end
 
 local function greetCallback(npc, creature)
 	local player = Player(creature)
-	local playerId = player:getId()
-
-	if player:getStorageValue(Storage.Quest.U7_8.BarbarianOutfits.BarbarianAddon) == 2 and player:getStorageValue(Storage.Quest.U7_8.BarbarianOutfits.BarbarianAddonWaitTimer) < os.time() then
-		npcHandler:setMessage(MESSAGE_GREET, "You back. You know, you right. Brother is right. Fist not always good. Tell him that!")
-		player:setStorageValue(Storage.Quest.U7_8.BarbarianOutfits.BarbarianAddon, 3)
-	else
-		npcHandler:setMessage(MESSAGE_GREET, "Whatcha do in my place?")
+	local message = "Whatcha do in my place?"
+	if player:getStorageValue(Storage.Quest.U7_8.BarbarianOutfits.BarbarianAddon) == 2 then
+		local timerKey = Storage.Quest.U7_8.BarbarianOutfits.BarbarianAddonWaitTimer
+		local now = os.time()
+		local deadline = player:getStorageValue(timerKey)
+		if deadline > 0 and now >= deadline then
+			message = "You back. You know, you right. Brother is right. Fist not always good. Tell him that!"
+			player:setStorageValue(Storage.Quest.U7_8.BarbarianOutfits.BarbarianAddon, 3)
+		else
+			player:setStorageValue(timerKey, now + 60 * 60)
+		end
 	end
-
+	npcHandler:setMessage(MESSAGE_GREET, message)
 	return true
 end
 
@@ -98,10 +102,10 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif MsgContains(message, "gelagos") then
 		if player:getStorageValue(Storage.Quest.U7_8.BarbarianOutfits.BarbarianAddon) == 4 then
 			npcHandler:say("Annoying kid. Bro hates him, but talking no help. Bro needs {fighting spirit}!", npc, creature)
-			npcHandler:setTopic(playerId, 6)
+			npcHandler:setTopic(playerId, 12)
 		end
 	elseif MsgContains(message, "fighting spirit") then
-		if npcHandler:getTopic(playerId) == 6 then
+		if npcHandler:getTopic(playerId) == 12 and player:getStorageValue(Storage.Quest.U7_8.BarbarianOutfits.BarbarianAddon) == 4 then
 			npcHandler:say("If you want to help bro, bring him fighting spirit. Magic fighting spirit. Ask Djinn.", npc, creature)
 			player:setStorageValue(Storage.Quest.U7_8.BarbarianOutfits.BarbarianAddon, 5)
 			npcHandler:setTopic(playerId, 0)
@@ -121,7 +125,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("You bring crude iron?", npc, creature)
 			npcHandler:setTopic(playerId, 9)
 		end
-	elseif MsgContains(message, "behemoth fangs") then
+	elseif MsgContains(message, "behemoth fang") or MsgContains(message, "behemoth fangs") then
 		if player:getStorageValue(Storage.Quest.U7_8.BarbarianOutfits.BarbarianAddon) == 14 then
 			npcHandler:say("You bring 50 behemoth fangs?", npc, creature)
 			npcHandler:setTopic(playerId, 10)
@@ -132,7 +136,8 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:setTopic(playerId, 11)
 		end
 	elseif MsgContains(message, "axe") then
-		if player:getStorageValue(Storage.Quest.U7_8.BarbarianOutfits.BarbarianAddon) == 16 and player:getStorageValue(Storage.Quest.U7_8.BarbarianOutfits.BarbarianAddonWaitTimer) < os.time() then
+		local deadline = player:getStorageValue(Storage.Quest.U7_8.BarbarianOutfits.BarbarianAddonWaitTimer)
+		if player:getStorageValue(Storage.Quest.U7_8.BarbarianOutfits.BarbarianAddon) == 16 and deadline > 0 and os.time() >= deadline then
 			npcHandler:say("Axe is done! For you. Take. Wear like me.", npc, creature)
 			player:addOutfitAddon(147, 1)
 			player:addOutfitAddon(143, 1)
@@ -154,7 +159,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:setStorageValue(Storage.Quest.U7_8.BarbarianOutfits.BarbarianAddonWaitTimer, os.time() + 60 * 60) -- 1 hour
 			npcHandler:removeInteraction(npc, creature)
 			npcHandler:resetNpc(creature)
-		elseif npcHandler:getTopic(playerId) == 6 then
+		elseif npcHandler:getTopic(playerId) == 6 and player:getStorageValue(Storage.Quest.U7_8.BarbarianOutfits.BarbarianAddon) == 11 then
 			npcHandler:say({
 				"Good! Me make shiny weapon. If you help me, I make one for you too. Like axe I wear. I need stuff. Listen. ...",
 				"Me need 100 iron ore. Then need crude iron. Then after that 50 behemoth fangs. And 50 lizard leather. You understand?",

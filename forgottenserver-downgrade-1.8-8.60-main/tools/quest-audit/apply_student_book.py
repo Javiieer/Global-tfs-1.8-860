@@ -1,16 +1,59 @@
-"""Apply the Student Book map patch to the supported Mateuz ClientID map."""
+"""Restore the Student Book box on the Mateuz ClientID map."""
 
 import argparse
-from hashlib import sha256
 from pathlib import Path
+import re
+import struct
 from tempfile import TemporaryDirectory
 
-BASE_SHA = "60d7cb3235272c1915d1c85164321f18db9d6514924669b7a47afef2e115b492"
-PATCHED_SHA = "8a46d80c68904960be8c7f37aab9039baba3246898b1d47d02cd3e898308f4ae"
-# Insert the box (2473, UID 64135) with book 7879 before the tile closes.
-TILE_END_OFFSET = 33_869_124
+from auditar import MARKER
+
+POSITION = (32097, 32187, 8)
+# Box 2473, UID 64135, containing Your Student Book 7879.
 CHEST_NODE = bytes.fromhex("fe06a9090587fafe06c71effff")
 DEFAULT_MAP = Path(__file__).resolve().parents[2] / "data/world/OTMap-ClientID.otbm"
+UNESCAPE = re.compile(rb"\xfd([\xfd-\xff])")
+
+
+def academy_tile(data):
+    if data[:4] not in (b"OTBM", b"\0\0\0\0"):
+        raise ValueError("Unrecognized OTBM header.")
+    stack = []
+    start = escaped = None
+    for match in MARKER.finditer(data, 4):
+        index = match.start()
+        if escaped == index:
+            continue
+        marker = data[index]
+        if marker == 253:
+            escaped = index + 1
+            continue
+        if start is not None:
+            # Only area and tile nodes carry positions. Other node types
+            # still need a stack entry so their closing markers stay paired.
+            kind = data[start + 1]
+            area = stack[-1][1] if stack else None
+            position = None
+            if kind in (4, 5):
+                payload = UNESCAPE.sub(rb"\1", data[start + 1:index])
+                if kind == 4:
+                    area = struct.unpack_from("<HHB", payload, 1)
+                elif kind == 5:
+                    position = (area[0] + payload[1], area[1] + payload[2], area[2])
+            stack.append((start, area, position, index))
+            start = None
+        if marker == 254:
+            start = index
+        else:
+            node_start, _, position, payload_end = stack.pop()
+            if position == POSITION:
+                # The untouched tile uses inline ground 7598. Refuse to
+                # append over any editor additions or an unexpected ground.
+                header = UNESCAPE.sub(rb"\1", data[node_start + 1:payload_end])
+                if header[3:] != bytes.fromhex("09ae1d"):
+                    raise ValueError("Unexpected Academy tile attributes.")
+                return payload_end, index
+    raise ValueError("Academy tile not found.")
 
 
 def main():
@@ -19,16 +62,16 @@ def main():
     args = parser.parse_args()
     path = args.map.resolve()
     original = path.read_bytes()
-    digest = sha256(original).hexdigest()
-    if digest == PATCHED_SHA:
+    start, end = academy_tile(original)
+    if original[start:end] == CHEST_NODE:
         print("Student Book already present at 32097,32187,8.")
         return
-    if digest != BASE_SHA:
-        raise SystemExit("Unsupported map revision. The input was left untouched.")
+    if start != end:
+        raise SystemExit("The Academy tile already contains objects. The input was left untouched.")
+    if CHEST_NODE in original:
+        raise SystemExit("The Student Book chest already occurs elsewhere. The input was left untouched.")
 
-    patched = original[:TILE_END_OFFSET] + CHEST_NODE + original[TILE_END_OFFSET:]
-    if sha256(patched).hexdigest() != PATCHED_SHA:
-        raise SystemExit("Unexpected patch result. The input was left untouched.")
+    patched = original[:end] + CHEST_NODE + original[end:]
     with TemporaryDirectory(dir=path.parent) as directory:
         staged = Path(directory) / path.name
         staged.write_bytes(patched)

@@ -268,7 +268,7 @@ keywordHandler:addKeyword({ "premium" }, StdModule.say, {
 })
 
 -- Names
-keywordHandler:addKeyword({ "al", "dee" }, StdModule.say, {
+keywordHandler:addKeyword({ "%f[%a]al%f[%A]", "%f[%a]dee%f[%A]" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "I don't have much to say about him. I think he sells {tools}.",
 })

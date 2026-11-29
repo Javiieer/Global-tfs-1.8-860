@@ -4,69 +4,41 @@ El [inventario general](Inventario%20de%20quests%208.60.md) conserva el estado d
 
 ## Rookgaard
 
-| Orden | Quest | Siguiente comprobación |
+| Orden | Quest | Estado y siguiente comprobación |
 | --- | --- | --- |
-| 1 | Bear Room | Entrar a pie, sacar la llave con el pico, abrir la puerta y verificar los tres cofres. |
-| 2 | Katana | Recorrer la tumba a pie, comprobar la llave, la puerta y la salida. |
-| 3 | Present | Ir al cofre desde la entrada habitual y volver a la Academia a pie. Probar que Seymour conserva el regalo con inventario lleno y lo cambia por el casco al liberar espacio. |
-| 4 | Short Sword | Recorrer a pie el trayecto entre el cuaderno y Amber. Probar que el cuaderno se conserva con inventario lleno y que el siguiente intento entrega la espada. |
-| 5 | Studded Legs | Subir Wasp Tower con cuerda desde la entrada de referencia `32000,32139,7`. Probar el cofre UID 64131 (`32005,32139,3`) y el canje con Lee’Delle (`32024,32196,7`), también con inventario lleno. Cotejar en Nexa el aspecto de la planta clásica. |
-| 6 | Dragon Corpse | Desde Bear Cave, usar pala en `32166,32216,8`, bajar y usar guadaña en el trigo de `32165,32218,9`. Cruzar el fuego hasta el cuerpo UID 64122 en `32179,32224,9` y volver. En Lua se comprobó la entrega de la bolsa con Copper Shield y Legion Helmet, el reintento sin capacidad y el bloqueo de un segundo cobro exitoso. [Guía 8.60](https://tibia-wiki.com/8.60/en/quests/Dragon_Corpse_Quest) |
-| 7 | Captain Iglues Treasure | Desde la torre norte (`32058,32090,7`, referencia), bajar con cuerda y seguir por los gases hasta los esqueletos. Probar el cofre UID 64118 (`32039,32121,13`) con una bolsa de 2 Salmon y repetir para comprobar el bloqueo. El cofre vecino (`32038,32121,13`) tiene 12 Salmon y Stamped Letter en el OTBM. Comprobar su reposición y probar `salmon → yes` con Amber en `32103,32182,8`. [Ruta y cofres](https://tibia.fandom.com/wiki/Captain_Iglues_Treasure_Quest) |
-| 8 | Minotaur Hell | Desde el puente de nivel 2, entrar en la cueva principal, descender por las escaleras del este y seguir al norte por el laberinto de lobos hasta Minotaur Hell. Probar en Astra el acceso a la sala final, los UID 64125–64127 y la salida por la escalera. En Lua ya se comprobaron las cantidades de ambas flechas, el reintento con espacio y el cobro independiente de cada cofre. [Guía 8.60](https://tibia-wiki.com/8.60/en/quests/Minotaur_Hell_Quest) |
-| 9 | Goblin Temple | Abrir el suelo 593 con pala en `32002,32212,7` y seguir la ruta por el puente con cuerda. La entrada y el piso inferior están cotejados en el OTBM. Los dos cofres superaron pruebas Lua de contenido, reintento y cobro único. Falta probar el recorrido y llevar a Billy la sartén del UID 64124 (`31977,32209,12`). |
-| 10 | Small Health Potion | Llevar la sartén de Goblin Temple a Billy (`32040,32205,7`, spawn Mateuz). Probar `hi → pan → yes` con espacio, sin espacio, sin sartén y con una segunda sartén. |
-| 11 | Torch | Desde la Academia (`32103,32195,7`, punto de Seymour), bajar al sótano y seguir al norte por dos puertas. Buscar la palanca del muro, pasar otras dos puertas y localizar la caja en la sala de la rata. Verificar entrega de una Torch (2920), capacidad de 5 oz y segundo intento con el mismo personaje. [Guía histórica](https://tibia.gg/en/wiki/torch-quest) |
-| 12 | Student Book | Bajar a la Academia y abrir la caja UID 64135 en `32097,32187,8`. Comprobar entrega del libro 7879, reintento al liberar espacio y segundo intento tras cobrar. La caja y el libro ya están en el OTBM local. [Punto histórico](https://www.tibiawiki.com.br/wiki/Discuss%C3%A3o%3AYour_Student_Book_Quest) |
-| 13 | Rat | Seymour en `32103,32195,7`: probar `dead rat` y `2 dead rats` con confirmación `yes`. Revisar pago de 2 gp por cadáver fresco (3994), rechazo sin la cantidad pedida o con cadáver descompuesto, y repetición. Tom y Billy ya ofrecen 2 gp vía `trade`. |
-| 14 | The Beginning | Inicio en PreRook con nivel 1, 0 EXP, vocación 0 e inventario vacío. Se adaptaron los NPC, cofres de cobro único, leña, pala y cuerda. Validar en Astra el recorrido completo, las dos entregas de EXP, la salida por el puente y el flujo del Oráculo a nivel 8. [Ficha](../quest-research/the-beginning.md) |
+| 1 | Bear Room | Astra confirmó pico, llave 4601, puerta, palanca, tres cofres, ambas salidas y bloqueo tras reinicio. [Prueba en Astra](../quest-research/bear-room-y-present-astra.md#bear-room-quest) |
+| 2 | Katana | Astra confirmó pala, cuerda, llave 4603, palanca 5637, Katana, Viking Helmet, retorno a la superficie y cobro único tras reiniciar. [Prueba en Astra](../quest-research/katana.md#recorrido-completo-y-persistencia) |
+| 3 | Present | Astra confirmó el contenido, el regreso con el regalo, el rechazo por capacidad y el canje tras liberar espacio. [Prueba en Astra](../quest-research/bear-room-y-present-astra.md#present-quest) |
+| 4 | Short Sword | Astra confirmó el cobro único y el traslado del cuaderno del muelle a Amber en una sesión. También pasó el reintento tras liberar espacio. [Prueba en Astra](../quest-research/academia-rat-y-short-sword.md#short-sword-quest) |
+| 5 | Studded Legs | Astra confirmó las cuatro subidas con cuerda, el cobro único, la bajada y el canje de la flor con Lee’Delle. [Prueba en Astra](../quest-research/rookgaard.md#studded-legs) |
+| 6 | Dragon Corpse | Astra verificó el agujero con pala, el corredor norte con guadaña, el cobro único y el regreso por la escalera. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md) |
+| 7 | Captain Iglues Treasure | Astra recorrió la torre, cruzó el gas en ambos sentidos, cobró los 2 Salmon y volvió a la Academia con ambos. Amber consumió uno y enseñó `pixo`. [Prueba en Astra](../quest-research/captain-iglues-astra.md) |
+| 8 | Minotaur Hell | Astra recorrió el puente, Wolf Maze y la sala final, volvió vivo con los tres premios y comprobó el cobro único tras reiniciar. [Prueba en Astra](../quest-research/minotaur-hell-astra.md) |
+| 9 | Goblin Temple | Astra verificó la ida y vuelta, la pala, la cuerda y el cobro único de ambas bolsas. [Registro de Astra](../quest-research/goblin-temple-y-billy.md) |
+| 10 | Small Health Potion | Billy cambió la Pan del cofre UID 64124 por una poción. Pasaron los casos sin capacidad, reintento, segunda sartén y sin sartén. [Registro de Astra](../quest-research/goblin-temple-y-billy.md) |
+| 11 | Torch | Astra confirmó el muro, la palanca AID 5642, el cobro único en el UID 64100 y el regreso a la Academia. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md) |
+| 12 | Student Book | Astra confirmó la entrada y salida, la entrega del libro UID 64135, el rechazo sin capacidad y el reintento posterior. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md) |
+| 13 | Rat | Seymour pagó 2 gp por una rata cazada en el sótano y 4 gp por dos frescas. Rechazó cadáveres descompuestos, lotes incompletos y confirmaciones parciales. [Prueba en Astra](../quest-research/academia-rat-y-short-sword.md#rat-quest) |
+| 14 | The Beginning | Astra verificó el tutorial desde la playa, las entregas de 100 y 50 EXP, el comercio con Carlos y el cruce al pueblo. Quedó guardada la residencia Rookgaard. [Prueba en Astra](../quest-research/the-beginning-astra.md) · [Tramos del bot](../quest-research/the-beginning-recorridos.md) |
 
-Completadas según el inventario: Combat Knife, Doublet, Pick, Rapier y Studded Shield.
+Completadas en esta lista: Combat Knife, Doublet, Pick, Rapier, Studded Shield, Dragon Corpse, Torch, Student Book, Small Health Potion, Goblin Temple, Studded Legs, Rat, Short Sword, Bear Room, Present, Katana, Minotaur Hell, Captain Iglues Treasure y The Beginning.
 
-Balance de Rookgaard: 5 de 19 completas (26,3 %), 13 con mecánicas adaptadas
-o pruebas parciales (68,4 %) y 1 en fase de localización (Torch, 5,3 %).
+Balance de Rookgaard: 19 de 19 completas (100 %).
 Sword of Fury se sigue como plan aparte.
 
-Captain Iglues pasó la prueba Lua del UID 64118. El guardado diario de
-Mateuz repone el cofre vecino hasta 12 Salmon y una Stamped Letter,
-conservando los demás objetos. Si el guardado apaga el proceso, la carga
-del OTBM aporta el contenido original. Probar el guardado en la instancia
-aislada y confirmar en Astra el diálogo con Amber.
+El cofre diario de Captain Iglues recuperó 12 Salmon y una Stamped Letter. Amber enseñó `pixo` y descontó un salmón al confirmar con `yes`. [Prueba en Astra](../quest-research/rookgaard-ronda-2026-11-25.md)
 
-El enrutador de diálogos de Mateuz pasó pruebas Lua con dos jugadores
-simulados. Seymour pagó 2 gp por rata fresca, aceptó lotes y rechazó
-cadáveres descompuestos. Amber descontó un salmón antes de enseñar
-`pixo` y rechazó la entrega sin salmón. Ambos exigen una confirmación
-`yes` completa. Falta repetir los diálogos con jugadores en Astra.
+El pago de Seymour por ratas frescas se verificó en Astra. [Prueba en Astra](../quest-research/academia-rat-y-short-sword.md#rat-quest)
 
-Los canjes de Billy (Small Health Potion), Amber (Short Sword) y Seymour
-(Present) requieren una confirmación completa con `yes`. El enrutador Lua
-pasó pruebas de confirmación parcial rechazada, inventario lleno,
-reintento tras liberar espacio, falta del objeto y canje con un segundo
-objeto. Pendientes los recorridos y los canjes dentro de Astra.
+El recorrido de Bear Room a la Academia y el canje del Present quedaron comprobados por el tester. [Prueba en Astra](../quest-research/bear-room-y-present-astra.md#present-quest)
 
 ### Revisiones que requieren intervención en Astra o Nexa
 
-- **Nexa, Torch.** Ubicar la palanca y la sala de la rata antes de
-  colocar la caja. El sótano del mapa convertido ya conserva la casilla
-  histórica de Student Book y su nueva caja pasó la auditoría de UID.
-- **Astra, inicio.** Probar la bienvenida, las flechas, el bloqueo del
-  puente y el cambio de residencia al completar las lecciones.
-- **Astra, recorrido compartido.** Bear Room y Present pueden probarse desde
-  las mismas ruinas. Llevar pico y cuerda, registrar apertura y salida,
-  y seguir a la Academia para el canje con Seymour.
-- **Astra, dos cadenas.** Recorrer Goblin Temple hasta la sartén y canjearla
-  con Billy. Subir Wasp Tower y canjear la flor con Lee’Delle. En ambas
-  pruebas llenar el inventario primero y confirmar que el objeto de canje
-  se conserva. Liberar espacio y repetir la entrega.
-- **Astra, rutas restantes.** Katana, Short Sword, Dragon Corpse,
-  Minotaur Hell y Captain Iglues requieren el recorrido a pie con un
-  personaje normal. Para Rat, comprobar el pago de una y varias ratas
-  y el rechazo de cadáveres descompuestos.
+- **Astra, ayudas visuales.** Revisar la presentación de la bienvenida y las flechas en distintas resoluciones.
 
-El mapa convertido conserva el cuerpo de Dragon Corpse (UID 64122, `32179,32224,9`) y las tres cajas de Minotaur Hell (UID 64125, 64126 y 64127). Los cuatro UID ya están registrados en el manejador de cobro único de Mateuz. La bolsa del UID 64126 contiene 10 Arrow y 4 Poison Arrow en el OTBM. Queda comprobar el recorrido a pie, el contenido entregado y el segundo intento en Astra. La posición de la torre de Captain Iglues sigue como referencia histórica.
+La escalera de la sala final de Minotaur Hell se probó en los dos sentidos.
 
-La inspección de `OTMap-ClientID.otbm` bajo y al norte de la Academia (X 32093–32113, Y 32163–32201, Z 8–15) no encontró un nodo de objeto Torch 2920 ni identificadores de quest para esa ruta. El único cofre etiquetado del área fue Rapier (UID 64120). Falta revisar la geometría del sótano en Nexa para identificar la caja y la palanca antes de asignar sus disparadores.
+
 
 ### Acceso a Student Book
 
@@ -75,16 +47,14 @@ OTBM tiene una escalera norte 1977 debajo, así que el destino calculado
 con la regla de Mateuz es `32096,32191,8`. Desde ahí, seguir por
 `32097,32191,8`, `32097,32190,8`, `32097,32189,8` y
 `32097,32188,8`. Las cuatro casillas tienen suelo y carecen de objetos
-encima. La caja queda al norte en `32097,32187,8`. Falta caminar el
-recorrido y abrir el cofre con un jugador.
+encima. La caja queda al norte en `32097,32187,8`. Astra comprobó la ruta de ida y vuelta.
 
 ### Orden para el repaso con jugador
 
 1. Con un personaje nuevo, recorrer The Beginning hasta cruzar el puente.
-2. Pasar por la Academia para revisar Student Book, el canje de Amber y las ratas de Seymour.
+2. Pasar por la Academia para revisar Student Book, Torch, el canje de Amber y las ratas de Seymour.
 3. Hacer Bear Room y Present en la misma salida. Reservar espacio para los premios y volver a Seymour con la caja.
-4. Hacer Goblin Temple y el canje de Billy en una segunda salida. Probar Wasp Tower y Lee’Delle en el sector Premium.
-5. Completar las rutas de Katana, Dragon Corpse, Minotaur Hell y Captain Iglues Treasure. Dejar la salida por el Oráculo para el final.
+4. Repasar Katana, Dragon Corpse y Minotaur Hell. Repasar Captain Iglues Treasure desde la torre. Dejar la salida por el Oráculo para el final.
 
 ### Salida por Island of Destiny
 
@@ -137,6 +107,158 @@ Primero, cotejar esos tres puntos en Nexa con el OTB de Mateuz. Identificar la c
 Si se quiere un final jugable, la propuesta para Mateuz es que las dos casillas revelen una pista en la Academia y que esa pista lleve a un premio de cobro único. El guion, la recompensa y el balance quedan por definir como una extensión propia del servidor.
 
 Fuentes: [secuencia clásica y coordenadas](https://www.tibiawiki.com.br/index.php?stableid=203473&title=Sword_of_Fury), [ubicación de la isla](https://www.tibiawiki.com.br/wiki/Rookgaard), [guía de The Beginning](https://tibia.gg/en/wiki/the-beginning).
+
+## Carlin
+
+**Conteo base para 8.60: 12 quests.** Incluye las de Carlin y el bloque
+regional de Ghostlands, Isle of the Kings, Senja, Folda, Femor Hills,
+Northport y Demona. Femor Hills y el Maze of Lost Souls se asignan a
+este bloque para aprovechar sus recorridos comunes. Registrar cada
+quest una vez en el inventario global.
+
+| Zona | Quest | Estado en Mateuz |
+| --- | --- | --- |
+| Carlin | Fanfare Quest | Cerrada en Astra. Se comprobaron la ruta principal y la alternativa por la puerta sur. [Guía](https://tibia-wiki.com/8.60/en/quests/Fanfare_Quest) |
+| Carlin | The Exterminator Quest | Cerrada en Astra. El frasco, el diario, la ida y vuelta por las alcantarillas y el cobro único de las cuatro gemas quedaron comprobados. [Prueba en Astra](../quest-research/exterminator-astra.md) |
+| Carlin y Femor Hills | Tower Defence Quest | Cerrada en Astra. Entrega, Fire Bug, Goblin Leader, contraseña y cobro único de 200 flechas verificados. [Prueba en Astra](../quest-research/tower-defence-astra.md) |
+| Ghostlands e Isle of the Kings | The White Raven Monastery Quest | Cerrada en Astra. El broche, el diario, el Blessed Ankh y el regreso están verificados. Ambas puertas consagradas exigen aceptar el encargo de Costello. [Pruebas](../quest-research/white-raven-astra.md) |
+| Ghostlands e Isle of the Kings | The Queen of the Banshees Quest | Cerrada en Astra con un solo scout. Ganó los seis sellos, recibió el beso, volvió por Ghostlands y cruzó los muros y las puertas. Cobró una vez cada uno de los seis premios y salió por el portal final. [Pruebas](../quest-research/banshees-astra.md) |
+| Senja y Folda | Alawar’s Vault Quest | Cerrada en Astra. Las rutas corta y larga se comprobaron desde el ferry de ida. Un mismo scout completó Folda, cobró la bolsa de 33 gp y volvió a Carlin por Senja. [Pruebas](../quest-research/alawar.md#ruta-larga-por-folda) |
+| Femor Hills | Power Ring Quest | Cerrada en Astra. El plan JSON completó la ida y vuelta y el cobro único de los dos cofres. [Prueba en Astra](../quest-research/power-ring-astra.md) |
+| Northport | Barbarian Outfits Quest | Mecánica principal comprobada en Astra. Bron y Ajax consumieron los materiales y concedieron ambos complementos con las esperas de una y dos horas. [Prueba](../quest-research/barbarian-outfits-astra.md) |
+| Maze of Lost Souls | Griffin Shield Quest | Cerrada en Astra. Pala, palanca, puerta de nivel 30, tres premios de cobro único y dos regresos a superficie. [Prueba en Astra](../quest-research/griffin-shield-astra.md) |
+| Demona | Crystal Wand Quest | Comprobada en Astra. Crystal Wand y bolsa con Silver Rune Emblem y pergamino de Twinkiller, con cobro único por cofre. [Prueba en Astra](../quest-research/crystal-wand-bag-astra.md) [Guía](https://tibia-wiki.com/8.60/en/quests/Crystal_Wand_Quest) |
+| Demona | Demona Ring Quest | Cerrada en Astra. Stealth Ring y Energy Ring de cobro único, ida y vuelta desde el pentagrama y salida. [Prueba en Astra](../quest-research/demona-treasures-astra.md) [Guía](https://tibia-wiki.com/8.60/en/quests/Demona_Ring_Quest) |
+| Demona | Purple Tome Quest | Cerrada en Astra. Dos mapas y Purple Tome de cobro único, con regreso por el portal. [Prueba en Astra](../quest-research/demona-treasures-astra.md) [Guía](https://tibia-wiki.com/8.60/en/quests/Purple_Tome_Quest) |
+
+**Cierre del bloque base.** 12 de 12 quests con la mecánica principal comprobada en Astra (100 %). El seguimiento de Crystal Wand incluye la bolsa y el pergamino.
+
+Se usa una ficha para cada uno de los cuatro objetivos que el índice
+8.60 distingue en Demona. Dark Helmet se sigue como cobro de la ruta
+larga de Alawar’s Vault. El registro de cadenas compartidas conserva
+Secret Service con la rama CGB de Emma, The Explorer Society con la
+entrada de Northport y los complementos que pasan por Carlin, como
+Warrior Outfits. Esos tramos se cuentan en su cadena global. [Índice histórico](https://tibia-wiki.com/8.60/en/quests) · [Demona agrupada](https://www.tibiawiki.com.br/wiki/Griffin_Shield_Quest) · [Rama CGB](https://tibia-wiki.com/8.60/en/quests/Secret_Service_Quest)
+
+### Pruebas registradas
+
+| Quest | Estado | Prueba con jugador |
+| --- | --- | --- |
+| Fanfare | Astra confirmó ambos cobros únicos, el uso de Bone Key 3520 y el regreso con cuerda. [Prueba en Astra](../quest-research/fanfare-astra.md) | Del puerto al cofre de la llave en `32376,31802,7` y a la cripta por `32404,31790,7`. La Fanfare está en `32390,31769,9`. |
+| The Exterminator | Astra confirmó las tres etapas del diario, el vial vacío y el cobro único de cuatro gemas. [Prueba en Astra](../quest-research/exterminator-astra.md) | Padreia en el gremio cerca de `32302,31814,7`. Alcantarilla `32327,31816,7` y agua AID 4207 en `32306,31822,9`. Ida y regreso a pie. |
+| Tower Defence | Astra confirmó entrega, combate, contraseña en el diario, rechazo de contraseña incorrecta y premio único. [Prueba en Astra](../quest-research/tower-defence-astra.md) | Bunny desde `32319,31751,5`, Thanita cerca de `32535,31773,1` y cama de paja en `32606,31756,9`. La asignación de crédito en grupo se comprobó en Lua. |
+| Power Ring | El plan JSON pasó en Astra. Los cofres rechazaron el cobro repetido y ambos premios volvieron al río en la mochila. [Prueba en Astra](../quest-research/power-ring-astra.md) | Cuerda en `32576,31797,7`. Power Ring en `32599,31776,9` y Bronze Amulet en `32601,31776,9`. |
+| White Raven Monastery · acceso | Astra confirmó el cobro único del broche, el viaje por 10 gp y el regreso gratuito a Carlin con el mismo personaje. [Prueba en Astra](../quest-research/white-raven-astra.md) | Entrada de Ghostlands en `32218,31767,7`. Family Brooch en `32248,31866,8`, UID 2286. Dalbrect acepta `hi → brooch → yes → yes` y `passage → yes`. Captain Jack usa `hi → tibia → yes`. |
+| White Raven Monastery · investigación | Astra confirmó el encargo de Costello, las puertas consagradas, el recorrido a pie, las palancas con apoyo, el cobro único de la mochila con el diario, el canje por un Blessed Ankh y el regreso a Carlin. | Cadáver UID 51003 en `32262,31861,11`. Palancas UID 49999 y 49998 con 100 segundos por muro. Las puertas de la isla están en `32171,31936,7` y `32169,31933,7`. [Coordenadas y evidencia](../quest-research/white-raven-astra.md) |
+| Alawar’s Vault · Senja | Astra confirmó ida y vuelta desde el muelle de Carlin, Destroy Field, palanca de uso único, tres White Pearls y una Broadsword. | Ferry con Nielson por 20 gp. Entrada del castillo en `32188,31639,7` y palanca AID 4210 en `32180,31633,8`. Regreso gratuito con Anderson. [Coordenadas y evidencia](../quest-research/alawar.md) |
+| Alawar’s Vault · Folda | Un scout completó el ferry de ida, la puerta 4503, la caída con pico, la bolsa UID 9211 de 33 gp, la puerta 4502 y el regreso gratis. | El resultado se verificó en el OTBM corregido. [Ruta larga](../quest-research/alawar.md#ruta-larga-por-folda) |
+
+La inspección de Fanfare con los flags de colisión de Mateuz encontró
+una segunda ruta que pasa por la puerta `32398,31804,8` y el agujero
+`32389,31802,8`. Ambas rutas necesitan abrir una puerta con la llave
+3520 cuando todas están cerradas. El regreso con cuerda por la ruta
+principal lleva a `32392,31788,8`. Astra también confirmó la llave, el cobro único y el regreso con cuerda por la ruta alternativa. [Ejecución 58bab033](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/c3d289c445e7541886a06931437c8c081a4223b6/assets/qa/carlin-scouts.md)
+
+[White Raven Monastery 8.60](https://tibia-wiki.com/8.60/en/quests/The_White_Raven_Monastery_Quest)
+
+## Venore
+
+El 27 de noviembre de 2026, el inventario de 8.60 registra **12/12 quests
+locales con su recorrido principal verificado en Astra (100 %)**. Al
+incluir cadenas compartidas y la región vecina, hay **15/29 (51,7 %)**.
+
+| Alcance | Verificadas | Inventariadas |
+| --- | ---: | ---: |
+| Lista local de Venore y sus accesos inmediatos | 12 | 12 |
+| Cadenas con tramos en Venore | 0 | 8 |
+| Plains of Havoc y Outlaw Camp | 3 | 9 |
+| Total ampliado | **15** | **29** |
+
+El recuento usa las fichas ☑ del [inventario de 8.60](Inventario%20de%20quests%208.60.md).
+En la región vecina cuentan Ornamented Shield, Giant Smithhammer y Power
+Bolts. Las pruebas parciales conservan su ficha pendiente. Panpipe se
+registra en Jakundaf Desert.
+
+| Orden | Quest | Estado y siguiente comprobación |
+| --- | --- | --- |
+| 1 | Black Knight | Astra comprobó la llave 5010, la puerta de nivel 50, el combate, los dos premios de cobro único y el regreso. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-black-knight.md) |
+| 2 | Plate Armor | Astra completó el viaje desde Captain Fearless, el regreso por Petros tras una llegada directa a Darashia, el abordaje posterior, el cobro único y el portal de salida. 33 pasos aprobados. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-plate-armor.md) |
+| 3 | Voodoo Doll | Astra confirmó los dos descensos, el muñeco del rey, la Magic Light Wand y el regreso por ambas escaleras. Los premios fueron de cobro único y persistieron tras reiniciar. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-voodoo-doll.md) |
+| 4 | Skull of Ratha | Astra confirmó las dos bolsas de Witch Hill y la del sótano de Witch House, incluidos los 100 gp. Un solo scout cobró las tres una vez y regresó con ellas. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-skull-of-ratha.md) |
+| 5 | Time Ring | Astra comprobó la entrada por la muralla, los tres premios de cobro único y el regreso. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-time-ring.md) |
+| 6 | Dragon Tower | Astra confirmó cinco subidas, los premios exactos de las dos bolsas, el cobro único y el regreso a la entrada de Shadowthorn. 79 pasos aprobados. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-dragon-tower.md) |
+| 7 | Heaven Blossom | Astra confirmó el descenso, una Heaven Blossom del barril de 8.60, el cobro único y el regreso a la entrada. 50 pasos aprobados. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-heaven-blossom.md) |
+| 8 | Longsword | Astra comprobó la pala, la cuerda y los tres cofres. La bolsa incluye el espejo, tres runas, la muñeca y 76 gp. 151 pasos aprobados. [Lote en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-caves.md) |
+| 9 | Orc Shaman | Astra confirmó dos descensos, la bolsa con tres premios, el cobro único y dos subidas con cuerda. 49 pasos aprobados. [Lote en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-caves.md) |
+| 10 | Orc Fortress | Astra comprobó dos descensos, el acceso por la puerta de nivel 40, tres premios de cobro único y el regreso a la superficie con el mismo scout en dos ejecuciones. [Lote en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-caves.md) |
+| 11 | Blood Herb | Astra comprobó el machete, la pala, el árbol de cobro único y el canje opcional con Wyda. 180 pasos aprobados. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-green-claw.md) |
+| 12 | Silver Brooch | Astra comprobó cuatro descensos, la bolsa con el broche y cinco gemas, el cobro único y el regreso. 171 pasos aprobados. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-green-claw.md) |
+
+**Cadenas con tramos en Venore.** Secret Service (AVIN con Uncle),
+Beggar Outfits (Hugo y Simon), The Thieves Guild, The Explorer Society,
+The Postman Missions, The Blessed Stake, The Ultimate Booze y Sam’s Old Backpack conservan
+sus fichas globales. En Sam’s Old Backpack, la obtención en Ulderek’s Rock
+se conecta con Thais y Kazordoon. [AVIN](https://tibia-wiki.com/8.60/en/quests/Secret_Service_Quest) · [Beggar Outfits](https://tibia-wiki.com/8.60/en/quests/Beggar_Outfits_Quest) · [Mochila de Sam](https://tibia-wiki.com/8.60/en/quests/Sams_Old_Backpack_Quest) · [The Ultimate Booze](https://tibia-wiki.com/8.60/en/quests/The_Ultimate_Booze_Quest)
+
+**Región vecina.** El bloque de Plains of Havoc y Outlaw Camp reúne
+Dreamer’s Challenge, The Outlaw Camp, The Demon Oak, The Pits of Inferno,
+Iron Helmet, Ornamented Shield, Isle of the Mists, Giant Smithhammer y
+Power Bolts. [Ubicaciones regionales](https://tibia.gg/en/wiki/venore) · [Índice de 8.60](https://tibia-wiki.com/8.60/en/quests)
+
+**Outlaw Camp, parcial.** Astra confirmó las llaves 3301–3304, el horno,
+el circuito del anillo, el quemador y su paso, la puerta 3304 y el cofre
+con Bright Sword y Red Gem de cobro único. Un scout llevó el barril
+original de la superficie hasta `32598,32200,8` después de probar la
+caída y recuperación con cuerda. Quedan la transferencia por la torre
+hasta el circuito y la variante de dos anillos.
+[Planes y pruebas](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-outlaw-barrel.md)
+
+**Iron Helmet.** Astra confirmó los seis objetos de la mochila, el
+cobro único y el regreso. La carta sellada del OTBM carece de texto.
+[Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-iron-helmet.md)
+
+**Isle of the Mists, parcial.** Astra comprobó el portal reservado
+a druids, las dos esmeraldas de cobro único y la vuelta a Plains of
+Havoc. Identificado el libro negro (Client ID 2821). Su contenedor exacto sigue pendiente. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-isle-of-the-mists.md)
+
+**Panpipe, en Jakundaf Desert.** Astra confirmó la llave 4055, la puerta, la
+bolsa con Panpipes, Power Ring y dos Small Amethysts y la salida al templo
+de Adrenius. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-panpipe.md)
+
+**Giant Smithhammer.** Astra confirmó la escalera del campamento, el martillo, el
+Talon y los 100 gp, con los tres cobros únicos y regreso a la superficie.
+[Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-poh.md)
+
+**Ornamented Shield.** Astra confirmó la bolsa de Krendorak con pala, pico y
+Destroy Field, y probó la bolsa roja, el paso cooperativo y su cierre tras
+retirar al ayudante. Con el paso cerrado, la cuerda y la reja llevan de vuelta
+a la sala de dragones. Queda pendiente la variante hacia Necromant House. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-poh-rewards.md)
+
+**Power Bolts.** La pila de huesos UID 9224 en `32818,32283,8` quedó en el OTBM
+ClientID y se verificó en NexaMap. Astra confirmó el libro con texto, los cinco Power Bolts y
+doce Burst Arrows, la Two Handed Sword de los huesos y el cobro único. El
+scout cruzó los dos portales y regresó con cuerda. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-poh-rewards.md)
+
+Rottin Wood (8.70), Thornfire (2011), Venore Daily Tasks y Goblin Merchant (9.80) son
+posteriores a 8.60. [Rottin Wood](https://tibia.gg/en/wiki/update-8-70) · [Thornfire](https://tibia.gg/en/wiki/thornfire-world-change) · [Venore Daily Tasks](https://tibia.gg/en/wiki/venore-daily-tasks) · [Goblin Merchant](https://tibia.gg/en/wiki/goblin-merchant)
+
+## Edron
+
+14 de 23 quests verificadas en Astra (60,9 %). Quedan 9 pendientes.
+[Ver conteo y fichas](Edron%208.60.md)
+
+El primer lote combina el acceso desde el castillo con las cuevas clásicas.
+Después de la península, conviene agrupar cinco quests de la cueva de
+orcos porque comparten la entrada, la pala y la cuerda. Los recorridos de
+Cyclopolis y Hero Cave quedan en un lote posterior.
+
+| Orden | Zona y quests de 8.60 | Estado y siguiente comprobación |
+| --- | --- | --- |
+| 1 | Península de goblins · Edron Goblin Quest | Recorrido desde el castillo, dos cobros únicos y regreso con cuerda verificados en Astra. 258 pasos aprobados. [Ficha y recorrido](../quest-research/edron.md#edron-goblin-quest) |
+| 2 | Cueva de orcos · Barbarian Axe, Berserker Treasure, Dark Armor, Poison Daggers y Shaman Treasure | Cinco quests verificadas. Palanca, seis cobros únicos y regreso a superficie en 775 pasos. [Ficha y coordenadas](../quest-research/edron.md#cueva-de-orcos--cinco-quests-verificadas) |
+| 3 | Cyclopolis · Behemoth | Verificada en Astra. Destroy Field y palanca, cinco rocas, puerta probada al nivel 79 y 80, cuatro premios y regreso a superficie. [Ficha y evidencia](../quest-research/edron.md#behemoth-quest--cyclopolis) |
+| 4 | Hero Cave · Demon Helmet y Annihilator | Demon Helmet verificada en una sesión de Astra, desde el cofre de la llave 6010 hasta el regreso con los tres premios. Annihilator verificada con cuatro scouts, combate, cuatro elecciones excluyentes y vuelta a superficie. [Demon Helmet](../quest-research/edron.md#demon-helmet-quest--hero-cave) · [Annihilator](../quest-research/edron.md#annihilator--hero-cave) |
+| 5 | Hero Cave · Parchment Room, Adorned UH Rune, Double Hero, Ring y Wedding Ring | Cinco scouts verificaron el acceso, ocho cobros únicos y el regreso a superficie. Parchment Room pasó la prueba del pico y de los cuatro Demons. [Pruebas en Astra](../quest-research/edron.md#cinco-quests-de-hero-cave) |
 
 ## Después de Rookgaard
 

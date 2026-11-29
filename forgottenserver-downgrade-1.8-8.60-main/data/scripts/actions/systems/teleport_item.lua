@@ -13,7 +13,10 @@ function teleportItem.onUse(player, item, fromPosition, target, toPosition, isHo
 end
 
 for uniqueRange = 15001, 20000 do
-	teleportItem:uid(uniqueRange)
+	-- Panpipe chest: the quest reward action owns this UID.
+	if uniqueRange ~= 19912 then
+		teleportItem:uid(uniqueRange)
+	end
 end
 
 teleportItem:register()

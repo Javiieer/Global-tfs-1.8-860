@@ -339,6 +339,18 @@ add_subdirectory(src)
 add_executable(tfs ${tfs_MAIN})
 target_link_libraries(tfs tfslib ZLIB::ZLIB OpenSSL::Crypto absl::flat_hash_map)
 
+set(MATEUZ_TESTER_SOURCE "" CACHE PATH "Tester Bot checkout for Windows build registration")
+if(WIN32 AND MATEUZ_TESTER_SOURCE)
+    find_package(Python3 3.11 REQUIRED COMPONENTS Interpreter)
+    add_custom_command(TARGET tfs POST_BUILD
+        COMMAND "${Python3_EXECUTABLE}" -m tester_bot.engine
+            --source "${CMAKE_CURRENT_SOURCE_DIR}" --exe "$<TARGET_FILE:tfs>" --register
+        WORKING_DIRECTORY "${MATEUZ_TESTER_SOURCE}"
+        COMMENT "Registering this Mateuz build with Tester Bot"
+        VERBATIM
+    )
+endif()
+
 # Embed the application icon on Windows (rc.exe compiles the .rc -> MAINICON)
 if (WIN32)
     target_sources(tfs PRIVATE ${CMAKE_SOURCE_DIR}/vc18/theforgottenserver.rc)

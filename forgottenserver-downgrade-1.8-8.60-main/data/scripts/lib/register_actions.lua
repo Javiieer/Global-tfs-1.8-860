@@ -6,6 +6,14 @@ local jungleGrass = {
 
 local groundIds = {354, 355} -- pick usable ground
 local bearRoomKeyHole = Position(32149, 32110, 11)
+local hiddenSealHole = Position(32266, 31892, 12)
+local plagueApproachHole = Position(32204, 31887, 14)
+local plagueEntranceHole = Position(32165, 31890, 14)
+local foldaVaultHole = Position(32040, 31636, 8)
+local silverBroochHole = Position(32775, 32012, 10)
+local ornamentedShieldHole = Position(32774, 32289, 10)
+local fireAxeHole = Position(33081, 31652, 11)
+local parchmentRoomHole = Position(33094, 31626, 13)
 local sandIds = {231} -- desert sand
 
 local holeId = {
@@ -90,6 +98,9 @@ function onUseMachete(player, item, fromPosition, target, toPosition, isHotkey)
 end
 
 function onUsePick(player, item, fromPosition, target, toPosition, isHotkey)
+	if TibiaTales.mineSeaOfLightCrystal and TibiaTales.mineSeaOfLightCrystal(player, target, toPosition) then
+		return true
+	end
 	if target.itemid == 10310 then -- shiny stone refining
 		local chance = math.random(1, 100)
 		if chance == 1 then
@@ -114,13 +125,22 @@ function onUsePick(player, item, fromPosition, target, toPosition, isHotkey)
 	if not ground then return false end
 
 	local isBearRoomKeyHole = ground.actionid == 104 and toPosition == bearRoomKeyHole
-	local isPickHole = ground.actionid == actionIds.pickHole or isBearRoomKeyHole
+	local isFoldaVaultHole = ground.actionid == 131 and toPosition == foldaVaultHole
+	local isBansheeHole = ground.actionid == 101
+		and (toPosition == hiddenSealHole or toPosition == plagueApproachHole or toPosition == plagueEntranceHole)
+	local isSilverBroochHole = ground.actionid == 127 and toPosition == silverBroochHole
+	local isOrnamentedShieldHole = ground.actionid == 101 and toPosition == ornamentedShieldHole
+	local isParchmentRoomHole = ground.actionid == 142 and toPosition == parchmentRoomHole
+	local isFireAxeHole = ground.actionid == 131 and toPosition == fireAxeHole
+	local isClassicHole = isBearRoomKeyHole or isFoldaVaultHole or isBansheeHole
+		or isSilverBroochHole or isOrnamentedShieldHole or isParchmentRoomHole or isFireAxeHole
+	local isPickHole = ground.actionid == actionIds.pickHole or isClassicHole
 	if table.contains(groundIds, ground.itemid) and isPickHole then
-		ground:transform(isBearRoomKeyHole and 394 or 392)
+		ground:transform(isClassicHole and 394 or 392)
 		ground:decay()
 		toPosition:sendMagicEffect(CONST_ME_POFF)
 
-		toPosition.z = toPosition.z + 1
+		toPosition.z = toPosition.z + (isFoldaVaultHole and 2 or 1)
 		tile:relocateTo(toPosition)
 		return true
 	end

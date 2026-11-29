@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/assets/retro-860.webp" alt="Escudo de Retro 860" width="96" height="96">
+</p>
+
 # Global TFS 1.8 860
 
 Proyecto de **Mateuz TFS 1.8**, protocolo **8.60**, con el cliente **Astra**.
@@ -16,8 +20,10 @@ del servidor como base de tu `config.lua`, configura tu base de datos y
 coloca tu `OTMap-ClientID.otbm` en `data/world` y conserva el `items.otb`
 de Mateuz incluido. Configura `mapName = "OTMap-ClientID"` y
 `npcSystem = "crystal"`. Los XML de spawns y casas
-acompañan a ese mapa. Si el mapa cambia en Nexa, comprueba que el archivo
-lateral `.item-ids.tsv` siga correspondiendo.
+acompañan a ese mapa. Descarga la revisión y su tabla lateral desde el
+[repositorio del mapa ClientID](https://github.com/Javiieer/Global-tfs-1.8-860-map).
+Si guardas cambios en Nexa, comprueba que la tabla `.item-ids.tsv`
+corresponda a la revisión que vas a ejecutar.
 
 Coloca los archivos de cliente 8.60 que ya tienes en
 `AstraClient-main/data/things/860`. Las credenciales, los binarios, los

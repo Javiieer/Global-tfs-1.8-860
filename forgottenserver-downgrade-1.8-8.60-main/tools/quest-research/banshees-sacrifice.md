@@ -1,0 +1,7 @@
+# The Queen of the Banshees · Sacrifice Seal
+
+El altar UID 50013 en `32243,31892,14` acepta sangre. Vacía el recipiente, deja un charco y muestra el efecto de sangre sobre las cuatro losas que rodean el altar. La ofrenda queda asociada al personaje. Un recipiente vacío o un líquido distinto recibe su propio aviso. [Acción de líquidos](../../data/scripts/actions/others/fluids.lua) · [Guía de 8.60](https://tibia-wiki.com/8.60/en/quests/The_Queen_of_the_Banshees_Quest)
+
+La llama UID 50014 en `32250,31892,14` consulta esa ofrenda. Lleva al personaje a `32261,31849,15`, consume su permiso y guarda el `FourthSeal` que lee la Reina. El portal en `32259,31847,15` lo devuelve a `32245,31891,14`. [Código del sello](../../data/scripts/quests/alkurius/banshees_sacrifice.lua) · [Diálogo de la Reina](../../data/npc/crystalserver/quests/the_queen_of_the_banshees.lua)
+
+El 26 de noviembre de 2026, la ejecución de Astra `519cb9f0e1c84b3ba142c3241ec7040d` confirmó 38 pasos con tres scouts de nivel 120 y el orden de prueba validado con Ollama local. El servidor rechazó el agua y devolvió al scout que intentó cruzar con una ofrenda ajena. Solo el personaje que cruzó la llama con su propia ofrenda conservó `FourthSeal = 1` en MariaDB. Los dos viales de sangre quedaron vacíos y el agua siguió en su botella. [Plan, evidencia y hashes](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/qa-transiciones/assets/qa/banshees-sacrifice.md)

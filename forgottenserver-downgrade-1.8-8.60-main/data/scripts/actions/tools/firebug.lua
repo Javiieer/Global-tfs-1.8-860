@@ -1,6 +1,9 @@
 local fireBug = Action()
 
 function fireBug.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if TibiaTales.burnTowerDefenceBed and TibiaTales.burnTowerDefenceBed(player, target, toPosition) then
+		return true
+	end
 	local chance = math.random(10)
 	if chance > 4 then -- Success 6% chance
 		if target.itemid == 182 then -- Destroy spider webs/North - South

@@ -261,6 +261,9 @@ allowMountInPz = false
 -- XML NPCs remain supported in both modes.
 npcSystem = "tfs"
 
+-- Crystal NPCs: true closes the Oracle passage during the Rookgaard beta.
+rookgaardOnly = false
+
 -- Forge Tier Abilities
 -- Formula: chance = A * tier^2 + B * tier + C
 forgeFatalA = 0.05
@@ -307,7 +310,7 @@ RANGE_ROTATE_ITEM_INTERVAL = 250
 
 -- Map
 -- NOTE: set mapName WITHOUT .otbm at the end
-mapName = "world"
+mapName = "OTMap-ClientID"
 mapCacheMode = "auto" -- "auto" or "off"
 mapCacheDirectory = "data/cache/maps"
 mapAuthor = "Skyyzyy"

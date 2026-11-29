@@ -25,6 +25,24 @@ npcConfig.flags = {
 
 local keywordHandler = KeywordHandler:new()
 local npcHandler = NpcHandler:new(keywordHandler)
+local progressKey = PlayerStorageKeys.towerDefence
+local passwordKey = PlayerStorageKeys.towerDefencePassword
+local arrowIds = { 762, 774, 763, 761 }
+
+local function giveArrows(player)
+	local delivered = {}
+	for _, id in ipairs(arrowIds) do
+		local arrows = Game.createItem(id, 50)
+		if player:addItemEx(arrows, false, INDEX_WHEREEVER, FLAG_IGNOREAUTOSTACK) ~= RETURNVALUE_NOERROR then
+			for _, stack in ipairs(delivered) do
+				stack:remove()
+			end
+			return false
+		end
+		delivered[#delivered + 1] = arrows
+	end
+	return true
+end
 
 npcType.onThink = function(npc, interval)
 	npcHandler:onThink(npc, interval)
@@ -59,30 +77,48 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
-	-- Check if the message contains "mission"
+	local progress = player:getStorageValue(progressKey, 0)
+	local topic = npcHandler:getTopic(playerId)
 	if MsgContains(message, "mission") then
-		if player:getStorageValue(Storage.Quest.U8_1.TowerDefenceQuest.Questline) < 1 then
+		npcHandler:setTopic(playerId, 0)
+		if progress < 1 then
 			npcHandler:say({
 				"Normally we don't assign missions to civilians - and particularly to MALE civilians - but in this case I think we can make an exception. ...",
 				"I need a courier to deliver a parcel to the watchtower in Femor Hills. You think you can handle that??",
 			}, npc, creature)
 			npcHandler:setTopic(playerId, 1)
-		elseif player:getStorageValue(Storage.Quest.U8_1.TowerDefenceQuest.Questline) == 4 then
+		elseif progress == 4 then
 			npcHandler:say("Alright, you delivered the parcel. So what is the password Thanita told you?", npc, creature)
 			npcHandler:setTopic(playerId, 2)
+		elseif progress >= 5 then
+			npcHandler:say("Your mission for the queen is complete.", npc, creature)
+		else
+			npcHandler:say("Report to Thanita at the watchtower in Femor Hills.", npc, creature)
 		end
-	elseif npcHandler:getTopic(playerId) == 1 and MsgContains(message, "yes") then
+	elseif topic == 1 and progress < 1 and MsgContains(message, "yes") then
+		if not player:addItem(140, 1, false) then
+			npcHandler:say("Make room for the parcel and tell me when you are ready.", npc, creature)
+			return true
+		end
 		npcHandler:say("I am not sure if I should be glad now or not but anyway ... you will get a password so I will know if you just threw it away or actually delivered it. Here is the parcel. See you ....or not.", npc, creature)
-		player:addItem(140, 1)
-		player:setStorageValue(Storage.Quest.U8_1.TowerDefenceQuest.Questline, 1)
+		player:setStorageValue(progressKey, 1)
 		npcHandler:setTopic(playerId, 0)
-	elseif npcHandler:getTopic(playerId) == 2 and MsgContains(message, "password*") then
+	elseif topic == 2 and progress == 4 then
+		local password = TibiaTales.towerDefencePasswords[player:getStorageValue(passwordKey, 0)]
+		if not password then
+			npcHandler:say("Ask Thanita for your password at the watchtower.", npc, creature)
+			return true
+		end
+		if message:match("^%s*(.-)%s*$"):lower() ~= password then
+			npcHandler:say("That is not the password Thanita gave you.", npc, creature)
+			return true
+		end
+		if not giveArrows(player) then
+			npcHandler:say("Make room for the four stacks of arrows and repeat the password.", npc, creature)
+			return true
+		end
 		npcHandler:say("That's right. Here is your reward some elementary arrows. You did pretty well on your mission!", npc, creature)
-		player:addItem(762, 50)
-		player:addItem(774, 50)
-		player:addItem(763, 50)
-		player:addItem(761, 50)
-		player:setStorageValue(Storage.Quest.U8_1.TowerDefenceQuest.Questline, 5)
+		player:setStorageValue(progressKey, 5)
 		npcHandler:setTopic(playerId, 0)
 	end
 

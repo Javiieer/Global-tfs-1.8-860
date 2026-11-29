@@ -133,10 +133,8 @@ function message.onGainExperience(self, source, exp, rawExp, sendText)
 
 			if expValue > 0 then
 				local expString = getExperienceText(expValue)
-				local message = "You gained " .. expString .. " for killing " .. killText .. "."
-
 				local killText = getKillText(monsters, count)
-				local message = "You gained " .. expString .. " for killing " .. killText .. preySuffix .. "."
+				local message = "You gained " .. expString .. " for killing " .. killText .. "."
 
 				player:sendTextMessage(MESSAGE_STATUS_DEFAULT, message)
 
@@ -153,7 +151,7 @@ function message.onGainExperience(self, source, exp, rawExp, sendText)
 
 				for _, spectator in ipairs(filtered) do
 					if spectator ~= player then
-						spectator:sendTextMessage(MESSAGE_STATUS_DEFAULT, player:getName() .. " gained " .. expString .. " for killing " .. killText .. preySuffix .. ".")
+						spectator:sendTextMessage(MESSAGE_STATUS_DEFAULT, player:getName() .. " gained " .. expString .. " for killing " .. killText .. ".")
 					end
 				end
 			end

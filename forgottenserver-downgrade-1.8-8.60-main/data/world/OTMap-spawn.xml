@@ -92213,4 +92213,7 @@
 	<spawn centerx="32082" centery="32267" centerz="7" radius="1">
 		<npc name="Carlos" x="0" y="0" z="7" spawntime="60" direction="2" />
 	</spawn>
+	<spawn centerx="32094" centery="32163" centerz="8" radius="1">
+		<monster name="Rat" x="0" y="0" z="8" spawntime="120" />
+	</spawn>
 </spawns>
