@@ -65,13 +65,22 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:resetNpc(creature)
 	elseif MsgContains(message, "mission") then
 		if player:getStorageValue(Storage.Quest.U8_1.TibiaTales.AgainstTheSpiderCult) < 1 then
+			if player:getLevel() < 42 then
+				npcHandler:say("Come back when you have reached level 42.", npc, creature)
+				return true
+			end
 			npcHandler:setTopic(playerId, 1)
 			npcHandler:say("Very good, we need heroes like you to go on a suici.....er....to earn respect of the authorities here AND in addition get a great reward for it. Are you interested in the job?", npc, creature)
 		elseif player:getStorageValue(Storage.Quest.U8_1.TibiaTales.AgainstTheSpiderCult) == 5 then
+			if not player:addItem(814, 1, false, 200) then
+				npcHandler:say("Make room for your reward and ask me again.", npc, creature)
+				return true
+			end
 			player:setStorageValue(Storage.Quest.U8_1.TibiaTales.AgainstTheSpiderCult, 6)
 			npcHandler:setTopic(playerId, 0)
-			player:addItem(814, 1)
 			npcHandler:say("What? YOU DID IT?!?! That's...that's...er....<drops a piece of paper. You see the headline 'death certificate'> like I expected!! Here is your reward.", npc, creature)
+		elseif player:getStorageValue(Storage.Quest.U8_1.TibiaTales.AgainstTheSpiderCult) == 6 then
+			npcHandler:say("You have already received your reward for stopping the Spider Cult.", npc, creature)
 		end
 	elseif MsgContains(message, "task") then
 		if player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.TrollTask) == 0 then

@@ -26,6 +26,16 @@ function getBansheeDoorAccess(player, item)
 		and not player:questKV("queen-of-the-banshees"):get("left-reward-room")
 end
 
+function getAnnihilatorDoorAccess(player, item)
+	local position, id = item:getPosition(), item:getId()
+	if item:getActionId() ~= 2214 or (id ~= 5113 and id ~= 5114)
+		or position.x ~= 33216 or position.y ~= 31671 or position.z ~= 13 then
+		return nil
+	end
+
+	return not player:questKV("annihilator"):get("reward")
+end
+
 function getWhiteRavenDoorAccess(player, item)
 	if item:getActionId() ~= 1020 then
 		return nil

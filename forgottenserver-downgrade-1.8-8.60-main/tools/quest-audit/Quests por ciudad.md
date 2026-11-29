@@ -161,6 +161,105 @@ principal lleva a `32392,31788,8`. Astra también confirmó la llave, el cobro �
 
 [White Raven Monastery 8.60](https://tibia-wiki.com/8.60/en/quests/The_White_Raven_Monastery_Quest)
 
+## Venore
+
+El 27 de noviembre de 2026, el inventario de 8.60 registra **12/12 quests
+locales con su recorrido principal verificado en Astra (100 %)**. Al
+incluir cadenas compartidas y la región vecina, hay **15/29 (51,7 %)**.
+
+| Alcance | Verificadas | Inventariadas |
+| --- | ---: | ---: |
+| Lista local de Venore y sus accesos inmediatos | 12 | 12 |
+| Cadenas con tramos en Venore | 0 | 8 |
+| Plains of Havoc y Outlaw Camp | 3 | 9 |
+| Total ampliado | **15** | **29** |
+
+El recuento usa las fichas ☑ del [inventario de 8.60](Inventario%20de%20quests%208.60.md).
+En la región vecina cuentan Ornamented Shield, Giant Smithhammer y Power
+Bolts. Las pruebas parciales conservan su ficha pendiente. Panpipe se
+registra en Jakundaf Desert.
+
+| Orden | Quest | Estado y siguiente comprobación |
+| --- | --- | --- |
+| 1 | Black Knight | Astra comprobó la llave 5010, la puerta de nivel 50, el combate, los dos premios de cobro único y el regreso. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-black-knight.md) |
+| 2 | Plate Armor | Astra completó el viaje desde Captain Fearless, el regreso por Petros tras una llegada directa a Darashia, el abordaje posterior, el cobro único y el portal de salida. 33 pasos aprobados. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-plate-armor.md) |
+| 3 | Voodoo Doll | Astra confirmó los dos descensos, el muñeco del rey, la Magic Light Wand y el regreso por ambas escaleras. Los premios fueron de cobro único y persistieron tras reiniciar. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-voodoo-doll.md) |
+| 4 | Skull of Ratha | Astra confirmó las dos bolsas de Witch Hill y la del sótano de Witch House, incluidos los 100 gp. Un solo scout cobró las tres una vez y regresó con ellas. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-skull-of-ratha.md) |
+| 5 | Time Ring | Astra comprobó la entrada por la muralla, los tres premios de cobro único y el regreso. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-time-ring.md) |
+| 6 | Dragon Tower | Astra confirmó cinco subidas, los premios exactos de las dos bolsas, el cobro único y el regreso a la entrada de Shadowthorn. 79 pasos aprobados. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-dragon-tower.md) |
+| 7 | Heaven Blossom | Astra confirmó el descenso, una Heaven Blossom del barril de 8.60, el cobro único y el regreso a la entrada. 50 pasos aprobados. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-heaven-blossom.md) |
+| 8 | Longsword | Astra comprobó la pala, la cuerda y los tres cofres. La bolsa incluye el espejo, tres runas, la muñeca y 76 gp. 151 pasos aprobados. [Lote en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-caves.md) |
+| 9 | Orc Shaman | Astra confirmó dos descensos, la bolsa con tres premios, el cobro único y dos subidas con cuerda. 49 pasos aprobados. [Lote en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-caves.md) |
+| 10 | Orc Fortress | Astra comprobó dos descensos, el acceso por la puerta de nivel 40, tres premios de cobro único y el regreso a la superficie con el mismo scout en dos ejecuciones. [Lote en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-caves.md) |
+| 11 | Blood Herb | Astra comprobó el machete, la pala, el árbol de cobro único y el canje opcional con Wyda. 180 pasos aprobados. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-green-claw.md) |
+| 12 | Silver Brooch | Astra comprobó cuatro descensos, la bolsa con el broche y cinco gemas, el cobro único y el regreso. 171 pasos aprobados. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-green-claw.md) |
+
+**Cadenas con tramos en Venore.** Secret Service (AVIN con Uncle),
+Beggar Outfits (Hugo y Simon), The Thieves Guild, The Explorer Society,
+The Postman Missions, The Blessed Stake, The Ultimate Booze y Sam’s Old Backpack conservan
+sus fichas globales. En Sam’s Old Backpack, la obtención en Ulderek’s Rock
+se conecta con Thais y Kazordoon. [AVIN](https://tibia-wiki.com/8.60/en/quests/Secret_Service_Quest) · [Beggar Outfits](https://tibia-wiki.com/8.60/en/quests/Beggar_Outfits_Quest) · [Mochila de Sam](https://tibia-wiki.com/8.60/en/quests/Sams_Old_Backpack_Quest) · [The Ultimate Booze](https://tibia-wiki.com/8.60/en/quests/The_Ultimate_Booze_Quest)
+
+**Región vecina.** El bloque de Plains of Havoc y Outlaw Camp reúne
+Dreamer’s Challenge, The Outlaw Camp, The Demon Oak, The Pits of Inferno,
+Iron Helmet, Ornamented Shield, Isle of the Mists, Giant Smithhammer y
+Power Bolts. [Ubicaciones regionales](https://tibia.gg/en/wiki/venore) · [Índice de 8.60](https://tibia-wiki.com/8.60/en/quests)
+
+**Outlaw Camp, parcial.** Astra confirmó las llaves 3301–3304, el horno,
+el circuito del anillo, el quemador y su paso, la puerta 3304 y el cofre
+con Bright Sword y Red Gem de cobro único. Un scout llevó el barril
+original de la superficie hasta `32598,32200,8` después de probar la
+caída y recuperación con cuerda. Quedan la transferencia por la torre
+hasta el circuito y la variante de dos anillos.
+[Planes y pruebas](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-outlaw-barrel.md)
+
+**Iron Helmet.** Astra confirmó los seis objetos de la mochila, el
+cobro único y el regreso. La carta sellada del OTBM carece de texto.
+[Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-iron-helmet.md)
+
+**Isle of the Mists, parcial.** Astra comprobó el portal reservado
+a druids, las dos esmeraldas de cobro único y la vuelta a Plains of
+Havoc. Identificado el libro negro (Client ID 2821). Su contenedor exacto sigue pendiente. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-isle-of-the-mists.md)
+
+**Panpipe, en Jakundaf Desert.** Astra confirmó la llave 4055, la puerta, la
+bolsa con Panpipes, Power Ring y dos Small Amethysts y la salida al templo
+de Adrenius. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-panpipe.md)
+
+**Giant Smithhammer.** Astra confirmó la escalera del campamento, el martillo, el
+Talon y los 100 gp, con los tres cobros únicos y regreso a la superficie.
+[Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-poh.md)
+
+**Ornamented Shield.** Astra confirmó la bolsa de Krendorak con pala, pico y
+Destroy Field, y probó la bolsa roja, el paso cooperativo y su cierre tras
+retirar al ayudante. Con el paso cerrado, la cuerda y la reja llevan de vuelta
+a la sala de dragones. Queda pendiente la variante hacia Necromant House. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-poh-rewards.md)
+
+**Power Bolts.** La pila de huesos UID 9224 en `32818,32283,8` quedó en el OTBM
+ClientID y se verificó en NexaMap. Astra confirmó el libro con texto, los cinco Power Bolts y
+doce Burst Arrows, la Two Handed Sword de los huesos y el cobro único. El
+scout cruzó los dos portales y regresó con cuerda. [Prueba en Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/venore-poh-rewards.md)
+
+Rottin Wood (8.70), Thornfire (2011), Venore Daily Tasks y Goblin Merchant (9.80) son
+posteriores a 8.60. [Rottin Wood](https://tibia.gg/en/wiki/update-8-70) · [Thornfire](https://tibia.gg/en/wiki/thornfire-world-change) · [Venore Daily Tasks](https://tibia.gg/en/wiki/venore-daily-tasks) · [Goblin Merchant](https://tibia.gg/en/wiki/goblin-merchant)
+
+## Edron
+
+14 de 23 quests verificadas en Astra (60,9 %). Quedan 9 pendientes.
+[Ver conteo y fichas](Edron%208.60.md)
+
+El primer lote combina el acceso desde el castillo con las cuevas clásicas.
+Después de la península, conviene agrupar cinco quests de la cueva de
+orcos porque comparten la entrada, la pala y la cuerda. Los recorridos de
+Cyclopolis y Hero Cave quedan en un lote posterior.
+
+| Orden | Zona y quests de 8.60 | Estado y siguiente comprobación |
+| --- | --- | --- |
+| 1 | Península de goblins · Edron Goblin Quest | Recorrido desde el castillo, dos cobros únicos y regreso con cuerda verificados en Astra. 258 pasos aprobados. [Ficha y recorrido](../quest-research/edron.md#edron-goblin-quest) |
+| 2 | Cueva de orcos · Barbarian Axe, Berserker Treasure, Dark Armor, Poison Daggers y Shaman Treasure | Cinco quests verificadas. Palanca, seis cobros únicos y regreso a superficie en 775 pasos. [Ficha y coordenadas](../quest-research/edron.md#cueva-de-orcos--cinco-quests-verificadas) |
+| 3 | Cyclopolis · Behemoth | Verificada en Astra. Destroy Field y palanca, cinco rocas, puerta probada al nivel 79 y 80, cuatro premios y regreso a superficie. [Ficha y evidencia](../quest-research/edron.md#behemoth-quest--cyclopolis) |
+| 4 | Hero Cave · Demon Helmet y Annihilator | Demon Helmet verificada en una sesión de Astra, desde el cofre de la llave 6010 hasta el regreso con los tres premios. Annihilator verificada con cuatro scouts, combate, cuatro elecciones excluyentes y vuelta a superficie. [Demon Helmet](../quest-research/edron.md#demon-helmet-quest--hero-cave) · [Annihilator](../quest-research/edron.md#annihilator--hero-cave) |
+| 5 | Hero Cave · Parchment Room, Adorned UH Rune, Double Hero, Ring y Wedding Ring | Cinco scouts verificaron el acceso, ocho cobros únicos y el regreso a superficie. Parchment Room pasó la prueba del pico y de los cuatro Demons. [Pruebas en Astra](../quest-research/edron.md#cinco-quests-de-hero-cave) |
+
 ## Después de Rookgaard
 
 Tras validar Rookgaard, continuar con Senja como primera localidad pequeña.

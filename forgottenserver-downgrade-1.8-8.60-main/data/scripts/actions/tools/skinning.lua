@@ -126,6 +126,10 @@ local function getProductAmount(amount, bonuses)
 end
 
 function skinning.onUse(player, item, fromPosition, target, toPosition, isHotkey)
+	if item.itemid == 5908 and TibiaTales.collectNeutralMatter
+		and TibiaTales.collectNeutralMatter(player, target, toPosition) then
+		return true
+	end
 	local skin = config[item.itemid][target.itemid]
 	if not skin then
 		player:sendCancelMessage(RETURNVALUE_NOTPOSSIBLE)

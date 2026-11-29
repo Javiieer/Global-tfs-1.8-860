@@ -59,7 +59,7 @@ startMissionKeyword:addChildKeyword({ "yes" }, StdModule.say, { npcHandler = npc
 end)
 startMissionKeyword:addChildKeyword({ "" }, StdModule.say, { npcHandler = npcHandler, text = "It's your decision. I will ask the next believing mind that visits the temple of Banor's blood.", reset = true })
 
-local function addMissionKeyword(text, value, newValue, addItem)
+local function addMissionKeyword(text, value, newValue)
 	keywordHandler:addKeyword({ "mission" }, StdModule.say, { npcHandler = npcHandler, text = text }, function(player)
 		return player:getStorageValue(Storage.Quest.U8_1.RestInHallowedGround.Questline) == value
 	end, function(player)
@@ -67,17 +67,41 @@ local function addMissionKeyword(text, value, newValue, addItem)
 			player:setStorageValue(Storage.Quest.U8_1.RestInHallowedGround.Questline, newValue)
 		end
 
-		if addItem then
-			player:addItem(268, 5)
-			player:addItem(266, 5)
-		end
 	end)
 end
 
 addMissionKeyword("First of all, you have to find a way to enter the Isle of the Kings and get some holy water from the White Raven Monastery.", 1)
 addMissionKeyword("Have you heard about the unholy graveyard north of Edron? Go there and spill some holy water on every grave. Once you are done, come back to me.", 2, 3)
 addMissionKeyword("I feel that the spirits have not come to a rest yet. There must still be some graves left to sanctify.", 3)
-addMissionKeyword("I appreciate your help. May Banor be always on your side. Here, your reward is this package which contains five mana and five health potions.", 4, 5, true)
+keywordHandler:addKeyword({ "mission" }, function(cid)
+	local player = Player(cid)
+	if not player or not npcHandler:isFocused(cid) then
+		return false
+	end
+	local reward = Game.createItem(2853, 1)
+	if not reward then
+		return true
+	end
+	for _, potion in ipairs({ 268, 266 }) do
+		for i = 1, 5 do
+			if not reward:addItem(potion, 1) then
+				reward:remove()
+				return true
+			end
+		end
+	end
+	if player:addItemEx(reward, false) ~= RETURNVALUE_NOERROR then
+		reward:remove()
+		npcHandler:say("Make room for your potions and ask me again.", cid)
+		return true
+	end
+	player:setStorageValue(Storage.Quest.U8_1.RestInHallowedGround.Questline, 5)
+	npcHandler:say("I appreciate your help. May Banor be always on your side. Here, your reward is this package which contains five mana and five health potions.", cid)
+	return true
+end, nil, function(player)
+	return player:getStorageValue(Storage.Quest.U8_1.RestInHallowedGround.Questline) == 4
+end)
+addMissionKeyword("The graves are at peace. Thank you again for your help.", 5)
 
 keywordHandler:addKeyword({ "mission" }, StdModule.say, { npcHandler = npcHandler, text = "Your mission here on Tibia is to be polite and friendly. The gods will reward you, I promise!" })
 
