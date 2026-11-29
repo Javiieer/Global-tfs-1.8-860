@@ -1,0 +1,26 @@
+{
+  "quest": "Iron Helmet",
+  "status": "sin_verificar_requiere_humano",
+  "investigation_steps": [
+    "1. Usar tester_bot/otbm.py para leer data/world/OTMap-ClientID.otbm y buscar items con ID 3353 (Iron Helmet) o relacionados con sealed letter",
+    "2. Buscar en data/scripts/ y data/npc/ cualquier referencia a 'iron helmet', 'sealed letter', 'carta sellada' o quest NPC que entregue el casco",
+    "3. Consultar guías de Tibia 8.60 para la ruta clásica: https://tibia-wiki.com/8.60/en/quests/Iron_Helmet_Quest",
+    "4. Si se encuentra el cofre/spawn en el OTBM, documentar coordenadas, UID, AID y contenido",
+    "5. Decidir si se crea un script Lua dedicado o se documenta como pendiente de implementación humana"
+  ],
+  "otbm_search_targets": {
+    "item_id_3353": "Iron Helmet en spawns o cofres del mapa",
+    "sealed_letter": "Carta sellada como ítem de quest (buscar en NPCs y cofres)",
+    "quest_npc": "NPC que inicie o entregue la quest de Iron Helmet"
+  },
+  "script_creation_needed": true,
+  "verification_commands": [
+    "python tester_bot/otbm.py --inspect data/world/OTMap-ClientID.otbm --search-item 3353",
+    "grep -r 'iron helmet\\|sealed letter\\|carta sellada' data/scripts/ data/npc/ --include='*.lua'"
+  ],
+  "references": [
+    "https://tibia-wiki.com/8.60/en/quests/Iron_Helmet_Quest",
+    "https://www.tibiawiki.com.br/wiki/Iron_Helmet_Quest"
+  ],
+  "notes": "El modelo Ollama qwen2.5:0.5b generó un plan incompleto (script_creation_needed=false sin evidencia). Este plan fue revisado y corregido manualmente."
+}
