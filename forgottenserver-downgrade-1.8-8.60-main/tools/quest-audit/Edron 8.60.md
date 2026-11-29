@@ -34,10 +34,10 @@ salida tienen evidencia en Astra.
 | Troll Sabotage | Edron | [Verificada en Astra](../quest-research/edron.md#las-cinco-quests-pendientes). Vórtice, salto en los dos sentidos, collar, regreso y Elvenhair Rope. |
 | Rest in Hallowed Ground | Edron | [Verificada en Astra](../quest-research/edron.md#las-cinco-quests-pendientes). Agua de Costello, 15 tumbas, regreso a Amanda y las diez pociones. |
 | Sea of Light | Academia de Edron | [Verificada en Astra](../quest-research/edron.md#las-cinco-quests-pendientes). Lost Mines, Collector, salida de Vega y premio de Spectulus. |
-| Elemental Spheres | Academia de Edron | [Prueba parcial en Astra](../quest-research/edron.md#las-cinco-quests-pendientes). Entrada y cristales del Knight, grupo de cuatro y carga de máquinas. |
+| Elemental Spheres | Academia de Edron | [Verificada en Astra](../quest-research/edron.md#las-cinco-quests-pendientes). Cuatro esferas, Lord of the Elements, retorno y las cuatro recompensas de Arkulius. |
 
-**Avance de Edron al 28 de noviembre de 2026.** 22 de 23 verificadas
-(95,7 %) y Elemental Spheres con tramos pendientes.
+**Avance de Edron al 28 de noviembre de 2026.** 23 de 23 verificadas
+(100 %).
 
 Los premios menores y los nombres alternativos se cuentan una sola
 vez por ficha. Triple UH Rune se registra en Adorned UH Rune. Research
