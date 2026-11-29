@@ -2,33 +2,35 @@
 
 **Estado:** sin verificar — requiere investigación humana  
 **Referencia:** https://tibia-wiki.com/8.60/en/quests/Iron_Helmet_Quest  
-**Scripts:** Ninguno encontrado en `data/scripts/quests/` o `data/scripts/actions/`
+**Scripts:** Ninguno encontrado en `data/scripts/quests/` ni `data/scripts/actions/`
 
-## Situación actual
-No se encontró script dedicado para Iron Helmet Quest en:
-- `data/scripts/quests/alkurius/`
-- `data/scripts/actions/quests/`
-- `data/scripts/actions/others/`
+## Hallazgo en el OTBM
 
-El ítem Iron Helmet (ID 3353) aparece únicamente como ítem vendible en NPCs de tiendas.
+| Campo | Valor |
+|-------|-------|
+| Ítem | Iron Helmet (Client ID 3353) |
+| Posición | `32649, 31887, 9` |
+| AID | 0 (ninguno) |
+| UID | 0 (ninguno) |
+| Contexto | Spawn suelto sin acción de quest asociada |
+
+**Conclusión del OTBM:** El Iron Helmet aparece como spawn decorativo en el mapa, no como premio de quest con AID/UID. No hay script dedicado que gestione esta quest.
 
 ## Investigación requerida (humana)
-1. Buscar en el OTBM el cofre o spawn relacionado con Iron Helmet Quest
-2. Localizar la carta sellada (sealed letter) y su contenido histórico
-3. Determinar si existe un NPC que entrega la quest
-4. Verificar si el premio es Iron Helmet (3353) u otro ítem
 
-## Pasos propuestos para investigación
-1. Buscar en el OTBM objetos con AID/UID relacionados con "iron helmet" o "sealed letter"
-2. Consultar guías de Tibia 8.60 para la ruta clásica de esta quest
-3. Si no hay script, crear uno o documentar como pendiente de implementación
+1. **Buscar sealed letter:** Revisar si existe un ítem de carta sellada relacionado con Iron Helmet en otros lugares del OTBM
+2. **Consultar guías 8.60:** https://tibia-wiki.com/8.60/en/quests/Iron_Helmet_Quest para la ruta clásica
+3. **Determinar NPC:** Identificar si hay un NPC que inicie o entregue la quest
+4. **Decidir implementación:** Crear script Lua dedicado o documentar como contenido ausente
 
-## Pasos para probar en Astra (pendiente de definir tras investigación)
+## Pasos propuestos para prueba en Astra (pendiente de definir tras investigación)
+
 - TBD según resultado de la investigación humana
 
 ## Evidencia requerida
-- Coordenadas del cofre/spawn en el OTBM
-- Contenido histórico de la carta sellada
+
+- Coordenadas del cofre/spawn relacionado con la quest en el OTBM
+- Contenido histórico de la carta sellada (si existe)
 - Script de quest si se decide implementar
 
 ---
