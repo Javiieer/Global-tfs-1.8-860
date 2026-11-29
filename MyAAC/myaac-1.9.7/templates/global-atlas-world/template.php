@@ -76,11 +76,11 @@ $archive = $link('news/archive');
     <meta charset="utf-8">
     <?= template_place_holder('head_start') ?>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#151b16">
+    <meta name="theme-color" content="#0a1121">
     <?php if (!$worldPage && !$playPage && !$browserPage && !$streamsPage): ?>
         <link rel="stylesheet" href="<?= $e(BASE_URL . 'templates/kathrine/style.css') ?>">
     <?php endif; ?>
-    <link rel="stylesheet" href="<?= $assets ?>/assets/atlas.css?v=7">
+    <link rel="stylesheet" href="<?= $assets ?>/assets/atlas.css?v=13">
     <script src="<?= $e(BASE_URL . 'tools/basic.js') ?>"></script>
     <script src="<?= $assets ?>/assets/site-menu.js" defer></script>
     <?php if ($worldPage): ?>
@@ -97,17 +97,14 @@ $archive = $link('news/archive');
     <a class="skip-link" href="#contenido"><?= $t('Ir al contenido') ?></a>
     <header class="site-header" data-site-header>
         <div class="wrap header-inner">
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu"
+                aria-label="<?= $e($t('Menú')) ?>" data-menu-toggle hidden>
+                <span class="menu-icon" aria-hidden="true"></span><span class="menu-label"><?= $t('Menú') ?></span>
+            </button>
             <a class="brand" href="<?= $link('news') ?>">
-                <img class="brand-crest" src="<?= $e($crest) ?>" alt="" width="52" height="52">
-                <span class="brand-wordmark">Global <small>8.60</small></span>
+                <img class="brand-emblem" src="<?= $assets ?>/assets/astra-global-860.webp" alt="Astra Global 8.60" width="432" height="366">
             </a>
-            <div class="header-actions">
-                <a class="account-link" href="<?= $link('account/manage') ?>"><span><?= $logged ? $t('Mi cuenta') : $t('Entrar') ?></span></a>
-                <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu"
-                    aria-label="<?= $e($t('Menú')) ?>" data-menu-toggle hidden>
-                    <span class="menu-icon" aria-hidden="true"></span><span class="menu-label"><?= $t('Menú') ?></span>
-                </button>
-            </div>
+            <a class="account-link" href="<?= $link('account/manage') ?>"><?= $logged ? $t('Mi cuenta') : $t('Entrar') ?></a>
         </div>
         <div class="header-lower" id="site-menu" data-site-menu>
             <div class="wrap menu-inner">
@@ -131,8 +128,8 @@ $archive = $link('news/archive');
     <main id="contenido">
         <?php if ($home): ?>
             <section class="world-hero" aria-labelledby="world-title">
-                <img class="hero-art" src="<?= $assets ?>/assets/citadel-by-moonlight.webp" alt="" width="1680" height="700" fetchpriority="high">
-                <div class="hero-trim" aria-hidden="true"></div>
+                <img class="hero-art" src="<?= $assets ?>/assets/thais-by-moonlight.webp" alt="" width="1680" height="840" fetchpriority="high">
+                <div class="hero-trim" aria-hidden="true"><span class="hero-trim-corner"></span><span class="hero-trim-corner"></span></div>
                 <div class="wrap hero-inner">
                     <div class="hero-copy">
                         <p class="eyebrow"><?= $t('EL MUNDO CLÁSICO') ?></p>
@@ -228,7 +225,7 @@ $archive = $link('news/archive');
             <div class="footer-top">
                 <a class="footer-brand" href="<?= $link('news') ?>">
                     <img class="brand-crest" src="<?= $e($crest) ?>" alt="" width="30" height="30">
-                    <span>Global 8.60</span>
+                    <span>Astra · Global 8.60</span>
                 </a>
                 <div class="inline-links">
                     <a href="<?= $link('downloads') ?>"><?= $t('Descargas') ?></a>
