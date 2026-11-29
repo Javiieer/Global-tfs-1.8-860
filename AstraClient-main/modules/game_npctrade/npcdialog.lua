@@ -88,14 +88,7 @@ local function focusNpcDialogWidget(widget)
     return false
   end
 
-  widget:focus()
-  local child = widget
-  local parent = child:getParent()
-  while parent do
-    parent:focusChild(child, 1)
-    child = parent
-    parent = parent:getParent()
-  end
+  widget:recursiveFocus(KeyboardFocusReason)
   return true
 end
 
@@ -479,6 +472,14 @@ function initNpcDialog()
     error('NPC dialog UI is missing required widgets')
   end
 
+  npcDialogInput.onKeyDown = function(_, keyCode, modifiers)
+    if modifiers == KeyboardNoModifier and (keyCode == KeyEnter or keyCode == KeyNumEnter) then
+      sendNpcDialogInput()
+      return true
+    end
+    return false
+  end
+
   for _, data in ipairs(npcDialogButtons) do
     local button = g_ui.createWidget('NpcDialogQuickButton', buttonsPanel)
     local icon = button:getChildById('icon')
@@ -759,18 +760,8 @@ function tryHandleNpcDialogMessage(name, _, mode, text)
 end
 
 function sendNpcDialogText(text)
-  if not text or text == '' then
-    return
-  end
-
   local console = modules.game_console
-  if not console or not console.sendNpcMessage then
-    return
-  end
-
-  if not console.sendNpcMessage(text) then
-    return
-  end
+  return text and text ~= '' and console and console.sendNpcMessage and console.sendNpcMessage(text) or false
 end
 
 function sendNpcDialogInput()
@@ -778,10 +769,9 @@ function sendNpcDialogInput()
     return
   end
 
-  local text = npcDialogInput:getText()
-  if text and text ~= '' then
+  local text = npcDialogInput:getText():trim()
+  if sendNpcDialogText(text) and isWidgetAlive(npcDialogInput) then
     npcDialogInput:clearText()
-    sendNpcDialogText(text)
   end
 end
 

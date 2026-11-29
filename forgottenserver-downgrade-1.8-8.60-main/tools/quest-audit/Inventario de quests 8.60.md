@@ -2,7 +2,7 @@
 
 El corte histórico es la actualización 8.60 del 30 de junio de 2010. El recuento global del 25 de noviembre de 2026 incorpora las pruebas de Griffin Shield, las tres ramas de Demona y Barbarian Outfits del día 26. Las fichas incorporan las pruebas posteriores cuando están documentadas.
 
-**203 fichas en el inventario.** 25 con su mecánica central comprobada, 10 con avance comprobado, 50 con referencia local pendiente y 118 por ubicar en el servidor. El apéndice incluye eventos y grupos adicionales fuera de ese conteo.
+**Corte auditado del 28 de noviembre de 2026.** Hay 70 fichas con evidencia de la mecánica principal y 136 pendientes de cierre. El total de 206 reúne las 203 fichas de las tablas y tres fichas del seguimiento de Rookgaard. Las secciones de abajo conservan la agrupación histórica. Consultar el [recuento y los hallazgos actuales](Auditoría%20de%20cobertura%208.60.md).
 
 Una casilla ☑ marca una mecánica terminada según la evidencia disponible. Para cadenas, la casilla se marca tras probar entrada, requisitos, estado, premio y salida. Los recorridos con teletransporte directo solo acreditan los pasos observados. Un storage de Alkurius es una referencia de investigación; el estado persistente definitivo se verifica en Mateuz.
 
@@ -16,7 +16,7 @@ Durante la adaptación, cotejar requisitos, recorrido y premios con la guía de 
 
 ## Cierre prioritario
 
-- Senja y Triangle Tower ya tienen pruebas parciales. Hacer recorridos a pie y confirmar los accesos antes de cerrar.
+- Senja y Folda ya tienen recorrido verificado. Para Triangle Tower queda la prueba a pie del acceso, la palanca y el regreso.
 - Desert Dungeon requiere cuatro vocaciones conectadas.
 - El último recuento local de Edron está en el [seguimiento de Edron](Edron%208.60.md).
 - Mantener Crocodiles pendiente hasta verificar el disparador del jefe, el contador y el flujo en Mateuz.

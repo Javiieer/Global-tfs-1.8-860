@@ -39,6 +39,26 @@ test('auditor reads actual preload bytes and rejects injected private/unlisted c
   fs.writeFileSync(path.join(f.dist, '.env'), 'fictitious');
   assert.throws(() => audit(f.dist, f.policy), /publico inesperado/);
 });
+test('deferred sprites are required exactly once and checked against the source pack', t => {
+  const f = fixture(t);
+  const deferred = path.join(f.dist, 'tibia-860-sprites.data');
+  const source = path.join(f.root, 'source');
+  fs.mkdirSync(source);
+  for (const [name, bytes] of f.entries) fs.writeFileSync(path.join(source, path.basename(name)), bytes);
+
+  f.pack(f.entries.slice(0, 2));
+  assert.throws(() => audit(f.dist, f.policy, source, source), /obrigatorio ausente/);
+  fs.writeFileSync(deferred, 'spr');
+  const result = audit(f.dist, f.policy, source, source);
+  assert.equal(result.packageBytes, 14);
+  assert.equal(result.files[2].storage, 'deferred');
+
+  fs.writeFileSync(deferred, 'different');
+  assert.throws(() => audit(f.dist, f.policy, source, source), /diferido divergente/);
+  fs.writeFileSync(deferred, 'spr');
+  f.pack(f.entries);
+  assert.throws(() => audit(f.dist, f.policy, source, source), /diferido inesperado ou duplicado/);
+});
 test('explicit staging excludes new files and never modifies the source tree', t => {
   const f = fixture(t), source = path.join(f.root, 'source'), output = path.join(f.root, 'stage');
   fs.mkdirSync(source); fs.writeFileSync(path.join(source, 'init.lua'), 'return true');

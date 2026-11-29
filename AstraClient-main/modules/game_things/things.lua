@@ -26,6 +26,11 @@ function getLoadedDatPath()
   return loadedDatPath
 end
 
+function waitingForBrowserSprites()
+  return g_app and g_app.getOs and g_app.getOs() == 'browser'
+    and not g_resources.fileExists('/things/860/Tibia.spr')
+end
+
 function getMissing860Message()
   return tr('Please place the Tibia 8.60 asset files in data/things/860 (Tibia.dat and Tibia.spr).')
 end
@@ -89,7 +94,7 @@ local function invalidateAssetCache()
 end
 
 function load()
-  if loading then
+  if loading or waitingForBrowserSprites() then
     return
   end
 

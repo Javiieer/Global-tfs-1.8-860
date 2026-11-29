@@ -50,6 +50,33 @@ var Module = {
   }],
 
   onRuntimeInitialized: () => {
+    Module.astraMountSprites = (bytes, files) => {
+      const sprite = 'data/things/860/Tibia.spr';
+      const assets = files ?? [{ path: sprite, start: 0, end: bytes.byteLength }];
+      const battlePass = /^data\/images\/game\/battlepass\/map\/battlepass-background_[0-9]+\.png$/;
+      if (!Array.isArray(assets) || assets[0]?.path !== sprite)
+        throw new Error('Invalid game file index.');
+      const names = new Set();
+      let position = 0;
+      for (const file of assets) {
+        if (names.has(file.path) || (file.path !== sprite && !battlePass.test(file.path)) ||
+            file.start !== position || !Number.isSafeInteger(file.end) || file.end <= position || file.end > bytes.byteLength)
+          throw new Error('Invalid game file index.');
+        names.add(file.path);
+        position = file.end;
+      }
+      if (position !== bytes.byteLength) throw new Error('Incomplete game file index.');
+      const view = new Uint8Array(bytes);
+      // The Lua login checks for the SPR file, so mount it after the other art.
+      for (const file of [...assets.slice(1), assets[0]]) {
+        const slash = file.path.lastIndexOf('/');
+        const directory = '/' + file.path.slice(0, slash);
+        FS.mkdirTree(directory);
+        if (!FS.analyzePath('/' + file.path).exists) {
+          FS.createDataFile(directory, file.path.slice(slash + 1), view.subarray(file.start, file.end), true, false, true);
+        }
+      }
+    };
     AstraLauncher.runtimeInitialized();
     setAstraStatus('');
     Module.canvas.focus();

@@ -6,6 +6,26 @@ const crypto = require('node:crypto');
 const { spawnSync } = require('node:child_process');
 const forbidden = /(?:^|\/)(?:\.git|\.env(?:\.[^/]*)?|config\.otml|test-secret\.invalid|.*\.(?:pem|key|pfx|p12|sql|dump|bak|backup|log|tmp|old|psd|pdb|exe|dll|obj))$/i;
 const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
+const spritePath = 'data/things/860/Tibia.spr';
+const spriteBundle = 'tibia-860-sprites.data';
+const deferredIndex = 'tibia-860-sprites-index.json';
+const battlePassBackground = /^data\/images\/game\/battlepass\/map\/battlepass-background_[0-9]+\.png$/;
+const isDeferred = name => name === spritePath || battlePassBackground.test(name);
+function hashFile(file, start = 0, length = fs.statSync(file).size) {
+  const fd = fs.openSync(file, 'r');
+  const digest = crypto.createHash('sha256');
+  const buffer = Buffer.alloc(1024 * 1024);
+  try {
+    while (length > 0) {
+      const read = fs.readSync(fd, buffer, 0, Math.min(length, buffer.length), start);
+      if (!read) throw new Error('Leitura incompleta do pacote');
+      digest.update(buffer.subarray(0, read));
+      start += read;
+      length -= read;
+    }
+  } finally { fs.closeSync(fd); }
+  return digest.digest('hex');
+}
 function writeIfChanged(file, contents) {
   if (fs.existsSync(file) && fs.readFileSync(file, 'utf8') === contents) return;
   fs.writeFileSync(file, contents);
@@ -82,7 +102,7 @@ function canonicalOutput(target) {
   }
   return path.join(fs.realpathSync(existing), ...remaining);
 }
-function stage(root, policy, target, things) {
+function stage(root, policy, target, things, splitSprites = false) {
   const names = inventory(root, policy);
   const realRoot = fs.realpathSync(root) + path.sep;
   const output = canonicalOutput(target);
@@ -113,7 +133,8 @@ function stage(root, policy, target, things) {
     copyAsset(original, destination);
   }
   // Sem glob no linker: cada arquivo listado recebe seu proprio caminho virtual.
-  const virtual = [...names, ...policy.things.filter(n => fs.existsSync(path.join(things, n))).map(n => 'data/things/860/' + n)];
+  const virtual = [...names, ...policy.things.filter(n => fs.existsSync(path.join(things, n))).map(n => 'data/things/860/' + n)]
+    .filter(name => !splitSprites || !isDeferred(name));
   writeIfChanged(path.join(output, 'preload.rsp'), virtual.map(n => '--preload-file="' + path.join(output, n).replaceAll('\\', '/') + '@/' + n + '"').join('\n'));
   writeIfChanged(path.join(output, 'dependencies.cmake'), 'set(ASTRA_WASM_ASSET_FILES\n' +
     [...names.map(n => path.join(root, n)), ...policy.things.map(n => path.join(things, n)).filter(n => fs.existsSync(n))]
@@ -123,7 +144,7 @@ function stage(root, policy, target, things) {
 function audit(dist, policy, sourceRoot, thingsRoot) {
   const publicFiles = new Set(['astraclient.html', 'astraclient.js', 'astraclient.wasm', 'astraclient.data',
     'asset-manifest.json', 'browser-bundle-audit.json', 'config.js', 'runtime.js', 'security.js', 'bootstrap.js',
-    'asset-cache.js', 'launcher.js', 'launcher.css', 'launcher-background.png', 'astra-client-emblem.png']);
+    'asset-cache.js', 'launcher.js', 'launcher.css', 'launcher-background.png', 'astra-client-emblem.png', spriteBundle, deferredIndex]);
   for (const file of fs.readdirSync(dist)) {
     if (!publicFiles.has(file) || !fs.lstatSync(path.join(dist, file)).isFile())
       throw new Error('Arquivo publico inesperado: ' + file);
@@ -155,7 +176,29 @@ function audit(dist, policy, sourceRoot, thingsRoot) {
     seen.add(name); offset = entry.end;
   }
   if (offset !== bytes.length) throw new Error('Bytes nao descritos pelo indice');
-  for (const name of [...policy.files, 'data/things/860/Tibia.dat', 'data/things/860/Tibia.spr'])
+  const deferred = path.join(dist, spriteBundle);
+  const index = path.join(dist, deferredIndex);
+  if (!fs.existsSync(deferred) && fs.existsSync(index)) throw new Error('Indice sem pacote diferido');
+  if (fs.existsSync(deferred)) {
+    const total = fs.statSync(deferred).size;
+    const files = fs.existsSync(index) ? JSON.parse(fs.readFileSync(index, 'utf8')) : [{ path: spritePath, start: 0, end: total }];
+    let position = 0;
+    for (const file of files) {
+      const name = validName(file.path);
+      if (!allowed.has(name) || !isDeferred(name) || seen.has(name)) throw new Error('Asset diferido inesperado ou duplicado no pacote Web: ' + name);
+      if (file.start !== position || !Number.isSafeInteger(file.end) || file.end <= position || file.end > total)
+        throw new Error('Offsets invalidos no pacote diferido: ' + name);
+      const size = file.end - position;
+      const sha256 = hashFile(deferred, position, size);
+      if (sourceRoot && hashFile(name === spritePath ? path.join(thingsRoot, 'Tibia.spr') : path.join(sourceRoot, name)) !== sha256)
+        throw new Error('Conteudo diferido divergente da origem: ' + name);
+      report.push({ file: name, size, sha256, storage: 'deferred' });
+      seen.add(name);
+      position = file.end;
+    }
+    if (position !== total) throw new Error('Bytes nao descritos pelo indice diferido');
+  }
+  for (const name of [...policy.files, 'data/things/860/Tibia.dat', spritePath])
     if (!seen.has(name)) throw new Error('Arquivo permitido obrigatorio ausente: ' + name);
   return { schema: 1, packageBytes: bytes.length, packageSha256: hash(bytes), fileCount: report.length, files: report };
 }
@@ -173,14 +216,14 @@ function scan(root) {
 module.exports = { metadata, stage, audit, validName, secretFindings, scan, stagingDirectory };
 if (require.main === module) {
   try {
-    const [mode, root, policyFile, target, things] = process.argv.slice(2);
+    const [mode, root, policyFile, target, things, option] = process.argv.slice(2);
     if (mode === 'stage-path') { console.log(stagingDirectory(root, policyFile)); process.exit(0); }
     const policy = mode === 'scan' ? null : JSON.parse(fs.readFileSync(policyFile));
     if (mode === 'scan') {
       const findings = scan(path.resolve(root));
       console.log(JSON.stringify({ findings }, null, 2));
       if (findings.length) process.exitCode = 1;
-    } else if (mode === 'stage') console.log('Arquivos web permitidos: ' + stage(path.resolve(root), policy, target, things).length);
+    } else if (mode === 'stage') console.log('Arquivos web permitidos: ' + stage(path.resolve(root), policy, target, things, option === '--split-sprites').length);
     else if (mode === 'audit') {
       const report = audit(target, policy, root, things);
       fs.writeFileSync(path.join(target, 'browser-bundle-audit.json'), JSON.stringify(report, null, 2) + '\n');

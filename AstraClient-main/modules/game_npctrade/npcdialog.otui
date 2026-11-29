@@ -120,7 +120,8 @@ Window
     shift-navigation: true
     change-cursor-image: false
     max-length: 255
-    @onEnter: modules.game_npctrade.sendNpcDialogInput()
+    focusable: true
+    editable: true
 
   Button
     id: npcDialogChatMode

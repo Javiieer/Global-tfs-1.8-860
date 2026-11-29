@@ -7,6 +7,33 @@ local enableCountdown = false
 local countdownEndTime = os.time({year = 2025, month = 9, day = 04, hour = 19, min = 0, sec = 0})
 local boostedCreatureInfo = nil
 local boostedBossInfo = nil
+local preloadThingsEvent
+local previousPreloadFps
+local preloadFps = 12
+
+local function restorePreloadFps()
+  if previousPreloadFps ~= nil and g_app.getMaxFps() == preloadFps then
+    g_app.setMaxFps(previousPreloadFps)
+  end
+  previousPreloadFps = nil
+end
+
+local function preloadThings()
+  if modules.game_things.waitingForBrowserSprites() then
+    if previousPreloadFps == nil then
+      local current = g_app.getMaxFps()
+      if current == 0 or current > preloadFps then
+        previousPreloadFps = current
+        g_app.setMaxFps(preloadFps)
+      end
+    end
+    preloadThingsEvent = scheduleEvent(preloadThings, 500)
+    return
+  end
+  preloadThingsEvent = nil
+  modules.game_things.load()
+  restorePreloadFps()
+end
 
 local function getServerInfoByName(name)
   if Servers then
@@ -115,7 +142,7 @@ function onRun()
   g_game.setStringVersion(GameInfo.strVersion)
   g_game.setProtocolVersion(g_game.getClientProtocolVersion(G.clientVersion))
   -- Carrega os arquivos things (dat e spr)
-  addEvent(function() modules.game_things.load() end)
+  preloadThingsEvent = addEvent(preloadThings)
   -- requestHintsJson()
   updateStatus()
   requestScheduleJson()
@@ -140,6 +167,8 @@ function terminate()
   removeEvent(hintsUpdateEvent)
   removeEvent(hintsImgUpdateEvent)
   removeEvent(scheduleUpdateEvent)
+  removeEvent(preloadThingsEvent)
+  restorePreloadFps()
   if Cast then Cast.terminate() end
   background:destroy()
 

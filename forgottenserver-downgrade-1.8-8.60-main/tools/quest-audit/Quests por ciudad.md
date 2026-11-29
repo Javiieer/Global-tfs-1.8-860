@@ -244,8 +244,8 @@ posteriores a 8.60. [Rottin Wood](https://tibia.gg/en/wiki/update-8-70) · [Thor
 
 ## Edron
 
-14 de 23 quests verificadas en Astra (60,9 %). Quedan 9 pendientes.
-[Ver conteo y fichas](Edron%208.60.md)
+23 de 23 fichas del bloque de Edron con la mecánica principal verificada en Astra.
+[Ver conteo y fichas](Edron%208.60.md) · [Alcance de las pruebas](Auditoría%20de%20cobertura%208.60.md)
 
 El primer lote combina el acceso desde el castillo con las cuevas clásicas.
 Después de la península, conviene agrupar cinco quests de la cueva de
