@@ -1,0 +1,8 @@
+QUESTQA client READY cc0a9aae71e446999c74a1ac4c5dd6f3
+QUESTQA Rook Gift Cargo start 32101,32184,8
+QUESTQA Rook Gift Cargo Citizen outfit after relog male=nil female=3
+QUESTQA Rook Gift Cargo OK request Citizen outfit availability after relog position=32101,32184,8
+QUESTQA Rook Gift Cargo PASS position=32101,32184,8 health=185
+QUESTQA run cc0a9aae71e446999c74a1ac4c5dd6f3 CASE {"index":1,"status":"PASS","name":"Rook Gift Cargo","health":185,"task":"Citizen Backpack: addon persistence after relog","position":"32101,32184,8","role":"Rook Gift Cargo"}
+QUESTQA client FINISHED
+QUESTQA run cc0a9aae71e446999c74a1ac4c5dd6f3 END {"status":"PASS","failed":0,"expected":1,"passed":1}

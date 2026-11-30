@@ -1,0 +1,16 @@
+QUESTQA client READY 5478bfdfce134fca911c45ef5ad8f26c
+QUESTQA Rook Gift Cargo start 32101,32184,8
+QUESTQA Rook Gift Cargo Amber at 32101,32182,8
+QUESTQA Rook Gift Cargo OK approach Amber position=32101,32184,8
+QUESTQA Rook Gift Cargo Amber: Oh hello, nice to see you Rook Gift Cargo. Are you here to hear some stories of my {adventures} or do you need {help}?
+QUESTQA Rook Gift Cargo OK greet Amber position=32101,32184,8
+QUESTQA Rook Gift Cargo Amber: Just in time! Your backpack is finished. Here you go, I hope you like it.
+QUESTQA Rook Gift Cargo OK claim the finished backpack position=32101,32184,8
+QUESTQA Rook Gift Cargo Amber: Sorry, but I can only make one backpack per person, else I'd have to close my shop and open a leather manufactory.
+QUESTQA Rook Gift Cargo OK verify the backpack can only be claimed once position=32101,32184,8
+QUESTQA Rook Gift Cargo Citizen outfit availability male=nil female=3
+QUESTQA Rook Gift Cargo OK request Citizen outfit availability from server position=32101,32184,8
+QUESTQA Rook Gift Cargo PASS position=32101,32184,8 health=185
+QUESTQA run 5478bfdfce134fca911c45ef5ad8f26c CASE {"index":1,"health":185,"name":"Rook Gift Cargo","role":"Rook Gift Cargo","status":"PASS","position":"32101,32184,8","task":"Citizen Backpack: claim Addon 1"}
+QUESTQA client FINISHED
+QUESTQA run 5478bfdfce134fca911c45ef5ad8f26c END {"expected":1,"passed":1,"failed":0,"status":"PASS"}
