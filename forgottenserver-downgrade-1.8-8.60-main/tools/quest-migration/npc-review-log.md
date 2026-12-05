@@ -1088,3 +1088,22 @@ Referencias: [A Father’s Burden 8.60](https://tibia-wiki.com/8.60/en/quests/A_
 No se ejecutó Astra ni se modificó mapa. Tamoril es el primer hallazgo de este lote que confirma una presencia fuera de versión en el mapa QA; queda como acción de mapeo respaldada pendiente, no como spawn borrado.
 
 Conteo desde las 393 filas: 217 estáticas, 37 parciales, 69 sin alcance 8.60/no quest, 67 pendientes, 2 integrales pendientes y 1 sin XML.
+
+
+### 2026-12-05: lote V–Z (revisión estática)
+
+| NPC | Resultado | Estado |
+|---|---|---|
+| Virgil, Wentworth, Znozel | Solo banco/transferencias en sus handlers; sin misión ni recompensa de quest. | No aplica a migración de misiones. |
+| Willard | The Travelling Trader Mission 02: recepción/entrega del paquete y avance a Rashid. | Estático; probar objeto sellado y reporte en Astra. |
+| Willie | Studded Shield Quest: Banana (2676) por Studded Shield (2526), repetible con otra banana; versión histórica 6.0. | Estático; Astra pendiente. |
+| Xodet | Hechizos/servicios de tienda, sin objetivo o transición de quest. | No aplica a migración de misiones. |
+| Zedrulon the Fallen | Cleric de Roshamuul introducido en 10.30; no spawn en mapa QA. | Fuera de 8.60; no se borró automáticamente. |
+| Zirella | NPC tutorial de Rookgaard documentado desde 8.20; sus varias etapas sí caben en el alcance histórico. | Parcial; revisar diálogos/storages e indicaciones de mapa, no excluirla. |
+| Zizzle | Wrath of the Emperor Mission 08, storage 25→26 y questlog. | Estático; Astra pendiente. |
+| Zlak | Wrath of the Emperor Missions 05–07; gates y storages cotejados. | Estático; probar la cadena completa en Astra. |
+| Ztiss | New Frontier Mission 07→08, storages y salida hacia hidden boat cotejados. | Estático; validar la ruta y questlog en Astra. |
+
+Referencias: [Studded Shield Quest (6.0)](https://tibia.gg/en/wiki/studded-shield-quest), [The Travelling Trader Quest](https://raelam.tech/encyclopedia.php?lang=en&quest=the-travelling-trader-quest), [Zirella (8.20)](https://tibia.gg/en/wiki/zirella), [Zedrulon the Fallen (10.30)](https://tibia.gg/en/wiki/zedrulon-the-fallen), [Wrath of the Emperor 8.60](https://tibia-wiki.com/8.60/en/quests/Wrath_of_the_Emperor_Quest), [The New Frontier 8.60](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest).
+
+No se ejecutó Astra ni se modificó mapa. Conteo recalculado de 393 scripts fuente: 222 estáticos, 38 parciales, 74 no quest/fuera de alcance, 56 pendientes, 2 integrales pendientes y 1 no registrado. “Estático” no equivale a probado en juego.
