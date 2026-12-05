@@ -471,3 +471,10 @@ Se añadieron handlers TFS 1.8 en `data/scripts/actions/quests/explorer_society/
 
 - La guía histórica 8.60 confirma la entrega de cookies a diez NPCs. Se comparó solo esta etapa con Alkuriuis y Mateuz: aceptar `mission` en questline 30 da diez Exploding Cookies (fuente 8111 / Mateuz 130), avanza Mission10 a 1 y questline a 31; el reporte requiere las diez entregas y avanza Mission10 a 2 y questline a 32. Los NPC individuales registran su entrega y el achievement se obtiene al llegar al total de diez.
 - Esta revisión **no cierra la cadena completa de Bozo**: las otras diez misiones, consumos, storages, items, acciones enlazadas y premios siguen por revisar. Tampoco se ejecutó en Astra. Referencia: [What a Foolish Quest 8.60](https://tibia-wiki.com/8.60/en/quests/What_a_Foolish_Quest).
+
+
+### Awareness of the Emperor: Wrath of the Emperor, Missions 11-12
+
+- **Mission 11:** la guía 8.60 indica que, tras pedir misión y aceptar, se continúa por el teletransportador del mapa hacia la sala de los cuatro avatares y luego al encuentro final. Se quitó de Mateuz el `teleportTo(33360, 31397, 9)` que saltaba esa ruta y tres storages de acceso sin consumidores en el datapack (`AwarnessEmperor`, `Wote10`, `BossRoom`). Se mantienen los cambios oficiales `Questline=31` y `Mission11=1`.
+- **Mission 12:** al entregar el reporte final, Mateuz ahora registra `Mission12=0` junto a `Questline=33`, como el fuente Alkuriuis; así se reconoce el inicio de Just Rewards antes del diálogo y cobro con Izsh. Se eliminó también un `SleepingDragon=2` no consumido en el datapack.
+- **Validación:** revisión estática con [Wrath of the Emperor 8.60, Missions 11-12](https://tibia-wiki.com/8.60/en/quests/Wrath_of_the_Emperor_Quest) y el NPC fuente. No ejecutado en Astra: hay que verificar la ruta por el portal, el quest log, encuentro con Zalamon y handoff de Izsh.

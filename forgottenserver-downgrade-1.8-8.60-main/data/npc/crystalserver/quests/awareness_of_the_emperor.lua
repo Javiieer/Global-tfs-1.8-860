@@ -82,16 +82,11 @@ local function creatureSayCallback(npc, creature, type, message)
 				"I grant you three chests - filled to the lid with platinum coins, a house in the city in which you may reside, a set of the finest armor Zao has to offer, and a casket of never-ending mana. ...",
 				"Speak with magistrate Izsh in the ministry about your reward. And now leave before I change my mind!",
 			}, npc, creature)
-			player:setStorageValue(Storage.Quest.U8_6.WrathOfTheEmperor.TeleportAccess.SleepingDragon, 2)
 			player:setStorageValue(Storage.Quest.U8_6.WrathOfTheEmperor.Questline, 33)
+			player:setStorageValue(Storage.Quest.U8_6.WrathOfTheEmperor.Mission12, 0) -- Questlog, Wrath of the Emperor "Mission 12: Just Rewards"
 		end
 	elseif MsgContains(message, "yes") then
 		if npcHandler:getTopic(playerId) == 1 then
-			local player = Player(creature)
-			player:teleportTo(Position(33360, 31397, 9))
-			player:setStorageValue(Storage.Quest.U8_6.WrathOfTheEmperor.TeleportAccess.AwarnessEmperor, 1)
-			player:setStorageValue(Storage.Quest.U8_6.WrathOfTheEmperor.TeleportAccess.Wote10, 1)
-			player:setStorageValue(Storage.Quest.U8_6.WrathOfTheEmperor.TeleportAccess.BossRoom, 1)
 			player:setStorageValue(Storage.Quest.U8_6.WrathOfTheEmperor.Questline, 31)
 			player:setStorageValue(Storage.Quest.U8_6.WrathOfTheEmperor.Mission11, 1) --Questlog, Wrath of the Emperor "Mission 11: Payback Time"
 			npcHandler:say("So be it!", npc, creature)
