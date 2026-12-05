@@ -1147,7 +1147,7 @@ No se ejecutó Astra ni se cambió mapa. Recuento: 223 estáticas, 44 parciales,
 
 Referencias: [Sinatuki Quest 8.0 (Tibia-Wiki)](https://tibia-wiki.com/8.0/en/quests/Sinatuki_Quest), [Sinatuki Quest (TibiaGG)](https://tibia.gg/en/wiki/sinatuki-quest). El alcance de la interacción presupone completar Barbarian Test y The Ice Islands hasta Cure the Dogs, como indica la guía.
 
-No se ejecutó Astra, no se compiló el server y no se modificó el mapa. Conteo de las 393 filas fuente: 224 estáticas, 44 parciales, 85 sin quest 8.60/fuera de alcance, 37 pendientes de triage, 2 migraciones integrales pendientes y 1 fuente sin XML. La cifra del usuario de 384 no coincide con esta cola reproducible de 393 scripts y no debe usarse como cantidad de quests únicas.
+No se ejecutó Astra, no se compiló el server y no se modificó el mapa. Conteo histórico de las 393 filas fuente en ese lote: 224 estáticas, 44 parciales, 85 sin quest 8.60/fuera de alcance, 37 pendientes de triage, 2 migraciones integrales pendientes y 1 fuente sin XML. El recálculo posterior confirma 384 nombres distintos de NPC en esas 393 filas (hay handlers repetidos); ni las 393 filas ni los 384 NPCs son conteos de quests únicas.
 
 
 ### 2026-12-05: Topsy y Storkus (revisión estática)
