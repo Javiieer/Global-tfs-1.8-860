@@ -91,6 +91,9 @@ end
 local function canCookToday(player, lastInteractionKey)
 	local currentDate = os.time()
 	local lastInteractionDate = player:getStorageValue(lastInteractionKey)
+	if player:getStorageValue(Storage.Quest.U8_5.HotCuisineQuest.QuestStart) == 2 then
+		return lastInteractionDate == -1 or currentDate - lastInteractionDate >= 10 * 60
+	end
 
 	if lastInteractionDate == -1 then
 		return true
@@ -104,6 +107,13 @@ local function canCookToday(player, lastInteractionKey)
 	end
 
 	return false
+end
+
+local function getCookingCooldownMessage(player)
+	if player:getStorageValue(Storage.Quest.U8_5.HotCuisineQuest.QuestStart) == 2 then
+		return "You have cooked this dish recently. Please wait ten minutes before cooking it again."
+	end
+	return "It seems you have already cooked this dish this year. Please come back next year in August."
 end
 
 local function greetCallback(npc, creature)
@@ -274,7 +284,7 @@ local function creatureSayCallback(npc, creature, type, message)
 					npcHandler:setTopic(playerId, 0)
 				end
 			else
-				npcHandler:say("It seems you have already cooked this dish this year. Please come back next year in August.", npc, creature)
+				npcHandler:say(getCookingCooldownMessage(player), npc, creature)
 				npcHandler:setTopic(playerId, 0)
 			end
 		elseif npcHandler:getTopic(playerId) == 7 then
@@ -295,7 +305,7 @@ local function creatureSayCallback(npc, creature, type, message)
 					npcHandler:setTopic(playerId, 0)
 				end
 			else
-				npcHandler:say("It seems you have already cooked this dish this year. Please come back next year in August.", npc, creature)
+				npcHandler:say(getCookingCooldownMessage(player), npc, creature)
 				npcHandler:setTopic(playerId, 0)
 			end
 		elseif npcHandler:getTopic(playerId) == 9 then
@@ -317,7 +327,7 @@ local function creatureSayCallback(npc, creature, type, message)
 					npcHandler:setTopic(playerId, 0)
 				end
 			else
-				npcHandler:say("It seems you have already cooked this dish this year. Please come back next year in August.", npc, creature)
+				npcHandler:say(getCookingCooldownMessage(player), npc, creature)
 				npcHandler:setTopic(playerId, 0)
 			end
 		elseif npcHandler:getTopic(playerId) == 11 then
@@ -339,7 +349,7 @@ local function creatureSayCallback(npc, creature, type, message)
 					npcHandler:setTopic(playerId, 0)
 				end
 			else
-				npcHandler:say("It seems you have already cooked this dish this year. Please come back next year in August.", npc, creature)
+				npcHandler:say(getCookingCooldownMessage(player), npc, creature)
 				npcHandler:setTopic(playerId, 0)
 			end
 		elseif npcHandler:getTopic(playerId) == 13 then
@@ -361,7 +371,7 @@ local function creatureSayCallback(npc, creature, type, message)
 					npcHandler:setTopic(playerId, 0)
 				end
 			else
-				npcHandler:say("It seems you have already cooked this dish this year. Please come back next year in August.", npc, creature)
+				npcHandler:say(getCookingCooldownMessage(player), npc, creature)
 				npcHandler:setTopic(playerId, 0)
 			end
 		elseif npcHandler:getTopic(playerId) == 15 then
@@ -383,7 +393,7 @@ local function creatureSayCallback(npc, creature, type, message)
 					npcHandler:setTopic(playerId, 0)
 				end
 			else
-				npcHandler:say("It seems you have already cooked this dish this year. Please come back next year in August.", npc, creature)
+				npcHandler:say(getCookingCooldownMessage(player), npc, creature)
 				npcHandler:setTopic(playerId, 0)
 			end
 		elseif npcHandler:getTopic(playerId) == 17 then
@@ -406,7 +416,7 @@ local function creatureSayCallback(npc, creature, type, message)
 					npcHandler:setTopic(playerId, 0)
 				end
 			else
-				npcHandler:say("It seems you have already cooked this dish this year. Please come back next year in August.", npc, creature)
+				npcHandler:say(getCookingCooldownMessage(player), npc, creature)
 				npcHandler:setTopic(playerId, 0)
 			end
 		elseif npcHandler:getTopic(playerId) == 19 then
@@ -428,7 +438,7 @@ local function creatureSayCallback(npc, creature, type, message)
 					npcHandler:setTopic(playerId, 0)
 				end
 			else
-				npcHandler:say("It seems you have already cooked this dish this year. Please come back next year in August.", npc, creature)
+				npcHandler:say(getCookingCooldownMessage(player), npc, creature)
 				npcHandler:setTopic(playerId, 0)
 			end
 		elseif npcHandler:getTopic(playerId) == 21 then
@@ -450,7 +460,7 @@ local function creatureSayCallback(npc, creature, type, message)
 					npcHandler:setTopic(playerId, 0)
 				end
 			else
-				npcHandler:say("It seems you have already cooked this dish this year. Please come back next year in August.", npc, creature)
+				npcHandler:say(getCookingCooldownMessage(player), npc, creature)
 				npcHandler:setTopic(playerId, 0)
 			end
 		elseif npcHandler:getTopic(playerId) == 23 then
@@ -476,7 +486,7 @@ local function creatureSayCallback(npc, creature, type, message)
 					npcHandler:setTopic(playerId, 0)
 				end
 			else
-				npcHandler:say("It seems you have already cooked this dish this year. Please come back next year in August.", npc, creature)
+				npcHandler:say(getCookingCooldownMessage(player), npc, creature)
 				npcHandler:setTopic(playerId, 0)
 			end
 		elseif npcHandler:getTopic(playerId) == 25 then
@@ -500,7 +510,7 @@ local function creatureSayCallback(npc, creature, type, message)
 					npcHandler:setTopic(playerId, 0)
 				end
 			else
-				npcHandler:say("It seems you have already cooked this dish this year. Please come back next year in August.", npc, creature)
+				npcHandler:say(getCookingCooldownMessage(player), npc, creature)
 				npcHandler:setTopic(playerId, 0)
 			end
 		elseif npcHandler:getTopic(playerId) == 27 then
@@ -524,7 +534,7 @@ local function creatureSayCallback(npc, creature, type, message)
 					npcHandler:setTopic(playerId, 0)
 				end
 			else
-				npcHandler:say("It seems you have already cooked this dish this year. Please come back next year in August.", npc, creature)
+				npcHandler:say(getCookingCooldownMessage(player), npc, creature)
 				npcHandler:setTopic(playerId, 0)
 			end
 		elseif npcHandler:getTopic(playerId) == 29 then
@@ -547,7 +557,7 @@ local function creatureSayCallback(npc, creature, type, message)
 					npcHandler:setTopic(playerId, 0)
 				end
 			else
-				npcHandler:say("It seems you have already cooked this dish this year. Please come back next year in August.", npc, creature)
+				npcHandler:say(getCookingCooldownMessage(player), npc, creature)
 				npcHandler:setTopic(playerId, 0)
 			end
 		elseif npcHandler:getTopic(playerId) == 31 then
@@ -572,7 +582,7 @@ local function creatureSayCallback(npc, creature, type, message)
 					npcHandler:setTopic(playerId, 0)
 				end
 			else
-				npcHandler:say("It seems you have already cooked this dish this year. Please come back next year in August.", npc, creature)
+				npcHandler:say(getCookingCooldownMessage(player), npc, creature)
 				npcHandler:setTopic(playerId, 0)
 			end
 		end

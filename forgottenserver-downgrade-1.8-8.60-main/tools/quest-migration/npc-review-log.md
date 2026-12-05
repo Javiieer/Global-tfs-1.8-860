@@ -1406,6 +1406,14 @@ El corte histórico se cotejó con la guía: Hot Cuisine partió con diez platos
 
 Referencias: [Hot Cuisine Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Hot_Cuisine_Quest) y [Hot Cuisine Quest — resumen de 14 recetas históricas](https://www.tibiawiki.com.br/wiki/Hot_Cuisine_Quest).
 
+### Jean Pierre: cooldown histórico al repetir platos
+
+La guía 8.60 especifica dos límites distintos: durante el curso de 14 platos, los platos completados se repiten una vez al año; después de completar el curso, se puede escoger cualquier plato, y cada receta individual tiene cooldown de 10 minutos. `canCookToday` aplicaba el límite anual también cuando `QuestStart == 2`, por lo que nunca se podía repetir en el plazo histórico. Ahora se conserva la regla anual durante la progresión inicial y, tras completar el curso, la fecha guardada por receta se valida contra 600 segundos. El mensaje de rechazo distingue el cooldown de diez minutos del bloqueo anual.
+
+**Estado:** corrección estática del cooldown por estado; `git diff --check` sin errores. No se ejecutaron tests ni Astra. La lista de ingredientes completa, IDs y cantidades de los 14 platos, entrega sin pérdida por capacidad, efectos de cookbook, persistencia y recorrido normal siguen pendientes; Hot Cuisine permanece parcial.
+
+Referencia: [Hot Cuisine Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Hot_Cuisine_Quest), sección de Becoming Apprentice: dishes available once yearly after completion and each dish once every ten minutes.
+
 ### Tehlim y Rehon: transición de Royal Rescue requiere reconciliarse con el mapa
 
 El script fuente Alkuriuis ofrece en Tehlim la misión de rescate y, al aceptar, fija `RoyalRescue = 4`; Rehon después requiere el estado 4 y el objeto fuente 12662, y lo avanza a 5. La traducción de mapa/catálogo del proyecto asocia ese ID fuente con el Mateuz `prison cell key` 9172. En Mateuz, en cambio, Tehlim solo habla con estado 5 y lo cambia a 6; Rehon consume 9172 en estado 6 y avanza a 7, y Emperor Rehal asigna el inicio en 1.
