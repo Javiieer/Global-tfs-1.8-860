@@ -1356,3 +1356,11 @@ Reference: [The New Frontier Quest 8.60, Mission 05 — Leeland dialogue](https:
 - This is a scope correction for the named 8.60 NPC flow, based on the six-supporter requirement in the historical guide. Verify the canonical Angus route, Mission 05 count and Mortimer's remaining Explorer Society branches in Astra before marking either chain complete.
 
 Reference: [The New Frontier Quest 8.60, Mission 05 supporter list](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest). Static source/guide review only; no build or Astra run.
+
+### Angus: respuesta de reintento en Mission 05
+
+Al revisar el diálogo contra la guía histórica 8.60 se encontró una incoherencia en la oportunidad posterior a entregar `Map to the Unknown` (Mateuz item 10011): con el storage de respuesta `AngusKeyword == 2`, la palabra `impress` en topic 2 mostraba el rechazo de “barren isle”, pero acto seguido avanzaba `Mission05.Angus` a 3, el estado que cuenta el apoyo como conseguido. Se sustituyó ese texto por la respuesta positiva de `impress` que la guía documenta para Angus. El objeto y storage de recuperación no cambiaron; el rechazo de una palabra incorrecta sigue llevando al estado 2, que permite volver a ofrecer el mapa.
+
+**Estado:** diálogo y transición estáticamente coherentes para ese reintento. No se afirma completa Mission 05 ni Explorer Society: faltan probar en Astra los intentos iniciales y reintentos, el consumo del mapa, la persistencia, conteo con Ongulf y las demás ramas de Angus.
+
+Referencia: [The New Frontier Quest 8.60, Mission 05 — Angus](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest) (sección que especifica `impress` como respuesta exitosa y el flujo de `Map to the Unknown`).

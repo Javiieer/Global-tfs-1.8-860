@@ -92,7 +92,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 		elseif npcHandler:getTopic(playerId) == 2 then
 			if player:getStorageValue(TheNewFrontier.Mission05.Angus) == 1 then
-				npcHandler:say({ "For all I've heard, this is rather a barren isle than a whole new land. There are so many places to explore in this world, I won't send our best explorers on account of a rumour." }, npc, creature)
+				npcHandler:say("A whole new land is indeed very tempting. I can hardly imagine all the wonders that await us there. I doubt I could stop our explorers from going there even if I tried to.", npc, creature)
 				player:setStorageValue(TheNewFrontier.Mission05.Angus, 3)
 			end
 		end
