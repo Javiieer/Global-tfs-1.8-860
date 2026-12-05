@@ -453,3 +453,9 @@ Se añadieron handlers TFS 1.8 en `data/scripts/actions/quests/explorer_society/
 
 
 **Comprobación adicional de la referencia de Rapanaio:** el único action de la subcarpeta Evil Island revisado calienta el Worm Punisher al usarlo sobre el objeto crucible 8641 y lo deja matar cualquier criatura llamada `Rotworm`; no implementa el requisito oficial de calentar el martillo durante diez segundos, golpear seis Carrion Worms ni el castigo/reinicio por pegar al worm equivocado. Es código custom de Alkuriuis, no se trasladará literal. Los nombres Mateuz en `items.xml` confirman la traducción de catálogo: fuente Worm Punisher 10152 → Mateuz 9234; Heated Worm Punisher 10119 → 9201; Mechanical Fishing Rod 10223 → 9306; Mechanical Fish 10224/objeto equivalente → 9307; Nautical Map 10225 → 9308; Fan Club Membership Card 10308 → 9391. Para el mapa aún hace falta localizar el crisol, los Carrion Worms, cofres y rutas de barco en el OTBM Cliente ID.
+
+
+### Lote S: Simon the Beggar / Beggar Outfit
+
+- **Simon the Beggar:** la guía histórica 8.0 indica que los personajes femeninos reciben Gypsy Dress como primer addon y después pueden continuar con la misión del staff para el segundo addon. En Mateuz, el branch entregaba outfit 157 addon 1, pero no marcaba `BeggarOutfit=10` ni `BeggarFirstAddonDoor=1`; por eso la conversación del segundo addon quedaba bloqueada para mujeres. Al entregar el vestido, ahora registra ambos estados y envía el efecto visual, siguiendo el cierre equivalente para el primer addon.
+- **Estado de validación:** cambio y comparación estática con [Beggar Outfits Quest 8.0](https://tibia-wiki.com/8.0/en/quests/Beggar_Outfits_Quest). No ejecutado en Astra; falta verificar la conversación, outfit tras reloguear, inicio y entrega de la misión del staff, consumos y repetición.
