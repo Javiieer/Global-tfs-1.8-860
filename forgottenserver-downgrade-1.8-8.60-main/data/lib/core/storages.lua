@@ -28,6 +28,8 @@ PlayerStorageKeys = {
     isleOfEvilQuestline = 100159,
     -- Isle of Evil 8.50: Scutty's Carrion Worm task, independent of Rapanaio's stages.
     isleOfEvilWorms = 100160,
+    -- The Shattered Isles (7.8): Chondur's five separate pirate voodoo doll hand-ins.
+    chondurPirateVoodooDolls = 100163,
     -- To Appease the Mighty (8.1): remember which treaty fortresses were visited.
     toAppeaseUmarVisited = 100161,
     toAppeaseUbaidVisited = 100162,

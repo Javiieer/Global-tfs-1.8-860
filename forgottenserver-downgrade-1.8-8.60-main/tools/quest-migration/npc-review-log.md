@@ -912,11 +912,17 @@ La rama de Thais cubre TBI Missions 1–7, dentro de 8.60. Revisé los turn-ins 
 
 **Estado:** adaptación estática corregida; falta probar diálogo, cada entrega, repeticiones, mapa y quest log en Astra. Referencia: [Secret Service Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Secret_Service_Quest).
 
-### Chondur: corte 8.60 y revisión parcial
+### Chondur: Shaman Outfit, The Shattered Isles y Blessed Stake
 
-Se retiró del handler Mateuz el intercambio de Stampor y la montura, incluido su consumo de productos, porque Stampor Mount fue introducida en Update 8.70. Se conserva el contenido clásico visible en el handler: Shaman Outfit, The Shattered Isles y Friends and Traders. No cierro sus mecánicas todavía: falta comparar en detalle estados de reputación, Counterspell, entrega de Pirate Voodoo Dolls, Blessed Stake, cantidades/IDs de addons y repetición contra fuente y guía. No se ejecutó Astra.
+Cerré la revisión estática de las ramas de misión de Chondur con el script Alkuriuis, el handler Mateuz, los IDs de `data/items/items.xml` y las guías históricas.
 
-Referencia: [Stampor Mount (Update 8.70)](https://tibia.gg/en/wiki/stampor-mount), [Shaman Outfits Quest](https://tibia-wiki.com/8.60/en/quests/Shaman_Outfits_Quest), [The Shattered Isles](https://tibia-wiki.com/8.60/en/quests/The_Shattered_Isles), [The Blessed Stake](https://tibia-wiki.com/8.60/en/quests/The_Blessed_Stake).
+- **Shaman Outfit:** el addon requiere el atuendo base y progresa por las dos tareas originales: 1 Mandrake + 5 Voodoo Dolls para el staff; luego 5 Tribal Masks + 5 Banana Staves para la máscara. Eliminé el gate personalizado de The Counterspell, Djinn in Love y reputación de Sabrehaven, y limité el inicio y los dos turn-ins a sus etapas activas para impedir reclamar por saltarse la tarea. Se retiró `Way of the Shaman`, ya que el logro se incorporó en 8.62; los dos addons permanecen dentro de 8.60.
+- **The Shattered Isles:** Chondur inicia la etapa de reputación 10→11 y luego acepta **una** Pirate Voodoo Doll por confirmación, cinco veces; un storage dedicado cuenta las entregas y solo la quinta cierra la maldición y avanza reputación 11→12. Así el contador no adelanta la reputación compartida que Duncan y Raymond usan para abrir misiones posteriores. Esta secuencia coincide con la guía 8.60, que describe cinco misiones breves de una muñeca cada una. También se conserva la secuencia del Counterspell: Spellbook, confirmación, Dead Chicken, Dead Rat y Dead Sheep. Los IDs Mateuz 4330, 3994 y 4095 corresponden a Dead Chicken, Dead Rat y Dead Sheep.
+- **Blessed Stake:** separé la segunda mención de `stake` del cobro: ahora pregunta si desea recibir la oración; `yes` valida la etapa, Wooden Stake y enfriamiento. El Blessed Wooden Stake se entrega antes de consumir el Wooden Stake y de iniciar los siete días, por lo que una falta de capacidad permite reintentar sin perder el material. El logro `Blessed!` se conserva en la etapa original 8.60.
+
+**Estado:** revisión estática cerrada, sin prueba Astra. Pendiente comprobar diálogo en juego, cinco entregas y contador tras relog, requisitos/consumos, estados persistentes, addon de ambos sexos, premio con capacidad llena, repetición y cooldown; además, los portales/acciones del mapa de The Shattered Isles requieren validación por separado.
+
+Referencias: [Chondur Alkuriuis](https://github.com/Javiieer/RealMap-Global-860-darktibia/blob/main/data/npc/scripts/Chondur.lua), [Shaman Outfits Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Shaman_Outfits_Quest), [Shaman Outfit 8.60](https://tibia-wiki.com/8.60/es/Outfits/Shaman), [The Shattered Isles 8.60](https://tibia-wiki.com/8.60/en/quests/The_Shattered_Isles_Quest), [The Blessed Stake](https://tibia-wiki.com/8.0/en/quests/The_Blessed_Stake_Quest), [Way of the Shaman: añadido en 8.62](https://tibia-wiki.com/15.00/en/Achievements/Way_of_the_Shaman).
 
 ### Banshee Queen: Wizard Outfit addon 1
 
