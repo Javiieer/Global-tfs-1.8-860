@@ -815,3 +815,11 @@ Ambas cadenas pertenecen al corte 8.60 (An Uneasy Alliance, Update 8.54). El han
 **Estado:** parcial; verificar acciones/storages del mapa Cliente ID y eventos faltantes antes de considerar completos el combate cronometrado, la primera misión de An Uneasy Alliance, el scrying device y el cobro del tomo. Astra no ejecutado.
 
 Referencias: [The New Frontier Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest), [An Uneasy Alliance Quest 8.60](https://tibia-wiki.com/8.60/en/quests/An_Uneasy_Alliance).
+
+### Dalbrect: acceso y viaje a Isle of the Kings
+
+El handoff de White Raven Monastery queda cotejado estáticamente. El source usa el Family Brooch `2318`, que corresponde por nombre a Mateuz `3205`; el destino de barco y la tarifa de 10 gp son iguales. Mateuz consume una pieza tras dos confirmaciones, registra el acceso en el quest KV por jugador y permite volver a viajar pagando de nuevo. No se ve una repetición gratuita ni un segundo cobro del brooch.
+
+**Estado:** NPC revisado; Astra pendiente para pago, destino, repetición del viaje, compatibilidad de las puertas de la isla con el nuevo quest KV y quest log.
+
+Referencia: [The White Raven Monastery Quest 8.0](https://tibia-wiki.com/8.0/en/quests/The_White_Raven_Monastery_Quest).
