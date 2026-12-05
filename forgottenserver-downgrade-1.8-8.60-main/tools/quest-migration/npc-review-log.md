@@ -822,6 +822,16 @@ Ambas cadenas pertenecen al corte 8.60 (An Uneasy Alliance, Update 8.54). El han
 
 Referencias: [The New Frontier Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest), [An Uneasy Alliance Quest 8.60](https://tibia-wiki.com/8.60/en/quests/An_Uneasy_Alliance).
 
+### Hairycles: The Ape City, Shaman Outfit y entrega WAFQ
+
+Revisión estática del NPC de Mateuz frente a la guía histórica 8.60 y al candidato Alkuriuis. La guía 8.60 confirma las nueve misiones principales de The Ape City; el handler Mateuz conserva la cadena secuencial por Questline y separa los gates de Whisper Moss, Parchment Decyphering, los tres casks, Holy Ape Hair y Snake Destroyer. Se revisaron además la misión de Shaman Outfit tras Questline 18, el requisito de entrega única de cookie de What a Foolish Quest (Questline 31) y el permiso de trade tras completar la amistad. Estas ramas son compatibles con el alcance 8.60; no se encontraron ramas post-8.60 dentro de este handler.
+
+La aceptación de misiones actualiza storages/puertas; los hand-ins de Whisper Moss, cough syrup, parchment, Hydra Egg, Witches' Cap y Holy Ape Hair validan y consumen el item requerido antes de avanzar. Para pérdida del parchment, el diálogo ofrece la vía de reposición solo si el jugador tenía el marcador de obtención. La misión final entrega Snake Destroyer y espera el storage de destrucción para cerrar la quest. La rama de cookie registra la entrega una vez por personaje. El handler no realiza por sí solo los eventos del mapa que registran la lectura del obelisk, los casks, el pelo de Bong o la destrucción del monumento; las llaves/puertas y estos eventos necesitan auditoría separada de acciones del datapack y mapa Cliente ID.
+
+**Estado:** cadena NPC estáticamente revisada contra 8.60; sin cambios de código porque esta revisión no ha demostrado un defecto en el handoff. Mecanismos de mapa y Astra siguen pendientes; no se considera quest funcionalmente terminada.
+
+Referencia histórica: [The Ape City Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Ape_City), misiones 4–9 y sus handoffs.
+
 ### Dalbrect: acceso y viaje a Isle of the Kings
 
 El handoff de White Raven Monastery queda cotejado estáticamente. El source usa el Family Brooch `2318`, que corresponde por nombre a Mateuz `3205`; el destino de barco y la tarifa de 10 gp son iguales. Mateuz consume una pieza tras dos confirmaciones, registra el acceso en el quest KV por jugador y permite volver a viajar pagando de nuevo. No se ve una repetición gratuita ni un segundo cobro del brooch.
