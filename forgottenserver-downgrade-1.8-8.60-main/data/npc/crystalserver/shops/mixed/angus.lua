@@ -74,28 +74,23 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("You bring up this topic again? I don't think our talks make any sense unless you prove that you are a supporter of science. Do you have some proof for your dedication to science?", npc, creature)
 			npcHandler:setTopic(playerId, 35)
 		end
-	elseif MsgContains(message, "bluff") and player:getStorageValue(TheNewFrontier.Mission05.AngusKeyword) == 1 and player:getStorageValue(TheNewFrontier.Questline) == 14 and player:getStorageValue(TheNewFrontier.Mission05.Angus) == 1 then
-		if npcHandler:getTopic(playerId) == 1 or npcHandler:getTopic(playerId) == 2 then
-			if player:getStorageValue(TheNewFrontier.Mission05.Angus) == 1 then
-				npcHandler:say({
-					"Those stories are just amazing! Men with faces on their stomach instead of heads you say? And hens that lay golden eggs? Whereas, most amazing is this fountain of youth you've mentioned! ...",
-					"I'll immediately send some of our most dedicated explorers to check those things out!",
-				}, npc, creature)
-				player:setStorageValue(TheNewFrontier.Mission05.Angus, 3)
-			end
+	elseif
+		(MsgContains(message, "bluff") or MsgContains(message, "impress") or MsgContains(message, "threaten"))
+		and player:getStorageValue(TheNewFrontier.Questline) == 14
+		and player:getStorageValue(TheNewFrontier.Mission05.Angus) == 1
+		and (npcHandler:getTopic(playerId) == 1 or npcHandler:getTopic(playerId) == 2)
+	then
+		if MsgContains(message, "bluff") then
+			npcHandler:say({
+				"Those stories are just amazing! Men with faces on their stomach instead of heads you say? And hens that lay golden eggs? Whereas, most amazing is this fountain of youth you've mentioned! ...",
+				"I'll immediately send some of our most dedicated explorers to check those things out!",
+			}, npc, creature)
+		elseif MsgContains(message, "impress") then
+			npcHandler:say("A whole new land is indeed very tempting. I can hardly imagine all the wonders that await us there. I doubt I could stop our explorers from going there even if I tried to.", npc, creature)
+		else
+			npcHandler:say("Well, of course we can't allow some amateurs to surpass us in our efforts to explore the land. I think it is mandatory to be ahead of anyone else, and I'll send some of our finest explorers to this strange new land.", npc, creature)
 		end
-	elseif MsgContains(message, "impress") and player:getStorageValue(TheNewFrontier.Mission05.AngusKeyword) == 2 and player:getStorageValue(TheNewFrontier.Questline) == 14 and player:getStorageValue(TheNewFrontier.Mission05.Angus) == 1 then
-		if npcHandler:getTopic(playerId) == 1 then
-			if player:getStorageValue(TheNewFrontier.Mission05.Angus) == 1 then
-				npcHandler:say("A whole new land is indeed very tempting. I can hardly imagine all the wonders that await us there. I doubt I could stop our explorers from going there even if I tried to.", npc, creature)
-				player:setStorageValue(TheNewFrontier.Mission05.Angus, 3)
-			end
-		elseif npcHandler:getTopic(playerId) == 2 then
-			if player:getStorageValue(TheNewFrontier.Mission05.Angus) == 1 then
-				npcHandler:say("A whole new land is indeed very tempting. I can hardly imagine all the wonders that await us there. I doubt I could stop our explorers from going there even if I tried to.", npc, creature)
-				player:setStorageValue(TheNewFrontier.Mission05.Angus, 3)
-			end
-		end
+		player:setStorageValue(TheNewFrontier.Mission05.Angus, 3)
 		-- The New Frontier End
 		-- Mission Check
 	elseif MsgContains(message, "mission") then

@@ -1381,6 +1381,12 @@ Al revisar el diálogo contra la guía histórica 8.60 se encontró una incohere
 
 Referencia: [The New Frontier Quest 8.60, Mission 05 — Angus](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest) (sección que especifica `impress` como respuesta exitosa y el flujo de `Map to the Unknown`).
 
+**Corrección estática adicional (2026-12-05).** Angus ahora acepta las tres respuestas que la guía 8.60 lista como válidas (`bluff`, `impress`, `threaten`) cuando Mission05.Angus está activa y la conversación está en topic de negociación/reintento. Se eliminó la lectura/escritura de `Mission05.AngusKeyword`: no existe definición de esa storage en `data`, por lo que el handler dependía de un campo no declarado y Ongulf aleatorizaba una opción que bloqueaba respuestas históricamente válidas. Cada una de las tres respuestas usa su texto de éxito y avanza Angus a estado 3. No se alteró el reintento de respuesta incorrecta ni el consumo de `Map to the Unknown`.
+
+**Estado actualizado:** el inicio, las tres respuestas correctas y el texto de reintento quedan coherentes estáticamente con la guía 8.60. Astra aún debe confirmar el storage Mission05 y el contador al reportar a Ongulf; la cadena completa de The New Frontier y Explorer Society no está concluida.
+
+Referencia: [The New Frontier Quest 8.60, Mission 05 — Angus](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest), diálogo de Angus: bluff, impress y threaten.
+
 ### Jean Pierre: validación de ingredientes al repetir recetas
 
 El handler Mateuz contiene 14 índices de receta y, al concluir el curso, deja `CurrentDish` en 15 como estado de curso completado. Sin embargo, el NPC también permite volver a elegir cualquier plato. En esos diálogos la función de entrega consultaba `ingredients[CurrentDish]`, por lo que el plato seleccionado no se correspondía con el índice 15 y no se evaluaba/consumía su lista correcta. Ahora la función recibe el índice derivado del topic de confirmación (topics 5, 7, ... 31 corresponden a recetas 1–14), valida que la tabla exista, comprueba todos los ingredientes antes de consumirlos y retira únicamente la lista del plato confirmado. Además, los selectores ahora dejan elegir otros platos solo con `QuestStart == 2`; durante la primera vuelta solo se activa la receta del topic de progreso actual. Quité también la escritura anticipada de `CurrentDish = 14` al preguntar por Sweet Mangonaise Elixir, que permitía alterar el storage del curso antes de cocinarlo. No cambia las recompensas ni el curso secuencial normal.
