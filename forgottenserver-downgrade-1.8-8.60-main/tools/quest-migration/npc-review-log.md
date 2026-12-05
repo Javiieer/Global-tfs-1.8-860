@@ -1531,3 +1531,13 @@ La transcripción 8.60 muestra tres respuestas que dan apoyo: `flatter`, `impres
 **Estado:** adaptación estática de las respuestas y del gate de fallo; Astra pendiente para probar los seis argumentos, frases ajenas al diálogo, recompensa de disculpa, storage y reporte a Ongulf. Mission 05 no se declara concluida: faltan pruebas de todos los NPCs y del contador de seis apoyos.
 
 Referencia: [The New Frontier Quest 8.60, Mission 05 — King Tibianus](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest). Item de recuperación confirmado en `data/items/items.xml`: 10009 `flask of crown polisher`.
+
+### Leeland: cerrar y recuperar de forma coherente Mission 05
+
+El handler tenía tres defectos de estado: las condiciones `or` sin agrupar permitían que `impress` o `reason` saltaran sus gates; tras un acierto o fallo el topic quedaba en 1; y un fallo inicial usando `reason`/`flatter` no movía `LeelandKeyword` al segundo conjunto, por lo que el Soul Contract podía devolverte al mismo reto sin acceso a la alternativa documentada. Además, el saludo de `farmine` trataba el estado completado como una invitación para volver a intentar.
+
+Reorganicé el flujo por etapa: solo se aceptan argumentos de negociación dentro de Questline 14, `Mission05.Leeland == 1` y topic 1. El primer conjunto conserva keyword 1/2: keyword 1 admite `impress`/`plea`; si falla cualquier argumento válido se marca estado 2 y se sortea keyword 3/4 para el intento recuperado. El segundo conjunto admite `reason` para 3 y `flatter` para 4; si falla, mantiene esa alternativa para el siguiente intento. El fallo pide disculpa/regalo y cierra topic; el éxito conserva respuestas históricas específicas, marca estado 3 y cierra topic. Tras completar, `farmine` solo confirma que Leeland ya mandó apoyo. El `yes` de topic 2 sigue consumiendo un Soul Contract Mateuz 10028 y solo reinicia un intento fallido.
+
+**Estado:** lógica de conversación y storages revisada estáticamente; Astra pendiente para ambos grupos aleatorios, fallos/recuperación con Soul Contract, éxito persistente, no repetición y reporte a Ongulf. No se marca la cadena completa.
+
+Referencia: [The New Frontier Quest 8.60, Mission 05 — Leeland](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest). No se cambió el objeto ni el mapa.

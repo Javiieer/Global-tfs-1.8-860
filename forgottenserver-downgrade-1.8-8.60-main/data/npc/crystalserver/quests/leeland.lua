@@ -62,39 +62,16 @@ local function creatureSayCallback(npc, creature, type, message)
 
 	-- The New Frontier
 	if MsgContains(message, "farmine") and player:getStorageValue(TheNewFrontier.Questline) == 14 then
-		if player:getStorageValue(TheNewFrontier.Mission05.Leeland) == 1 then
+		local leelandState = player:getStorageValue(TheNewFrontier.Mission05.Leeland)
+		if leelandState == 1 then
 			npcHandler:say("Oh yes, that project the whole dwarven community is so excited about. I guess I already know why you are here, but speak up.", npc, creature)
 			npcHandler:setTopic(playerId, 1)
-		else
+		elseif leelandState == 2 then
 			npcHandler:say("Oh yes, that project the whole dwarven community is so excited about. I guess I already know why you are here, but speak up. Do you want to try again?", npc, creature)
 			npcHandler:setTopic(playerId, 2)
-		end
-	elseif MsgContains(message, "impress") or MsgContains(message, "plea") and player:getStorageValue(TheNewFrontier.Mission05.LeelandKeyword) <= 2 and player:getStorageValue(TheNewFrontier.Mission05.Leeland) == 1 then
-		if npcHandler:getTopic(playerId) == 1 then
-			if player:getStorageValue(TheNewFrontier.Mission05.LeelandKeyword) == 1 then
-				if MsgContains(message, "impress") then
-					npcHandler:say("Well, there might be some profit in this project. I'll convince my fellow traders to help you out. For a modest fee, we'll take the ungrateful reselling in our capable hands.", npc, creature)
-				else
-					npcHandler:say("Your pathetic whimpering amuses me. For this I grant you my assistance. But listen, one day I'll ask you to return this favour. From now on, you owe me one.", npc, creature)
-				end
-				player:setStorageValue(TheNewFrontier.Mission05.Leeland, 3)
-			else
-				npcHandler:say("Wrong Word.", npc, creature)
-				player:setStorageValue(TheNewFrontier.Mission05.LeelandKeyword, math.random(3, 4))
-				player:setStorageValue(TheNewFrontier.Mission05.Leeland, 2)
-			end
-		end
-	elseif MsgContains(message, "reason") or MsgContains(message, "flatter") and player:getStorageValue(TheNewFrontier.Mission05.LeelandKeyword) > 2 and player:getStorageValue(TheNewFrontier.Mission05.LeelandKeyword) <= 4 and player:getStorageValue(TheNewFrontier.Mission05.Leeland) == 1 then
-		if npcHandler:getTopic(playerId) == 1 then
-			if MsgContains(message, "reason") and player:getStorageValue(TheNewFrontier.Mission05.LeelandKeyword) == 3 then
-				npcHandler:say("The idea of a promising market and new resources suits us quite well. I think it is reasonable to send some assistance.", npc, creature)
-				player:setStorageValue(TheNewFrontier.Mission05.Leeland, 3)
-			elseif MsgContains(message, "flatter") and player:getStorageValue(TheNewFrontier.Mission05.LeelandKeyword) == 4 then
-				npcHandler:say("Oh yes, that project the whole dwarven community is so excited about. I guess I already know why you are here, but speak up.", npc, creature)
-				player:setStorageValue(TheNewFrontier.Mission05.Leeland, 3)
-			else
-				player:setStorageValue(TheNewFrontier.Mission05.Leeland, 2)
-			end
+		elseif leelandState == 3 then
+			npcHandler:say("I have already sent support to our allies in Farmine. Thank you for helping them.", npc, creature)
+			npcHandler:setTopic(playerId, 0)
 		end
 	elseif MsgContains(message, "yes") then
 		if npcHandler:getTopic(playerId) == 2 then
@@ -104,11 +81,35 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:setTopic(playerId, 1)
 			end
 		end
-	else
-		if player:getStorageValue(TheNewFrontier.Questline) == 14 and player:getStorageValue(TheNewFrontier.Mission05.Leeland) == 1 then
-			npcHandler:say("I don't think that's a very convincing argument. I have nothing more to say about {farmine}.", npc, creature)
+	elseif player:getStorageValue(TheNewFrontier.Questline) == 14
+		and player:getStorageValue(TheNewFrontier.Mission05.Leeland) == 1
+		and npcHandler:getTopic(playerId) == 1
+		and (MsgContains(message, "impress") or MsgContains(message, "plea") or MsgContains(message, "reason") or MsgContains(message, "flatter") or MsgContains(message, "bluff") or MsgContains(message, "threaten"))
+	then
+		local keywordState = player:getStorageValue(TheNewFrontier.Mission05.LeelandKeyword)
+		local success = (keywordState == 1 and (MsgContains(message, "impress") or MsgContains(message, "plea")))
+			or (keywordState == 3 and MsgContains(message, "reason"))
+			or (keywordState == 4 and MsgContains(message, "flatter"))
+
+		if success then
+			if MsgContains(message, "impress") then
+				npcHandler:say("Well, there might be some profit in this project. I'll convince my fellow traders to help you out. For a modest fee, we'll take the ungrateful reselling in our capable hands.", npc, creature)
+			elseif MsgContains(message, "plea") then
+				npcHandler:say("Your pathetic whimpering amuses me. For this I grant you my assistance. But listen, one day I'll ask you to return this favour. From now on, you owe me one.", npc, creature)
+			elseif MsgContains(message, "reason") then
+				npcHandler:say("The idea of a promising market and new resources suits us quite well. I think it is reasonable to send some assistance.", npc, creature)
+			else
+				npcHandler:say("Oh yes, that project the whole dwarven community is so excited about. I guess I already know why you are here, but speak up.", npc, creature)
+			end
+			player:setStorageValue(TheNewFrontier.Mission05.Leeland, 3)
+		else
+			npcHandler:say("Wrong word. You better have a present to soothe my anger before we continue.", npc, creature)
+			if keywordState <= 2 then
+				player:setStorageValue(TheNewFrontier.Mission05.LeelandKeyword, math.random(3, 4))
+			end
 			player:setStorageValue(TheNewFrontier.Mission05.Leeland, 2)
 		end
+		npcHandler:setTopic(playerId, 0)
 	end
 	return true
 end
