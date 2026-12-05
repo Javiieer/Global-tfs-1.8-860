@@ -869,3 +869,15 @@ Seagull conserva rutas clásicas y el gate de Searoutes Around Yalahar; se retir
 Waverider se cotejó sin cambios: la rama `peg leg` requiere el acceso a Meriana y cobra 50 gp; `passage` cobra 200 gp y lleva a Treasure Island. Las posiciones y el consumo de dinero coinciden semánticamente; `removeMoneyBank` en Mateuz delega al cobro total de inventario y banco, equivalente a `removeMoneyNpc` de la fuente. El retorno y las conversaciones quedan pendientes de Astra.
 
 **Estado:** adaptaciones estáticas de Seagull y Seahorse; Waverider revisado estáticamente; Sinbeard parcial por Travora. No se ejecutó Astra y estos transportes no se marcan como probados. Referencias: [Captain Waverider y su historial (7.8)](https://tibia.gg/en/wiki/captain-waverider), [The Shattered Isles 8.60](https://tibia-wiki.com/8.60/en/quests/The_Shattered_Isles), [Gray Island (Update 9.40)](https://tibia.gg/en/wiki/gray-island), [Krailos (Update 10.90)](https://tibia.gg/en/wiki/krailos), [Oramond (Update 10.50)](https://tibia.gg/en/wiki/oramond), [Travora (Update 8.53)](https://tibia.gg/en/wiki/travora).
+
+### Chartan: Wrath of the Emperor, misiones 01–02
+
+Se cotejaron los tres handoffs del NPC: Zalamon avanza la cadena 2→3 y cierra Mission 01; aceptar el trabajo del complejo avanza a 4 / Mission 02:1; reportar el teleporter reparado cierra en Questline 6 / Mission 02:3. Los estados y palabras coinciden con la fuente Alkuriuis. Mateuz añade `TeleportAccess.Rebel=1` en el reporte final para la condición del teleport del pack; se conserva porque completa el handoff con el script de teletransporte y no sustituye NPCs ni sistemas de Alkuriuis. No entrega/repite una llave desde este NPC en la fuente revisada. **Estado:** adaptación revisada estáticamente; queda pendiente comprobar el teleport y quest log en Astra.
+
+Referencia: [Wrath of the Emperor Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Wrath_of_the_Emperor_Quest).
+
+### Chemar: gate de Farmine / The New Frontier
+
+El viaje a Farmine cuesta 60 gp con el descuento de Postman; el source permite el trayecto cuando `Mission10` vale 1 y Mateuz lo restringe hasta el valor 2. La revisión de `Ongulf`/`Chrak` confirma la secuencia destino: Chrak establece 1 tras Mortal Combat y Ongulf termina Mission 10 en 2, así que el gate Mateuz corresponde al cierre de la cadena. Se conserva el alias `zao` hacia Farmine. Se retiraron las rutas de Issavi (12.20) y Marapur (12.90) y sus menciones en `fly`; los destinos clásicos, tarifa, keyword `hills` y descuento permanecen. El NPC no cobra otro objeto ni escribe storage al viajar.
+
+**Estado:** adaptación estática; aún falta comprobar con personajes antes y después de Mission 10, el cobro y destino en Astra. Referencias: [The New Frontier Quest 8.60, Mission 10](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest), [Chemar](https://www.tibiawiki.com.br/wiki/Chemar), [Issavi (Update 12.20)](https://tibia.gg/en/wiki/issavi), [Marapur (Update 12.90)](https://tibia.gg/en/wiki/marapur).
