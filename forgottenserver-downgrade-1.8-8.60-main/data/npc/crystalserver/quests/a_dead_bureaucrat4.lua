@@ -57,7 +57,6 @@ local config = {
 	[VOCATION.BASE_ID.DRUID] = "D R U I D",
 	[VOCATION.BASE_ID.PALADIN] = "P A L A D I N",
 	[VOCATION.BASE_ID.KNIGHT] = "K N I G H T",
-	[VOCATION.BASE_ID.MONK] = "M O N K",
 }
 
 local function greetCallback(npc, creature)
@@ -90,8 +89,14 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 	elseif MsgContains(message, Vocation(vocationId):getName()) then
 		if npcHandler:getTopic(playerId) == 2 then
-			npcHandler:say(config[vocationBaseId] .. ", is that right?! What do you want from me?", npc, creature)
-			npcHandler:setTopic(playerId, 3)
+			local vocationName = config[vocationBaseId]
+			if vocationName then
+				npcHandler:say(vocationName .. ", is that right?! What do you want from me?", npc, creature)
+				npcHandler:setTopic(playerId, 3)
+			else
+				npcHandler:say("I don't know that vocation. Please ask me again with a vocation I understand.", npc, creature)
+				npcHandler:setTopic(playerId, 0)
+			end
 		end
 	elseif MsgContains(message, "356") then
 		if npcHandler:getTopic(playerId) == 3 then
@@ -101,20 +106,6 @@ local function creatureSayCallback(npc, creature, type, message)
 		elseif player:getStorageValue(Storage.Quest.U7_9.ThePitsOfInferno.ThronePumin) == 7 then
 			player:setStorageValue(Storage.Quest.U7_9.ThePitsOfInferno.ThronePumin, 8)
 			npcHandler:say("You are better than I thought! Congratulations, here you are: Form 356!", npc, creature)
-		end
-	end
-
-	if MsgContains(message, "bribe") and player:getStorageValue(Storage.Quest.U7_9.ThePitsOfInferno.ThronePumin) < 9 then
-		npcHandler:say("Shhh! Lower your voice! So do you want permission to enter huh? How about 10000 gold?", npc, creature)
-		npcHandler:setTopic(playerId, 4)
-	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 4 then
-		if player:getMoney() >= 10000 then
-			player:removeMoney(10000)
-			player:setStorageValue(Storage.Quest.U7_9.ThePitsOfInferno.ThronePumin, 9)
-			npcHandler:say("Have fun at Pumin's Domain!", npc, creature)
-			npcHandler:setTopic(playerId, 0)
-		else
-			npcHandler:say("You don't have enough gold.", npc, creature)
 		end
 	end
 

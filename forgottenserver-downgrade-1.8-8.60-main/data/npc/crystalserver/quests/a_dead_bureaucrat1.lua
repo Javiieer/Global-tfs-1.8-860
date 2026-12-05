@@ -93,8 +93,14 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 	elseif MsgContains(message, Vocation(vocationId):getName()) then
 		if npcHandler:getTopic(playerId) == 2 then
-			npcHandler:say("Huhu, please don't hurt me with your " .. config[vocationBaseId] .. "! Reason of your visit?", npc, creature)
-			npcHandler:setTopic(playerId, 3)
+			local weapon = config[vocationBaseId]
+			if weapon then
+				npcHandler:say("Huhu, please don't hurt me with your " .. weapon .. "! Reason of your visit?", npc, creature)
+				npcHandler:setTopic(playerId, 3)
+			else
+				npcHandler:say("I don't know that vocation. Please ask me again with a vocation I understand.", npc, creature)
+				npcHandler:setTopic(playerId, 0)
+			end
 		end
 	elseif MsgContains(message, "411") then
 		if player:getStorageValue(Storage.Quest.U7_9.ThePitsOfInferno.ThronePumin) == 3 then
@@ -118,20 +124,6 @@ local function creatureSayCallback(npc, creature, type, message)
 		if player:getStorageValue(Storage.Quest.U7_9.ThePitsOfInferno.ThronePumin) == 8 then
 			player:setStorageValue(Storage.Quest.U7_9.ThePitsOfInferno.ThronePumin, 9)
 			npcHandler:say("INCREDIBLE, you did it!! Have fun at Pumin's Domain!", npc, creature)
-		end
-	end
-
-	if MsgContains(message, "bribe") and player:getStorageValue(Storage.Quest.U7_9.ThePitsOfInferno.ThronePumin) < 9 then
-		npcHandler:say("Shhh! Lower your voice! So do you want permission to enter huh? How about 10000 gold?", npc, creature)
-		npcHandler:setTopic(playerId, 6)
-	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 6 then
-		if player:getMoney() >= 10000 then
-			player:removeMoney(10000)
-			player:setStorageValue(Storage.Quest.U7_9.ThePitsOfInferno.ThronePumin, 9)
-			npcHandler:say("Have fun at Pumin's Domain!", npc, creature)
-			npcHandler:setTopic(playerId, 0)
-		else
-			npcHandler:say("You don't have enough gold.", npc, creature)
 		end
 	end
 
