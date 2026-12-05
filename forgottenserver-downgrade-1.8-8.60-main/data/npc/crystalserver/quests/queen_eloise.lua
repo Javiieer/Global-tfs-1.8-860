@@ -126,7 +126,6 @@ keywordHandler:addKeyword({ "eremo" }, StdModule.say, { npcHandler = npcHandler,
 
 npcHandler:setMessage(MESSAGE_WALKAWAY, "Farewell, |PLAYERNAME|!")
 
-npcHandler:setCallback(CALLBACK_GREET, greetCallback)
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)

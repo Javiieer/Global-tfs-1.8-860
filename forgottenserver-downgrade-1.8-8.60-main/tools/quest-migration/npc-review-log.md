@@ -928,3 +928,21 @@ Referencia: [Warrior Outfits Quest 8.60](https://tibia-wiki.com/8.60/en/quests/W
 | Lothar | `npc/crystalserver/shops/buy/lothar.lua` | Se retiró la pista sobre Diapason, ligada al sistema posterior a 8.60. El mapa QA escaneado no tiene spawn de Lothar. | No contar como quest ni confirmar spawn; reconsiderar solo si el mapa base agrega el NPC. |
 
 Fuentes históricas: [The Scatterbrained Sorcerer Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Scatterbrained_Sorcerer_Quest), [The Shattered Isles Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Shattered_Isles_Quest), [Diapason 8.60](https://tibia-wiki.com/8.60/en/Items/Diapason). Shattered Isles permite empezar el encargo del huevo junto con Ray's Mission 2 o tras alcanzar Friendly; el huevo no da recompensa directa. Este lote no se ejecutó en Astra.
+
+### 2026-12-05: lote NPC E (revisión estática)
+
+| NPC fuente | Contraparte Mateuz | Dictamen | Siguiente verificación |
+|---|---|---|---|
+| Edgar-Ellen | `quests/edgar-ellen.lua` | Lore y poesía, sin storage ni mecánica de misión. Sin spawn en el mapa QA. No hay quest que portar. | Si se añade al mapa, verificar carga y diálogo en Astra. |
+| Eighty | `services/eighty.lua` | Banca, no quest. Sin spawn en el mapa QA. Se excluye de la migración de misiones. | Auditoría separada del servicio bancario si el mapa lo usa. |
+| Elane | `shops/mixed/elane.lua` | Revisadas estáticamente Hunter Outfit addon 1 y Sniper Gloves: insumos, consumos, storage y premio compatibles con la guía 8.60; spawn en (32343,32236,7). | Probar cada entrega, premium/free trade y repetición en Astra. |
+| Eleonore | `quests/eleonore.lua` | Revisados anillo, recompensa, errand con Charlotta y contraseña peg leg; spawn en (32331,32763,5). | Probar el camino con anillo y el camino donde lo recuperó el pretendiente; revisar pago y estados en Astra. |
+| Elgar | `services/elgar.lua` | Banca y cambio de monedas, sin misión. Spawn (32070,32335,7). | Servicio fuera de este lote de quests. |
+| Elliott | `quests/elliott.lua` | Handler del sistema Oramond/Dark Trails U10_50, posterior a 8.60; sin spawn. No se migra. Archivo Mateuz aislado queda señalado para limpieza global. | Confirmar que el mapa final siga sin spawn antes de retirar archivos fuera de alcance. |
+| Elyen Ravenlock | `quests/elyen_ravenlock.lua` | Gravedigger of Drefia U10_10, posterior a 8.60; sin spawn. No se migra. Archivo Mateuz aislado queda señalado para limpieza global. | Confirmar que el mapa final siga sin spawn antes de retirar archivos fuera de alcance. |
+| Emma | `shops/buy/emma.lua` | CGB Secret Service Missions 01–07 revisadas estáticamente; objetos se cotejaron por nombre en `items.xml`; spawn (32384,31781,6). | Astra debe probar cada reporte, consumo, crate de rust bugs y misión final. |
+| Emperor Kruzak | `quests/emperor_kruzak.lua` | Se eliminó Golden Outfit, de Update 12.15; se conserva promoción, sin quest clásica NPC. Spawn (32624,31923,3). | Verificar saludo/promoción en Astra. |
+| King Tibianus | `quests/king_tibianus.lua` | Se eliminó Golden Outfit y callback de saludo inexistente. Se conserva la rama 8.54 de New Frontier Mission 05 con recuperación mediante Flask of Crown Polisher (10009), además de respuesta para estado completado. Spawn (32311,32172,6). | Probar ruta flatter, fallo, flask consumido una vez, persistencia y estado ya completado en Astra. |
+| Queen Eloise | `quests/queen_eloise.lua` | Se eliminó el callback de saludo inexistente; se mantienen saludo por keyword, promoción, Postman uniforms y diálogo clásico. Golden Outfit ya se había retirado. Spawn (32314,31754,7). | Astra: saludo, uniforme Postman y promoción. |
+
+La clasificación usa el mapa QA auditado en `npc-migration-status.csv`; no se cambiaron mapa, servidor en ejecución ni instancia de producción. No hubo ejecución Astra en este lote. Referencias: [Hunter Outfits 8.60](https://tibia-wiki.com/8.60/en/quests/Hunter_Outfits_Quest), [The Shattered Isles 8.60](https://tibia-wiki.com/8.60/en/quests/The_Shattered_Isles_Quest), [Secret Service 8.60](https://tibia-wiki.com/8.60/en/quests/Secret_Service_Quest), [The New Frontier 8.60](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest), [Golden Outfit history](https://tibia.gg/en/wiki/golden-outfits-quest).
