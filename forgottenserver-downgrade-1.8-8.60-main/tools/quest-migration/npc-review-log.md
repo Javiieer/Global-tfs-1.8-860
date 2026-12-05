@@ -893,3 +893,15 @@ La rama de Thais cubre TBI Missions 1–7, dentro de 8.60. Revisé los turn-ins 
 Se retiró del handler Mateuz el intercambio de Stampor y la montura, incluido su consumo de productos, porque Stampor Mount fue introducida en Update 8.70. Se conserva el contenido clásico visible en el handler: Shaman Outfit, The Shattered Isles y Friends and Traders. No cierro sus mecánicas todavía: falta comparar en detalle estados de reputación, Counterspell, entrega de Pirate Voodoo Dolls, Blessed Stake, cantidades/IDs de addons y repetición contra fuente y guía. No se ejecutó Astra.
 
 Referencia: [Stampor Mount (Update 8.70)](https://tibia.gg/en/wiki/stampor-mount), [Shaman Outfits Quest](https://tibia-wiki.com/8.60/en/quests/Shaman_Outfits_Quest), [The Shattered Isles](https://tibia-wiki.com/8.60/en/quests/The_Shattered_Isles), [The Blessed Stake](https://tibia-wiki.com/8.60/en/quests/The_Blessed_Stake).
+
+### Banshee Queen: Wizard Outfit addon 1
+
+El candidato Alkuriuis `Banshee Queen.lua` no tiene spawn en el mapa QA y duplica una parte de la NPC oficial con otro nombre. Mateuz ya tiene el handler `The Queen Of The Banshees` para el addon 1: exige que WizardOutfits llegue al estado 5/6 desde Lugri, consume 50 Holy Orchids (`5922`), aplica ambos sexos del addon y cierra el estado en 7. Eso corresponde al orden histórico de Wizard Outfits Quest; no añadí otro NPC ni copié la rama duplicada. Sigue pendiente confirmar spawn/mapa y recompensa en Astra.
+
+Referencia: [Wizard Outfits Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Wizard_Outfits_Quest).
+
+### Exclusión de Commander Stone
+
+Commander Stone solo maneja tareas de Bigfoot's Burden, contenido introducido en 9.60. No tiene spawn en el mapa QA. Se eliminó el handler aislado `npc/crystalserver/quests/commander_stone.lua`; no se tocaron otros sistemas ni el mapa.
+
+Referencia: [Bigfoot's Burden (Update 9.60)](https://tibia.gg/en/wiki/bigfoots-burden).
