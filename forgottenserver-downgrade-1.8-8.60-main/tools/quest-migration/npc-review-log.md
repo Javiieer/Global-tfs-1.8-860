@@ -275,6 +275,15 @@ Se corrigió la concesión: antes se avanzaba `FirstMageWeapon` aunque `addItem`
 **Estado:** misión revisada/adaptada estáticamente; Astra pendiente. Probar ambas vocaciones, otras vocaciones, aceptar/cancelar, inventario lleno y reintento, storage tras relog y segundo reclamo bloqueado. Esta revisión cubre la misión de arma inicial, no el catálogo de tienda de Asima.
 
 
+### Atrad: segundo addon Assassin / Assassin Katana
+
+La guía 8.60 requiere primero el headpiece que entrega Erayo y luego hablar con Atrad mientras el personaje está en llamas. Atrad solicita ambos objetos: Behemoth Claw y Nose Ring. El código Mateuz ya requería fuego y outfit base al iniciar diálogo, llevaba estado de tarea 0→1→2, consumía los dos objetos y concedía el addon 2 de Assassin a ambos sexos; los nombres de los objetos coinciden con los IDs del script (5804 y 5930).
+
+Se cerró el requisito que faltaba: la rama `addon/outfit` podía iniciarse sin completar a Erayo. Ahora exige `AssassinFirstAddon == 8`, estado final que Erayo escribe tras entregar las seis telas y los spools de yarn. Si aún no lo tiene, Atrad indica que primero debe obtener su headpiece.
+
+**Estado:** revisión/adaptación estática; Astra pendiente. Probar sin addon de Erayo, con su addon completado, rechazado, entrega con solo uno de los objetos, entrega de ambos, consumo único, outfit para ambos sexos y acceso a charla solo bajo la condición de fuego. Referencia: [Assassin Outfits Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Assassin_Outfits_Quest), misión Assassin Katana.
+
+
 ### Marco Polo y Tibian Cortes: excluir los sistemas custom de Alkuriuis
 
 Los dos scripts fuente no corresponden a NPCs o cadenas oficiales 8.60. Marco Polo depende de `data/lib/QuestPoints/Quest.lua` y `Show.lua`, entrega marcas de mapa de un tutorial custom de Rookgaard, vende marcas y calcula puntos consultando storages de una tabla custom. Tibian Cortes es el contraparte de Main Land para canjear esos QuestPoints por beneficios. Mateuz no tiene esos handlers, y no importé ni la librería de puntos ni el tutorial custom.

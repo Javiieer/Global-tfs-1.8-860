@@ -74,8 +74,12 @@ local function creatureSayCallback(npc, creature, type, message)
 
 	if MsgContains(message, "addon") or MsgContains(message, "outfit") then
 		if getPlayerStorageValue(creature, Storage.Atrad) < 1 then
-			npcHandler:say("You managed to deceive Erayo? Impressive. Well, I guess, since you have come that far, I might as well give you a task too, eh?", npc, creature)
-			npcHandler:setTopic(playerId, 2)
+			if player:getStorageValue(Storage.Quest.U7_8.AssassinOutfits.AssassinFirstAddon) == 8 then
+				npcHandler:say("You managed to deceive Erayo? Impressive. Well, I guess, since you have come that far, I might as well give you a task too, eh?", npc, creature)
+				npcHandler:setTopic(playerId, 2)
+			else
+				npcHandler:say("First earn Erayo's assassin headpiece, then I may have a task for you.", npc, creature)
+			end
 		end
 	elseif MsgContains(message, "nose ring") or MsgContains(message, "ring") then
 		if getPlayerStorageValue(creature, Storage.Atrad) == 1 then
