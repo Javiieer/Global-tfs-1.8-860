@@ -349,3 +349,21 @@ Referencia: [The Lightbearer 8.60](https://tibia-wiki.com/8.60/en/Events/The_Lig
 ### Lukosch: servicio de ticket de vagonetas
 
 La fuente y el NPC Mateuz tienen el mismo servicio semanal de 250 gp: revisan la fecha de vencimiento, aceptan o rechazan la compra y guardan siete días de vigencia. No hay misión, entrega de objetos ni recompensa de quest que migrar. El inventario de spawns del mapa QA no encuentra un Lukosch; se registra como candidato sin contenido de quest y no se considera validado en Astra.
+
+### Lote de NPCs M: misiones, servicios y exclusiones
+
+- **Maealil:** la línea de Blessed Stake conserva su storage 3→4 y handoff a Yberius; la rama Adventurer Stone ya fue excluida como posterior al corte. Pendiente Astra para el diálogo del ramo histórico.
+- **Malor:** el último paso de Djinn War Mission 03, el permiso Efreet y la liberación de foco coinciden. Mateuz conserva además las tareas de Killing in the Name Of: 500 Blue Djinn/Marid y el seguimiento de Fahim, que sí aparecen en la guía 8.60 aunque no estén en esta copia de Alkurius.
+- **Marina:** se conservan la quest Mermaid Marina (50 Honeycombs, desbloqueo de hilo y conversión repetible de 10 Spider Silk a Spool of Yarn) y los handoffs de The Shattered Isles para Poem for the Mermaid y Djinn in Love.
+- **Maris:** su pista sobre Mistrock abre `WayToBeregar`; Mateuz conserva el viaje Mistrock/Fenrock y el regreso a Yalahar. La guía 8.60 pide hablar con ella en Mistrock antes de usar el pick en el crack.
+- **Maritima:** los tres contadores de Quara deben seguir en cero y Questline debe ser 41; el handoff avanza a 42 y completa Mission 07.
+- **Maryza:** el Cookbook cuesta 150 gp y solo se compra una vez por personaje. El ID de fuente 2347 se traduce a Mateuz 3234; el objeto habilita la misión de Bo'Ques.
+- **Melchior:** saludo, elección de facción Marid y storage de inicio cotejados; no hay consumo ni premio en esta interacción.
+- **Melfar:** Mission 02 de The New Frontier entrega Flask with Beaver Bait (11100 fuente → 9843 Mateuz), marca tres árboles, acepta reposición por 100 gp durante la misión y solo después completa el tramo para Ongulf.
+- **Miles:** Mission 01 de The Inquisition conserva interrogación de una vez por personaje, requisito de misión activa y contador del questlog.
+- **Mirabell:** el pedido de doce pies consume 24 flour (2692 fuente → 3603 Mateuz), cobra 240 gp, entrega una caja (7484 → 119) y mantiene la ventana de entrega de 20 minutos.
+- **Miraia:** las cuatro entregas del Oriental addon 2 femenino coinciden (100 Ape Fur, 100 Fish Fins, 2 Enchanted Chicken Wings y 100 Blue Piece of Cloth). Scarab Cheese usa el ID Mateuz 169. Se corrigió el diálogo de `outfit`/`task` para que el personaje masculino reciba la indicación de visitar a Razan en lugar de quedarse sin respuesta.
+- **Marvin:** su script solo administra votos de financiación con storages custom y no tiene spawn en el mapa QA; se excluye del global clásico.
+- **Mazarius:** su rama pertenece a Ferumbras' Ascension (10.90) y no tiene spawn en el mapa QA; se excluye del corte 8.60.
+
+**Estado del lote:** 10 diálogos/servicios históricos revisados, con la corrección estática indicada para Miraia; Astra pendiente en todos los flujos que tienen spawn. Marvin y Mazarius no se portan. Referencias: [The Djinn War 8.60](https://tibia-wiki.com/8.60/en/quests/The_Djinn_War_Marid_Faction), [Mermaid Marina 8.60](https://tibia-wiki.com/8.60/en/quests/The_Mermaid_Marina_Quest), [Hidden City of Beregar 8.60](https://tibia-wiki.com/8.60/en/quests/The_Hidden_City_of_Beregar_Quest), [In Service of Yalahar 8.60](https://tibia-wiki.com/8.60/en/quests/In_Service_of_Yalahar_Quest), [The New Frontier 8.60](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest), [The Inquisition 8.60](https://tibia-wiki.com/8.60/en/quests/The_Inquisition_Quest), [What a Foolish Quest 8.60](https://tibia-wiki.com/8.60/en/quests/What_a_Foolish_Quest), [Oriental Outfits 8.60](https://tibia-wiki.com/8.60/en/quests/Oriental_Outfits_Quest), [Ferumbras' Ascension implementation history](https://tibia.gg/en/wiki/ferumbras-ascension-quest), [Maryza 8.0](https://tibia-wiki.com/8.0/en/Npcs/Maryza).

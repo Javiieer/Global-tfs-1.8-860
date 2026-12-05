@@ -103,9 +103,17 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
-	if player:getSex() == PLAYERSEX_FEMALE and MsgContains(message, "outfit") then
-		npcHandler:say("Hehe, would you like to wear a pretty veil like I do? Well... I could help you, but you would have to complete a task first." or "My veil? No, I will definitely not lift it for you! If you are looking for an addon, go talk to Razan.", npc, creature)
-	elseif player:getSex() == PLAYERSEX_FEMALE and MsgContains(message, "task") then
+	if MsgContains(message, "outfit") then
+		if player:getSex() == PLAYERSEX_FEMALE then
+			npcHandler:say("Hehe, would you like to wear a pretty veil like I do? Well... I could help you, but you would have to complete a task first.", npc, creature)
+		else
+			npcHandler:say("My veil? No, I will definitely not lift it for you! If you are looking for an addon, go talk to Razan.", npc, creature)
+		end
+	elseif MsgContains(message, "task") then
+		if player:getSex() == PLAYERSEX_MALE then
+			npcHandler:say("Uh... I don't think that I have work for you right now. If you need a job, go talk to Razan.", npc, creature)
+			return true
+		end
 		if player:getStorageValue(Storage.Quest.U7_8.OrientalOutfits.SecondOrientalAddon) < 1 then
 			npcHandler:say("You mean, you would like to prove that you deserve to wear such a veil?", npc, creature)
 			npcHandler:setTopic(playerId, 1)
