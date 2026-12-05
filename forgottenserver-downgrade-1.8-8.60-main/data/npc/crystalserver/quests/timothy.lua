@@ -70,9 +70,17 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 	elseif MsgContains(message, "yes") then
 		if npcHandler:getTopic(playerId) == 1 then
+			local researchNotes = Game.createItem(9171, 1) -- parchment, issued by Timothy and handed to Wyrdin
+			if not researchNotes or player:addItemEx(researchNotes, false) ~= RETURNVALUE_NOERROR then
+				if researchNotes then
+					researchNotes:remove()
+				end
+				npcHandler:say("Please make room for the research notes and ask me again.", npc, creature)
+				return true
+			end
+
 			player:setStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.TheWayToYalahar, 2)
 			npcHandler:say("Excellent! You will find Palimuth near the entrance of the city centre. Just ask him if you can assist him in a few missions.", npc, creature)
-			player:addItem(9171, 1)
 			npcHandler:setTopic(playerId, 0)
 		end
 	end

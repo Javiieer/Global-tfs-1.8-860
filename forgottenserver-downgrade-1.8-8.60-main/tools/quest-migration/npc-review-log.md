@@ -1507,3 +1507,19 @@ The 8.60 guide lists both `flatter` and `threaten` as successful responses to Hu
 **Estado:** reparación NPC estática, comparada con guía 8.60 y catálogo de objeto. Falta Astra: probar ambas respuestas como primer y segundo argumento, una respuesta incorrecta, intento de disculpa sin/con Baby Rotworm, consumo exacto, flags y reporte de los seis apoyos con Ongulf. No ejecutar la quest completa ni declarar cerrada Mission 05 sin probar los seis NPC y su handoff.
 
 Referencia: [The New Frontier Quest 8.60, Mission 05 — Humgolf](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest). Fuente Alkuriuis: `data/npc/scripts/Humgolf.lua`; target Mateuz: `data/npc/crystalserver/quests/humgolf.lua` y `data/npc/crystalserver/shops/buy/ongulf.lua`.
+
+### Wyrdin: Way to Yalahar and Mission 05 handoffs
+
+Read the Mateuz mixed-service NPC beside Alkuriuis `Wyrdin.lua`, the 8.60 New Frontier transcript, target item catalog, and Mateuz recovery handler. The Yalahar research handoff requires target item 9171, consumes it after the player confirms, advances `TheWayToYalahar` 2→3 and awards 500 gp. Mission 05 starts only at New Frontier questline 14; Ongulf initializes Wyrdin's supporter flag and a per-character keyword choice. Wyrdin maps choices 1–4 to plea, bluff, flatter or reason; an accepted argument sets the support flag to 3. Incorrect arguments set state 2; returning with `farmine`, then confirming with Almanac of Magic 10025, consumes the gift and restores a retry at state 1. The 8.60 guide includes support responses for plea, reason, bluff and flatter, and identifies Almanach of Magic as the retry gift. The target's random selection is consistent with the guide's note that effects are partly random; no behavior change was justified from this review.
+
+**Estado:** revisión estática de ambas ramas NPC y sus transitions/items. Astra pendiente para comprobar que los research notes sean item 9171 en esta instancia, consumo y pago de 500 gp, estado 2→3; después, argumentos válidos e inválidos, consumo de Almanac, retry, flag 3 y handoff con Ongulf. Otros NPCs y acciones de ambas quests siguen por revisar.
+
+Referencia: [The New Frontier Quest 8.60, Missions 05 y Yalahar dialogue](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest). Fuente local: `data/npc/scripts/Wyrdin.lua`; target: `data/npc/crystalserver/shops/buy/wyrdin.lua`.
+
+### Timothy: entregar parchment sin perder la misión por capacidad
+
+Se cotejaron Timothy Alkuriuis, Timothy Mateuz, Wyrdin, ambos catálogos y la guía 8.60. El handler fuente añade item 10090; su catálogo lo llama `parchment`. Timothy Mateuz entrega item 9171, también `parchment`, y Wyrdin Mateuz consume ese mismo item al completar el reporte. Antes, el handler establecía `TheWayToYalahar = 2` aunque `player:addItem(9171, 1)` pudiera fallar por inventario lleno, dejando al jugador sin notas y sin poder volver a pedirlas. Ahora crea el parchment y usa `addItemEx`; si la entrega falla, elimina el objeto temporal, conserva la etapa 1 y permite reintentar después de liberar espacio. Solo tras añadirlo correctamente avanza a etapa 2 y cierra el diálogo.
+
+**Estado:** corrección estática y correspondencia de item confirmadas; falta Astra para probar inventario lleno, reintento, entrega persistente, consumo en Wyrdin, pago de 500 gp y handoff a Palimuth. No se declara completa la cadena Way to Yalahar.
+
+Referencia histórica: [The New Frontier Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest). Código verificado: source `data/npc/scripts/Timothy.lua` y `data/npc/scripts/Wyrdin.lua`; Mateuz `data/npc/crystalserver/quests/timothy.lua` y `data/npc/crystalserver/shops/buy/wyrdin.lua`; catálogos `data/items/items.xml` de ambos packs.
