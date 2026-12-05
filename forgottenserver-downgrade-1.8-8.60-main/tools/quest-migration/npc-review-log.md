@@ -1408,3 +1408,13 @@ La misma discrepancia estaba en Umar: Mateuz exigía `DJANNI'HAH` en cada saludo
 **Estado:** corrección estática de saludo simétrica a Ubaid. Pendiente probar en Astra primera visita, entrada a la conversación de To Appease, aceptación Marid, saludo normal posterior y exclusión de Efreet. Los pasos/recompensa del tratado y la persistencia de la elección todavía no tienen validación runtime.
 
 Referencia: [The Djinn War - Marid Faction, guía 8.60](https://tibia-wiki.com/8.60/en/quests/The_Djinn_War_Marid_Faction). Contraste de script Alkuriuis y Mateuz; no se ejecutó Astra.
+
+### Kazzan: cobro del tratado en ambas rutas 8.60
+
+La guía 8.60 permite volver con el tratado tras visitar ambas fortalezas y documenta como alternativa corta hablar con Umar solamente. El handler Mateuz solo permitía cobrar en el storage 3: servía la ruta que pasa por Umar y luego Ubaid, pero dejaba sin recompensa la alternativa de Umar (storage 2). Ahora Kazzan acepta ambos estados, entrega las 20 Platinum Coins (item Mateuz 3035) y avanza el storage únicamente si `addItem` tuvo éxito; sin espacio, informa y conserva el estado para reintentar. El siguiente estado queda 3 para la ruta corta o 4 para la ruta de ambas fortalezas, impidiendo reclamar de nuevo.
+
+La fuente Alkuriuis también condicionaba el cobro a la etapa 2 y no protegía la transición frente a fallo de inventario. En este punto se siguió la guía histórica para admitir los dos recorridos expresos, manteniendo el paso y premio clásicos. No se cambia la exclusión al iniciar la misión después de elegir facción.
+
+**Estado:** adaptación estática de las dos rutas de cobro y guardia de inventario. Falta verificar en Astra el inicio bloqueado para miembros de facción, ruta corta Umar, ruta Umar+Ubaid, 20 monedas exactas, falta de capacidad, persistencia y ausencia de cobro repetido. No es cierre funcional todavía.
+
+Referencia: [To Appease the Mighty Quest 8.60, pasos 1 y recompensa](https://tibia-wiki.com/8.60/en/quests/To_Appease_the_Mighty_Quest). Comparación estática con Kazzan, Umar y Ubaid de Alkuriuis y Mateuz; no se ejecutó Astra.
