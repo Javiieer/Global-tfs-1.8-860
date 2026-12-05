@@ -135,7 +135,10 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:setTopic(playerId, 0)
 			end
 		elseif npcHandler:getTopic(playerId) == 8 then
-			if not player:isPzLocked() then
+			if player:getLevel() < 60 then
+				npcHandler:say("You are not experienced enough.", npc, creature)
+				npcHandler:setTopic(playerId, 0)
+			elseif not player:isPzLocked() then
 				npcHandler:say("So be it! Hmmmmmm...", npc, creature)
 				npcHandler:setTopic(playerId, 0)
 				player:teleportTo({ x = 32202, y = 31812, z = 8 })

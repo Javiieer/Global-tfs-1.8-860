@@ -1565,3 +1565,11 @@ Revisé el handler y la puerta de keyword de Helheim: antes del acceso, Mateuz d
 **Estado:** revisión estática parcial; no se modificó el código ni se afirma que Buddel esté completo. Astra pendiente.
 
 Referencias: [The Ice Islands Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Ice_Islands), que documenta la concesión de permiso de Hjaern; [Buddel](https://tibia.fandom.com/wiki/Buddel), con descripción de viajes y anillo, usada solo como apoyo secundario y no como prueba histórica concluyente.
+
+### Queen of the Banshees: requisito de nivel para el beso
+
+La guía 8.60 exige nivel 60 para completar el séptimo sello. El handler Mateuz comprobaba los seis sellos y PZ lock, pero podía teletransportar y escribir `LastSeal`, `LastSealDoor` y `BansheeDoor` a personajes de menor nivel. La confirmación del beso ahora detiene a jugadores bajo nivel 60 con el rechazo de experiencia y cierra el topic; no toca storages ni teleporta. A nivel 60 o superior sigue el control previo de PZ y la recompensa de acceso.
+
+**Estado:** corrección estática del requisito de nivel; no concluye la migración de este NPC. Falta revisar las ramas Spectral Dress y Wizard addon y ejecutar el recorrido en Astra.
+
+Referencia: [The Queen of the Banshees Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Queen_of_the_Banshees_Quest), que especifica nivel mínimo 60 para la secuencia del beso y teletransporte.
