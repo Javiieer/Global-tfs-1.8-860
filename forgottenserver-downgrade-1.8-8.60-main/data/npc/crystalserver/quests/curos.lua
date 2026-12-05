@@ -93,12 +93,20 @@ local function creatureSayCallback(npc, creature, type, message)
 			}, npc, creature)
 			player:setStorageValue(AnUneasyAlliance.Questline, 3)
 		elseif player:getStorageValue(AnUneasyAlliance.Questline) == 4 then
+			local tome = Game.createItem(10217, 1) -- Tome of Knowledge
+			if not tome or player:addItemEx(tome, false) ~= RETURNVALUE_NOERROR then
+				if tome then
+					tome:remove()
+				end
+				npcHandler:say("Make room for the tome and ask me again.", npc, creature)
+				return true
+			end
+
 			npcHandler:say({
 				"Finally, our enemy's vision is obscured. Now we can move in for some more daring raids until they replace their scrying device. You have proven yourself brave and useful so far. With that, you bought your allies some more days to live. ...",
 				"Here is a reward. It's a strange tome that we've found in the lizard ruins. Maybe it is of some value for you or your allies.",
 			}, npc, creature)
 			player:setStorageValue(AnUneasyAlliance.Questline, 5)
-			player:addItem(10217)
 		end
 	elseif MsgContains(message, "test") then
 		if npcHandler:getTopic(playerId) == 1 then
