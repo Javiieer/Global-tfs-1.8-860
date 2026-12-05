@@ -20,7 +20,7 @@ Revisión estática del handler Mateuz `data/npc/crystalserver/quests/bozo.lua`,
 | 10 — A Sweet Surprise | Acepta 10 Exploding Cookies, valida 10 entregas antes de avanzar | Presente; etapa 30→31→32; handoffs de destinatarios tienen fichas propias |
 | 11 — The Final Foolishness | 5 White Pieces of Cloth, dos entregas de tela/disfraz y susto a Kazzan; Jester Hat y addons | Presente; etapas 33→36; verificar outfits y Kazzan por separado |
 
-La secuencia visible usa `Questline` 1–36; `Mission1`–`Mission11` se actualizan en hitos de cada misión. No se certifica aquí el Quest Log completo ni el recorrido físico de cada etapa. Los ítems principales de diálogos fueron cotejados por nombre en el catálogo Mateuz; los objetos de misión del mapa requieren revisión de OTBM/AID/UID antes de ejecutarse.
+La secuencia visible usa `Questline` 1–36; `Mission1`–`Mission11` se actualizan en hitos de cada misión. No se certifica aquí el Quest Log completo ni el recorrido físico de cada etapa. Los ítems principales de diálogos fueron cotejados por nombre en el catálogo Mateuz. La cesta y su acción de la Mission 07 ya tienen ficha estática aparte: [Queen Eloise's cat room](what-a-foolish-queen-cat.md) registra el selector 122 y el OTBM activo de QA; requiere ejecución en Astra.
 
 ## Corrección de capacidad y reintento
 
