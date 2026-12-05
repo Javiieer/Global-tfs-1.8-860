@@ -41,4 +41,10 @@ The guide labels this as five daily tasks plus six missions. The source archive 
 
 Do not activate or claim these missing flows based on this inventory alone. The guide confirms scope and historical behavior; it does not establish that the installed Mateuz map has every corresponding NPC, object, lever, creature or route. Keep all runtime states “unverified” until Astra records normal-player evidence.
 
+### Mission 3 map/NPC reconciliation checkpoint (2026-12-05)
+
+The active server configuration selects `OTMap-ClientID`. Its adjacent `OTMap-spawn.xml` contains the quest NPCs at Eclesius `(32291,32292,7)`, Amarie `(32693,31658,12)`, and Grodrik `(32636,31881,18)` after applying each spawn's local offset to its center. This confirms that the three dialog endpoints exist in the configured spawn set; it does not establish that their mission dialogue is implemented or that the encounter can be reached.
+
+The map read in the current server workspace has SHA-256 `E28ACA8065B44D8910C9FB20790D2EF5B54590C1AB2CD1985A576967A3DBFC4A`. The committed `initial-audit/cache-mapa.json` has a different source hash (`ff8a454a8228800c69440eca08805149844acc306ce7aa219d5aa13bc36dad89`), so its tile rows are not evidence for this map. Do not use that cache to mark the three levers, portal, summoned creatures, or return route as present or absent. Their OTBM selectors and destination remain unverified; the quest flow must not be called complete or enabled through a shortcut before that inspection.
+
 Reference for all rows: [The Scatterbrained Sorcerer Quest, Tibia-Wiki 8.60](https://tibia-wiki.com/8.60/en/quests/The_Scatterbrained_Sorcerer_Quest), especially the task, Mission 3–6, reward and retry sections.
