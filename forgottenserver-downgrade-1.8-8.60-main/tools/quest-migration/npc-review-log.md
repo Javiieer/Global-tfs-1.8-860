@@ -1142,3 +1142,15 @@ No se ejecutó Astra ni se cambió mapa. Recuento: 223 estáticas, 44 parciales,
 Referencias: [Sinatuki Quest 8.0 (Tibia-Wiki)](https://tibia-wiki.com/8.0/en/quests/Sinatuki_Quest), [Sinatuki Quest (TibiaGG)](https://tibia.gg/en/wiki/sinatuki-quest). El alcance de la interacción presupone completar Barbarian Test y The Ice Islands hasta Cure the Dogs, como indica la guía.
 
 No se ejecutó Astra, no se compiló el server y no se modificó el mapa. Conteo de las 393 filas fuente: 224 estáticas, 44 parciales, 85 sin quest 8.60/fuera de alcance, 37 pendientes de triage, 2 migraciones integrales pendientes y 1 fuente sin XML. La cifra del usuario de 384 no coincide con esta cola reproducible de 393 scripts y no debe usarse como cantidad de quests únicas.
+
+
+### 2026-12-05: Topsy y Storkus (revisión estática)
+
+| NPC / misión | Cambio y cotejo | Estado |
+|---|---|---|
+| Topsy — primera varita/rod | El source Alkuriuis usa 2190/2182; el catálogo Mateuz identifica las equivalencias correctas 3074 Wand of Vortex y 3066 Snakebite Rod. Se conserva la selección por vocación y la marca de regalo único. Se corrigió la entrega para que un inventario sin espacio no marque el regalo como reclamado. | Adaptación estática; Astra pendiente. No tiene questlog de misión. |
+| Storkus — The Inquisition, misión 3 | La guía requiere 20 Vampire Dusts y después The Ring of the Count. El almacenamiento Mateuz reserva 1 como estado inicial y 21 como final; el progreso entregado es `storage - 1`. El diálogo erróneamente mostraba el polvo que el jugador llevaba en inventario, no lo ya entregado. Se corrigió el contador mostrado. Los rangos de Vampire Hunter están en el mismo handler y quedan parciales hasta cotejar umbrales, premios y repetición completos. | Corrección estática parcial; recorrido y ramas de rango pendientes de Astra/revisión. |
+
+Referencias: [The Inquisition Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Inquisition_Quest), [Topsy NPC 8.60](https://tibia-wiki.com/8.60/es/Npcs/Topsy), [First Wand/Rod reference](https://gameguide.pristineworld.online/en/guide/quests/first-wand-rod-9).
+
+Sin Astra, compilación ni cambios de mapa. Recuento de las 393 fuentes: 225 estáticas, 45 parciales, 85 sin quest 8.60/fuera de alcance, 35 pendientes de triage, 2 migraciones integrales pendientes y 1 sin XML. La línea de trabajo clasifica scripts fuente, no quests únicas; el alcance continúa abierto.
