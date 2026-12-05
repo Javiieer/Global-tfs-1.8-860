@@ -643,3 +643,8 @@ El spawn del inventario es Brodrosch `(32659,31957,15)`. Estado: adaptación est
 La comparación del candidato no encontró misión clásica de Azalea en Alkuriuis: el NPC maneja bendiciones, curación y diálogo. Retiré del handler Mateuz la rama de reemplazo de Adventurer’s Stone, incluidos item 16277 y storage `Storage.Quest.U9_80.AdventurersGuild.FreeStone.Alia`; la piedra fue implementada en Update 9.80. Se conservaron las bendiciones y servicios clásicos, que quedan fuera de esta migración. Estado: revisión estática; no se ejecutó Astra.
 
 Referencia histórica: [Adventurer’s Stone](https://tibia.gg/en/wiki/adventurers-stone), historial de implementación 9.80.
+
+
+### Barnabas Dee y Barazbaz: exclusión de Dark Trails / Oramond 10.50
+
+La revisión de ambos source/target confirma que sus ramas de misión son de Dark Trails/Oramond: Barazbaz maneja handoffs de ritual, archivos, sewers y notebook; Barnabas está ligado al handoff de The Powder of the Stars. Mateuz las guarda bajo `Storage.Quest.U10_50`. Dark Trails y Oramond pertenecen a Update 10.50, fuera del corte 8.60. Ninguno aparece en el mapa QA (spawn count 0) ni en `data/world` spawn XML. Se retiraron los dos scripts NPC del destino, evitando dejar esas misiones post-8.60 registradas en el pack; no hay rama 8.60 que adaptar. Astra no aplica sin NPC ni spawn del mapa base. Referencia: [Dark Trails Quest, Update 10.50](https://tibia-wiki.com/live/en/quests/Dark_Trails_Quest).
