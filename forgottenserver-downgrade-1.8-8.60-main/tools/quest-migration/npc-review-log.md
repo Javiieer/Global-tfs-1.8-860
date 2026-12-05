@@ -1338,3 +1338,12 @@ Reference: [Assassin Outfits Quest, 8.60](https://tibia-wiki.com/8.60/en/quests/
 - This closes the statically proven dead branch, not Mission 05 overall. Verify all six supporters, wrong keyword, gift recovery, repeat dialogue, mission counter/questlog and report to Ongulf in Astra.
 
 Reference: [The New Frontier Quest 8.60, Mission 05](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest). Static source/guide review only; no server build, map edit or Astra execution.
+
+
+### Leeland: Mission 05 success response matches chosen argument (8.54) — static correction (2026-12-05)
+
+- In Mateuz, the success path could accept `impress` or `plea` for the current challenge value, but always answered with the plea-specific line (“Your pathetic whimpering…”). The 8.60 walkthrough gives distinct successful responses for these arguments.
+- Kept the existing keyword challenge and storage transitions; now `impress` produces Leeland's trader/profit response, while `plea` produces the intended whimpering response. No item, stage or reward rules changed.
+- This corrects only the reported response on an already-successful branch. The full six-NPC negotiation matrix, rejection/gift recovery, mission report and Astra remain unverified.
+
+Reference: [The New Frontier Quest 8.60, Mission 05 — Leeland dialogue](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest). Static code/guide review only; no server build or Astra execution.

@@ -72,7 +72,11 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif MsgContains(message, "impress") or MsgContains(message, "plea") and player:getStorageValue(TheNewFrontier.Mission05.LeelandKeyword) <= 2 and player:getStorageValue(TheNewFrontier.Mission05.Leeland) == 1 then
 		if npcHandler:getTopic(playerId) == 1 then
 			if player:getStorageValue(TheNewFrontier.Mission05.LeelandKeyword) == 1 then
-				npcHandler:say("Your pathetic whimpering amuses me. For this I grant you my assistance. But listen, one day I'll ask you to return this favour. From now on, you owe me one.", npc, creature)
+				if MsgContains(message, "impress") then
+					npcHandler:say("Well, there might be some profit in this project. I'll convince my fellow traders to help you out. For a modest fee, we'll take the ungrateful reselling in our capable hands.", npc, creature)
+				else
+					npcHandler:say("Your pathetic whimpering amuses me. For this I grant you my assistance. But listen, one day I'll ask you to return this favour. From now on, you owe me one.", npc, creature)
+				end
 				player:setStorageValue(TheNewFrontier.Mission05.Leeland, 3)
 			else
 				npcHandler:say("Wrong Word.", npc, creature)
