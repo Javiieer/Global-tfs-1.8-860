@@ -823,3 +823,9 @@ El handoff de White Raven Monastery queda cotejado estáticamente. El source usa
 **Estado:** NPC revisado; Astra pendiente para pago, destino, repetición del viaje, compatibilidad de las puertas de la isla con el nuevo quest KV y quest log.
 
 Referencia: [The White Raven Monastery Quest 8.0](https://tibia-wiki.com/8.0/en/quests/The_White_Raven_Monastery_Quest).
+
+### Exclusiones: Denominator y Doctor Gnomedix
+
+**Denominator** solo ejecuta el examen de Cults of Tibia / Mystery of the Ancient Tome, contenido de Update 11.40. **Doctor Gnomedix** solo atiende la revisión de oído de Bigfoot's Burden, añadido en Update 9.60. El inventario del mapa QA registra cero spawns para ambos. Se eliminaron los handlers Mateuz aislados del pack 8.60; no hay una rama NPC clásica que migrar ni se modificó el mapa.
+
+Referencias: [Cults of Tibia (Update 11.40)](https://tibia.gg/en/wiki/cults-of-tibia), [Bigfoot's Burden (Update 9.60)](https://tibia.gg/en/wiki/bigfoots-burden).
