@@ -1224,3 +1224,15 @@ No se ejecutó Astra, no se compiló el servidor y no se modificó el mapa. Cinc
 Referencias: [The Shattered Isles 8.60](https://tibia-wiki.com/8.60/en/quests/The_Shattered_Isles_Quest), [Hidden City of Beregar 8.60](https://tibia-wiki.com/8.60/en/quests/Hidden_City_of_Beregar_Quest), [In Service of Yalahar 8.60](https://tibia-wiki.com/8.60/en/quests/In_Service_of_Yalahar_Quest), [Children of the Revolution 8.60](https://tibia-wiki.com/8.60/en/quests/Children_of_the_Revolution_Quest), [Wrath of the Emperor 8.60](https://tibia-wiki.com/8.60/en/quests/Wrath_of_the_Emperor_Quest), [The New Frontier 8.60](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest).
 
 Pythius the Rotten remains pending map/source reconciliation despite being an 8.60 Hidden City quest because the audited map has no matching NPC spawn. The `undercover.lua` group remains pending because one source fragment fans out to nine NPC names and no matching QA spawns were recorded; it must be cross-checked against the map's Yalahar/quest references before exclusion. No Astra, server build or map edits were performed. From the 393 source rows: 225 static reviews, 64 partial, 99 no classic quest/out of 8.60, 2 pending triage, 2 integral migrations pending, and 1 unregistered source script. Static does not mean runtime tested.
+
+
+### 2026-12-05: Pythius y cierre de Spike Undercover (revisión estática)
+
+| NPC / rama | Resultado | Estado |
+|---|---|---|
+| Pythius the Rotten — Beregar | Nivel 100+, Golden Mug para acceso temporal de 180 s. El source ID 2033 (Golden Mug) se traduce correctamente al catálogo Mateuz ID 2903; target consume 1. Handler y storages cotejados. | Parcial estática; el mapa QA no contiene el spawn y no hubo prueba de diálogo/portal. |
+| Gnomargery + nueve NPCs infiltrados | La cadena son los Spike undercover reports, sistema posterior al límite 8.60. No hay NPC spawns correspondientes en el mapa QA. Se retiraron únicamente los handlers Mateuz aislados del grupo y el dador Gnomargery; mapa intacto. | Fuera de 8.60. |
+
+Referencia: [Hidden City of Beregar 8.60](https://tibia-wiki.com/8.60/en/quests/The_Hidden_City_of_Beregar_Quest), [Spike Tasks](https://tibia.gg/en/wiki/spike-tasks). No se ejecutó Astra ni se compiló el servidor.
+
+De 393 filas fuente: 225 revisiones estáticas, 65 parciales, 100 sin misión 8.60/fuera de alcance, 0 pendientes de triage, 2 migraciones integrales pendientes y 1 script fuente no registrado. Las dos migraciones integrales aún sin código completo son Svargrond Arena (Halvar) e Isle of Evil (Rapanaio). Eclesius/Irmana también necesitan la cadena Scatterbrained Sorcerer 8.60, pero están clasificadas parciales porque el source Alkuriuis solo trae un stub incompleto. La fila no registrada es ChrakNPC.lua; confirmar si el mapa lo usa antes de excluirlo. La validación Astra sigue pendiente para todos los estados estáticos/parciales.
