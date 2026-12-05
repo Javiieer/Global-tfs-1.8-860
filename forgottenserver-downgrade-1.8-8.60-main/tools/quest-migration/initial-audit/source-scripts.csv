@@ -1,0 +1,347 @@
+﻿category,source_file,source_bytes,xml_selectors,legacy_api_calls,target_selector_candidates,historical_scope,port_status
+action,actions/scripts/quest/Ab'Dendriel/Draconia/draconiaQuestWalls.lua,529,aid:4249 | aid:4250,,scripts/quests/alkurius/draconia.lua,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Ankrahmun/green djinn/tear.lua,382,aid:5390,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Ankrahmun/hot cuisine/cookbook.lua,1570,id:10006,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Ankrahmun/hot cuisine/cookbook1.lua,760,id:12497,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Ankrahmun/Steal From Thieves/stealFromThieves.lua,532,aid:19910,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Ankrahmun/the ancient tombs/activeTeleportSwitches.lua,808,aid:12121 | aid:12123,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Ankrahmun/the ancient tombs/ancientRuinsTombInstruments.lua,1234,aid:12105,getPlayerStorageValue,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Ankrahmun/the ancient tombs/lever.lua,1661,aid:12120,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Ankrahmun/the ancient tombs/oasisTombLeverDoor.lua,1419,aid:12107,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Ankrahmun/White Pearl/serpentineTowerLever.lua,856,aid:5633,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Ankrahmun/White Pearl/serpentineTowerTorch.lua,310,aid:5632,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Carlin/Alawar's Vault/senjaCastleLever.lua,540,aid:4210,,scripts/quests/alkurius/classic_passages.lua,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Carlin/The Exterminator/exterminatorFlask.lua,376,id:8205,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Carlin/the queen of the banshees/lastDoor.lua,401,aid:50021,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Carlin/the queen of the banshees/theFirstSeal.lua,1170,uid:49998 | uid:50002,,scripts/quests/alkurius/banshees_hidden.lua | scripts/quests/alkurius/white_raven_monastery.lua,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Carlin/the queen of the banshees/theSixthSeal.lua,637,uid:50005 | uid:50010,,scripts/quests/alkurius/banshees_logic.lua,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Carlin/the queen of the banshees/theThirdSeal.lua,2408,uid:50015 | uid:50019,,scripts/quests/alkurius/banshees_demonrage.lua,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Darashia/koshei amulet/bag.lua,1408,aid:40532,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Darashia/koshei amulet/boss.lua,619,id:8266,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Darashia/koshei amulet/switch.lua,1213,uid:3070,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Desert/The Desert Dungeon/desertDungeonLeverQuest.lua,2214,uid:1912,,scripts/quests/alkurius/desert_dungeon.lua,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Desert/Triangle Tower/triangleTowerLever.lua,435,uid:50023,,scripts/quests/alkurius/classic_passages.lua,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Edron/annihilator/door.lua,379,aid:2214,,scripts/quests/alkurius/annihilator_rewards.lua,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Edron/annihilator/lever.lua,2216,uid:2208,,scripts/quests/alkurius/annihilator_lever.lua,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Edron/behemoth/lever.lua,446,uid:2007,,scripts/quests/alkurius/edron_levers.lua,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Edron/demon helmet/lever.lua,912,uid:2005,,scripts/quests/alkurius/edron_levers.lua,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Edron/elemental spheres/lever.lua,2125,,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Edron/elemental spheres/machine.lua,1371,,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Edron/elemental spheres/machine2.lua,928,,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Edron/elemental spheres/OAELever.lua,5297,,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Edron/elemental spheres/soils.lua,825,,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Edron/elemental spheres/soils2.lua,830,,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Edron/sea of light/collectorCorpse.lua,488,id:10615,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Edron/sea of light/iceCube.lua,309,,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Edron/sea of light/rareCrystal.lua,502,id:10614,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Farmine/children of the revolution/Mission3ZeeKillingFieldzzChest.lua,723,uid:3164,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Farmine/children of the revolution/Mission3ZeeKillingFieldzzPoisonWater.lua,622,id:10760,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Farmine/children of the revolution/Mission4ZzeWayofZztonezzGreaseOil.lua,556,,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Farmine/children of the revolution/Mission4ZzeWayofZztonezzLevers.lua,507,id:11106,doCreatureSay | doTransformItem | getPlayerStorageValue | setPlayerStorageValue,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Farmine/children of the revolution/ZalamonDoor.lua,458,uid:3170,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Farmine/fathers burden/corpse.lua,620,id:12545 | id:12546,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Farmine/the new frontier/arena.lua,2292,uid:3157,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Farmine/the new frontier/beaver.lua,2636,id:11100,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Farmine/the new frontier/lever.lua,1077,aid:8005 | aid:8006,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Farmine/the new frontier/outfit.lua,405,aid:45440,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Farmine/the new frontier/retreat.lua,276,uid:3156,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Farmine/the new frontier/vine.lua,354,uid:3153 | uid:3154,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Farmine/unnatural selection/Mission5RayofLight.lua,567,uid:12335,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Farmine/wrath of the emperor/Mission01Crate.lua,506,id:12284,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Farmine/wrath of the emperor/Mission01Lights.lua,2071,uid:3171 | uid:3174,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Farmine/wrath of the emperor/Mission02FirstContactRepairTeleport.lua,2157,id:12285 | id:12289 | id:12290 | id:12297 | id:12300 | id:12303,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Farmine/wrath of the emperor/Mission03TheKeeper.lua,1329,id:12316 | id:12320,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Farmine/wrath of the emperor/Mission04SacramentoftheSnakeSceptre.lua,708,uid:12354,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Farmine/wrath of the emperor/Mission08UninvitedGuestsLever.lua,678,uid:3184 | uid:3185,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Farmine/wrath of the emperor/Mission09TheSleepingDragonMixture.lua,349,id:12328,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Farmine/wrath of the emperor/Mission10AMessageofFreedomSceptre.lua,3305,id:12318,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Farmine/wrath of the emperor/Mission11PaybackTimeLever.lua,1521,uid:3198,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Farmine/wrath of the emperor/Mission12JustRewards.lua,695,uid:3200,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Kazordoon/evil island/hammer.lua,412,id:10119 | id:10152,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Kazordoon/paradox tower/key.lua,441,uid:11001,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Kazordoon/paradox tower/paradox_box.lua,387,,doTransformItem | getPlayerStorageValue | setPlayerStorageValue,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Kazordoon/paradox tower/paradox_lvl2.lua,1234,aid:11002,doRemoveItem | doTransformItem,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Kazordoon/paradox tower/paradox_lvl4.lua,764,aid:11004,doTransformItem,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Kazordoon/paradox tower/paradox_lvl5.lua,466,aid:11005,doTransformItem,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Kazordoon/paradox tower/paradox_reward.lua,1643,,doPlayerAddItem | doPlayerSendTextMessage | doSetItemActionId | getPlayerStorageValue | setPlayerStorageValue,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Kazordoon/The Ultimate Booze/UltimateBoozebeerBottle.lua,470,id:7496,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Outfits/beggar outfit quest/StaffDoor.lua,585,,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Outfits/druid outfit/amuletDoor.lua,391,,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Outfits/druid outfit/waterskin.lua,213,id:5938,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Outfits/hunter outfit/allHymnPianoTeleport.lua,727,aid:33216,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Outfits/hunter outfit/MusicSheet.lua,934,id:6087 | id:6090,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Outfits/Oriental Outfits/calassaCombDoor.lua,489,aid:50161,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/POH/demon oak/demonOak.lua,4192,id:8293,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/POH/demon oak/demonOakChest.lua,818,uid:9008 | uid:9011,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/POH/demon oak/demonOakGravestone.lua,274,uid:9007,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/POH/pits of inferno/bazirMazeLever.lua,413,uid:50105,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/POH/pits of inferno/bazirMirror.lua,766,aid:39511 | aid:39512,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/POH/pits of inferno/bazirWrongLevers.lua,255,uid:50095 | uid:50104,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/POH/pits of inferno/fireThroneLever.lua,531,uid:50106,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/POH/pits of inferno/fountain.lua,418,aid:8815,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/POH/pits of inferno/goshnar.lua,326,aid:2022,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/POH/pits of inferno/ladderLevers.lua,641,uid:3301 | uid:3302,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/POH/pits of inferno/levers.lua,1829,uid:2050 | uid:2065,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/POH/pits of inferno/mazeStone.lua,317,aid:50160,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/POH/pits of inferno/oil.lua,798,uid:1021,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/POH/pits of inferno/stoneLever.lua,362,uid:3300,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/POH/pits of inferno/trapLever.lua,310,uid:3304,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/POH/pits of inferno/walls.lua,751,uid:2025 | uid:2028,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/POH/the outlaw camp/oven.lua,552,uid:3400,,scripts/quests/alkurius/outlaw_oven.lua,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/POH/the outlaw camp/powerburn.lua,749,uid:3402,,scripts/quests/alkurius/outlaw_circuit.lua,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/POH/the outlaw camp/powerswitch.lua,572,uid:3401,,scripts/quests/alkurius/outlaw_circuit.lua,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Port Hope/the ape city/deeperBanutaShortcut.lua,486,id:10523,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Port Hope/the ape city/Mission9TheDeepestCatacombsLever.lua,2099,aid:12129 | uid:12131,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Port Hope/the ape city/Mission9TheDeepestCatacombsSnakeDestroyer.lua,464,id:4846,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Rookgaard/bananaQuest.lua,409,aid:5641,,scripts/quests/alkurius/classic_rewards.lua,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Rookgaard/bearroomQuestLever.lua,478,aid:5638,,scripts/quests/alkurius/classic_passages.lua,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Rookgaard/chest.lua,365,aid:30492,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Rookgaard/doubletQuest.lua,414,aid:5639,,scripts/quests/alkurius/classic_rewards.lua,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Rookgaard/honeyflowerQuest.lua,423,aid:5640,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Rookgaard/katanaQuestDoor.lua,91,aid:1002,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Rookgaard/katanaQuestLever.lua,621,aid:5637,,scripts/quests/alkurius/classic_passages.lua,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Rookgaard/SewerLever.lua,2101,aid:50239,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Svargrond/barbarian test/horn.lua,2109,id:7140 | id:7141 | id:7174 | id:7176,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Svargrond/barbarian test/mead.lua,1709,uid:3110,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Svargrond/ice islands/anthill.lua,1099,id:7243 | id:7244,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Svargrond/ice islands/charm.lua,2675,id:7289,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Svargrond/ice islands/cure.lua,370,id:7286,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Svargrond/ice islands/paint.lua,1011,id:7253,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Svargrond/ice islands/yakchal.lua,1539,id:2361,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/systems/eggquest.lua,1680,id:12667,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/systems/system.lua,3780,aid:10544 | aid:12374 | aid:12513 | aid:2000 | aid:2016 | aid:2215 | aid:26300 | aid:27300 | aid:28300 | uid:9898,,scripts/quests/alkurius/annihilator_rewards.lua,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/systems/system2.lua,9743,aid:2001,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Thais/devil helmet/lever.lua,416,aid:20594,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Thais/Life Ring/lifeRingLever.lua,898,aid:50129,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Thais/Machinery of War/WarPlans.lua,423,aid:45210,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Thais/Thais Lighthouse/thaisLightHouseLever.lua,983,aid:50023 | aid:50024,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/explorer society/bansheedoor.lua,392,aid:1091,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/explorer society/bonelordsdoor.lua,394,aid:1092,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/explorer society/botanist.lua,1724,id:4869,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/explorer society/butterfly.lua,1300,id:4865,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/explorer society/calassadoor.lua,462,aid:1093,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/explorer society/carvingTPdoor.lua,988,aid:32700,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/explorer society/chorurndoor.lua,388,aid:1097,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/explorer society/dragon.lua,485,uid:3017,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/explorer society/dwacatradoor.lua,467,aid:1098,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/explorer society/edrondoor.lua,390,aid:1094,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/explorer society/hellgatedoor.lua,464,aid:1095,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/explorer society/icicle.lua,472,id:4856,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/explorer society/orcpowderdoor.lua,388,aid:1096,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/explorer society/resonance.lua,480,id:7242,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/explorer society/stone.lua,1992,id:4851,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/explorer society/tracingpaper.lua,498,id:4853,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/inquisition/brotherLever.lua,2250,uid:9017 | uid:9020,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/inquisition/mw.lua,573,id:8753,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/inquisition/rewardDoor.lua,612,uid:9021,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/inquisition/rewards.lua,975,uid:1300 | uid:1308,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/inquisition/ungreez.lua,277,aid:1004,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/inquisition/vampireHunt.lua,758,aid:2002,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/postman/package.lua,356,id:2330,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/postman/present.lua,208,id:2331,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/postman/waldosPostHorn.lua,401,uid:3118,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/secret service/amazonDisguiseKit.lua,455,id:7700,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/secret service/lever.lua,1667,aid:12574,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/secret service/ring.lua,377,id:7697,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/secret service/rustBugs.lua,574,id:7698,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/secret service/tools.lua,406,id:7960 | id:7962,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/the thieves guild/climbingVine.lua,576,aid:12501 | aid:12502,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/the thieves guild/dwarfDisguiseKit.lua,306,id:8693,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/the thieves guild/fishnapping.lua,351,,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/the thieves guild/fishnappingDoor.lua,276,aid:12505,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/the thieves guild/fishnappingKey.lua,384,id:8762,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/the thieves guild/note.lua,570,id:8701,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/the travelling trader/outlawcampdoor.lua,391,aid:1108,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/TheLightbearer/magical_torch.lua,478,id:9956,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/TheLightbearer/midnight_shard.lua,303,id:10531,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/what a foolish/catbasket.lua,1160,id:7486,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/what a foolish/contract.lua,457,id:7490,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/what a foolish/crate.lua,458,id:7482,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/what a foolish/cushion.lua,585,id:7485,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/what a foolish/disguise.lua,349,id:7502,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/what a foolish/flask.lua,804,id:7478,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/what a foolish/watch.lua,685,id:8187,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/what a foolish/worncloth.lua,517,id:7500,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/ToolQuest/ectoplasmContainer.lua,785,id:4863,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/ToolQuest/fireBug.lua,2193,id:5468,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/ToolQuest/hellGateLever.lua,807,aid:50027,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/ToolQuest/holyWater.lua,4731,id:7494,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/ToolQuest/ironHelmetLever.lua,440,uid:9177,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Venore/Black Knight/blackKnightQuest.lua,519,aid:5558,,scripts/quests/alkurius/classic_rewards.lua,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Venore/dreamer challenge/documents.lua,2362,id:7844 | id:7846,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Venore/dreamer challenge/lever_brotherhood.lua,3358,uid:3045 | uid:3047,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Venore/dreamer challenge/lever_nightmare.lua,3338,uid:3041 | uid:3043,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Venore/dreamer challenge/stone_teleport.lua,2190,uid:2004,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Venore/dreamer challenge/tic_tac.lua,624,uid:2272,doCreatureSay | getPlayerStorageValue | setPlayerStorageValue,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Venore/dreamer challenge/tic_tac_teleport.lua,1591,aid:8033,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Venore/dreamer challenge/walls.lua,1601,uid:2246 | uid:2249,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Venore/Plate Armor/plateArmorQuest.lua,248,aid:5556,,scripts/quests/alkurius/classic_rewards.lua,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Venore/sam old backpack/door.lua,267,aid:42535,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Venore/sam old backpack/reward.lua,396,,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Yalahar/dwarven legs/ladder.lua,307,aid:42139,doCreatureSay | doTeleportThing | getPlayerStorageValue,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Yalahar/dwarven legs/oreWagon.lua,306,aid:50109,doCreatureSay | doTeleportThing | getPlayerStorageValue,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Yalahar/dwarven legs/oreWagon1.lua,354,aid:42150,doCreatureSay | doTeleportThing,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Yalahar/in service of yalahar/charm.lua,563,id:9737,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Yalahar/in service of yalahar/formula.lua,342,id:9733,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Yalahar/in service of yalahar/ghost.lua,864,id:9741,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Yalahar/in service of yalahar/lastFight.lua,2806,uid:3086,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Yalahar/in service of yalahar/matrix.lua,699,id:9743 | id:9744,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Yalahar/in service of yalahar/matrixReward.lua,829,,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Yalahar/in service of yalahar/mechanism.lua,1714,uid:3091 | uid:3102 | uid:9235 | uid:9236,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Yalahar/in service of yalahar/morikSummon.lua,472,uid:9031,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Yalahar/in service of yalahar/mrWestDoor.lua,667,uid:3081 | uid:3082,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Yalahar/in service of yalahar/reward.lua,1995,uid:3088 | uid:3090,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Yalahar/in service of yalahar/YalaharMachineWargolems.lua,1420,aid:23700 | aid:23701,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Yalahar/the hidden city of beregar/bargateLever.lua,1208,,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Yalahar/the hidden city of beregar/coalExitWagons.lua,616,aid:50122 | aid:50125,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Yalahar/the hidden city of beregar/coalLevers.lua,780,uid:50108 | uid:50111,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Yalahar/the hidden city of beregar/coalWagon.lua,307,aid:50117,doCreatureSay | doTeleportThing | getPlayerStorageValue,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Yalahar/the hidden city of beregar/deeperMineWagon.lua,722,aid:50128,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Yalahar/the hidden city of beregar/gapWagon.lua,1191,aid:50112,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Yalahar/the hidden city of beregar/oreWagon.lua,970,aid:50098 | aid:50108,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Yalahar/the hidden city of beregar/tunnelWagon.lua,1008,aid:50115,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Yalahar/the hidden city of beregar/wagonMazeExit.lua,1818,uid:50124,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Yalahar/the hidden city of beregar/wagonMazeLevers.lua,1085,uid:50113 | uid:50123,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/assassin outfit/erayohouse.lua,465,id:3139,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/children of the revolution/click.lua,2803,aid:8014,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/children of the revolution/spy.lua,1071,aid:8009 | aid:8011,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/children of the revolution/stairs.lua,872,uid:3169,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/children of the revolution/symbols.lua,650,uid:3166,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/children of the revolution/teleport.lua,787,uid:3167 | uid:3168,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/children of the revolution/temple.lua,584,uid:3163,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/dark trails/necrometerTileAcess.lua,662,aid:9745,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/demon helmet/walls.lua,638,aid:980,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/demon oak/areaDamage.lua,273,id:8292,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/demon oak/entrance.lua,1777,uid:9000,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/demon oak/squares.lua,907,uid:9001 | uid:9005,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/devil helmet/sewer.lua,677,uid:65203,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/draconia/escape.lua,716,aid:4246,,scripts/quests/alkurius/draconia.lua,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/draconia/exit.lua,935,aid:4253,,scripts/quests/alkurius/draconia.lua,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/draconia/fall.lua,210,aid:4247 | aid:4248,,scripts/quests/alkurius/draconia.lua,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/draconia/walls.lua,889,aid:4251 | aid:4252,,scripts/quests/alkurius/draconia.lua,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/dreamer challenge/carrot.lua,580,uid:2241 | uid:2242,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/dreamer challenge/clockTile.lua,409,aid:9049,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/dreamer challenge/courtPortal.lua,626,aid:3200 | aid:3203,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/dreamer challenge/deathRing.lua,417,uid:2244,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/dreamer challenge/deathRingTeleport.lua,527,uid:9234,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/dreamer challenge/fireBugTeleport.lua,315,uid:2243,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/dreamer challenge/Portal.lua,934,aid:50149 | aid:50150,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/dreamer challenge/riddle.lua,1172,aid:2245 | aid:2246,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/dreamer challenge/riddleTeleport.lua,1590,uid:50147,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/dreamer challenge/stoneTeleport.lua,2520,aid:8034 | aid:9031,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/dreamer challenge/teleports.lua,500,uid:2250 | uid:2255,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/dreamer challenge/ticTeleport.lua,1356,aid:9032,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/dreamer challenge/tower.lua,1374,uid:3048 | uid:3056,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/dreamer challenge/wallsTeleport.lua,959,uid:9030,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/elemental spheres/AOETeleportOut.lua,318,aid:9029,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/elemental spheres/soilEntrance.lua,1016,uid:24541 | uid:24544,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/elemental spheres/soilExit.lua,868,aid:24545,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/elemental spheres/summonOverlord.lua,2641,id:8568 | id:8569 | id:8570 | id:8578,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/explorer society/carvingTPLibertyBay.lua,786,aid:14173 | aid:14174,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/explorer society/carvingTPPortHope.lua,791,aid:14171 | aid:14172,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/extension MOTA/extension MOTA Entrance.lua,397,aid:64015,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/extension MOTA/extension MOTA Exit.lua,397,aid:64016,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/ice islands/helheim.lua,837,uid:12031,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/ice islands/nibelorDogSled.lua,981,uid:12025 | uid:12028,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/in service of yalahar/demonTeleport.lua,1254,uid:3103 | uid:3106,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/in service of yalahar/lastFightTeleports.lua,982,uid:7809 | uid:7810,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/in service of yalahar/morik.lua,649,uid:3087,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/in service of yalahar/quaraVortex.lua,691,aid:7812,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/in service of yalahar/yalaharMachineWargolems.lua,1054,aid:23698 | aid:23699 | aid:23702 | aid:23703,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/inquisition/entrance.lua,1089,uid:9014,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/inquisition/rewardroomtext.lua,398,aid:4003,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/inquisition/teleportMain.lua,4946,uid:2150 | uid:2180,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/killinginthenameof/boss.lua,10150,aid:3244 | uid:17521 | uid:17523 | uid:3230 | uid:3259,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/paradox/paradox_deadtree.lua,216,aid:13002,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/paradox/paradox_entrance.lua,1094,aid:13001,doRemoveItem | doTeleportThing,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/paradox/paradox_exit.lua,180,aid:13004,doTeleportThing,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/pits of inferno/bazirTiles.lua,495,aid:16772 | aid:16774 | aid:50082 | aid:50083,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/pits of inferno/checkThrones.lua,798,uid:2090 | uid:2096,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/pits of inferno/drawbridge.lua,905,aid:4002,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/pits of inferno/fireTiles.lua,1641,aid:2040 | aid:2063,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/pits of inferno/ladder.lua,770,uid:2002,,scripts/actions/quests/Annihilator_Quest_System/anihiChest.lua,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/pits of inferno/puminTeleport.lua,556,aid:50087,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/pits of inferno/secondTrap.lua,563,uid:3303,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/pits of inferno/shortcuts.lua,413,aid:8816 | aid:8817,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/pits of inferno/stone.lua,523,aid:4001,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/pits of inferno/thrones.lua,2070,uid:2080 | uid:2086,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/pits of inferno/tibleTile.lua,447,uid:2000 | uid:2001,,scripts/actions/quests/Annihilator_Quest_System/anihiChest.lua,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/pits of inferno/tileTeleports.lua,1250,aid:28810 | aid:28834,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/pits of inferno/trap.lua,257,aid:7799,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/postman/travel.lua,817,,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/secret service/amazons.lua,412,aid:12583 | aid:12584,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/secret service/pirates.lua,430,aid:12571,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/svargrond arena/arenaEnter.lua,1233,aid:25100,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/svargrond arena/arenaPit.lua,2679,aid:25200 | aid:25300,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/svargrond arena/arenaTrophy.lua,763,uid:23201 | uid:23203,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/the ancient tombs/craftHelmet.lua,831,aid:60626,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/the ancient tombs/enterAshmunrahTeleportSwitchesDone.lua,486,uid:50138,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/the ancient tombs/enterDiprathTeleportSwitchesDone.lua,487,uid:50137,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/the ancient tombs/enterThalasPoisonTile.lua,664,uid:50136,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/the ancient tombs/enterThalasTeleportSwitchesDone.lua,498,uid:50135,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/the ancient tombs/peninsulaTombmaze.lua,242,aid:12101,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/the ancient tombs/stepMorguthisBlueFlames.lua,1326,uid:50139 | uid:50146,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/the ancient tombs/tombTeleports.lua,1498,aid:12108 | uid:3950 | uid:3956,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/the ape city/Mission4ParchmentDecyphering.lua,437,aid:12124,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/the ape city/Mission9TheDeepestCatacombsteleport.lua,1493,uid:12129 | uid:12130,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/the hidden city of beregar/bellow.lua,809,uid:50107,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/the hidden city of beregar/elevator.lua,594,aid:50092 | aid:50093,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/the hidden city of beregar/gap.lua,266,aid:50111,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/the hidden city of beregar/oreWagon.lua,438,aid:50091,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/the hidden city of beregar/pythiusBossTeleport.lua,1844,aid:50125 | aid:50126,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/the hidden city of beregar/pythiusTeleport.lua,677,uid:50127,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/the hidden city of beregar/tunnel.lua,272,aid:50116,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/the new frontier/jailExit.lua,626,aid:12138,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/the new frontier/minotaurBoss.lua,1043,aid:12135,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/the new frontier/trap.lua,660,aid:8007,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/the new frontier/wayOut.lua,534,aid:8000,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/the queen of the banshees/theFifthSealFlame.lua,534,uid:50012,,scripts/quests/alkurius/banshees_true_path.lua,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/the queen of the banshees/theFifthSealPath.lua,361,aid:50014 | aid:50015,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/the queen of the banshees/theFirstSealFlame.lua,732,uid:50004,,scripts/quests/alkurius/banshees_hidden.lua,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/the queen of the banshees/theFourthSealFlame.lua,807,uid:50014,,scripts/quests/alkurius/banshees_sacrifice.lua,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/the queen of the banshees/theFourthSealSacrifice.lua,390,uid:50013,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/the queen of the banshees/theLastFlame.lua,322,uid:50022,,scripts/quests/alkurius/banshees_final_room.lua,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/the queen of the banshees/theSecondSealFlame.lua,505,uid:50021,,scripts/quests/alkurius/banshees_plague.lua,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/the queen of the banshees/theSecondSealPearl.lua,984,aid:50017,,scripts/quests/alkurius/banshees_plague.lua,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/the queen of the banshees/theSixthSealFlame.lua,1134,uid:50011,,scripts/quests/alkurius/banshees_logic.lua,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/the queen of the banshees/theThirdSealFlame.lua,1345,uid:50020,,scripts/quests/alkurius/banshees_demonrage.lua,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/the queen of the banshees/theThirdSealWarlockTile.lua,511,aid:50016,,scripts/quests/alkurius/banshees_demonrage.lua,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/the sharttered isles/energyBarrier.lua,359,aid:4000,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/the sharttered isles/teleport.lua,1518,aid:12585,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/unnatural selection/Mission2AllAroundtheWorld.lua,2447,aid:12332,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/unnatural selection/Mission3DanceDanceEvolution.lua,2064,aid:12333,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/waterfall/waterfall.lua,1160,aid:50022,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/what a foolish/destroypies.lua,691,aid:4201,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/wrath of the emperor/bossesTeleport.lua,1537,uid:3189 | uid:3192,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/wrath of the emperor/crate.lua,2027,aid:32362 | aid:8015 | aid:8023,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/wrath of the emperor/dragonTeleport.lua,559,uid:12359,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/wrath of the emperor/entranceTeleports.lua,972,uid:33198,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/wrath of the emperor/gate.lua,343,,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/wrath of the emperor/keeper.lua,550,id:12334,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/wrath of the emperor/prison.lua,573,uid:3175,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/wrath of the emperor/realmTeleport.lua,530,aid:8028,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/wrath of the emperor/teleports.lua,644,,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/wrath of the emperor/teleportsmuggyplains.lua,913,aid:12380 | aid:12381,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/wrath of the emperor/teleportsRebeltoZlak.lua,931,aid:12382 | aid:12383,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/wrath of the emperor/teleportToZalamon.lua,795,uid:3197,,,verify against 8.60 index and guide,not ported by this inventory
+movement,movements/scripts/quests/wrath of the emperor/zizzleTeleports.lua,557,,,,verify against 8.60 index and guide,not ported by this inventory
+creature,creaturescripts/scripts/quests/elemental spheres/OverlordsKill.lua,354,,,,verify against 8.60 index and guide,not ported by this inventory
+creature,creaturescripts/scripts/quests/Hidden City/PythiusTheRotten.lua,397,,,,verify against 8.60 index and guide,not ported by this inventory
+creature,creaturescripts/scripts/quests/in service of yalahar/AzerusKill.lua,1175,,,,verify against 8.60 index and guide,not ported by this inventory
+creature,creaturescripts/scripts/quests/in service of yalahar/DiseasedTrioKill.lua,1069,,,,verify against 8.60 index and guide,not ported by this inventory
+creature,creaturescripts/scripts/quests/in service of yalahar/QuaraLeadersKill.lua,925,,,,verify against 8.60 index and guide,not ported by this inventory
+creature,creaturescripts/scripts/quests/inquisition/inquisitionQuestBosses.lua,876,,,,verify against 8.60 index and guide,not ported by this inventory
+creature,creaturescripts/scripts/quests/inquisition/inquisitionQuestUngreez.lua,516,,,,verify against 8.60 index and guide,not ported by this inventory
+creature,creaturescripts/scripts/quests/killing in the name of/kills.lua,861,,,,verify against 8.60 index and guide,not ported by this inventory
+creature,creaturescripts/scripts/quests/killing in the name of/minos.lua,3858,,,,verify against 8.60 index and guide,not ported by this inventory
+creature,creaturescripts/scripts/quests/killing in the name of/necro.lua,1573,,,,verify against 8.60 index and guide,not ported by this inventory
+creature,creaturescripts/scripts/quests/Secret Service Quest/blackKnight.lua,402,,,,verify against 8.60 index and guide,not ported by this inventory
+creature,creaturescripts/scripts/quests/svargrond arena/arena_kill.lua,1060,,,,verify against 8.60 index and guide,not ported by this inventory
+creature,creaturescripts/scripts/quests/the new frontier/ShardOfCorruption.lua,727,,,,verify against 8.60 index and guide,not ported by this inventory
+creature,creaturescripts/scripts/quests/the new frontier/TireczKill.lua,1404,,,,verify against 8.60 index and guide,not ported by this inventory
+creature,creaturescripts/scripts/quests/Thieves Guild Quest/nomad.lua,385,,,,verify against 8.60 index and guide,not ported by this inventory
+creature,creaturescripts/scripts/quests/wrath of the emperor/bosses.lua,956,,,,verify against 8.60 index and guide,not ported by this inventory
+creature,creaturescripts/scripts/quests/wrath of the emperor/keeper.lua,266,,,,verify against 8.60 index and guide,not ported by this inventory
+creature,creaturescripts/scripts/quests/wrath of the emperor/lizardmagistratus.lua,472,,,,verify against 8.60 index and guide,not ported by this inventory
+creature,creaturescripts/scripts/quests/wrath of the emperor/lizardnoble.lua,466,,,,verify against 8.60 index and guide,not ported by this inventory
+creature,creaturescripts/scripts/quests/wrath of the emperor/zalamon.lua,1307,,,,verify against 8.60 index and guide,not ported by this inventory
