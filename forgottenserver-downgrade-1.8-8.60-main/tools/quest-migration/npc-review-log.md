@@ -1711,3 +1711,11 @@ Cerré la revisión estática de Zoltan. Conservé las referencias de lore de Th
 Contrasté también la cadena de Myra que enlaza el otro premio de Mage/Summoner: las nueve entregas y cantidades (70 Bat Wings, 20 Red Pieces of Cloth, 40 Ape Fur, 35 Holy Orchids, 10 Spools of Yarn, 60 Lizard Scales, 40 Red Dragon Scales, 15 Magic Sulphur y 30 Vampire Dust) corresponden al catálogo 8.60; el ID 5881 de Mateuz es `lizard scale`. No se encontró una rama de quest posterior a 8.60 en Zoltan. **Estado:** revisión estática cerrada; sin ejecución en Astra. Pendiente comprobar ambos sexos, hat ausente/duplicado, aceptación/rechazo, addon persistente, nueve hand-ins de Myra, storages y hechizos.
 
 Referencias: [Mage outfit, snapshot 8.60](https://tibia-wiki.com/8.60/es/Outfits/Mage), [Mage Outfits Quest, snapshot 8.0](https://tibia-wiki.com/8.0/en/quests/Mage_Outfits_Quest).
+
+### Trisha y Cornelia: Warrior Outfit, addon 1 (8.60)
+
+Contrasté los handlers Mateuz y Alkuriuis y la guía 8.60. Trisha procesa en orden Hardened Bones ×100 (Mateuz 5925), Turtle Shell ×100 (5899), Spirit Container/Fighting Spirit ×1 (5884) y Dragon Claw ×1 (5919). La storage progresa únicamente tras la entrega del requisito activo; un intento sin los objetos conserva estado y objetos. Al cerrar en etapa 5, Cornelia inicia la producción del addon. El source guarda un tiempo real de una hora para personajes femeninos y dos para masculinos; Mateuz conserva esa bifurcación. Ajusté el comparador para que la recompensa quede disponible al alcanzar el segundo exacto del plazo, no un segundo después. Cornelia otorga addon 1 de los dos looktypes y avanza a etapa 7, evitando re-pago.
+
+**Estado:** adaptación estática revisada, Astra pendiente. Falta probar los cuatro turn-ins en orden y fuera de orden, materiales insuficientes, relog durante el plazo, ambos plazos y sexos, persistencia del addon y rechazo de repetición. No afirmo validación de runtime.
+
+Referencias: [Warrior Outfits Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Warrior_Outfits_Quest), [Warrior Outfits Quest 8.0, plazos por sexo](https://tibia-wiki.com/8.0/en/quests/Warrior_Outfits_Quest).
