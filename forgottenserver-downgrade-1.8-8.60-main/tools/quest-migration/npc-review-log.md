@@ -500,3 +500,10 @@ Se añadieron handlers TFS 1.8 en `data/scripts/actions/quests/explorer_society/
 - **Norseman Outfit:** los intercambios de Frostheart Shards usan 5 para addon 1 y 10 adicionales para addon 2; con questline 44 se pueden vender los restantes a 2,000 gp cada uno. Estos flujos están en los límites 8.0/8.60 y el código target coincide estáticamente con guía y fuente.
 - **What a Foolish Quest:** Hjaern acepta una cookie solo durante questline 31 y una sola vez, consume el Exploding Cookie target 130, registra la entrega y concede `Allow Cookies?` al completar diez NPCs.
 - **Estado:** revisión estática del NPC; sin prueba Astra. Pendientes los triggers de obeliscos/amuletos, rutas y handoffs de Nilsor, Lurik, Tylaf y Silfind, persistencia de outfits, venta de shards y achievement. Referencias: [The Ice Islands Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Ice_Islands), [Norseman Outfits Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Norseman_Outfits_Quest), [What a Foolish Quest 8.60](https://tibia-wiki.com/8.60/en/quests/What_a_Foolish_Quest).
+
+
+### Santiago: tutorial y hand-in de Cockroach Legs
+
+- El código Mateuz usa `questKV("the-beginning")` para la secuencia de Santiago; al entrar en greeting stage 5/6 intenta consumir tres piernas, da 100 XP una vez y avanza a stage 7; las etapas siguientes cubren salud, daño, comida y derivación a Zirella.
+- Se verificó que las IDs de servidor cambiaron entre packs: club fuente `2382` (Alkuriuis) → Mateuz `3270` (nombre `club`, attack 7); cockroach leg fuente `8710` → Mateuz `7882`; coat `3562` se mantiene como `coat`. El código actual usa los IDs Mateuz correctos.
+- **Validación:** estática únicamente. El reporte anterior de que Santiago no avanzaba al entregar tres patas requiere reproducirse en Astra; revisar el `questKV`, el disparador del cofre y el ciclo greet/focus con personaje limpio antes de declarar la etapa funcional.
