@@ -107,8 +107,12 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:setStorageValue(Storage.Quest.U8_4.TheHiddenCityOfBeregar.RoyalRescue, 1)
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 3 then
+			if not player:addItem(3398, 1, false) then
+				npcHandler:say("Make room and have enough capacity for the reward, then ask me about the mission again.", npc, creature)
+				npcHandler:setTopic(playerId, 0)
+				return true
+			end
 			npcHandler:say("Look at these dwarven legs. They were forged years ago by a dwarf who was rather tall for our kind. I want you to have them. Thank you for rescuing my son |PLAYERNAME|.", npc, creature)
-			player:addItem(3398, 1)
 			player:setStorageValue(Storage.Quest.U8_4.TheHiddenCityOfBeregar.RoyalRescue, 8)
 			npcHandler:setTopic(playerId, 0)
 		end
