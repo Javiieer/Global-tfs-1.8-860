@@ -1297,3 +1297,12 @@ Reference: [A Father's Burden Quest, 8.60 guide](https://tibia-wiki.com/8.60/en/
 - The Mateuz NPC helper and existing quest chest handlers use the same `Game.createItem` / `addItemEx` / `RETURNVALUE_NOERROR` pattern. The `Mortimer` row in `initial-audit/npc-migration-status.csv` now records this partial static update.
 
 **Validation:** source review and diff only. No server build or Astra run; dialogue reachability, every mission prerequisite/consumption/reward, map linkage and end-to-end return remain to verify. No quest is marked complete by this change.
+
+
+### Vescu: Assassin base outfit NPC segment (7.8, present in 8.60) — static review (2026-12-05)
+
+- Reconciled the full Vescu NPC branch in Alkuriuis against Mateuz and the 8.60 Assassin Outfit guide. The target dialogue correctly requires drunkenness, then uses `sober` → `potion` → two `yes` responses before starting the first ingredient stage. This matches the historical walkthrough even though the Alkuriuis source compresses the first prompt to `potion`.
+- Verified all seven ordered turn-ins and quantities: 30 Bonelord Eyes, 10 Red Dragon Scales, 30 Lizard Scales, 20 Fish Fins, 20 Vampire Dust, 10 Demon Dust, and one Flask of Warrior's Sweat. Item names/IDs agree with Mateuz `items.xml`; stages advance only after the required items are removed. The final `secret` exchange grants the base Assassin outfit to both sexes once, at storage stage 8 → 9.
+- No Vescu code change was needed. The CSV now marks this NPC segment as statically reviewed, not Astra-verified or as the complete Assassin Outfits Quest. Erayo's cloth/yarn addon and Behemoth Claw/Nose Ring addon, ingredient acquisition, map access and runtime remain separately open.
+
+Reference: [Assassin Outfits Quest, 8.60](https://tibia-wiki.com/8.60/en/quests/Assassin_Outfits_Quest). Static source/catalog review only; no server build or Astra run.
