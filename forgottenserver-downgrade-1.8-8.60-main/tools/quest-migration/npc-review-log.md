@@ -1364,3 +1364,13 @@ Al revisar el diálogo contra la guía histórica 8.60 se encontró una incohere
 **Estado:** diálogo y transición estáticamente coherentes para ese reintento. No se afirma completa Mission 05 ni Explorer Society: faltan probar en Astra los intentos iniciales y reintentos, el consumo del mapa, la persistencia, conteo con Ongulf y las demás ramas de Angus.
 
 Referencia: [The New Frontier Quest 8.60, Mission 05 — Angus](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest) (sección que especifica `impress` como respuesta exitosa y el flujo de `Map to the Unknown`).
+
+### Jean Pierre: validación de ingredientes al repetir recetas
+
+El handler Mateuz contiene 14 índices de receta y, al concluir el curso, deja `CurrentDish` en 15 como estado de curso completado. Sin embargo, el NPC también permite volver a elegir cualquier plato. En esos diálogos la función de entrega consultaba `ingredients[CurrentDish]`, por lo que el plato seleccionado no se correspondía con el índice 15 y no se evaluaba/consumía su lista correcta. Ahora la función recibe el índice derivado del topic de confirmación (topics 5, 7, ... 31 corresponden a recetas 1–14), valida que la tabla exista, comprueba todos los ingredientes antes de consumirlos y retira únicamente la lista del plato confirmado. Además, los selectores ahora dejan elegir otros platos solo con `QuestStart == 2`; durante la primera vuelta solo se activa la receta del topic de progreso actual. Quité también la escritura anticipada de `CurrentDish = 14` al preguntar por Sweet Mangonaise Elixir, que permitía alterar el storage del curso antes de cocinarlo. No cambia las recompensas ni el curso secuencial normal.
+
+El corte histórico se cotejó con la guía: Hot Cuisine partió con diez platos y recibió cuatro más en Update 8.6, para un total de catorce dentro del objetivo 8.60. El `CurrentDish = 15` de Mateuz es el sentinel posterior al curso, no una receta adicional. La función original de Alkuriuis también indexa por `CurrentDish` y sus frases de receta aceptan keywords desde que inicia la misión; se corrigió esa herencia para respetar la progresión y la libre selección posterior documentadas para el curso.
+
+**Estado:** corrección estática del flujo de ingredientes para los 14 diálogos de confirmación. La paridad ingrediente por ingrediente, resultados/recompensas, límites de agosto/año, retry por inventario/capacidad, acceso a cookbooks y prueba de repetición en Astra siguen abiertos; no se cierra Hot Cuisine con este arreglo.
+
+Referencias: [Hot Cuisine Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Hot_Cuisine_Quest) y [Hot Cuisine Quest — resumen de 14 recetas históricas](https://www.tibiawiki.com.br/wiki/Hot_Cuisine_Quest).
