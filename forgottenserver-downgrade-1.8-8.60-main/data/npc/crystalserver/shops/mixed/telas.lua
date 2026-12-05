@@ -60,12 +60,16 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 
 	if MsgContains(message, "farmine") and player:getStorageValue(TheNewFrontier.Questline) == 14 then
-		if player:getStorageValue(TheNewFrontier.Mission05.Telas) == 1 then
+		local telasState = player:getStorageValue(TheNewFrontier.Mission05.Telas)
+		if telasState == 1 then
 			npcHandler:say("I have heard only little about this mine. I am a bit absorbed in my studies. But what does this mine have to do with me?", npc, creature)
 			npcHandler:setTopic(playerId, 1)
-		else
+		elseif telasState == 2 then
 			npcHandler:say("You are starting this discussion again? Why should I listen to you this time, do you have anything to convince me to let you even try?", npc, creature)
 			npcHandler:setTopic(playerId, 2)
+		elseif telasState == 3 then
+			npcHandler:say("I have already sent worker golems to Farmine. Thank you for helping the dwarves.", npc, creature)
+			npcHandler:setTopic(playerId, 0)
 		end
 	elseif player:getStorageValue(TheNewFrontier.Questline) == 14 and player:getStorageValue(TheNewFrontier.Mission05.Telas) == 1 and (MsgContains(message, "reason") or MsgContains(message, "flatter") or MsgContains(message, "plea")) then
 		if npcHandler:getTopic(playerId) == 1 then
@@ -87,11 +91,20 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:setTopic(playerId, 1)
 			end
 		end
-	else
-		if player:getStorageValue(TheNewFrontier.Questline) == 14 and player:getStorageValue(TheNewFrontier.Mission05.Telas) == 1 then
-			npcHandler:say("I don't think that's a very convincing argument. I have nothing more to say about {farmine}.", npc, creature)
-			player:setStorageValue(TheNewFrontier.Mission05.Telas, 2)
+	elseif player:getStorageValue(TheNewFrontier.Questline) == 14
+		and player:getStorageValue(TheNewFrontier.Mission05.Telas) == 1
+		and npcHandler:getTopic(playerId) == 1
+		and (MsgContains(message, "bluff") or MsgContains(message, "threaten") or MsgContains(message, "impress"))
+	then
+		if MsgContains(message, "bluff") then
+			npcHandler:say("It's a bit insulting that you try to trick one of the smartest brains in the scientific community. I don't fall for it!", npc, creature)
+		elseif MsgContains(message, "threaten") then
+			npcHandler:say("I don't think this kind of language is appropriate. It seems better to end this discussion here and now.", npc, creature)
+		else
+			npcHandler:say("Oh, come on. You obviously lack the scientific knowledge to back up what you are talking about. Sorry, I can't risk my reputation as a scientist by sending probably malfunctioning golems to that mine.", npc, creature)
 		end
+		player:setStorageValue(TheNewFrontier.Mission05.Telas, 2)
+		npcHandler:setTopic(playerId, 0)
 	end
 	return true
 end

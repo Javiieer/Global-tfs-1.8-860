@@ -1541,3 +1541,11 @@ Reorganicé el flujo por etapa: solo se aceptan argumentos de negociación dentr
 **Estado:** lógica de conversación y storages revisada estáticamente; Astra pendiente para ambos grupos aleatorios, fallos/recuperación con Soul Contract, éxito persistente, no repetición y reporte a Ongulf. No se marca la cadena completa.
 
 Referencia: [The New Frontier Quest 8.60, Mission 05 — Leeland](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest). No se cambió el objeto ni el mapa.
+
+### Telas: estados de negociación terminales y rechazo acotado
+
+El flujo ya aceptaba `reason`, `flatter` y `plea` como respuestas positivas de Mission 05 y ofrecía reintento con Universal Tool (item Mateuz 10027). Aun así, cualquier mensaje no manejado durante la negociación podía causar un fallo; los rechazos dejaban el topic activo, y `farmine` después del éxito ofrecía una nueva negociación aunque el flag estuviera en estado 3. Ahora las tres respuestas positivas mantienen su línea y cierran el topic; las opciones negativas documentadas (`bluff`, `threaten`, `impress`) causan rechazo solo en la conversación activa, guardan estado 2 y cierran el topic. `farmine` distingue los estados 1, 2 y 3, y un apoyo ya completado se confirma sin volver a ofrecer otra oportunidad. El retry existente exige Universal Tool, lo consume y reactiva el intento solo después de confirmarlo.
+
+**Estado:** revisión estática NPC/catálogo completada para la negociación y su retry. Astra sigue pendiente para probar tres respuestas válidas, tres fallidas, frase ajena al diálogo, Universal Tool ausente/presente, consumo, repetición tras estado 3 y reporte de seis apoyos a Ongulf.
+
+Referencia: [The New Frontier Quest 8.60, Mission 05 — Telas](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest). No se cambió mapa, spawn ni otros servicios de Telas.
