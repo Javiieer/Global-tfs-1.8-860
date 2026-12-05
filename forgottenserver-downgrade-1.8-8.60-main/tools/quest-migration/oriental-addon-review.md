@@ -4,11 +4,11 @@
 
 Mateuz gated both NPCs' `outfit` dialogue on `Storage.Quest.U7_6.ExplorerSociety.TheOrcPowder >= 35`. Alkuriuis has no such gate, and the Oriental Outfit guide describes starting the addon by speaking to Habdel (male characters) or Ishina (female characters), then accepting their Coral Comb request. Removed only this unrelated Explorer Society prerequisite. The male/female gates remain.
 
-The follow-up remains staged: accepting sets `FirstOrientalAddon = 1` and `OrientalDoor = 1`; asking about the comb and confirming removes one Coral Comb (Mateuz item 5945), sets the stage to 2 and grants addon 1 for that character's outfit. Completed characters cannot repeat the handoff. This review did not alter those mechanics.
+The follow-up remains staged: accepting sets `FirstOrientalAddon = 1` and `OrientalDoor = 1`; asking about the comb and confirming removes one Coral Comb (Mateuz item 5945), sets the stage to 2 and grants addon 1 for that character's outfit. Completed characters cannot repeat the handoff. The scimitar/jewelled belt in the dialogue is the outfit addon, not an extra inventory item; the 8.60 guide lists addon 1 as the reward. The source and Mateuz handlers both implement the male Habdel and female Ishina variants separately.
 
 ## Verification status
 
-**Static change complete; Astra pending.** Compare source/target and historical guide confirms the removed gate was not part of this mission. Still verify the sealed Coral Comb room reacts to `OrientalDoor`, the player's sex routes to the correct NPC, exact consumption, granted addon, mission state, failed handoff with no item and repeat prevention. The current source mutates addon state before checking that `addOutfitAddon` actually succeeds; runtime or core API behavior should be checked before changing that reward ordering.
+**Static NPC flow reconciled; Astra pending.** Compare source/target and historical guide confirms the removed gate was not part of this mission. `src/luaplayer.cpp` shows `Player:addOutfitAddon` calls `player->addOutfit(...)` and returns true for a live player, so the prior concern that the stage might advance after a failed addon grant is not supported by this core API; no ordering change is justified. Still verify the sealed Coral Comb room reacts to `OrientalDoor`, the player's sex routes to the correct NPC, exact consumption, granted addon, mission state, failed handoff with no item and repeat prevention.
 
 ## Puerta de Calassa: hallazgo de mapa sin confirmar
 
