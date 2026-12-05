@@ -82,7 +82,7 @@ local config = {
 				"Take this special vial and fill it with the perfect stench. Then return here and we will talk about your mission.",
 			},
 		},
-		addItem = { itemId = 135 },
+		addItem = { itemId = 110 },
 		updateStorages = {
 			{ key = Storage.Quest.U8_1.WhatAFoolishQuest.Mission2, value = 1 },
 			{ key = Storage.Quest.U8_1.WhatAFoolishQuest.Questline, value = 3 },
@@ -396,7 +396,7 @@ local config = {
 			{ key = Storage.Quest.U8_1.WhatAFoolishQuest.Mission9, value = 1 },
 			{ key = Storage.Quest.U8_1.WhatAFoolishQuest.Questline, value = 26 },
 		},
-		addItem = { itemId = 135 },
+		addItem = { itemId = 110 },
 	},
 	[26] = {
 		text = {
@@ -413,7 +413,7 @@ local config = {
 			{ key = Storage.Quest.U8_1.WhatAFoolishQuest.Mission9, value = 2 },
 			{ key = Storage.Quest.U8_1.WhatAFoolishQuest.Questline, value = 27 },
 		},
-		addItem = { itemId = 135 },
+		addItem = { itemId = 110 },
 	},
 	[27] = {
 		text = {
