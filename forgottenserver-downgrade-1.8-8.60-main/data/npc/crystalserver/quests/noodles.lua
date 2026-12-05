@@ -77,7 +77,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:setTopic(playerId, 2)
 			end
 		end
-	elseif MsgContains(message, "mouldy cheese") then
+	elseif MsgContains(message, "cheese") then
 		if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission06) == 9 then
 			if player:getItemCount(3120) > 0 then
 				npcHandler:say("<sniff><sniff>", npc, creature)
