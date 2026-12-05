@@ -103,7 +103,11 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 
 	-- To Appease the Mighty Quest
-	if MsgContains(message, "mission") and player:getStorageValue(Storage.Quest.U8_1.TibiaTales.ToAppeaseTheMightyQuest) == 1 then
+	local appeasementProgress = player:getStorageValue(Storage.Quest.U8_1.TibiaTales.ToAppeaseTheMightyQuest)
+	local ubaidVisited = player:getStorageValue(PlayerStorageKeys.toAppeaseUbaidVisited) == 1
+	local umarVisited = player:getStorageValue(PlayerStorageKeys.toAppeaseUmarVisited) == 1
+	local canOfferTreatyHere = appeasementProgress == 1 or (appeasementProgress == 2 and ubaidVisited and not umarVisited)
+	if MsgContains(message, "mission") and canOfferTreatyHere then
 		npcHandler:say({
 			"I should go and tell Fa'hradin. ...",
 			"I am impressed you know our address of welcome! I honour that. So tell me who sent you on a mission to our fortress?",
@@ -111,10 +115,27 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:setTopic(playerId, 9)
 	elseif MsgContains(message, "kazzan") and npcHandler:getTopic(playerId) == 9 then
 		npcHandler:say({
-			"How dare you lie to me?!? The caliph should choose his envoys more carefully. We will not accept his peace-offering ...",
-			"...but we are always looking for support in our fight against the evil Efreets. Tell me if you would like to join our fight.",
+			"He is a good man regarding to what I heard about him. What does he want from us Marid?",
 		}, npc, creature)
-		player:setStorageValue(Storage.Quest.U8_1.TibiaTales.ToAppeaseTheMightyQuest, player:getStorageValue(Storage.Quest.U8_1.TibiaTales.ToAppeaseTheMightyQuest) + 1)
+		npcHandler:setTopic(playerId, 10)
+	elseif npcHandler:getTopic(playerId) == 10 and table.contains({ "appeasement", "peace" }, message:lower()) then
+		if message:lower() == "peace" then
+			npcHandler:say({
+				"A wise move from him pulling us on his side. Tell him that the Marid accept his offer and look forward to this partnership with great expectations. ...",
+				"Before you leave, think about joining our fight against those evil Efreet! Just tell me if you want to.",
+			}, npc, creature)
+		else
+			npcHandler:say({
+				"I can't imagine he really asked you to offer us something like that. The Marid will not accept that. Still, if YOU like to join our fight against the Efreet, just let me know.",
+			}, npc, creature)
+		end
+		player:setStorageValue(PlayerStorageKeys.toAppeaseUmarVisited, 1)
+		if appeasementProgress == 1 then
+			player:setStorageValue(Storage.Quest.U8_1.TibiaTales.ToAppeaseTheMightyQuest, 2)
+		elseif appeasementProgress == 2 and ubaidVisited then
+			player:setStorageValue(Storage.Quest.U8_1.TibiaTales.ToAppeaseTheMightyQuest, 3)
+		end
+		npcHandler:setTopic(playerId, 0)
 	end
 
 	if MsgContains(message, "passage") then

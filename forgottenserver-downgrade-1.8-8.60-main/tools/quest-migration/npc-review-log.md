@@ -1431,3 +1431,12 @@ Referencia: [To Appease the Mighty Quest 8.60, pasos 1 y recompensa](https://tib
 Se cotejó la cadena de cuatro entregas con la referencia 8.60 (Update 8.20) y el source Alkuriuis. Mateuz conserva el orden y el consumo de cinco unidades por etapa; se añadieron los cuatro mensajes que faltaban cuando el jugador no trae la cantidad requerida. Esas ramas no consumen objetos ni alteran `FishForASerpent`. Los IDs Mateuz se comprobaron por nombre en `items.xml`: Fish 3578, Northern Pike 3580, Green Perch 7159 y Rainbow Trout 7158. El quiz de instrucciones marinas ya tenía su corrección estática registrada.
 
 **Estado:** hand-ins del NPC revisados estáticamente; quest completa no verificada. Persisten acciones de mapa, avance a `QuestLine=2`, destino exacto, cuevas y retorno; no se probó en Astra. Ver `captain-haba-review.md`.
+
+
+### To Appease the Mighty: orden libre y atajo de paz en Umar
+
+La guía 8.60 permite hablar primero con Umar o Ubaid y volver a la otra fortaleza; además documenta el atajo corto al ofrecer `peace` a Umar. Mateuz estaba cableado únicamente para Umar→Ubaid y no admitía la respuesta `peace`. Ahora cada NPC guarda una marca de visita propia, el segundo NPC de la ruta larga puede ser cualquiera de los dos y Umar separa las respuestas `appeasement` (ruta larga) y `peace` (acepta y habilita el regreso corto). Kazzan otorga las 20 Platinum Coins solo para el atajo de Umar o tras ambas fortalezas, comprueba capacidad y fija estado final 4 tras añadir el premio, para bloquear reclamaciones posteriores. Se conserva compatibilidad de las etapas antiguas sin marcas nuevas; la etapa 3 legada es ambigua entre un atajo ya cobrado y una ruta larga pendiente.
+
+**Estado:** adaptación estática; falta Astra para ambos órdenes, atajo, capacidad, storages, persistencia, bloqueo por facción y no repetición. Detalle: `to-appease-the-mighty-review.md`.
+
+Referencias: [To Appease the Mighty 8.60](https://tibia-wiki.com/8.60/en/quests/To_Appease_the_Mighty_Quest), [transcripción histórica de `peace`/`appeasement`](https://tibia.fandom.com/wiki/To_Appease_the_Mighty_Quest).
