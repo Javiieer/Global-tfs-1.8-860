@@ -807,3 +807,11 @@ Los handoffs de addon sí son contenido histórico (Update 8.60): Old Cape (`126
 **Estado:** parcial; no se añadió lógica inventada. Falta encontrar/confirmar en el mapa los tres contenedores de Faded Last Will, establecer un storage canónico del pack y completar el handler antes de integrar. Astra no ejecutado.
 
 Referencias: [The Spirit Will Get You Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Spirit_Will_Get_You_Quest), [Wayfarer Outfits Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Wayfarer_Outfits_Quest), [The Spirit Will Get You — guide](https://tibia.fandom.com/wiki/The_Spirit_Will_Get_You_Quest/Spoiler).
+
+### Curos: Days of Doom y An Uneasy Alliance
+
+Ambas cadenas pertenecen al corte 8.60 (An Uneasy Alliance, Update 8.54). El handoff está presente en Mateuz; el Tome of Knowledge de recompensa `10217` coincide por nombre con el item source `11134`, mientras que Alkuriuis usa una rama extra con storage numérico custom `45220`, sustituida en Mateuz por `Storage.Quest.U8_54.AnUneasyAlliance`. El recorrido Days of Doom mantiene etapas consistentes con el Ongulf Mateuz, pero los números son uno menores que el source en todos los pasos cotejados (inicio 16 vs. 17; cierre 19/20 vs. 20/21). No se cambió porque la cadena Mateuz usa su propia tabla de etapas. Además, la búsqueda en el datapack solo halló lecturas/escrituras de Questline y QuestDoor en Curos: no se localizaron escritores para QuestDoor=1 ni AnUneasyAlliance Questline=4, ni el evento que marca la muerte del rebelde o la destrucción del artefacto.
+
+**Estado:** parcial; verificar acciones/storages del mapa Cliente ID y eventos faltantes antes de considerar completos el combate cronometrado, la primera misión de An Uneasy Alliance, el scrying device y el cobro del tomo. Astra no ejecutado.
+
+Referencias: [The New Frontier Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest), [An Uneasy Alliance Quest 8.60](https://tibia-wiki.com/8.60/en/quests/An_Uneasy_Alliance).
