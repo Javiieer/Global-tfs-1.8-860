@@ -1110,6 +1110,12 @@ Conteo desde las 393 filas: 217 estáticas, 37 parciales, 69 sin alcance 8.60/no
 | Zlak | Wrath of the Emperor Missions 05–07; gates y storages cotejados. | Estático; probar la cadena completa en Astra. |
 | Ztiss | New Frontier Mission 07→08, storages y salida hacia hidden boat cotejados. | Estático; validar la ruta y questlog en Astra. |
 
+### Revisión puntual posterior: Zirella, Collecting Wood
+
+La ficha [zirella-review.md](zirella-review.md) aclara la interpretación: el carro ya tiene una rama y el jugador añade una, sumando dos en total. El PASS anterior de Astra verifica la entrega de la rama del árbol, el reporte con 50 EXP y la continuación al cofre de la pala. No se cambió la mecánica ni el mapa; solo se afinó el diálogo para explicar la rama que ya tiene el carro.
+
+El mismo PASS cubrió la cadena NPC de The Beginning en sus otros tramos: Santiago dio el equipo/tutorial tras la entrega de tres patas y 100 EXP; Carlos abrió el selector de atuendo, recibió la carne por comercio a 2 gp y habilitó el cruce. Se enlazaron esas evidencias en sus filas del CSV desde [the-beginning-astra.md](../quest-research/the-beginning-astra.md); no se presenta como una ejecución Astra de este turno.
+
 Referencias: [Studded Shield Quest (6.0)](https://tibia.gg/en/wiki/studded-shield-quest), [The Travelling Trader Quest](https://raelam.tech/encyclopedia.php?lang=en&quest=the-travelling-trader-quest), [Zirella (8.20)](https://tibia.gg/en/wiki/zirella), [Zedrulon the Fallen (10.30)](https://tibia.gg/en/wiki/zedrulon-the-fallen), [Wrath of the Emperor 8.60](https://tibia-wiki.com/8.60/en/quests/Wrath_of_the_Emperor_Quest), [The New Frontier 8.60](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest).
 
 No se ejecutó Astra ni se modificó mapa. Conteo recalculado de 393 scripts fuente: 222 estáticos, 38 parciales, 74 no quest/fuera de alcance, 56 pendientes, 2 integrales pendientes y 1 no registrado. “Estático” no equivale a probado en juego.

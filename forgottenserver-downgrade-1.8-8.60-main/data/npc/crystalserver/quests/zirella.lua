@@ -136,7 +136,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			progress:set("greeting", 5)
 			storeTalkCid[playerId] = 6
 		elseif storeTalkCid[playerId] == 6 then
-			npcHandler:say("Thank you, darling! My cart is right beside me. Use a dead tree southeast of here, drag the branch along the ground to my cart, then use the branch on it. Thanks and {bye} for now!", npc, creature)
+			npcHandler:say("Thank you, darling! My cart is right beside me, and it already has another branch. Use a dead tree southeast of here, drag one branch along the ground to my cart, then use it on the cart. Two branches should be enough. Thanks and {bye} for now!", npc, creature)
 			progress:set("journal", 6)
 			progress:set("greeting", 6)
 			Position(32064, 32273, 7):sendMagicEffect(CONST_ME_TUTORIALARROW)
