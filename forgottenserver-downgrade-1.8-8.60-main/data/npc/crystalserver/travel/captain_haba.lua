@@ -116,21 +116,29 @@ local function creatureSayCallback(npc, creature, type, message)
 			if player:removeItem(3578, 5) then
 				npcHandler:say("Excellent, now bring me 5 northern pike.", npc, creature)
 				player:setStorageValue(Storage.Quest.U8_2.TheHuntForTheSeaSerpent.FishForASerpent, 2)
+			else
+				npcHandler:say("Bring me 5 fish.", npc, creature)
 			end
 		elseif player:getStorageValue(Storage.Quest.U8_2.TheHuntForTheSeaSerpent.FishForASerpent) == 2 then
 			if player:removeItem(3580, 5) then
 				npcHandler:say("Excellent, now bring me 5 green perch.", npc, creature)
 				player:setStorageValue(Storage.Quest.U8_2.TheHuntForTheSeaSerpent.FishForASerpent, 3)
+			else
+				npcHandler:say("Bring me 5 northern pike.", npc, creature)
 			end
 		elseif player:getStorageValue(Storage.Quest.U8_2.TheHuntForTheSeaSerpent.FishForASerpent) == 3 then
 			if player:removeItem(7159, 5) then
 				npcHandler:say("Excellent, now bring me 5 rainbow trout.", npc, creature)
 				player:setStorageValue(Storage.Quest.U8_2.TheHuntForTheSeaSerpent.FishForASerpent, 4)
+			else
+				npcHandler:say("Bring me 5 green perch.", npc, creature)
 			end
 		elseif player:getStorageValue(Storage.Quest.U8_2.TheHuntForTheSeaSerpent.FishForASerpent) == 4 then
 			if player:removeItem(7158, 5) then
 				npcHandler:say("Excellent, that should be enough fish to make the bait. Tell me when ya're ready fo' the {hunt}.", npc, creature)
 				player:setStorageValue(Storage.Quest.U8_2.TheHuntForTheSeaSerpent.FishForASerpent, 5)
+			else
+				npcHandler:say("Bring me 5 rainbow trout.", npc, creature)
 			end
 		elseif player:getStorageValue(Storage.Quest.U8_2.TheHuntForTheSeaSerpent.FishForASerpent) >= 5 then
 			npcHandler:say("The bait is ready, tell me if ya're ready to start the hunt.", npc, creature)

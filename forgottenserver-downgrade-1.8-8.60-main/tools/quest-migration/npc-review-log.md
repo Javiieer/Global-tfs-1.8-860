@@ -1424,3 +1424,10 @@ La fuente Alkuriuis también condicionaba el cobro a la etapa 2 y no protegía l
 **Estado:** adaptación estática de las dos rutas de cobro y guardia de inventario. Falta verificar en Astra el inicio bloqueado para miembros de facción, ruta corta Umar, ruta Umar+Ubaid, 20 monedas exactas, falta de capacidad, persistencia y ausencia de cobro repetido. No es cierre funcional todavía.
 
 Referencia: [To Appease the Mighty Quest 8.60, pasos 1 y recompensa](https://tibia-wiki.com/8.60/en/quests/To_Appease_the_Mighty_Quest). Comparación estática con Kazzan, Umar y Ubaid de Alkuriuis y Mateuz; no se ejecutó Astra.
+
+
+### Captain Haba: respuesta de entregas incompletas
+
+Se cotejó la cadena de cuatro entregas con la referencia 8.60 (Update 8.20) y el source Alkuriuis. Mateuz conserva el orden y el consumo de cinco unidades por etapa; se añadieron los cuatro mensajes que faltaban cuando el jugador no trae la cantidad requerida. Esas ramas no consumen objetos ni alteran `FishForASerpent`. Los IDs Mateuz se comprobaron por nombre en `items.xml`: Fish 3578, Northern Pike 3580, Green Perch 7159 y Rainbow Trout 7158. El quiz de instrucciones marinas ya tenía su corrección estática registrada.
+
+**Estado:** hand-ins del NPC revisados estáticamente; quest completa no verificada. Persisten acciones de mapa, avance a `QuestLine=2`, destino exacto, cuevas y retorno; no se probó en Astra. Ver `captain-haba-review.md`.
