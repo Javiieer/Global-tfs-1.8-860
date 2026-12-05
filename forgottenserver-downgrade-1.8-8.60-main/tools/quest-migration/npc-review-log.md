@@ -1499,3 +1499,11 @@ La guía 8.60 presenta el Coral Comb como requisito para el primer addon: Habdel
 **Estado:** diálogo, requisito, consumo y reward NPC reconciliados estáticamente entre Alkuriuis, Mateuz y guía 8.60; sin cambio de código en este lote. Astra sigue pendiente para probar ambos sexos, puerta sellada antes/después de aceptar, entrega sin comb, consumo exacto, addon persistente tras relog y bloqueo de repetición. La ubicación de la puerta aún requiere inspeccionar el OTBM coincidente: la cache TSV/JSON anterior no basta para identificarla.
 
 Referencia: [Oriental Outfits Quest 8.60, pasos 1–5](https://tibia-wiki.com/8.60/en/quests/Oriental_Outfits_Quest). Evidencia de core: `src/luaplayer.cpp`, `luaPlayerAddOutfitAddon`.
+
+### Humgolf: Mission 05 response and apology retry
+
+The 8.60 guide lists both `flatter` and `threaten` as successful responses to Humgolf, and explicitly says either works even when used as the alternative. Mateuz had assigned a random `HumgolfKeyword` in Ongulf and accepted only the matching response, making the other guide-confirmed success route fail. The callback now accepts both only during the active Farmine negotiation, gives the corresponding historical reply, sets Humgolf's support flag to 3 and closes the topic. The other four negotiation words fail the active attempt and set the recoverable state 2; after saying `farmine` and accepting the apology, one Baby Rotworm (item 10026) is still consumed and the player can retry. Removed the now-unused random assignment from Ongulf.
+
+**Estado:** reparación NPC estática, comparada con guía 8.60 y catálogo de objeto. Falta Astra: probar ambas respuestas como primer y segundo argumento, una respuesta incorrecta, intento de disculpa sin/con Baby Rotworm, consumo exacto, flags y reporte de los seis apoyos con Ongulf. No ejecutar la quest completa ni declarar cerrada Mission 05 sin probar los seis NPC y su handoff.
+
+Referencia: [The New Frontier Quest 8.60, Mission 05 — Humgolf](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest). Fuente Alkuriuis: `data/npc/scripts/Humgolf.lua`; target Mateuz: `data/npc/crystalserver/quests/humgolf.lua` y `data/npc/crystalserver/shops/buy/ongulf.lua`.

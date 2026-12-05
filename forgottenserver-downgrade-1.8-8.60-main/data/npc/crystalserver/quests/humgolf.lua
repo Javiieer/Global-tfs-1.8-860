@@ -64,15 +64,15 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:setTopic(playerId, 2)
 			end
 		end
-	elseif MsgContains(message, "flatter") and npcHandler:getTopic(playerId) == 1 then
-		if player:getStorageValue(TheNewFrontier.Mission05.Humgolf) == 1 and player:getStorageValue(TheNewFrontier.Mission05.HumgolfKeyword) == 1 then
-			npcHandler:say("Yeah, of course they can't do without my worms. Mining and worms go hand in hand. Well, in the case of the worms it is only an imaginary hand of course. I'll send them some of my finest worms.", npc, creature)
+	elseif (MsgContains(message, "flatter") or MsgContains(message, "threaten")) and npcHandler:getTopic(playerId) == 1 then
+		if player:getStorageValue(TheNewFrontier.Mission05.Humgolf) == 1 then
+			if MsgContains(message, "flatter") then
+				npcHandler:say("Yeah, of course they can't do without my worms. Mining and worms go hand in hand. Well, in the case of the worms it is only an imaginary hand of course. I'll send them some of my finest worms.", npc, creature)
+			else
+				npcHandler:say("Hah! Now you talk like a dwarf! That's the spirit! Of course you can have some of my worms. I'll send a bunch to Farmine as soon as possible.", npc, creature)
+			end
 			player:setStorageValue(TheNewFrontier.Mission05.Humgolf, 3)
-		end
-	elseif MsgContains(message, "threaten") and npcHandler:getTopic(playerId) == 1 then
-		if player:getStorageValue(TheNewFrontier.Mission05.Humgolf) == 1 and player:getStorageValue(TheNewFrontier.Mission05.HumgolfKeyword) == 2 then
-			npcHandler:say("Hah! Now you talk like a dwarf! That's the spirit! Of course you can have some of my worms. I'll send a bunch to Farmine as soon as possible.", npc, creature)
-			player:setStorageValue(TheNewFrontier.Mission05.Humgolf, 3)
+			npcHandler:setTopic(playerId, 0)
 		end
 	elseif MsgContains(message, "yes") then
 		if npcHandler:getTopic(playerId) == 2 and player:getStorageValue(TheNewFrontier.Mission05.Humgolf) == 2 and player:removeItem(10026, 1) then
@@ -80,10 +80,13 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:setStorageValue(TheNewFrontier.Mission05.Humgolf, 1)
 			npcHandler:setTopic(playerId, 1)
 		end
-	else
+	elseif (MsgContains(message, "bluff") or MsgContains(message, "impress") or MsgContains(message, "plea") or MsgContains(message, "reason"))
+		and npcHandler:getTopic(playerId) == 1
+	then
 		if player:getStorageValue(TheNewFrontier.Questline) == 14 and player:getStorageValue(TheNewFrontier.Mission05.Humgolf) == 1 then
 			npcHandler:say("I don't think that's a very convincing argument. I have nothing more to say about {farmine}.", npc, creature)
 			player:setStorageValue(TheNewFrontier.Mission05.Humgolf, 2)
+			npcHandler:setTopic(playerId, 0)
 		end
 	end
 	return true
