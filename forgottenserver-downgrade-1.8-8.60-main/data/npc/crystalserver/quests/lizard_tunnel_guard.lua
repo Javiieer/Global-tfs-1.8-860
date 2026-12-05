@@ -51,6 +51,7 @@ local function greetCallback(npc, creature)
 
 	if player:getStorageValue(Storage.Quest.U8_6.WrathOfTheEmperor.Questline) >= 2 then
 		player:setStorageValue(Storage.Quest.U8_6.WrathOfTheEmperor.GuardcaughtYou, 1)
+		player:setStorageValue(Storage.Quest.U8_6.WrathOfTheEmperor.CrateStatus, 0)
 		player:removeCondition(CONDITION_OUTFIT)
 		player:removeItem(11328, 1)
 		player:teleportTo(Position(33361, 31206, 8))

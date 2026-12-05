@@ -291,3 +291,11 @@ Los dos scripts fuente no corresponden a NPCs o cadenas oficiales 8.60. Marco Po
 El TSV de la instancia sí registra dos spawns de Marco Polo y uno de Tibian Cortes. No retiré esos spawns del OTBM en este lote: quedan señalados para revisión/eliminación en Nexa Map antes de declarar el mundo limpio. Esta clasificación excluye únicamente esos sistemas; no cierra ni descarta las quests originales de Rookgaard que el tutorial enumera.
 
 **Estado:** no portar, custom Alkuriuis fuera del alcance de 8.60; revisión de los tres spawns del mapa pendiente. No requiere prueba Astra de misión porque no se implementó.
+
+### Wrath of the Emperor Mission 01: Lizard Tunnel Guard y caja marcada
+
+El mapa que alimentó el TSV de QA tiene seis spawns de Lizard Tunnel Guard, los AID 8015–8023 y 32362 de patrulla y los UID 3171–3174 de las cuatro luces. La fuente Alkuriuis registra la caja marcada por su item 12284 y la viste usando el item 12496; la traducción del mismo OTBM resuelve esos objetos a los IDs Mateuz 11328 y 11540. También se cruzaron las transformaciones de lámparas/pared con `OTMap.otbm.item-ids.tsv` y `items.xml` Mateuz.
+
+Se añadieron handlers RevScriptSys Mateuz para usar la caja como disfraz, activar las cuatro distracciones por UID durante 60 segundos y gestionar las trampas AID de guardias. Al atrapar al jugador se restablece `CrateStatus` y se lo lleva a la celda de Zumtah. Al hablar con un guardia, el NPC limpia el disfraz y elimina la caja, igual que la referencia. Se conservaron el NPC y el flujo de misión de Mateuz; no se importó el datapack ni los sistemas globales de Alkuriuis.
+
+**Estado:** adaptación estática, no certificada. No se ejecutó Astra. Falta comprobar en runtime los IDs de pared/piso usados por AID 8016 y el efecto de las cuatro luces, hacer recorrido normal en la caja, validar expiración a 60 segundos, captura/reintento con Zumtah, salida como escarabajo, persistencia tras relog y que el NPC no atrape fuera del estado de misión. `11257` figura como `unknown item` en el catálogo Mateuz, por eso la detección de pared queda especialmente pendiente de mapa/runtime. Referencia histórica: [Wrath of the Emperor Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Wrath_of_the_Emperor_Quest).
