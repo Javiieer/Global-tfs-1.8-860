@@ -946,3 +946,53 @@ Fuentes históricas: [The Scatterbrained Sorcerer Quest 8.60](https://tibia-wiki
 | Queen Eloise | `quests/queen_eloise.lua` | Se eliminó el callback de saludo inexistente; se mantienen saludo por keyword, promoción, Postman uniforms y diálogo clásico. Golden Outfit ya se había retirado. Spawn (32314,31754,7). | Astra: saludo, uniforme Postman y promoción. |
 
 La clasificación usa el mapa QA auditado en `npc-migration-status.csv`; no se cambiaron mapa, servidor en ejecución ni instancia de producción. No hubo ejecución Astra en este lote. Referencias: [Hunter Outfits 8.60](https://tibia-wiki.com/8.60/en/quests/Hunter_Outfits_Quest), [The Shattered Isles 8.60](https://tibia-wiki.com/8.60/en/quests/The_Shattered_Isles_Quest), [Secret Service 8.60](https://tibia-wiki.com/8.60/en/quests/Secret_Service_Quest), [The New Frontier 8.60](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest), [Golden Outfit history](https://tibia.gg/en/wiki/golden-outfits-quest).
+
+### 2026-12-05: lote F–G (revisión estática y corte 8.60)
+
+| NPC fuente | Resultado de cotejo | Estado / siguiente paso |
+|---|---|---|
+| Emperor Rehal | Hidden City of Beregar: Justice for All consume el anillo correcto (12661 source → 8777 Mateuz por nombre) y Royal Rescue entrega Dwarven Legs al cerrar el rescate. | Estático; recorrido de Beregar pendiente Astra. |
+| Erayo | Se corrigieron keywords a `blue cloth`, `green cloth`, `red cloth`, `brown cloth`, `yellow cloth`, `white cloth`, `spools of yarn`/`yarn`; el NPC ya no exige `Shipwrecked==2`, gate ajeno al addon y ausente de la guía 8.60. Se conservan cantidades, consumos, orden y addon. | Código corregido estáticamente; sin recorrido Astra. |
+| Eruaran | Dream Warden de Roshamuul (10.30), sin spawn en el mapa QA. | Fuera del corte; sin portación. |
+| Esrik | Gates de tienda para 3/9 tomos coinciden; el stock Mateuz contiene equipo de ejercicio/armas de Monje posteriores y omite al menos la línea clásica Spear del source. | Parcial: reconciliar inventario 8.60; tres spawns. |
+| Eva, Ferks, Finarfin | Banca/servicios, sin misión, recompensa ni transición de quest. | No aplica a migración de quests. |
+| Ezebeth | Dark Trails/Glooth Engineer de Oramond 10.50; cero spawns. | Fuera del corte. |
+| Fenech | First Mage Weapon entrega una sola arma según vocación y guarda bloqueo de repetición. | Estático; Astra pendiente. |
+| Flora | Evento Glooth Fairy de Rathleton, posterior a 8.60; cero spawns. | Fuera del corte. |
+| Frafnar | Sweet as Chocolate Cake: inicio, confirmación con Bolfona y flag de acceso a mina occidental. | Estático; crafting, cake/baúl y ruta pendientes Astra/mapa. |
+| Freezhild | AVIN 06 consume Weapons Crate (7707 fuente → 405 Mateuz por nombre) y avanza estado 1→2. | Estático; Astra pendiente. |
+| Frosty | Intercambio de monturas Percht; cero spawns, fuera del alcance 8.60. | Fuera del corte. |
+| Gamel | AVIN 01: Secret Letter (12666 fuente → 402 Mateuz), ambush y reporte con consumo, estado 1→2→3. | Estático; Astra pendiente. |
+| Gamon | The Blessed Stake: gate de quest, 5000 gp y wooden stake 5941. | Estático; Astra pendiente. |
+| Gate Guardian | Wrath of the Emperor Mission 05: gate, confirmación y teleport al destino codificado (33114,31197,7). | Estático; destino/questlog Astra pendiente. |
+| Gelidrazah's Thirst | NPC de The First Dragon, Update 11.03; cero spawns. | Fuera del corte. |
+| Gerimor | Feyrist/Cults of Tibia, Update 11.40; cero spawns. | Fuera del corte. |
+| Gewen | Historial del NPC: Update 9.80. QA map conserva un spawn; su ticket semanal no se migra al corte 8.60. | Revisión de mapa pendiente; no se tocó OTBM ni producción. |
+| Ghost Of A Priest | Tres pisos, cada handoff cuesta 5000 gp y entrega una pieza. IDs Mateuz 11368–11370 verificados como Sceptre Parts por nombre; no copiar IDs source. | Estático; pisos, pagos, estado/repetición y questlog Astra pendientes. |
+
+Referencias: [Assassin Outfits 8.60](https://tibia-wiki.com/8.60/en/quests/Assassin_Outfits_Quest), [Hidden City of Beregar 8.60](https://tibia-wiki.com/8.60/en/quests/The_Hidden_City_of_Beregar_Quest), [Secret Service 8.60](https://tibia-wiki.com/8.60/en/quests/Secret_Service_Quest), [The New Frontier 8.60](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest), [The Blessed Stake](https://tibia-wiki.com/8.60/en/quests/The_Blessed_Stake_Quest), [Gewen (historial 9.80)](https://tibia.gg/en/wiki/gewen), [Eruaran (10.30)](https://tibia.gg/en/wiki/eruaran), [Gelidrazah's Thirst (11.03)](https://tibia.gg/en/wiki/gelidrazahs-thirst), [Gerimor (11.40)](https://tibia.gg/en/wiki/gerimor).
+
+No se ejecutó Astra en este lote. No se modificó mapa ni producción.
+
+
+### 2026-12-05: lote G–H y candidatos Gnome (revisión estática)
+
+| NPC fuente | Resultado de cotejo | Estado / siguiente paso |
+|---|---|---|
+| Gnomes (17 scripts candidatos) | Bigfoot’s Burden y los NPC de Gnomegate pertenecen a Update 9.60; estos candidatos no tienen spawn en el mapa QA. | Fuera de alcance 8.60; no se borraron handlers ni se tocó mapa. Reconfirmar ausencias antes de cualquier limpieza del registro/mapa. |
+| Gregor | Se quitó un gate Mateuz que exigía The Ape City Questline > 15 antes de hablar de Knight addon 2. La guía 8.60 Knight Outfits no establece esa dependencia; se conserva el flujo por tareas del casco. | Corregido estáticamente; probar cadena y persistencia del addon en Astra. |
+| Grizzly Adams | El sistema Killing in the Name depende de múltiples NPCs, registros de tareas, contadores de criaturas y cooldown/repetición. | Parcial; requiere reconciliar la lista completa y sus handlers relacionados antes de cerrar. |
+| Grof the Guard | Inquisition Mission 01 entrevista y avance de GrofGuard/Mission01 comparados con fuente. | Estático; probar junto con Henricus y los guards de la misión en Astra. |
+| Grombur | The Good Guard y Justice for All; fuente consume bunch of troll hair 9689; destino consume el ítem del catálogo Mateuz 8774. | Estático; confirmar objeto, consumo único y handoff a Beregar en Astra. |
+| Gurbasch | The New Frontier Mission 05 stages y frases de paso cotejados. | Estático; probar secuencia y reporte en Astra. |
+| Habdel | El target exige sexo masculino y Explorer Society The Orc Powder >= 35 para su diálogo Oriental addon. | Parcial; no se cambia sin cotejo exacto para ambos sexos con fuente histórica/guía 8.60. |
+| Hairycles | El handler grande combina The Ape City con otras ramas de diálogo; necesita separar etapas originales de contenido adicional y revisar todos los storages. | Parcial; no declarar migrado hasta revisar cada rama 8.60 y posterior. |
+| Hanna | Citizen Outfit hat addon: etapas, hat/feathers/fine cloth, consumos y addons comparados con fuente. | Estático; probar items, premio único y repetición en Astra. |
+| Harlow | Blood Brothers/Vengoth access handler y gate VengothAccess cotejados con la contraparte fuente. | Estático; probar requisito, acceso y regreso en Astra. |
+| Haroun | Trades de Marid Djinn y gate de facción cotejados; item IDs se conservan del catálogo destino. | Estático como servicio asociado; probar pares, cantidades, fallos y repetición en Astra. |
+| Henricus | Secuencia de Inquisition comparada; source item 7494 y Mateuz item 133 se llaman ambos “special flask” en sus catálogos. | Estático, ID destino sin sustitución numérica; probar recompensa y questlog en Astra. |
+| Humgolf | The New Frontier Mission 05: bribe item 10026, flags de keyword y transición comparados. | Estático; probar pago, dos ramas y entrega final en Astra. |
+
+Fuentes históricas: [Knight Outfits 8.60](https://tibia-wiki.com/8.60/en/quests/Knight_Outfits_Quest), [The Ape City 8.50](https://tibia-wiki.com/8.50/en/quests/The_Ape_City), [The Inquisition 8.60](https://tibia-wiki.com/8.60/en/quests/The_Inquisition_Quest), [Beregar 8.60](https://tibia-wiki.com/8.60/en/quests/The_Hidden_City_of_Beregar_Quest), [The New Frontier 8.60](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest), [Bigfoot’s Burden (Update 9.60)](https://tibia-wiki.com/live/en/quests/Bigfoots_Burden_Quest).
+
+Recuento recalculado directamente desde las 393 filas: 197 estáticas, 24 parciales, 50 sin alcance 8.60/no quest, 119 pendientes, 2 integrales pendientes y 1 sin registro XML. No hubo ejecución Astra ni cambio de mapa en este lote.

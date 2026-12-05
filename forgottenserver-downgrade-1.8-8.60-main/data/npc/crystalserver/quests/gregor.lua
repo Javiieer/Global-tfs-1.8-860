@@ -64,11 +64,6 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
-	if player:getStorageValue(Storage.Quest.U7_6.TheApeCity.Questline) <= 15 then
-		npcHandler:say("Sorry but I don't have anything for you at the moment.", npc, creature)
-		return true
-	end
-
 	local addonProgress = player:getStorageValue(Storage.Quest.U7_8.KnightOutfits.AddonHelmet)
 	if MsgContains(message, "task") then
 		if not player:isPremium() then
