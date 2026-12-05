@@ -61,31 +61,32 @@ local function creatureSayCallback(npc, creature, type, message)
 	if MsgContains(message, "key") then
 		local missionStorage = player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission06)
 
-		-- method 1: amulet side quest
 		if missionStorage == 1 then
 			if player:getItemCount(7939) > 0 then
-				npcHandler:say("Oh what a beautiful piece of jewellery! How did you know how much I wanted that? However, you know what I want and I know you want the key to the living room. There's our deal.", npc, creature)
-				player:addItem(7934, 1)
-				player:removeItem(7939, 1)
-				player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission06, 2)
+				-- Method 1: trade the precious necklace for the key.
+				if player:addItem(7934, 1, false) then
+					player:removeItem(7939, 1)
+					player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission06, 2)
+					npcHandler:say("Oh what a beautiful piece of jewellery! How did you know how much I wanted that? However, you know what I want and I know you want the key to the living room. There's our deal.", npc, creature)
+				else
+					npcHandler:say("Make room for the key and ask me again. I will keep the necklace until then.", npc, creature)
+				end
 			else
 				local headItem = player:getSlotItem(CONST_SLOT_HEAD)
 				local isPostman = player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank) == 5
 				local hasOfficerHat = headItem and headItem.itemid == 3576
 
-				if not (isPostman and hasOfficerHat and player:getSex() == PLAYERSEX_MALE) then
+				-- Method 2: the Archpostman uniform is an alternative to the necklace.
+				if isPostman and hasOfficerHat and player:getSex() == PLAYERSEX_MALE then
+					if player:addItem(7934, 1, false) then
+						player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission06, 2)
+						npcHandler:say("Oh my! You look so great in your uniform! You archpostmen are not only daring but also handsome. Here take it, that's the key you wanted. Just promise to visit me now and then!", npc, creature)
+					else
+						npcHandler:say("Make room for the key and ask me again.", npc, creature)
+					end
+				else
 					npcHandler:say("Are you insane?! I'd never misuse the trust placed upon me and hand you Master Loveless' key! I'm not as bribeable as Herbert.", npc, creature)
 				end
-			end
-		end
-
-		-- method 2: using officer hat
-		if missionStorage == 1 then
-			local headItem = player:getSlotItem(CONST_SLOT_HEAD)
-			if headItem and headItem.itemid == 3576 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Rank) == 5 and player:getSex() == PLAYERSEX_MALE then
-				player:addItem(7934, 1)
-				player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission06, 2)
-				npcHandler:say("Oh my! You look so great in your uniform! You archpostmen are not only daring but also handsome. Here take it, that's the key you wanted. Just promise to visit me now and then!", npc, creature)
 			end
 		end
 	end

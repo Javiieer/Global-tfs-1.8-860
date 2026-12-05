@@ -1,0 +1,262 @@
+# Registro de revisión NPC 8.60
+
+## 2026-12-05: primer lote contrastado
+
+| NPC fuente | Contraparte Mateuz | Dictamen estático | Pendiente |
+|---|---|---|---|
+| An Old Dragonlord | `npc/crystalserver/quests/an_old_dragon_lord.lua` | Mantiene el intercambio White Mushroom (3723) → Dragonfetish (3206) y la storage Draconia. | Conversación completa, estado persistente y regreso en Astra. |
+| Elathriel | `npc/crystalserver/services/elathriel.lua` | El helper fuente cobra inventario y banco; Mateuz usa `removeMoneyBank` con el mismo flujo; llave Mateuz 2970/AID 3012. | Pago correcto e intento sin efectivo en Astra. |
+| Amber | `npc/crystalserver/shops/buy/amber.lua` | El intercambio clásico de notebook/book (2821) por Short Sword (3294) está presente; los nombres se confirmaron en `items.xml`. | Confirmar la rama conversacional y el intercambio en Astra. |
+| A Beggar | `npc/crystalserver/quests/a_beggar.lua` | La misión presente es Dark Trails, Update 10.50; fuera de alcance para 8.60. | Mantener fuera del set de quests 8.60; revisar si el NPC/script está asociado al mapa base. |
+
+La guía de [Short Sword Quest del snapshot 8.60](https://tibia-wiki.com/8.60/en/quests/Short_Sword_Quest) indica el libro negro del cofre del muelle y el intercambio con Amber por Short Sword; el registro de Mateuz coincide estáticamente con item IDs y diálogo. Dark Trails está marcada como Update 10.50 por [TibiaGG](https://tibia.gg/en/wiki/dark-trails), por lo que el arco de A Beggar queda fuera del corte. El update 5.2 también registra Rookgaard, Amber y Short Sword Quest entre lo añadido históricamente ([Update 5.2](https://tibia.gg/en/wiki/update-5-2)).
+
+**Ninguno de estos tres flujos se declara probado por este registro.** Los tres siguen pendientes de Astra. La tabla completa, incluidos los archivos no aplicables, está en `initial-audit/npc-migration-status.csv`.
+
+## 2026-12-05: cruce de alias y NPCs del mapa
+
+| NPC / archivo fuente | Contraparte Mateuz | Dictamen estático | Pendiente |
+|---|---|---|---|
+| Chrak (`npc/scripts/Chrak.lua`) | `npc/crystalserver/quests/chrak.lua` | XML fuente registra `Chrak`; el handler Mateuz también declara `Chrak`. El flujo existente incluye autorización de batalla en pareja y reporte tras vencer para avanzar a la misión final. La guía 8.60 lista The New Frontier como Update 8.54 y describe 10 misiones, la batalla y el reporte a Chrak antes de New Horizons. Se conserva el flujo Mateuz en vez de copiar el handler fuente que termina una etapa antes. | Confirmar con Astra los storages reales que deja el arena/boss y el handoff Chrak → Ongulf. |
+| Siflind (`npc/scripts/Silfind.lua`) | `npc/crystalserver/shops/mixed/siflind.lua` | Alias XML resuelto; etapas de questline y entregas comparadas estáticamente con Ice Islands 8.60; pagos nativos conservan el flujo inventario+banco. | Verificar diálogo, consumos, storages y persistencia en Astra. |
+| ChrakNPC (`npc/scripts/ChrakNPC.lua`) | — | No está referenciado por ningún XML NPC fuente. El XML `ChrakNPC.xml` apunta a `Chrak.lua`, no a `ChrakNPC.lua`; es un duplicado candidato sin enlace de ejecución. | No portarlo salvo que aparezca referencia real en mapa/configuración. |
+
+Fuentes históricas: [The New Frontier Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest), [The Ice Islands Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Ice_Islands). La lista ahora resuelve contrapartes usando el `name` del XML fuente y el `internalNpcName` del script Mateuz, además del nombre de archivo; esto recupera el alias Siflind y evita asumir que todo archivo duplicado está en uso.
+
+
+### Revisión de mecánica Siflind
+
+La rama de Siflind en `npc/crystalserver/shops/mixed/siflind.lua` coincide en estático con las etapas de Ice Islands descritas para 8.60: jug (1000 gp), vial of paint, y los cinco turn-ins en orden (5 bat wings, 4 bear paws, 3 bonelord eyes, 2 fish fins, 1 green dragon scale), con sus avances de questline. Los IDs 7243 (empty jug), 7253 (flask with paint) y 8819 (animal cure Mateuz) se verificaron en `data/items/items.xml`. El cobro 1000/400 gp usa `removeMoneyBank`, cuyo helper descuenta inventario y banco como el `removeMoneyNpc` fuente. Sigue pendiente el diálogo con jugador y la validación en Astra. Referencia: [Ice Islands Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Ice_Islands).
+
+
+### Enlace de Chrak en los spawns del mapa
+
+El spawn del mapa usaba el nombre `ChrakNPC`, pero el Lua Mateuz registra el tipo exacto `Chrak`. Se respaldó el archivo previo en `C:\ASTRA Global 860\backups\OTMap-spawn.before-chrak-name-20261205.xml` (SHA-256 `8BFE5AEC4DDF9E42FCDDB57B9EE1C09F92CE49BD9524AC3A78CF82512599E7DA`) y se cambió solo el nombre de ese spawn a `Chrak`, en `(33078,31022,4)`. El XML se parsea correctamente; no cuenta como prueba de aparición ni de diálogo en Astra.
+
+
+### A Prisoner: Mad Mage Room y Paradox Tower
+
+La guía 8.60 confirma que el jugador lleva siete Red Apples y recibe Silver Key 3666 tras responder `PD-D-KS-P-PD` y confirmar cuatro veces. Mateuz ya usaba 7 apples, item 2969 (Silver Key en el catálogo Mateuz), ActionID `Storage.Quest.Key.ID3666` y storage propio. Se corrigió el orden de concesión: ahora se crea la llave, se consumen las siete manzanas y solo entonces se asigna el AID y se marca la storage; si falta espacio, la conversación conserva el topic para reintentar. Se eliminó la rama Mateuz `sell rune`, cuyo diálogo prometía 50,000 gp pero no consumía runas ni entregaba dinero. Se conservaron las ramas de Mathemagics: tanto Mad Mage Room como Paradox Tower constan en la referencia 8.60 y el achievement Mathemagician está listado en ese snapshot.
+
+**Pendiente Astra:** recorrer acertijo/confirmaciones, revisar bolsa sin espacio y reintento, comprobar key ID/AID/puerta, storage tras relog y la conversación de Mathemagics. Referencias: [Mad Mage Room Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Mad_Mage_Room_Quest), [The Paradox Tower Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Paradox_Tower_Quest), [Mathemagician 8.60](https://tibia-wiki.com/8.60/en/Achievements/Mathemagician).
+
+### A Sleeping Dragon: Wrath of the Emperor
+
+El NPC Mateuz corresponde al diálogo de The Wrath of the Emperor, vigente en 8.60 (Update 8.54). La secuencia utiliza QL27 para el sueño, QL28/Mission09 etapa 2 para la solución y QL29/Mission10 etapa 1 para la entrega Wayfarer → Spiritual Charm. Se cotejó el nombre del premio por separado en los catálogos: source ID 11260 y Mateuz ID 10343; no se debe copiar el ID entre catálogos. Spawn actual registrado en `(33239,31224,20)`.
+
+**Pendiente Astra:** validar la cadena desde jugador normal, diálogo con Wayfarer, premio, storage persistente y regreso. Referencia: [Wrath of the Emperor Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Wrath_of_the_Emperor_Quest).
+
+
+### A Strange Fellow: entrega de Bill (The Postman Missions)
+
+La guía 8.60 indica preguntar por `hat` cuatro veces hasta que David Brassacres revele su identidad; luego `bill` y `yes` entregan la factura de Kevin. El handler Mateuz mantiene el gate `Mission03 == 1`, el estado de diálogo 6→7 y el avance a etapa 2. El catálogo fuente usa el ID 2329 y Mateuz el 3216, pero ambos `items.xml` los nombran `bill`. Se corrigió una condición con efecto lateral: antes se consumía una factura antes de comprobar que el diálogo estuviera en topic 7. Ahora se valida primero el topic y solo se consume la factura en la confirmación válida.
+
+**Pendiente Astra:** ensayar los cuatro `hat`, confirmar que un `yes` fuera del topic no consuma el Bill, completar la entrega y verificar storage/relogin. Referencia: [The Postman Missions Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Postman_Missions_Quest).
+
+
+### A Majestic Warwolf: Druid Outfit Addon 2
+
+El NPC participa en Druid Outfit Quest, contenido desde 7.8 y presente en el corte 8.60. El Lua fuente y Mateuz coinciden: solo inicia saludo especial con `DruidHatAddon >= 9`; requiere `addon`/`outfit` y confirmación `yes`; entonces registra etapa 10 y concede addon 2 para outfits 148 y 144. La condición de idioma se representa por la storage previa, no por una compra ni entrega de ítems. El spawn que el reporte cruza en el mapa actual aparece en `(33355,31991,16)`; esa ubicación y la apariencia/recompensa para ambos sexos quedan por confirmar visualmente en Astra.
+
+**Dictamen estático:** no se detectó divergencia de mecánica entre Alkuriuis y Mateuz que requiera parche. **Pendiente Astra:** requisito denegado antes de aprender idioma, aceptación, persistencia tras relog, y addons en personajes masculino/femenino. Referencia: [A Majestic Warwolf](https://tibia.gg/en/wiki/a-majestic-warwolf) y [Druid Outfit Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Druid_Outfits_Quest).
+
+
+### A Restless Soul: The Ice Islands, Formorgar Mines
+
+El diálogo del espíritu informa sobre el culto y debe activarse cuando la Questline está en etapa 37. Source y Mateuz coinciden estáticamente: requisito 37, transición de Questline 37→38 y escrituras Mission10=2 y Mission11=1; no entrega ni consume ítems. Mateuz usa los storages bajo el namespace U8_0, coherente con The Ice Islands (Update 8.0), vigente antes del límite 8.60. No se encontró divergencia de mecánica que requiera parche.
+
+**Pendiente Astra:** confirmar acceso al NPC con storage <37, texto/continuidad en 37, y etapas 38/Quest Log tras relog. Referencia: [The Ice Islands Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Ice_Islands).
+
+
+### A Starving Dog (Sniffler): The Ice Islands, Mission 1
+
+El fuente bloquea el saludo por nombre `Sniffler` salvo cuando Questline=1, después solicita `meat`; si se entrega, avanza Questline 1→2 y Mission01 1→2. Mateuz usaba el ID 3577, que su catálogo identifica como `meat` (el catálogo fuente usa ID 2666, también `meat`), pero antes aceptaba cualquier mensaje `meat`, consumía el ítem incluso fuera de la misión y retiraba la interacción aunque no hubiera iniciado la cadena. Se añadió el gate de Mission01=1 al saludo, el topic 1 al reconocer Sniffler, y el consumo/avance solo dentro de ese topic. Si no se tiene carne, queda el topic para reintentar.
+
+**Pendiente Astra:** con storage sin iniciar llamar `Sniffler` y decir `meat` (sin consumo); con Mission01=1 llamar `Sniffler`, confirmar respuesta, entregar carne, validar storages y que el perro deje de aceptar. Referencia: [The Ice Islands Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Ice_Islands); el snapshot describe esta entrega en Befriending the Musher.
+
+
+### Iskan: inicio de The Ice Islands
+
+El guía 8.60 pide completar Barbarian Test, hablar con Iskan por `mission`, aceptar, alimentar a Sniffler y reportar. El script fuente inicia la primera misión con `Questline < 1`; Mateuz solo la ofrecía cuando la Questline ya era `1`, por lo que un jugador nuevo con storage inicial `-1` no podía arrancarla. Se alineó el gate Mateuz a `< 1`. El retorno por `Questline == 2` sigue avanzando a etapa 3/Mission01 3. Se conserva la condición de Barbarian Test y el acceso a Nibelor según la progresión descrita por la guía.
+
+**Pendiente Astra:** iniciar desde storage inicial, aceptar la misión, terminar Sniffler, reportar a Iskan, revisar el pasaje y persistencia/relogin. Referencia: [The Ice Islands Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Ice_Islands).
+
+
+### Alia: limpieza de contenido post-8.60
+
+Mateuz tenía tres ramas de `adventurer stone` con storage `U9_80` e item 16277. El Adventurer's Stone se añadió en Update 9.80 y no existe en el corte 8.60, así que se retiraron esas ramas del handler de Alia. Se conservaron la sanación, bendiciones y Twist of Fate, que sí forman parte del conjunto clásico. Esto es limpieza de contenido fuera de versión, no una misión nueva ni una prueba de runtime.
+
+**Pendiente Astra:** verificar que las ramas clásicas de sanación y bendición continúen disponibles y que ya no se ofrezca el Adventurer's Stone. Referencias: [Adventurer's Stone 9.80](https://tibia.gg/en/wiki/adventurers-stone), [Alia NPC](https://tibia.gg/en/wiki/alia).
+
+
+### Limpieza en lote: Adventurer's Stone post-8.60
+
+Se retiró exclusivamente el bloque de entrega/reemplazo de Adventurer's Stone en 14 contrapartes NPC Mateuz: Ferus, Kjesse, Lorietta, Prezil, Amanda, Brewster, Isimov, Kasmir, Maealil, Quentin, Rahkem, Tyrias, Yberius, Cedrik. Sus handlers referían `Storage.Quest.U9_80.AdventurersGuild` y el item 16277, implementado en Update 9.80 (fuera del corte). Se dejaron intactas las ramas vecinas de bendiciones, curación, comercio, viajes y quests clásicas. Este cambio no valida las otras ramas de esos NPCs.
+
+**Pendiente Astra:** revisar las interacciones clásicas que permanecen; comprobar que no haya diálogo ni reemplazo de piedra en esos 14 NPCs. Referencia de versión: [Adventurer's Stone](https://tibia-wiki.com/8.60/en/Items/Adventurers_Stone).
+
+
+### Limpieza de ramas fuera del corte 8.60 en cuatro NPCs
+
+Se cotejaron actualizaciones y storages de versiones posteriores y se retiraron ramas concretas, manteniendo los flujos clásicos alrededor:
+
+- **Charles:** eliminada la ruta de shortcuts con naufragios aleatorios, `SmallIslands` y storage de The Secret Library (U11.80). Conservadas rutas marítimas y gate de Yalahar (U8.4); las keywords de viaje se registran una sola vez al cargar el NPC.
+- **Chief Grarkharok:** eliminada solo la conversación/entrega de Swan Feather Cloak de Threatened Dreams (U11.40). Se conserva Troll Sabotage (U8.2).
+- **Muriel:** eliminado Festive Outfits / The First Dragon (U11.02); se conserva Into the Bone Pit (U8.1). En el handoff clásico se alineó la storage para que solo avance si consume el ectoplasm container con muestra y cabe el Death Ring; el contenedor inicial tampoco marca la misión si no pudo entregarse. Los IDs se cotejaron por nombre entre catálogos: source 4863/4864 y Mateuz 4852/131 son contenedores ectoplasm; source 6300 y Mateuz 6299 son Death Ring.
+- **Paulie:** eliminado The Rookie Guard Mission 8 (U9.10), incluido el bonus de 50 gp al depositar. Se conserva banca estándar.
+
+**Pendiente Astra:** probar los cuatro diálogos/casos indicados en el tracker, especialmente Muriel con inventario lleno y el depósito normal de Paulie. Referencias: [Threatened Dreams, Update 11.40](https://tibia.gg/en/wiki/threatened-dreams), [The Secret Library, Update 11.80](https://tibia.gg/en/wiki/the-secret-library), [Festive Outfits, Update 11.02](https://www.tibiawiki.com.br/wiki/Festive_Outfits_Quest), [The Rookie Guard, Update 9.10](https://tibia.gg/en/wiki/the-rookie-guard).
+
+
+### Ajax: Barbarian Outfit, addon de hacha
+
+Se comparó el diálogo por etapas con el fuente de Alkuriuis, el handler Mateuz y la guía histórica 8.60. La cadena requiere haber recibido el regalo de Bron (storage 11), aceptar, entregar 100 iron ore (5880), 1 huge chunk of crude iron (5892), 50 behemoth fangs (5893) y 50 lizard leather (5876), avanzando una etapa por confirmación; al final registra la entrega y espera dos horas antes de conceder addon 1 de los outfits 147 y 143. El timer de 1 hora visible en el archivo corresponde a la rama previa del otro addon y no reemplaza la espera final de 2 horas.
+
+**Dictamen estático:** diálogo, storages, cantidades, consumo y espera final coinciden; no se modificó el script. **Pendiente Astra:** probar gates, rechazos por materiales insuficientes, entrega por cada etapa, timer tras relog y ambos outfits. Referencia: [Barbarian Outfits Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Barbarian_Outfits_Quest).
+
+
+### A Strange Chalice: exclusión por fecha
+
+No se migra al corte 8.60: el handler Mateuz contiene únicamente el contacto que habilita `AccessLavaTeleport` dentro de Forgotten Knowledge. La ficha histórica registra tanto esa quest como el NPC en Update 11.02, muy posterior al límite del proyecto. No hay una rama clásica independiente que conservar. El candidato queda excluido de portación; si el NPC existe en el mapa Cliente ID, retirar su spawn requiere una revisión separada del mapa para no dejar un NPC sin tipo registrado.
+
+Referencias: [NPC A Strange Chalice](https://tibia.gg/en/wiki/a-strange-chalice), [Forgotten Knowledge](https://tibia.gg/en/wiki/forgotten-knowledge).
+
+### A Dragon Mother: exclusión por fecha
+
+No se migra al corte 8.60: sus únicas ramas otorgan acceso a Baby Dragon y Access Machine dentro de Forgotten Knowledge. La guía histórica fecha la quest en Update 11.02, por lo que no existe una secuencia clásica 8.60 que adaptar. Se registra como contenido fuera de alcance; revisar y retirar su spawn del mapa Cliente ID en una pasada dedicada de mapa para no dejar un NPC posterior a versión.
+
+Referencia: [Forgotten Knowledge](https://tibia.gg/en/wiki/forgotten-knowledge).
+
+### A Frog: sin mecánica de quest
+
+El candidato contiene solamente diálogo de ambientación (príncipe, beso, frog, quest); no hay storage, requisito, consumo, premio ni transición de misión en Alkuriuis o Mateuz. La ficha del NPC lo fecha en Update 8.50, así que puede existir dentro del corte 8.60, pero la frase “I got a quest” es una broma y no un flujo jugable. No se añadió código. Queda pendiente confirmar en Astra que el NPC/mapa y su diálogo carguen correctamente.
+
+Referencia histórica: [A Frog NPC](https://tibia.gg/en/wiki/a-frog).
+
+### A Sweaty Cyclops: conversión original de Soul Orbs
+
+El handler Mateuz estaba entregando 100 Infernal Bolts por Soul Orb (200 en la rama del 1%), pero el handler fuente y la transcripción/nota de capacidad de la guía 8.60 corresponden a 3 bolts por orb, con 1% de probabilidad de 6. Se corrigió a esa distribución. Los IDs entre catálogos no coinciden: el fuente llama Infernal Bolt al 6529 y el catálogo Mateuz al 6528; se conserva el ID Mateuz correcto por nombre. Se añadió una comprobación del peso neto y se restaura el conteo de orbes si no se puede colocar la recompensa, para evitar pérdida por capacidad o falta de espacio en contenedor. Las demás ramas de intercambio de metales coinciden en los requisitos generales: Crown Armor, Dragon Shield, Devil Helmet y Giant Sword tras la entrega inicial de tres Bast Skirts.
+
+**Pendiente Astra:** probar primero la entrega de tres Bast Skirts, cada metal, cálculo/aleatoriedad de bolts, capacidad justo por debajo/encima del mínimo, inventario lleno y conservación de orbes ante fallo. Referencia: [The Sweaty Cyclops Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Sweaty_Cyclops_Quest).
+
+### Al Dee: Pick Quest
+
+La guía histórica 8.60 indica conseguir un Small Axe y cambiarlo con Al Dee por una Pick. El handler Mateuz implementa el intercambio por keyword `pick`, pide confirmación `yes`, consume una unidad y entrega una Pick sin marcar una storage que impediría repetirlo. Los identificadores entre catálogos son distintos pero los nombres coinciden: Alkuriuis 2559/2553 = Small Axe/Pick; Mateuz 3462/3456 = Small Axe/Pick. No se requirió cambio de código.
+
+**Pendiente Astra:** comprobar con personaje normal que sin Small Axe no cobre, con uno consuma exactamente uno, entregue una Pick y permita repetir solo llevando otro Small Axe; revisar también inventario lleno. Referencia: [Pick Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Pick_Quest).
+
+### A Dead Bureaucrats 1–4: Pits of Inferno
+
+La secuencia de cuatro NPCs conserva el flujo histórico de formularios (411, 287, 145 y 356) y sus storages. Mateuz contenía además en los cuatro NPCs una ruta `bribe` por 10,000 gp que escribía directamente la etapa 9 y permitía saltar el circuito de formularios. Esa rama no aparece en el script de referencia ni en la guía 8.60, que exige obtener el permiso/formulario pasando por los burócratas; se retiró el bypass y se dejó el flujo clásico.
+
+**Pendiente Astra:** recorrer el circuito completo con personaje normal, confirmar cada formulario/storage y verificar que hablar de `bribe` ya no conceda permiso ni consuma dinero. Referencia: [The Pits of Inferno Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Pits_of_Inferno_Quest).
+
+### Baa'leal: saludo de la facción Efreet
+
+Se comparó el script fuente, Mateuz y The Djinn War - Efreet Faction 8.60. El destino de la misión sí es Thais, donde está Partos: la guía coincide con Mateuz y contradice el texto de Alkuriuis que menciona Carlin, así que no se alteró esa parte. En cambio, el saludo Mateuz solo rechazaba a quien no decía `djanni'hah`; no aplicaba el soulfire histórico. Se restauró el comportamiento fuente: saludo incorrecto mientras no exista ya la condición de fuego, efecto visual, daño retrasado de 150 por 2 segundos durante 150 ticks, mensaje y cierre de conversación. Al tener la condición o usar el saludo secreto, continúa el diálogo normal.
+
+**Pendiente Astra:** confirmar daño acumulado/duración, que el saludo secreto evita el fuego, que un segundo intento después del fuego permite hablar, y que un miembro Marid sigue bloqueado; completar reporte Partos y premio de 600 gp. Referencia: [The Djinn War - Efreet Faction 8.60](https://tibia-wiki.com/8.60/en/quests/The_Djinn_War_Efreet_Faction).
+
+### Albinius y A Weakened Forest Fury: exclusión por fecha
+
+Ambos candidatos corresponden exclusivamente a Forgotten Knowledge: Albinius recibe tomos y materiales para el templo/portales y Weakened Forest Fury inicia la restauración de Desecrated Glade. Las fichas históricas los fechan en Update 11.02, posterior a 8.60. No se deben portar como misiones clásicas. Sus archivos revscript Mateuz todavía contienen esos diálogos; quedan apuntados para una limpieza coordinada de scripts/spawns del mapa porque esta pasada no modificó el mapa ni desregistró NPCs que podrían seguir presentes allí.
+
+Referencias: [Albinius](https://tibia.gg/en/wiki/albinius), [Weakened Forest Fury](https://tibia.gg/en/wiki/weakened-forest-fury), [Forgotten Knowledge](https://tibia.gg/en/wiki/forgotten-knowledge).
+
+### A Bearded Woman: diálogo de ambientación, sin quest mecánica
+
+El nombre aparece en la cola por coincidencias de texto, pero el handler fuente y el Mateuz solo desarrollan la historia del actor, Captain Kid y Princess Lumelia. No hay storages, requisitos, consumo de objetos, recompensa ni transición de misión. La ficha del NPC lo fecha en Update 8.50, dentro del límite 8.60. Se registra como descarte de falso positivo, no como quest migrada.
+
+**Pendiente Astra:** confirmar que el NPC está en el mapa previsto y que el canal presenta el diálogo sin errores. Referencia histórica: [A Bearded Woman](https://tibia.gg/en/wiki/a-bearded-woman).
+
+### Limpieza de NPCs Forgotten Knowledge 11.02 sin spawn en el mapa actual
+
+Se retiraron del data pack Mateuz los scripts puros de Albinius, A Dragon Mother, A Strange Chalice y A Weakened Forest Fury: todos contienen solamente ramas de Forgotten Knowledge, introducida en 11.02, y no tienen mecánicas reutilizables de 8.60. Antes de retirarlos se verificó el cruce OTBM/TSV de esta instancia: `map_spawn_count=0` para los cuatro nombres. No se tocó el mapa ni se cambió ningún NPC clásico. El tracker registra los cuatro archivos eliminados y mantiene pendiente verificar el arranque del servidor.
+
+**Pendiente:** iniciar TFS y revisar el log de carga para confirmar que ningún XML/script externo declare esos NPCs; la ausencia de spawn en el mapa no sustituye esa validación de arranque.
+
+### Alesar: misión de la Tear of Daraman
+
+La misión de Alesar coincide con la guía 8.60: solo se inicia después de Mission01=3; `yes` pone Mission02=1; el objeto Tear of Daraman (source ID 2346, Mateuz ID 3233, nombres iguales) y Mission02=2 permiten entregarla; se consume una Tear y la etapa avanza a 3 para reportar con Malor. Se corrigieron dos divergencias de implementación: se quitó un `dofile` que apuntaba a `data/npc/alesar_functions.lua`, archivo inexistente; el callback completo ya estaba en el propio NPC. También se retiró el helper duplicado `data/npc/crystalserver/quests/alesar_functions.lua`, sin referencias dentro del repo. Por último se eliminó la escritura temprana de `DoorToMaridTerritory`; el fuente de Alkuriuis solo la marca al concluir con Malor la misión 3, y no se encontró ningún lector en el datapack.
+
+**Pendiente Astra:** confirmar que Alesar se registra sin error de `dofile`, gates de Mission01/Mission02, entrega repetida o faltante de Tear, persistencia y liberación del comercio tras Malor. Referencia: [The Djinn War - Efreet Faction 8.60](https://tibia-wiki.com/8.60/en/quests/The_Djinn_War_Efreet_Faction).
+
+
+### Ahmet: The Thieves Guild y Steal From Thieves
+
+La fuente Alkuriuis incluye dos flujos clásicos de Ahmet. En The Thieves Guild, `documents` acepta Mission04=2 y pasa a 3; matar un Nomad debe pasar a 4; al volver, Ahmet pide 1,000 gp y entrega Deed of Ownership, dejando Mission04=5. El Mateuz preguntaba por una storage `RewardOasis` que no tenía ninguna escritura en el datapack, por lo que la oferta era inalcanzable. Se cambió la condición a Mission04=4 y se incorporó un `CreatureEvent` de muerte registrado al iniciar sesión, que solo avanza al personaje que mata un monstruo llamado Nomad mientras está en etapa 3. El pago quedó limitado al dinero en inventario (`removeMoney`), en concordancia con la interacción de NPC fuente. El ID fuente 8694 se corresponde con el ID Mateuz 7866 por nombre de item.
+
+Se retiró además la rama `{book}` de Threatened Dreams, introducida después del corte 8.60. Se conservó el diálogo y el intercambio separados de Steal From Thieves: aceptar la misión, devolver la bolsa (fuente 7587 / Mateuz 235), y cobrar 100 gp y 100 brown mushrooms (fuente 2148/2789; Mateuz 3031/3725).
+
+**Estado:** adaptación estática; Astra pendiente. Probar con un personaje de prueba en Mission04=2 y sin estado, comprobar que el diálogo no salte a la recompensa; aceptar, matar un Nomad y verificar transición 3→4; intentar pagar sin 1,000 gp transportados aunque tenga saldo bancario; pagar, comprobar un Deed of Ownership y etapa 5; reloguear y confirmar persistencia y que no pueda cobrar otra vez. Revisar también Steal From Thieves de forma independiente, incluida la bolsa consumida y cada cantidad de premio.
+
+Referencia histórica: [The Thieves Guild Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Thieves_Guild_Quest), [Steal From Thieves Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Steal_From_Thieves_Quest). La guía 8.60 documenta que Ahmet pide matar al menos un Nomad y luego ofrece el Deed of Ownership por 1,000 gp.
+
+
+### Alexander: primera varita/rod para magos
+
+Se contrastó el diálogo de misión de Alkuriuis con el branch Mateuz: `first wand` o `first rod`, confirmación `yes` y cancelación `no`; solo Sorcerer y Druid califican, y `Storage.FirstMageWeapon` evita reclamarlo otra vez. Las recompensas conservan el nombre histórico: Alkuriuis 2190 Wand of Vortex y 2182 Snakebite Rod; Mateuz 3074 y 3066 respectivamente, confirmados por `items.xml`. No hizo falta modificar esta mecánica. Se dejó fuera de esta revisión el catálogo general de comercio de Alexander, que requiere inventario histórico separado; aquí se califica únicamente su primer arma de mago.
+
+**Estado:** coincidencia estática con 8.60; Astra pendiente. Probar con Sorcerer y Druid nuevos que la recompensa sea correcta, cancelación sin storage, segundo intento bloqueado, personaje no-mago rechazado, capacidad y persistencia tras relog.
+
+
+### Angelina: salida de Dark Cathedral
+
+La mecánica de rescate en Angelina ya daba el dato de Lynda en Thais y avanzaba `AddonWand`/`DefaultStart`. Sin embargo, al volver a hablarle el texto ofrecía teletransportar al jugador fuera, pero el `yes` no hacía nada. Se restauró el branch de Alkuriuis: con `AddonWand >= 1`, `yes` mueve al jugador a (32659, 32340, 7) y genera el efecto de teletransporte. En el primer `yes` se conserva la respuesta y el avance original; no da un premio material. La guía histórica 8.60 confirma que Angelina entrega el contacto de Lynda al ser liberada.
+
+**Estado:** adaptación estática; Astra pendiente. Verificar rescate y primer diálogo, volver a saludar, aceptar teleport, comprobar destino y efecto, y asegurar que el branch no repita progreso ni robe la primera interacción. Referencia: [Summoner Outfits Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Summoner_Outfits_Quest).
+
+
+### Angelo y Gareth: descarte de ramas posteriores a 8.60
+
+Se revisaron ambos scripts junto con el TSV de candidatos y el spawn del OTBM asociado a esta revisión: `map_spawn_count=0` para los dos nombres. En Alkuriuis y Mateuz, Angelo solo contiene misiones de Cults of Tibia (Update 11.40) y Museum of Tibian Arts; Gareth solo contiene la cadena del museo y sus extensiones posteriores. No hay ramas de misión reutilizables de Tibia 8.60. Se retiraron los dos scripts NPC de Mateuz para no cargar esos sistemas en el servidor clásico; no se modificó el OTBM.
+
+**Pendiente:** iniciar TFS y revisar el log de carga de scripts; comprobar que no haya registros externos del NPC fuera del mapa QA empleado. No cuenta como migración de quest 8.60 ni como prueba de Astra. Referencias: [Cults of Tibia](https://tibia.gg/en/wiki/cults-of-tibia), documentada como Update 11.40; [Museum of Tibian Arts](https://tibiaxp.com/en/locais/museum-of-tibian-arts.html), área de la cadena post-8.60.
+
+
+### Addoner: excluir el vendedor centralizado de addons
+
+La fuente Alkuriuis tiene un `Addoner.xml` que registra un NPC central para comprar varios addons con listas de objetos y storages compartidas. No es uno de los NPC oficiales de las misiones originales: sustituye a múltiples quest givers por un vendedor único. El tracker de la instancia OTBM/TSV marca cero spawns para Addoner y Mateuz no declara contraparte. No se portó este sistema custom. Esto no cierra las misiones originales de outfits: esas siguen en revisión bajo sus NPCs históricos y deben conservar sus requisitos individuales. No se cambió mapa ni código Mateuz.
+
+**Estado:** fuera del alcance como NPC custom; las quest originales asociadas aún requieren revisión individual en sus NPCs canónicos.
+
+
+### Angus y Mortimer: corrección parcial de entregas del Explorer Society
+
+La guía 8.60 conserva ambos como representantes a los que se puede devolver el Skull of Ratha y el Giant Smithhammer. En los dos handlers Mateuz las ramas eran inalcanzables porque comprobaban `SkullOfRatha.Bag1 == 1` y `GiantSmithHammer.Hammer == 1`, pero no se encontró ninguna escritura que iniciara esas storages. Además, el hammer intentaba consumir server item 12510 (Hammer of Mighty Cheating) aunque el catálogo Mateuz identifica el Giant Smithhammer como server item 3208; se guardaba un campo `Hamer` distinto del campo leído; y ambas entregas omitían la recompensa fuente de 2 platinum coins + 50 gold (250 gp). Se corrigieron requisitos a estado incompleto (`< 1`), consumo del item correcto, storage consistente y recompensa mapeada al catálogo Mateuz: platinum coin 3035 y gold coin 3031. El skull fuente 2320 corresponde al Mateuz 3207 por nombre.
+
+También se eliminó de Angus y Mortimer el diálogo de entrega de Explorer Brooch, que no aparece en ninguno de los dos scripts fuente; se conserva su oferta de venta de 50 gp en el shop. La guía histórica describe la devolución de Ratha por 250 gp y el flujo del hammer en esas mismas NPCs.
+
+**Estado parcial, no cierre de Angus/Mortimer:** aún falta cotejar las cadenas completas del Explorer Society y The New Frontier, cada storage/objeto de las misiones, handoffs Angus↔Mortimer, tasas/reintentos y comercio. Astra no ejecutada. Referencia: [The Explorer Society Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Explorer_Society_Quest), secciones Additional 5/6.
+
+
+### Appaloosa: excluir NPC de caballos (Update 9.10)
+
+La fuente y Mateuz solo implementan alquiler de caballos/montura, world change de Horse Station y transporte en carruaje entre Venore y Thais. La historia de Appaloosa y Horse Station corresponde a Update 9.10, posterior al límite 8.60, y la instancia OTBM/TSV del tracker registra cero spawns del NPC. Se eliminó el script Mateuz completo para no cargar el sistema posterior; no hay mecánica NPC de 8.60 que adaptar y no se tocó el mapa.
+
+**Pendiente de arranque:** revisar log TFS para confirmar que ningún registro externo invoque el script retirado. Referencias: [Appaloosa](https://tibia.gg/en/wiki/appaloosa) y [Horse Station World Change](https://tibia.gg/en/wiki/horse-station-world-change), ambos Update 9.10.
+
+
+### Ariella: cookie achievement y tres líneas de misión (revisión parcial)
+
+La guía 8.60 de What a Foolish Quest pide entregar una Exploding Cookie a diez NPCs y concede “Allow Cookies?” al completar el conjunto; el item está correctamente adaptado en Mateuz por nombre (fuente 8111 → target 130). Ariella ya persistía su `CookieDelivery.Ariella`, pero el script otorgaba el achievement tras entregar solo esa cookie. Lo cambié para usar `player:getCookiesDelivered() == 10`, el mismo gate usado por los demás NPCs del pack.
+
+Ariella además tiene ramas históricas de Pirate Hat addon y The Shattered Isles (100 bread y whisper beer); la guía confirma que Shattered Isles está en el corte 8.60. Sus flujos y gates quedan pendientes de cotejo integral, y toda la interacción está pendiente de Astra. Referencias: [What a Foolish Quest 8.60](https://tibia-wiki.com/8.60/en/quests/What_a_Foolish_Quest) y [The Shattered Isles 8.60](https://tibia-wiki.com/8.60/en/quests/The_Shattered_Isles_Quest).
+
+
+### Thieves Guild Mission 6: llaves de Bertram y Chantalle
+
+La guía 8.60 documenta dos rutas alternativas para obtener la llave de Theodore Loveless: entregar el Precious Necklace a Chantalle; o, con rango Archpostman y Post Officer's Hat equipado, pedirla a Bertram si el personaje es mujer o a Chantalle si es hombre. Los handlers Mateuz ya usaban el requisito de misión 6 en etapa 1, rango 5, slot de cabeza y sexo correctos; los catálogos confirman Post Officer's Hat 3576 y la llave 7934 en Mateuz (fuente 2665 y 8762 respectivamente).
+
+Se reparó Chantalle: las dos rutas estaban en `if` independientes, así que un hombre con el collar y el uniforme podía recibir dos llaves en una interacción. Ahora son mutuamente excluyentes. La ruta de collar consume el collar y avanza la misión solo si se pudo crear la llave; sin espacio, conserva el collar y no cambia el estado. Bertram también avanza la misión únicamente después de crear la llave. Se usa `addItem(..., false)` para impedir que el premio se tire al suelo.
+
+**Estado:** revisión estática/adaptación lista; Astra pendiente. Probar ambos sexos y rutas por separado, rechazo sin rango/uniforme/collar, una sola llave por interacción, inventario lleno sin consumo ni avance, relog y repetición bloqueada. Referencia: [The Thieves Guild Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Thieves_Guild_Quest), misión 6.
+
+
+### Marco Polo y Tibian Cortes: excluir los sistemas custom de Alkuriuis
+
+Los dos scripts fuente no corresponden a NPCs o cadenas oficiales 8.60. Marco Polo depende de `data/lib/QuestPoints/Quest.lua` y `Show.lua`, entrega marcas de mapa de un tutorial custom de Rookgaard, vende marcas y calcula puntos consultando storages de una tabla custom. Tibian Cortes es el contraparte de Main Land para canjear esos QuestPoints por beneficios. Mateuz no tiene esos handlers, y no importé ni la librería de puntos ni el tutorial custom.
+
+El TSV de la instancia sí registra dos spawns de Marco Polo y uno de Tibian Cortes. No retiré esos spawns del OTBM en este lote: quedan señalados para revisión/eliminación en Nexa Map antes de declarar el mundo limpio. Esta clasificación excluye únicamente esos sistemas; no cierra ni descarta las quests originales de Rookgaard que el tutorial enumera.
+
+**Estado:** no portar, custom Alkuriuis fuera del alcance de 8.60; revisión de los tres spawns del mapa pendiente. No requiere prueba Astra de misión porque no se implementó.
