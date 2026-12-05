@@ -799,3 +799,11 @@ Se cotejaron los dos handoffs del NPC con la referencia Alkuriuis, Mateuz y guí
 **Estado:** revisión estática únicamente; Astra pendiente para aceptar/rehusar, consumo, capacidad, repetición, storages y entrega a Amanda. Las guías consultadas registran ambas cadenas antes de 8.60.
 
 Referencias: [The White Raven Monastery Quest 8.0](https://tibia-wiki.com/8.0/en/quests/The_White_Raven_Monastery_Quest), [Rest in Hallowed Ground Quest (Update 8.10)](https://tibia.gg/en/wiki/rest-in-hallowed-ground-quest).
+
+### Cranky Lizard Crone: addons de Wayfarer y The Spirit Will Get You
+
+Los handoffs de addon sí son contenido histórico (Update 8.60): Old Cape (`12657` Alkuriuis → `11701` Mateuz) y Sedge Hat (`12656` → `11700`) se consumen una vez para otorgar addons 1 y 2. Los nombres de los IDs Mateuz están confirmados en `items.xml`. Pero la NPC también inicia y concluye **The Spirit Will Get You**, y el handler fuente de Alkuriuis no contiene esa misión: solo implementa los dos addons. Mateuz tampoco tiene el diálogo que pide tres Faded Last Wills ni el cierre/recompensa de misión. El storage `22040` encontrado en `QuestPoints/Quest.lua` pertenece al índice custom de puntos y no prueba que exista lógica de quest. La guía 8.60 confirma la misión, el requisito de Northern Zao/Wrath of the Emperor y su función de habilitar addons.
+
+**Estado:** parcial; no se añadió lógica inventada. Falta encontrar/confirmar en el mapa los tres contenedores de Faded Last Will, establecer un storage canónico del pack y completar el handler antes de integrar. Astra no ejecutado.
+
+Referencias: [The Spirit Will Get You Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Spirit_Will_Get_You_Quest), [Wayfarer Outfits Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Wayfarer_Outfits_Quest), [The Spirit Will Get You — guide](https://tibia.fandom.com/wiki/The_Spirit_Will_Get_You_Quest/Spoiler).
