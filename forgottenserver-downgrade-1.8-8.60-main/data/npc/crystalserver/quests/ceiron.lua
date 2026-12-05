@@ -72,7 +72,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:setStorageValue(Storage.Quest.U7_8.DruidOutfits.DruidHatAddon, 9)
 			npcHandler:setTopic(playerId, 0)
 		end
-	elseif table.contains({ "griffinclaw", "container" }, message) then
+	elseif table.contains({ "griffinclaw", "container", "mission" }, message) then
 		if player:getStorageValue(Storage.Quest.U7_8.DruidOutfits.DruidHatAddon) == 1 then
 			npcHandler:say("Were you able to obtain a sample of the Griffinclaw?", npc, creature)
 			npcHandler:setTopic(playerId, 5)
