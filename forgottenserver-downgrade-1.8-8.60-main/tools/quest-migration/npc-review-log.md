@@ -1374,3 +1374,13 @@ El corte histórico se cotejó con la guía: Hot Cuisine partió con diez platos
 **Estado:** corrección estática del flujo de ingredientes para los 14 diálogos de confirmación. La paridad ingrediente por ingrediente, resultados/recompensas, límites de agosto/año, retry por inventario/capacidad, acceso a cookbooks y prueba de repetición en Astra siguen abiertos; no se cierra Hot Cuisine con este arreglo.
 
 Referencias: [Hot Cuisine Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Hot_Cuisine_Quest) y [Hot Cuisine Quest — resumen de 14 recetas históricas](https://www.tibiawiki.com.br/wiki/Hot_Cuisine_Quest).
+
+### Tehlim y Rehon: transición de Royal Rescue requiere reconciliarse con el mapa
+
+El script fuente Alkuriuis ofrece en Tehlim la misión de rescate y, al aceptar, fija `RoyalRescue = 4`; Rehon después requiere el estado 4 y el objeto fuente 12662, y lo avanza a 5. La traducción de mapa/catálogo del proyecto asocia ese ID fuente con el Mateuz `prison cell key` 9172. En Mateuz, en cambio, Tehlim solo habla con estado 5 y lo cambia a 6; Rehon consume 9172 en estado 6 y avanza a 7, y Emperor Rehal asigna el inicio en 1.
+
+La búsqueda de referencias al storage nombrado encontró en el pack solo Emperor Rehal, Tehlim, Rehon y las pistas de Xorlosh; ningún otro handler de NPC o Lua lo escribe entre 1 y 5. No se puede concluir que la puerta o trigger de mapa falte porque el mapa y sus acciones OTBM no se inspeccionaron en esta revisión. Tampoco se cambia el gate de Tehlim: hay que cotejar primero el camino y los storages que ejecuta la instancia de mapa realmente usada.
+
+**Estado:** discrepancia comprobada estáticamente entre fuente y target; cadena de NPC/mundo abierta, sin corrección de código ni prueba Astra. Próximo paso: extraer los triggers/UID/AID del tramo de Royal Rescue del OTBM de QA, seguir el paso desde Emperor hasta Tehlim y cotejarlo con el registro del server antes de ajustar storages.
+
+Referencia: [The Hidden City of Beregar 8.60](https://tibia-wiki.com/8.60/en/quests/The_Hidden_City_of_Beregar_Quest). Fuente local: scripts `Emperor Rehal.lua`, `Tehlim.lua` y `Rehon.lua` del archivo Alkuriuis 8.60; target Mateuz en los equivalentes `data/npc/crystalserver/quests/`.
