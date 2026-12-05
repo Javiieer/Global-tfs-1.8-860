@@ -1570,6 +1570,8 @@ Referencias: [The Ice Islands Quest 8.60](https://tibia-wiki.com/8.60/en/quests/
 
 La guía 8.60 exige nivel 60 para completar el séptimo sello. El handler Mateuz comprobaba los seis sellos y PZ lock, pero podía teletransportar y escribir `LastSeal`, `LastSealDoor` y `BansheeDoor` a personajes de menor nivel. La confirmación del beso ahora detiene a jugadores bajo nivel 60 con el rechazo de experiencia y cierra el topic; no toca storages ni teleporta. A nivel 60 o superior sigue el control previo de PZ y la recompensa de acceso.
 
-**Estado:** corrección estática del requisito de nivel; no concluye la migración de este NPC. Falta revisar las ramas Spectral Dress y Wizard addon y ejecutar el recorrido en Astra.
+**Estado:** comparación estática completa de las tres ramas NPC contra Alkuriuis y guía 8.60: sellos/beso, Spectral Dress y Wizard addon. El requisito de nivel fue corregido. No es evidencia de recorrido funcional; faltan acciones/puertas del mapa y ejecución Astra, además de relog y persistencia.
+
+En la misma revisión se cotejaron las otras dos ramas del NPC: Spectral Dress conserva el gate Explorer Society 48 y su permiso de puerta; Wizard addon mantiene etapas 5→6→7, solicita y consume 50 Holy Orchids (5922), otorga los dos addons de género y la misma achievement que la fuente. No encontré ramas posteriores a 8.60 en este handler.
 
 Referencia: [The Queen of the Banshees Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Queen_of_the_Banshees_Quest), que especifica nivel mínimo 60 para la secuencia del beso y teletransporte.
