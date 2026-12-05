@@ -1696,3 +1696,12 @@ En el cambio de `Piece of Draconian Steel` + `Obsidian Lance` por `Obsidian Knif
 Ajusté el catálogo de Uzgod a la lista de la ficha histórica 8.60: retiré ofertas de quivers, exercise weapons y armas Monk, corregí la venta de Halberd de 310 a 400 gp y añadí las compras de Orcish Axe, Small Axe y Studded Club que faltaban. Los IDs de los objetos de las misiones se cotejaron con `data/items/items.xml`. **Estado:** revisión estática de las ramas de misión y catálogo cerrada; no hubo ejecución en Astra. Falta validar los diálogos exactos, entrega normal y con capacidad llena, cobros, consumos, storages, repetición y tienda en Astra; también comprobar el mapa por separado.
 
 Referencias: [The Explorer Society Quest, snapshot 8.60](https://tibia-wiki.com/8.60/en/quests/The_Explorer_Society_Quest), [Uzgod, ficha 8.60](https://tibia-wiki.com/8.60/en/Npcs/Uzgod), [Crimson Sword (Uzgod)](https://tibia.fandom.com/wiki/Crimson_Sword_%28Uzgod%29).
+
+
+### Zoltan: The Paradox Tower y addon del sombrero de Ferumbras
+
+Cerré la revisión estática de Zoltan. Conservé las referencias de lore de The Paradox Tower y el catálogo de hechizos clásico. En el intercambio de `Ferumbras' Hat`, la guía 8.60 establece el segundo addon del Mage masculino; el espejo femenino del Summoner se otorga junto con él. El diálogo ahora responde claramente si el personaje no es masculino, ya posee el addon, no tiene el sombrero o rechaza la oferta; consume una sola pieza del sombrero y cierra el tema de diálogo al resolver cada caso.
+
+Contrasté también la cadena de Myra que enlaza el otro premio de Mage/Summoner: las nueve entregas y cantidades (70 Bat Wings, 20 Red Pieces of Cloth, 40 Ape Fur, 35 Holy Orchids, 10 Spools of Yarn, 60 Lizard Scales, 40 Red Dragon Scales, 15 Magic Sulphur y 30 Vampire Dust) corresponden al catálogo 8.60; el ID 5881 de Mateuz es `lizard scale`. No se encontró una rama de quest posterior a 8.60 en Zoltan. **Estado:** revisión estática cerrada; sin ejecución en Astra. Pendiente comprobar ambos sexos, hat ausente/duplicado, aceptación/rechazo, addon persistente, nueve hand-ins de Myra, storages y hechizos.
+
+Referencias: [Mage outfit, snapshot 8.60](https://tibia-wiki.com/8.60/es/Outfits/Mage), [Mage Outfits Quest, snapshot 8.0](https://tibia-wiki.com/8.0/en/quests/Mage_Outfits_Quest).

@@ -73,20 +73,26 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:say("... I cannot believe my eyes. You retrieved this hat from Ferumbras' remains? That is incredible. If you give it to me, I will grant you the right to wear this hat as addon. What do you say?", npc, creature)
 		npcHandler:setTopic(playerId, 1)
 	elseif npcHandler:getTopic(playerId) == 1 then
-		if player:getSex() == PLAYERSEX_MALE and not player:hasOutfit(130, 2) then
-			if MsgContains(message, "yes") then
-				if player:getItemCount(5903) == 1 then
-					npcHandler:say("I bow to you, player, and hereby grant you the right to wear Ferumbras' hat as accessory. Congratulations!", npc, creature)
-					player:removeItem(5903, 1)
-					player:addOutfitAddon(130, 2) -- male mage addon
-					player:addOutfitAddon(141, 2) -- female summoner addon
-					player:getPosition():sendMagicEffect(CONST_ME_MAGIC_RED)
-				else
-					npcHandler:say("Sorry you don't have the Ferumbras' hat.", npc, creature)
-				end
-			else
-				npcHandler:say("This task is only available for male players who don't already have the addon.", npc, creature)
+		if MsgContains(message, "yes") then
+			if player:getSex() ~= PLAYERSEX_MALE then
+				npcHandler:say("This hat is awarded only to male characters.", npc, creature)
+				npcHandler:setTopic(playerId, 0)
+			elseif player:hasOutfit(130, 2) then
+				npcHandler:say("You already have the right to wear this hat as accessory.", npc, creature)
+				npcHandler:setTopic(playerId, 0)
+			elseif player:getItemCount(5903) < 1 then
+				npcHandler:say("Sorry, you don't have Ferumbras' hat.", npc, creature)
+				npcHandler:setTopic(playerId, 0)
+			elseif player:removeItem(5903, 1) then
+				npcHandler:say("I bow to you, player, and hereby grant you the right to wear Ferumbras' hat as accessory. Congratulations!", npc, creature)
+				player:addOutfitAddon(130, 2) -- male mage addon
+				player:addOutfitAddon(141, 2) -- female summoner addon
+				player:getPosition():sendMagicEffect(CONST_ME_MAGIC_RED)
+				npcHandler:setTopic(playerId, 0)
 			end
+		elseif MsgContains(message, "no") then
+			npcHandler:say("Very well. Come back if you change your mind.", npc, creature)
+			npcHandler:setTopic(playerId, 0)
 		end
 	elseif MsgContains(message, "myra") then
 		if player:getSex() == PLAYERSEX_FEMALE and player:getStorageValue(Storage.Quest.U7_8.MageAndSummonerOutfits.AddonHatCloak) == 10 then
