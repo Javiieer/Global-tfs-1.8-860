@@ -1331,11 +1331,11 @@ Reference: [The Spirit Will Get You Quest, 8.60](https://tibia-wiki.com/8.60/en/
 Reference: [Assassin Outfits Quest, 8.60](https://tibia-wiki.com/8.60/en/quests/Assassin_Outfits_Quest). Static source/catalog review only; no server build or Astra run.
 
 
-### Telas: New Frontier Mission 05 keyword reachability (8.54) — static correction (2026-12-05)
+### Telas: New Frontier Mission 05 negotiation responses (8.54) — static correction (2026-12-05)
 
-- The 8.60 guide lists **reason**, **flatter** and **plea** as successful strategies for Telas. Mateuz `telas.lua` already handles all three using the per-player `TelasKeyword`; however, Ongulf initialized that value with `math.random(1, 2)`, making the documented `plea` branch unreachable for every new mission.
-- Expanded only Telas's selection range to 1–3. Existing players whose keyword is already set keep their value; no player storage was rewritten. The Alkuriuis source handler's simpler unconditional `reason` response was not copied over the more complete Mateuz negotiation system.
-- This closes the statically proven dead branch, not Mission 05 overall. Verify all six supporters, wrong keyword, gift recovery, repeat dialogue, mission counter/questlog and report to Ongulf in Astra.
+- The 8.60 guide lists **reason**, **flatter** and **plea** as successful strategies for Telas. Mateuz's previous keyword gate could make a documented answer silently advance an irrelevant keyword or fall into the anger/gift branch; the per-player random key added no official requirement.
+- Mateuz now accepts each of the three answers only during the active conversation at the active Mission 05 stage, gives the matching historical response, and advances Telas's supporter stage once. Removed Ongulf's unnecessary TelasKeyword roll. Existing stored values are ignored; no player storage or saved character data was modified.
+- This closes the static NPC conversation handoff only. Verify all six supporters, wrong-keyword/gift recovery, repeat dialogue, mission counter/questlog and report to Ongulf in Astra.
 
 Reference: [The New Frontier Quest 8.60, Mission 05](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest). Static source/guide review only; no server build, map edit or Astra execution.
 
