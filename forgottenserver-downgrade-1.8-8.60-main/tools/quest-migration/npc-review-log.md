@@ -792,3 +792,10 @@ Se cotejó el handoff de viaje a Carlin: al completar la travesía, si Postman M
 **Estado:** adaptación estática del NPC dentro de 8.60. Astra pendiente para precios, destinos, requisito de Yalahar y la progresión de Postman Mission 01.
 
 Referencias: [anuncio oficial del Update 10.30: Roshamuul](https://www.tibia.com/news/?id=2626&subtopic=newsarchive), [Oramond — Update 10.50](https://tibia.fandom.com/wiki/Updates/10.50), [Krailos — Update 10.90](https://tibia.gg/en/wiki/krailos).
+### Costello: White Raven Monastery y Rest in Hallowed Ground
+
+Se cotejaron los dos handoffs del NPC con la referencia Alkuriuis, Mateuz y guías históricas. **The White Raven Monastery** está dentro del corte (Update 7.24): aceptar la investigación habilita las puertas; entregar el Monk's Diary consume el objeto 3212 y da un Blessed Ankh 3214 una sola vez. **Rest in Hallowed Ground** también está dentro del corte (Update 8.10): Costello entrega el special flask 133 cuando la misión de Amanda está activa y se confirma su nombre, y avanza el questline. Los nombres de los tres IDs coinciden con `items.xml` de Mateuz. Se conserva la exigencia de completar la investigación antes de pedir agua, coherente con el requisito histórico de la misión.
+
+**Estado:** revisión estática únicamente; Astra pendiente para aceptar/rehusar, consumo, capacidad, repetición, storages y entrega a Amanda. Las guías consultadas registran ambas cadenas antes de 8.60.
+
+Referencias: [The White Raven Monastery Quest 8.0](https://tibia-wiki.com/8.0/en/quests/The_White_Raven_Monastery_Quest), [Rest in Hallowed Ground Quest (Update 8.10)](https://tibia.gg/en/wiki/rest-in-hallowed-ground-quest).
