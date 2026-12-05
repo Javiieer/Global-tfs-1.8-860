@@ -1203,3 +1203,24 @@ Recuento de las 393 fuentes: 225 estáticas, 49 parciales, 92 sin quest 8.60/fue
 Referencias: [Warrior Outfits Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Warrior_Outfits_Quest), [Unnatural Selection Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Unnatural_Selection_Quest), [Hero of Rathleton 10.70](https://tibia.gg/en/wiki/hero-of-rathleton), [Ferumbras Ascension 10.90](https://tibia.gg/en/wiki/ferumbras-ascension-quest), [Tesha](https://tibia.gg/en/wiki/tesha), [Suzy](https://www.tibiawiki.com.br/wiki/Suzy).
 
 No se ejecutó Astra, no se compiló el servidor y no se modificó el mapa. Cinco handlers Mateuz aislados fuera del corte se eliminaron; los spawns de Suzy/Tesha/Trisha/Ulala permanecen. De las 393 filas candidatas: 225 revisiones estáticas, 51 parciales, 99 sin misión 8.60/fuera de alcance, 15 pendientes de triage, 2 integrales pendientes y 1 artefacto pendiente de verificar.
+
+
+### 2026-12-05: lote de navegación, Beregar, Yalahar y cadenas mixtas (revisión estática)
+
+| NPC / rama | Resultado | Estado |
+|---|---|---|
+| Jack Fate (dos registros) | Se conservaron rutas clásicas, acceso a Goroma por The Shattered Isles, transporte por Thais con posibilidad de naufragio y pasaje a Yalahar sujeto a Searoutes. El handler de Goroma pide 30 Wood y registra el acceso. | Parcial; tarifas, estados y retorno en Astra. |
+| Uzgod | Mezcla Explorer Society, Djinn, viajes y entregas; se mantiene el NPC Mateuz. Falta conciliar todos los requisitos y consumos de cada rama. | Parcial. |
+| Wyda | Conviven entrega de cookie (What a Foolish Quest) e intercambio clásico de Blood Herb por Witchesbroom. El target protege capacidad y consumo del herb. | Parcial; flags de obtención/recompensa y duplicado en Astra. |
+| Wyrdin | Way to Yalahar y negociación Mission 05 de The New Frontier. | Parcial; ramas de palabra, retries y objetos de disculpa por conciliar. |
+| Xorlosh | Hidden City of Beregar: 3 Gear Wheels para el ascensor y diálogo de Royal Rescue. | Parcial; map movement/elevador y salida en Astra. |
+| Yalahari | Handoffs de In Service of Yalahar 8.40 con múltiples etapas posteriores del questline. | Parcial; falta cotejo completo de stages, recompensas y questlog. |
+| Yaman | NPC mixto de intercambios Djinn, Fighting Spirit y cookie branch. | Parcial; todas las ramas y consumos pendientes. |
+| Zalamon | Children of the Revolution (8.54) es in-scope; separar ramas por timeline y recorrer gates/retorno. | Parcial. |
+| Zoltan | Paradox Tower, addons de Mage/Summoner y rama de hat; falta identificar cualquier rama posterior al corte y verificar recompensas. | Parcial. |
+| Zumtah | Wrath of the Emperor: liberación del prisionero y salida transformada en beetle. | Parcial; transformación, crate y paso de salida requieren Astra. |
+| Zurak (dos registros) | New Frontier 8.54, dos handlers/spawns para el acceso a arena y lado de arena. | Parcial; gate, coste, pares y retorno pendientes de Astra. |
+
+Referencias: [The Shattered Isles 8.60](https://tibia-wiki.com/8.60/en/quests/The_Shattered_Isles_Quest), [Hidden City of Beregar 8.60](https://tibia-wiki.com/8.60/en/quests/Hidden_City_of_Beregar_Quest), [In Service of Yalahar 8.60](https://tibia-wiki.com/8.60/en/quests/In_Service_of_Yalahar_Quest), [Children of the Revolution 8.60](https://tibia-wiki.com/8.60/en/quests/Children_of_the_Revolution_Quest), [Wrath of the Emperor 8.60](https://tibia-wiki.com/8.60/en/quests/Wrath_of_the_Emperor_Quest), [The New Frontier 8.60](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest).
+
+Pythius the Rotten remains pending map/source reconciliation despite being an 8.60 Hidden City quest because the audited map has no matching NPC spawn. The `undercover.lua` group remains pending because one source fragment fans out to nine NPC names and no matching QA spawns were recorded; it must be cross-checked against the map's Yalahar/quest references before exclusion. No Astra, server build or map edits were performed. From the 393 source rows: 225 static reviews, 64 partial, 99 no classic quest/out of 8.60, 2 pending triage, 2 integral migrations pending, and 1 unregistered source script. Static does not mean runtime tested.
