@@ -89,7 +89,6 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif npcHandler:getTopic(playerId) == 1 then
 		if MsgContains(message, "yes") then
 			player:setStorageValue(hatMissionStorage, 1)
-			player:addExperience(100, true)
 			npcHandler:say("Good! Speak to Irmana in Venore about a dark hat, then bring it back to me.", npc, creature)
 		else
 			npcHandler:say("Come back if you change your mind.", npc, creature)
