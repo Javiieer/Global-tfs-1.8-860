@@ -160,9 +160,12 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 	elseif MsgContains(message, "yes") then
 		if npcHandler:getTopic(playerId) == 1 then
-			player:addItem(itemId, 1)
-			npcHandler:say("Here you are young adept, take care yourself.", npc, creature)
-			player:setStorageValue(Storage.FirstMageWeapon, 1)
+			if player:addItem(itemId, 1, false) then
+				npcHandler:say("Here you are young adept, take care yourself.", npc, creature)
+				player:setStorageValue(Storage.FirstMageWeapon, 1)
+			else
+				npcHandler:say("Make room for your first weapon and ask me again.", npc, creature)
+			end
 		end
 		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message, "no") and npcHandler:getTopic(playerId) == 1 then

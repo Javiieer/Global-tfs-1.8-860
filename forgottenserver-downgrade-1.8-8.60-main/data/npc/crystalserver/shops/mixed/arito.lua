@@ -100,9 +100,12 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 		-- Check if the message contains "Acquitted" and topic is 2
 	elseif MsgContains(message, "Acquitted") and npcHandler:getTopic(playerId) == 2 then
-		npcHandler:say("These are great news!! Thank you for your help! I don't have much, but without you I wouldn't have anything so please take this as a reward.", npc, creature)
-		player:setStorageValue(Storage.Quest.U8_1.TibiaTales.AritosTask, 3)
-		player:addItem(3035, 100)
+		if player:addItem(3035, 50, false) then
+			npcHandler:say("These are great news!! Thank you for your help! I don't have much, but without you I wouldn't have anything so please take this as a reward.", npc, creature)
+			player:setStorageValue(Storage.Quest.U8_1.TibiaTales.AritosTask, 3)
+		else
+			npcHandler:say("Please make room for your reward and tell me again that I have been acquitted.", npc, creature)
+		end
 	end
 
 	return true

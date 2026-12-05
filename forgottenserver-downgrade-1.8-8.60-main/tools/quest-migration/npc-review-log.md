@@ -257,6 +257,24 @@ Se reparó Chantalle: las dos rutas estaban en `if` independientes, así que un 
 **Estado:** revisión estática/adaptación lista; Astra pendiente. Probar ambos sexos y rutas por separado, rechazo sin rango/uniforme/collar, una sola llave por interacción, inventario lleno sin consumo ni avance, relog y repetición bloqueada. Referencia: [The Thieves Guild Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Thieves_Guild_Quest), misión 6.
 
 
+### Arito's Task: Nomad Parchment, handoff de Muhad y recompensa
+
+La guía 8.60 exige obtener Nomad Parchment, presentarlo a Arito (`hi`, `nomads`, `yes`), hablar con Muhad y volver a Arito (`yes`, `acquitted`). El target Mateuz valida correctamente el parchment (server ID 7533; fuente 8267, mismo nombre), mantiene etapas `AritosTask` 1→2 en el diálogo de Muhad y solo ofrece el cierre al regresar en etapa 2. El source de Alkuriuis tiene el requisito mal expresado como `getItemCount(8267) >= 0` (siempre verdadero) y da 50 platinum.
+
+Se corrigió el target, que pagaba 100 platinum: el premio histórico es **50 platinum coins** (fuente 2152 → Mateuz 3035). Ahora la storage pasa a 3 solo si se pudieron añadir las 50 monedas al inventario; si no hay espacio, se conserva etapa 2 y el jugador puede reclamar después sin volver a recorrer la cueva. No se consume el parchment al hablar con Arito, como indica la guía.
+
+**Estado:** revisión/adaptación estática de Arito y handoff de Muhad lista; Astra pendiente. Probar sin parchment, con parchment, cancelación/rechazo, etapa Muhad, retorno con `acquitted`, premio exacto, inventario lleno sin avance, relog y repetición bloqueada. La ruta de entrada/salida de la cueva y su puerta requiere recorrido separado en Astra y mapeo. Referencias: [Arito's Task Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Aritos_Task_Quest) y [Nomads Land Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Nomads_Land_Quest).
+
+
+### Asima: primer rod/wand para magos
+
+La fuente ofrece una sola arma inicial según vocación: sorcerer recibe Wand of Vortex (fuente 2190 → Mateuz 3074) y druid recibe Snakebite Rod (fuente 2182 → Mateuz 3066). La rama Mateuz exige una de esas vocaciones, requiere confirmación `yes`, usa `Storage.FirstMageWeapon` para bloquear la segunda entrega y permite cancelar con `no`.
+
+Se corrigió la concesión: antes se avanzaba `FirstMageWeapon` aunque `addItem` no hubiera podido crear el arma. Ahora la storage solo se escribe tras entregar el objeto; si el inventario no puede recibirlo, la conversación conserva la opción de reclamarlo al liberar espacio.
+
+**Estado:** misión revisada/adaptada estáticamente; Astra pendiente. Probar ambas vocaciones, otras vocaciones, aceptar/cancelar, inventario lleno y reintento, storage tras relog y segundo reclamo bloqueado. Esta revisión cubre la misión de arma inicial, no el catálogo de tienda de Asima.
+
+
 ### Marco Polo y Tibian Cortes: excluir los sistemas custom de Alkuriuis
 
 Los dos scripts fuente no corresponden a NPCs o cadenas oficiales 8.60. Marco Polo depende de `data/lib/QuestPoints/Quest.lua` y `Show.lua`, entrega marcas de mapa de un tutorial custom de Rookgaard, vende marcas y calcula puntos consultando storages de una tabla custom. Tibian Cortes es el contraparte de Main Land para canjear esos QuestPoints por beneficios. Mateuz no tiene esos handlers, y no importé ni la librería de puntos ni el tutorial custom.
