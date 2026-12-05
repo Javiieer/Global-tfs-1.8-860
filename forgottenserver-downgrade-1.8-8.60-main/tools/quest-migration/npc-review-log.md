@@ -521,3 +521,12 @@ Se añadieron handlers TFS 1.8 en `data/scripts/actions/quests/explorer_society/
 - El script fuente Alkuriuis aporta diálogo, pistas y enseñanza de hechizos, pero no contiene una misión de entrega, storage o premio que portar. Por eso no cuenta como quest NPC 8.60.
 - El target Mateuz tiene injertada The Rookie Guard: Mission 04, que fue añadida en 9.10. Esa rama está fuera del corte histórico y queda señalada para limpieza coordinada con el resto de la cadena Rookie Guard; no se reporta como misión 8.60.
 - Fuentes: [The Rookie Guard, historial 9.10](https://tibia.gg/en/wiki/the-rookie-guard) y `references/alkurius860-source/forgottenserver86/data/npc/scripts/Hyacinth.lua`. No se ejecutó Astra.
+
+
+### Tom: Druid Outfits Quest on Rook (addon 1)
+
+- La fuente 8.60 exige 50 Bear Paws y 50 Wolf Paws; al confirmar, consume ambas cantidades y concede el primer addon del Druid Outfit. La versión Rookgaard está dentro del alcance (Update 7.8).
+- Mateuz conserva el flujo con storage dedicado `DruidBodyAddonRook`, requiere ambos lotes antes de consumir, cambia a estado completado y concede addon 1 para los dos sexos (`148` y `144`). La revisión comparada con Alkuriuis confirma que no se copió un server ID distinto para las patas.
+- **Dictamen:** adaptación consistente por revisión estática; Astra pendiente para aceptación, inventario insuficiente/suficiente, doble cobro, outfit persistente tras relogueo y requisito premium.
+- El mismo target `tom.lua` también trae The Rookie Guard Mission 06, contenido 9.10. Se excluye de esta ficha 8.60; no se confunde con el addon clásico de Tom.
+- Referencias: [Druid Outfits Quest on Rook 8.0](https://tibia-wiki.com/8.0/en/quests/Druid_Outfits_Quest_on_Rook), [Druid Outfit 8.60](https://tibia-wiki.com/8.60/en/Outfits/Druid), [The Rookie Guard, historial 9.10](https://tibia.gg/en/wiki/the-rookie-guard).
