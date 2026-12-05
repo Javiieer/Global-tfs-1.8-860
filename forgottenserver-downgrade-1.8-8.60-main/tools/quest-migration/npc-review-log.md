@@ -1042,3 +1042,23 @@ El triage sigue siendo estático: no hubo recorrido Astra ni cambios de mapa. Lo
 Referencias históricas: [Searoutes / In Service of Yalahar 8.60](https://tibia-wiki.com/8.60/en/quests/In_Service_of_Yalahar_Quest), [Secret Service 8.60](https://tibia-wiki.com/8.60/en/quests/Secret_Service_Quest), [To Appease the Mighty 8.60](https://tibia-wiki.com/8.60/en/quests/To_Appease_the_Mighty_Quest), [Unnatural Selection 8.60](https://tibia-wiki.com/8.60/en/quests/Unnatural_Selection_Quest), [Hunter Outfits 8.60](https://tibia-wiki.com/8.60/en/quests/Hunter_Outfits_Quest), [An Interest in Botany 8.60](https://tibia-wiki.com/8.60/en/quests/An_Interest_In_Botany_Quest).
 
 Recuento de las 393 filas tras este lote: 211 estáticas, 27 parciales, 60 sin alcance 8.60/no quest, 92 pendientes, 2 integrales pendientes y 1 sin registro XML. Revisión estática únicamente; Astra no ejecutado, mapa sin modificar.
+
+
+### 2026-12-05: lote P–S (revisión estática)
+
+| NPC | Resultado | Estado |
+|---|---|---|
+| Pukosch | Vendedor de boleto del sistema de vagones, introducido en 9.8; no spawn en el mapa QA. | Fuera de alcance 8.60; no se borró registro automáticamente. |
+| Pydar | Respuesta genérica “ask around”; no implementa objetivo, requisito, storage ni recompensa. | No aplica a migración de misiones. |
+| Roswitha | Handler Dark Trails/Oramond posterior a 8.60; no spawn QA. | Fuera de alcance. |
+| Rottin Wood | Rottin Wood and the Married Men figura como Update 8.70; no spawn QA. | Fuera de alcance 8.60. |
+| Sam | Knight addon 2 confirmado como rama clásica, pero NPC comparte handler con What a Foolish Quest, backpack y trades. | Parcial hasta reconciliar cada rama del handler compartido. |
+| Santa Claus | Intercambio estacional aleatorio; queda abierto hasta verificar el pool y la regla de una vez por evento en la versión histórica. | Pendiente, no clasificar como migrado. |
+| Sandomo | Handler de reconstrucción de puente/recompensa Roshamuul, NPC implementado en 10.30; no spawn QA. | Fuera de alcance 8.60. |
+| Servant Sentry | Their Master’s Voice es world change introducido en 9.10; no spawn QA. | Fuera de alcance. |
+| Seymour | Present box se consume y da Legion Helmet 2480, sin storage de uso único; el intercambio se puede repetir con otra caja. | Estático; falta confirmar con Astra. |
+| Shauna | Handoff de Efreet Mission 01 storage 2→3 cotejado con fuente. | Estático; falta confirmar con Astra junto al recorrido de Djinn War. |
+
+Referencias históricas: [Rottin Wood and the Married Men (8.70)](https://tibia.gg/en/wiki/rottin-wood-and-the-married-men), [Pukosch (9.8)](https://tibiawiki.com.br/wiki/Pukosch), [Their Master’s Voice (9.10)](https://tibia.gg/en/wiki/their-masters-voice-world-change), [Sandomo (10.30)](https://tibia.gg/en/wiki/sandomo), [Knight Outfits 8.60](https://tibia-wiki.com/8.60/en/quests/Knight_Outfits_Quest).
+
+Sin ejecución Astra ni cambios de mapa. Conteo desde las 393 filas: 213 estáticas, 28 parciales, 66 fuera de alcance/no quest, 83 pendientes, 2 integrales pendientes y 1 sin XML.
