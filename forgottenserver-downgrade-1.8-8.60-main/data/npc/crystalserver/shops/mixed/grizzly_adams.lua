@@ -410,7 +410,7 @@ local function creatureSayCallback(npc, creature, type, message)
 	end)
 
 	if (MsgContains("join", message) or MsgContains("yes", message)) and npcHandler:getTopic(playerId) == 0 and player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.QuestLogEntry) ~= 0 then
-		player:setStorageValue(JOIN_STOR, 1)
+		player:setStorageValue(PlayerStorageKeys.killingInTheNameOfJoin, 1)
 		player:setStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.BossPoints, 0)
 		player:setStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.QuestLogEntry, 0)
 		player:setStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.Points, 0)

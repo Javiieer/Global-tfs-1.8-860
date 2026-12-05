@@ -618,3 +618,14 @@ La misma fuente inicia también la tarea de Killing in the Name Of: 5,000 minota
 **Bunny Bonecrusher — Tower Defence (Update 8.1):** el script fuente Alkuriuis solo contiene diálogo militar y no implementa la quest. Mateuz ya tiene un handler que da el paquete, valida el password de Thanita y otorga cuatro tipos de flechas. No presentarlo como portación hecha desde ese script. Queda parcial porque falta cotejar en Mateuz el handoff con Thanita, la acción Fire Bug sobre la cama, el paso/puerta del Goblin Leader, el password por personaje, capacity y consumos; Astra pendiente.
 
 Referencias históricas: [To Outfox a Fox Quest 8.60](https://tibia-wiki.com/8.60/en/quests/To_Outfox_a_Fox_Quest), [Barbarian Outfits Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Barbarian_Outfits_Quest), [Tower Defence Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Tower_Defence_Quest).
+
+
+### Daniel Steelsoul y el marcador común de Killing in the Name Of
+
+La guía histórica confirma que Against the Spider Cult es de Update 8.1, pide nivel 42 y recompensa Terra Amulet. El NPC Mateuz exige nivel 42, inicia la cadena en stage 1, entrega Terra Amulet en stage 5 cuando se reporta, respeta capacidad y cierra stage 6. Los IDs fuente/Mateuz son 7887/814; ambos catálogos llaman al objeto Terra Amulet. La activación por NPC coincide estáticamente; falta comprobar los cuatro egg actions y el hand-in en Astra.
+
+También se cotejaron las cuatro tareas de Daniel descritas para Edron en la guía 8.60: 100 trolls (200 XP/200 gp), 150 goblins (300 XP/250 gp), 300 rotworms (1000 XP/400 gp) y 500 cyclopes (3000 XP/800 gp). Los umbrales, recompensas y diálogos de los NPC Mateuz coinciden en revisión estática. Esto no confirma que el evento de muertes incremente los contadores ni que la geografía permita todos los recorridos. Las tablas de cacería de otras ciudades se dejan para su propia revisión, sin incorporar entradas posteriores al corte.
+
+**Corrección compartida:** el árbol fuente Alkuriuis define `JOIN_STOR=100157` en su librería Killing in the Name Of. Mateuz tenía referencias sin definición en Budrik, Daniel Steelsoul, Grizzly Adams, Gabel, Malor, Lugri y Raymond Striker. Se agregó `PlayerStorageKeys.killingInTheNameOfJoin=100157` como clave nombrada del destino y se reemplazaron las referencias en esos siete handlers. La búsqueda estática confirmó que ya no quedan usos de `JOIN_STOR` sin resolver en `data/npc`; no se ejecutó el servidor/Astra. Se conserva el identificador histórico porque la librería fuente lo utiliza como estado compartido de inscripción/rango y no existe otro uso de `100157` en el datapack Mateuz antes de esta adición.
+
+Referencias: [Killing in the Name Of Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Killing_in_the_Name_of_Quest), [Against the Spider Cult Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Against_the_Spider_Cult_Quest).

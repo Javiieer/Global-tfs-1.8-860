@@ -16,6 +16,8 @@ PlayerStorageKeys = {
     towerDefence = 1298938309,
     towerDefencePassword = 1489055976,
     towerDefenceDoor = 54890,
+    -- Classic Killing in the Name Of sign-up flag (legacy JOIN_STOR, verified against the Alkuriuis quest library).
+    killingInTheNameOfJoin = 100157,
     delayWallMirror = 30021,
     madSheepSummon = 30023,
     crateUsable = 30024,
