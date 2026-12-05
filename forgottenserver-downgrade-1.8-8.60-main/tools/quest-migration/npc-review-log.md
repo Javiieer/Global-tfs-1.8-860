@@ -733,3 +733,11 @@ La contraparte source/target solo gestiona recolectar cinco Juicy Roots para sum
 **Estado:** excluido del alcance 8.60 con versión y ausencia de spawn confirmadas; no requiere Astra.
 
 Referencia: [Chavis — Update 10.50](https://tibia.gg/en/wiki/chavis).
+
+### A Beggar: retirar handoff de Dark Trails (Update 10.50)
+
+El NPC source/target solo contiene el handoff de Dark Trails hacia el Beggar King y Chavis. A Beggar no tiene spawn en el mapa QA. Se eliminó `data/npc/crystalserver/quests/a_beggar.lua`, que además contenía la única referencia textual restante a Chavis después de retirar su script.
+
+**Estado:** excluido de 8.60 por ser parte de Dark Trails 10.50 y no tener spawn; no requiere Astra.
+
+Referencia: [Dark Trails Quest — Update 10.50](https://tibia.gg/en/wiki/dark-trails).
