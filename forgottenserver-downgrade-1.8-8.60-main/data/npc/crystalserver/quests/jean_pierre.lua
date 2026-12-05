@@ -62,10 +62,10 @@ local ingredients = {
 	[14] = { { 3606, 40 }, { 5096, 20 }, { 5902, 10 }, { 8758, 1 }, { 5942, 1 } },
 }
 
-local function playerHasIngredients(creature, dish)
+local function playerHasIngredients(creature, dish, rewardItemId)
 	local player = Player(creature)
 	local dishIngredients = ingredients[dish]
-	if not dishIngredients then
+	if not dishIngredients or not rewardItemId then
 		return false
 	end
 
@@ -74,6 +74,14 @@ local function playerHasIngredients(creature, dish)
 		if itemCount < dishIngredients[i][2] then
 			return false
 		end
+	end
+
+	local reward = Game.createItem(rewardItemId, 1)
+	if not reward or player:addItemEx(reward, false) ~= RETURNVALUE_NOERROR then
+		if reward then
+			reward:remove()
+		end
+		return false
 	end
 
 	for i = 1, #dishIngredients do
@@ -268,7 +276,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.QuestLog, 1)
 		elseif npcHandler:getTopic(playerId) == 5 then
 			if canCookToday(player, Storage.Quest.U8_5.HotCuisineQuest.LastInteractionDate2) then
-				if playerHasIngredients(creature, (npcHandler:getTopic(playerId) - 3) / 2) then
+				if playerHasIngredients(creature, (npcHandler:getTopic(playerId) - 3) / 2, 9079) then
 					npcHandler:say({
 						"Aah, so let's see! <prepares the food quickly while he explains it to you> We cook the meat in a large pot together with the chopped onion until it's separated from the bones. Now we also have a fine meat broth! ...",
 						"Cut the potatoes into small pieces and add them to the pot. Add some flour to thicken the stew. Finally, spice it up with some garlic and add beer for the typical dwarvish taste! ...",
@@ -277,10 +285,9 @@ local function creatureSayCallback(npc, creature, type, message)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.CurrentDish, 2)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.QuestLog, 2)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.LastInteractionDate2, currentDate)
-					player:addItem(9079, 1)
 					npcHandler:setTopic(playerId, 0)
 				else
-					npcHandler:say("Make sure that you have all the ingredients with you.", npc, creature)
+					npcHandler:say("Make sure that you have all the requested ingredients and enough room for the finished dish.", npc, creature)
 					npcHandler:setTopic(playerId, 0)
 				end
 			else
@@ -289,7 +296,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 		elseif npcHandler:getTopic(playerId) == 7 then
 			if canCookToday(player, Storage.Quest.U8_5.HotCuisineQuest.LastInteractionDate3) then
-				if playerHasIngredients(creature, (npcHandler:getTopic(playerId) - 3) / 2) then
+				if playerHasIngredients(creature, (npcHandler:getTopic(playerId) - 3) / 2, 9080) then
 					npcHandler:say({
 						"Okay, here we go! <cuts the ingredients so fast that his hands seem almost blurry> This one is easy, just chop the hydra tongues, tomatoes and cucumber into tiny pieces. ...",
 						"Now for the sauce - our base is wine, in which we mix the raw eggs until it got a nice smooth consistency. Add grinded troll green, whose flavour is quite similar to basil and shake the sauce in a mug. ...",
@@ -298,10 +305,9 @@ local function creatureSayCallback(npc, creature, type, message)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.CurrentDish, 3)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.QuestLog, 3)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.LastInteractionDate3, currentDate)
-					player:addItem(9080, 1)
 					npcHandler:setTopic(playerId, 0)
 				else
-					npcHandler:say("Make sure that you have all the ingredients with you.", npc, creature)
+					npcHandler:say("Make sure that you have all the requested ingredients and enough room for the finished dish.", npc, creature)
 					npcHandler:setTopic(playerId, 0)
 				end
 			else
@@ -310,7 +316,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 		elseif npcHandler:getTopic(playerId) == 9 then
 			if canCookToday(player, Storage.Quest.U8_5.HotCuisineQuest.LastInteractionDate4) then
-				if playerHasIngredients(creature, (npcHandler:getTopic(playerId) - 3) / 2) then
+				if playerHasIngredients(creature, (npcHandler:getTopic(playerId) - 3) / 2, 9081) then
 					npcHandler:say({
 						"Let's get started! <starts grinding and chopping at amazing speed> The trick with this one is the crunchy crust around the wings. ...",
 						"First, we grate the dry brown bread into very small crumbs and mix that with the two eggs. Add grinded peppers for the spicy taste and the powder herb for a hint of curry flavour. ...",
@@ -320,10 +326,9 @@ local function creatureSayCallback(npc, creature, type, message)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.LastInteractionDate4, currentDate)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.CurrentDish, 4)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.QuestLog, 4)
-					player:addItem(9081, 1)
 					npcHandler:setTopic(playerId, 0)
 				else
-					npcHandler:say("Make sure that you have all the ingredients with you.", npc, creature)
+					npcHandler:say("Make sure that you have all the requested ingredients and enough room for the finished dish.", npc, creature)
 					npcHandler:setTopic(playerId, 0)
 				end
 			else
@@ -332,7 +337,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 		elseif npcHandler:getTopic(playerId) == 11 then
 			if canCookToday(player, Storage.Quest.U8_5.HotCuisineQuest.LastInteractionDate5) then
-				if playerHasIngredients(creature, (npcHandler:getTopic(playerId) - 3) / 2) then
+				if playerHasIngredients(creature, (npcHandler:getTopic(playerId) - 3) / 2, 9082) then
 					npcHandler:say({
 						"This is a recipe right from the jungles of Tiquanda! <grinds and chops during his talk> Grind the stone herb and mix it with the coconut milk, then bathe the chicken in it for a while. ...",
 						"In the meantime, peel the oranges and mangos, chop them into pieces and add them to the mix. Take the chicken out of its bath and fry it, preferably over open fire. ...",
@@ -342,10 +347,9 @@ local function creatureSayCallback(npc, creature, type, message)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.LastInteractionDate5, currentDate)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.CurrentDish, 5)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.QuestLog, 5)
-					player:addItem(9082, 1)
 					npcHandler:setTopic(playerId, 0)
 				else
-					npcHandler:say("Make sure that you have all the ingredients with you.", npc, creature)
+					npcHandler:say("Make sure that you have all the requested ingredients and enough room for the finished dish.", npc, creature)
 					npcHandler:setTopic(playerId, 0)
 				end
 			else
@@ -354,7 +358,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 		elseif npcHandler:getTopic(playerId) == 13 then
 			if canCookToday(player, Storage.Quest.U8_5.HotCuisineQuest.LastInteractionDate6) then
-				if playerHasIngredients(creature, (npcHandler:getTopic(playerId) - 3) / 2) then
+				if playerHasIngredients(creature, (npcHandler:getTopic(playerId) - 3) / 2, 9083) then
 					npcHandler:say({
 						"Great! Let's get it done! <mixes and shakes faster than any human could> An easy one again, but you'll get right into holiday mood, like the Meriana beach dwellers I got that recipe from. ...",
 						"Melt the chocolate in a hot-water bath and add the grinded herbs - did you know, those herbs have a flavour like cinnamon and vanilla, yummy! Keep at gentle heat and add the milk. ...",
@@ -364,10 +368,9 @@ local function creatureSayCallback(npc, creature, type, message)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.LastInteractionDate6, currentDate)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.CurrentDish, 6)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.QuestLog, 6)
-					player:addItem(9083, 1)
 					npcHandler:setTopic(playerId, 0)
 				else
-					npcHandler:say("Make sure that you have all the ingredients with you.", npc, creature)
+					npcHandler:say("Make sure that you have all the requested ingredients and enough room for the finished dish.", npc, creature)
 					npcHandler:setTopic(playerId, 0)
 				end
 			else
@@ -376,7 +379,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 		elseif npcHandler:getTopic(playerId) == 15 then
 			if canCookToday(player, Storage.Quest.U8_5.HotCuisineQuest.LastInteractionDate7) then
-				if playerHasIngredients(creature, (npcHandler:getTopic(playerId) - 3) / 2) then
+				if playerHasIngredients(creature, (npcHandler:getTopic(playerId) - 3) / 2, 9084) then
 					npcHandler:say({
 						"So let's start! <rubs hands together and chops the vegetables> This is a dish especially famous in the area around Ab'Dendriel! Chop the onions into little cubes and sweat them in a pan until they are glassy. ...",
 						"Add garlic and mushrooms and fry gently until the mushrooms have shrunk up. Now, we add the peeled tomatoes and corn and have it all nicely cook together. ...",
@@ -386,10 +389,9 @@ local function creatureSayCallback(npc, creature, type, message)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.LastInteractionDate7, currentDate)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.CurrentDish, 7)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.QuestLog, 7)
-					player:addItem(9084, 1)
 					npcHandler:setTopic(playerId, 0)
 				else
-					npcHandler:say("Make sure that you have all the ingredients with you.", npc, creature)
+					npcHandler:say("Make sure that you have all the requested ingredients and enough room for the finished dish.", npc, creature)
 					npcHandler:setTopic(playerId, 0)
 				end
 			else
@@ -398,7 +400,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 		elseif npcHandler:getTopic(playerId) == 17 then
 			if canCookToday(player, Storage.Quest.U8_5.HotCuisineQuest.LastInteractionDate8) then
-				if playerHasIngredients(creature, (npcHandler:getTopic(playerId) - 3) / 2) then
+				if playerHasIngredients(creature, (npcHandler:getTopic(playerId) - 3) / 2, 9085) then
 					npcHandler:say({
 						"Okay! So after all of these heavy dishes, we're going to create a fast little snack. <starts preparing the peppers as he speaks> ...",
 						"First of all, remove the top of the jalapeño peppers and clean their inside, so that you have space for the filling. Now for the filling, we grate the cheese and mix it with the mead and the eggs, until it has a nice consistency. ...",
@@ -409,10 +411,9 @@ local function creatureSayCallback(npc, creature, type, message)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.LastInteractionDate8, currentDate)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.CurrentDish, 8)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.QuestLog, 8)
-					player:addItem(9085, 1)
 					npcHandler:setTopic(playerId, 0)
 				else
-					npcHandler:say("Make sure that you have all the ingredients with you.", npc, creature)
+					npcHandler:say("Make sure that you have all the requested ingredients and enough room for the finished dish.", npc, creature)
 					npcHandler:setTopic(playerId, 0)
 				end
 			else
@@ -421,7 +422,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 		elseif npcHandler:getTopic(playerId) == 19 then
 			if canCookToday(player, Storage.Quest.U8_5.HotCuisineQuest.LastInteractionDate9) then
-				if playerHasIngredients(creature, (npcHandler:getTopic(playerId) - 3) / 2) then
+				if playerHasIngredients(creature, (npcHandler:getTopic(playerId) - 3) / 2, 9086) then
 					npcHandler:say({
 						"Here we go! <pounds with his bare hands on the steak> This will break through the meat fibres, making our steak more tender for this fine Daramanian dish. ...",
 						"It's easy to prepare, just chop and sweat the onions and add small pieces of pumpkin, beetroot, plums and peppers. Put the steak into the pan too to let it absorb some of the sweet and fruity flavour. ...",
@@ -431,10 +432,9 @@ local function creatureSayCallback(npc, creature, type, message)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.LastInteractionDate9, currentDate)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.CurrentDish, 9)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.QuestLog, 9)
-					player:addItem(9086, 1)
 					npcHandler:setTopic(playerId, 0)
 				else
-					npcHandler:say("Make sure that you have all the ingredients with you.", npc, creature)
+					npcHandler:say("Make sure that you have all the requested ingredients and enough room for the finished dish.", npc, creature)
 					npcHandler:setTopic(playerId, 0)
 				end
 			else
@@ -443,7 +443,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 		elseif npcHandler:getTopic(playerId) == 21 then
 			if canCookToday(player, Storage.Quest.U8_5.HotCuisineQuest.LastInteractionDate10) then
-				if playerHasIngredients(creature, (npcHandler:getTopic(playerId) - 3) / 2) then
+				if playerHasIngredients(creature, (npcHandler:getTopic(playerId) - 3) / 2, 9088) then
 					npcHandler:say({
 						"Great! After all this meat, we shouldn't neglect to prepare some fish. <carefully removes heads, tails and bones from the fishes and peels shrimps at incredible speed> ...",
 						"This easy dish from Svargrond is what you'd call fast food, but its outstanding taste justifies to put it in my book about {Hot Cuisine}. ...",
@@ -453,10 +453,9 @@ local function creatureSayCallback(npc, creature, type, message)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.LastInteractionDate10, currentDate)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.CurrentDish, 10)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.QuestLog, 10)
-					player:addItem(9088, 1)
 					npcHandler:setTopic(playerId, 0)
 				else
-					npcHandler:say("Make sure that you have all the ingredients with you.", npc, creature)
+					npcHandler:say("Make sure that you have all the requested ingredients and enough room for the finished dish.", npc, creature)
 					npcHandler:setTopic(playerId, 0)
 				end
 			else
@@ -465,7 +464,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 		elseif npcHandler:getTopic(playerId) == 23 then
 			if canCookToday(player, Storage.Quest.U8_5.HotCuisineQuest.LastInteractionDate11) then
-				if playerHasIngredients(creature, (npcHandler:getTopic(playerId) - 3) / 2) then
+				if playerHasIngredients(creature, (npcHandler:getTopic(playerId) - 3) / 2, 9087) then
 					npcHandler:say({
 						"So, now for our final dish - a grand dessert from the amazon girls at Carlin! <grates carrots during his explanations> ...",
 						"It's easy as it can be - mix a normal cake dough with milk, flour and eggs, then add some cookie crumbs for the crunchy effect later on. ...",
@@ -479,10 +478,9 @@ local function creatureSayCallback(npc, creature, type, message)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.CurrentDish, 11)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.QuestLog, 11)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.CookbookDoor, 1)
-					player:addItem(10000, 1)
 					npcHandler:setTopic(playerId, 0)
 				else
-					npcHandler:say("Make sure that you have all the ingredients with you.", npc, creature)
+					npcHandler:say("Make sure that you have all the requested ingredients and enough room for the finished dish.", npc, creature)
 					npcHandler:setTopic(playerId, 0)
 				end
 			else
@@ -491,7 +489,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 		elseif npcHandler:getTopic(playerId) == 25 then
 			if canCookToday(player, Storage.Quest.U8_5.HotCuisineQuest.LastInteractionDate12) then
-				if playerHasIngredients(creature, (npcHandler:getTopic(playerId) - 3) / 2) then
+				if playerHasIngredients(creature, (npcHandler:getTopic(playerId) - 3) / 2, 11584) then
 					npcHandler:say({
 						"Yum! Just the thought of it makes me drool. <tosses the shrimps into a bowl and soaks them in coconut milk as he goes on chopping all mushrooms in the blink of an eye> ...",
 						"I see you brought real Zaoan rice balls! That saves us a lot of time as we don't have to cook the rice anymore. Now we just flatten them out nice and medium thick on this baking tray. <squeezes and smoothes the rice piles with his fingers> ...",
@@ -503,10 +501,9 @@ local function creatureSayCallback(npc, creature, type, message)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.LastInteractionDate12, currentDate)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.CurrentDish, 12)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.QuestLog, 13)
-					player:addItem(11584, 1)
 					npcHandler:setTopic(playerId, 0)
 				else
-					npcHandler:say("Make sure that you have all the ingredients with you.", npc, creature)
+					npcHandler:say("Make sure that you have all the requested ingredients and enough room for the finished dish.", npc, creature)
 					npcHandler:setTopic(playerId, 0)
 				end
 			else
@@ -515,7 +512,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 		elseif npcHandler:getTopic(playerId) == 27 then
 			if canCookToday(player, Storage.Quest.U8_5.HotCuisineQuest.LastInteractionDate13) then
-				if playerHasIngredients(creature, (npcHandler:getTopic(playerId) - 3) / 2) then
+				if playerHasIngredients(creature, (npcHandler:getTopic(playerId) - 3) / 2, 11586) then
 					npcHandler:say({
 						"Awesome! Let's go! Let's start with preparing the sandcrawlers <starts boiling water on a stove and tosses the sandcrawler shells in there> ...",
 						"I understand your scepticism, but believe me, all will be well! As you can see, they change colour from dark to light red, and that's when they also start turning soft. <stirs with one hand while he slices carrots and peppers with the other hand> ...",
@@ -527,10 +524,9 @@ local function creatureSayCallback(npc, creature, type, message)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.LastInteractionDate13, currentDate)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.CurrentDish, 13)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.QuestLog, 14)
-					player:addItem(11586, 1)
 					npcHandler:setTopic(playerId, 0)
 				else
-					npcHandler:say("Make sure that you have all the ingredients with you.", npc, creature)
+					npcHandler:say("Make sure that you have all the requested ingredients and enough room for the finished dish.", npc, creature)
 					npcHandler:setTopic(playerId, 0)
 				end
 			else
@@ -539,7 +535,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 		elseif npcHandler:getTopic(playerId) == 29 then
 			if canCookToday(player, Storage.Quest.U8_5.HotCuisineQuest.LastInteractionDate14) then
-				if playerHasIngredients(creature, (npcHandler:getTopic(playerId) - 3) / 2) then
+				if playerHasIngredients(creature, (npcHandler:getTopic(playerId) - 3) / 2, 11587) then
 					npcHandler:say({
 						"Very nice! I'm ready for action! <quickly grabs all the candies, candy canes and gingerbread men and crushes them with amazing speed> ...",
 						"After having crushed all those sweets, we need to melt the chocolate into a thick liquid... <creates a magical flame by snapping his fingers and melts the chocolate so fast over the sweets that it's amazing he didn't spill it everywhere> ...",
@@ -550,10 +546,9 @@ local function creatureSayCallback(npc, creature, type, message)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.LastInteractionDate14, currentDate)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.CurrentDish, 14)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.QuestLog, 15)
-					player:addItem(11587, 1)
 					npcHandler:setTopic(playerId, 0)
 				else
-					npcHandler:say("Make sure that you have all the ingredients with you.", npc, creature)
+					npcHandler:say("Make sure that you have all the requested ingredients and enough room for the finished dish.", npc, creature)
 					npcHandler:setTopic(playerId, 0)
 				end
 			else
@@ -562,7 +557,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 		elseif npcHandler:getTopic(playerId) == 31 then
 			if canCookToday(player, Storage.Quest.U8_5.HotCuisineQuest.LastInteractionDate15) then
-				if playerHasIngredients(creature, (npcHandler:getTopic(playerId) - 3) / 2) then
+				if playerHasIngredients(creature, (npcHandler:getTopic(playerId) - 3) / 2, 11588) then
 					npcHandler:say({
 						"Time to have a sweet drink! Let's pour the bug milk into my cauldron and heat it over fire until it's boiling... <starts slicing mangoes in the meantime> there! ...",
 						"Now we're breaking all of the eggs into there - 1, 2, 10, 20, 40 <ticktickcrack> crumble the honeycombs and toss the sliced mangoes into the hot mix. ...",
@@ -575,10 +570,9 @@ local function creatureSayCallback(npc, creature, type, message)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.QuestStart, 2)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.CurrentDish, 15)
 					player:setStorageValue(Storage.Quest.U8_5.HotCuisineQuest.QuestLog, 16)
-					player:addItem(11588, 1)
 					npcHandler:setTopic(playerId, 0)
 				else
-					npcHandler:say("Make sure that you have all the ingredients with you.", npc, creature)
+					npcHandler:say("Make sure that you have all the requested ingredients and enough room for the finished dish.", npc, creature)
 					npcHandler:setTopic(playerId, 0)
 				end
 			else
