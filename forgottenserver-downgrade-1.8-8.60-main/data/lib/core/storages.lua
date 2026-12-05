@@ -22,6 +22,8 @@ PlayerStorageKeys = {
     ultimateBoozeQuest = 100158,
     -- Scatterbrained Sorcerer Quest (8.50): Mission 1, Hat for the Sane.
     scatterbrainedSorcerer = 45215,
+    -- Isle of Evil 8.50: King Tibianus reward claimed once.
+    isleOfEvilKingReward = 45110,
     delayWallMirror = 30021,
     madSheepSummon = 30023,
     crateUsable = 30024,

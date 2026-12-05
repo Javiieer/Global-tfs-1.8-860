@@ -54,6 +54,33 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
+	if MsgContains(message, "fan club membership card") or MsgContains(message, "fan card") then
+		if player:getStorageValue(PlayerStorageKeys.isleOfEvilKingReward) == 1 then
+			npcHandler:say("You already received your reward for the Fan Club Membership Card.", npc, creature)
+			return true
+		end
+		if player:getItemCount(9391) < 1 then
+			npcHandler:say("A Fan Club Membership Card? Bring it to me and I shall see what can be done.", npc, creature)
+			return true
+		end
+
+		local reward = Game.createItem(9389, 1) -- Fan Doll of King Tibianus
+		if not reward or player:addItemEx(reward, false) ~= RETURNVALUE_NOERROR then
+			if reward then
+				reward:remove()
+			end
+			npcHandler:say("Make room for your reward, then show me the card again.", npc, creature)
+			return true
+		end
+
+		player:removeItem(9391, 1)
+		player:addExperience(6666, true)
+		player:addAchievement("King Fan")
+		player:setStorageValue(PlayerStorageKeys.isleOfEvilKingReward, 1)
+		npcHandler:say("A fan of mine! A most impressive card. Accept this doll as a token of royal gratitude.", npc, creature)
+		return true
+	end
+
 	local questline = player:getStorageValue(TheNewFrontier.Questline)
 	local mission = player:getStorageValue(TheNewFrontier.Mission05.KingTibianus)
 	if MsgContains(message, "farmine") and questline == 14 then

@@ -1252,3 +1252,11 @@ De 393 filas fuente: 225 revisiones estáticas, 65 parciales, 100 sin misión 8.
 - Removed Irmana's unrelated Threatened Dreams wolf-whelp-fur purchase branch (post-8.60) from this classic pack handler. Preserved her other shop, outfit and exchange interactions.
 - The guide describes five daily tasks and six missions in total. Only Mission 1 is represented by this code change; daily tasks, Missions 2-6, map action/cooldown behavior and Astra are still open. This is **partial static adaptation**, not a completed quest.
 - Static evidence: [8.60 quest guide](https://tibia-wiki.com/8.60/en/quests/The_Scatterbrained_Sorcerer_Quest) and Mateuz `items.xml`. No Astra session or server build was run.
+
+
+### King Tibianus: Isle of Evil final handoff (8.50) — statically adapted (2026-12-05)
+
+- Added the final NPC exchange from the 8.60 guide: turn in one Fan Club Membership Card (Mateuz item 9391), receive a Fan Doll of King Tibianus (9389), 6,666 experience and the existing `King Fan` achievement. A dedicated reward storage makes the exchange one-time. The card is only consumed after the doll fits in inventory; full inventory leaves it retryable.
+- Kept this branch separate from the existing New Frontier Mission 05 dialogue. No Rapanaio chain or map actions were modified by this change.
+- This closes only the King reward handoff statically. Isle of Evil missions 1-7, the Scutty encounter, fishing/hammer mechanics, map route/transport and Astra validation remain open.
+- Reference: [The Isle of Evil Quest, 8.60 guide](https://tibia-wiki.com/8.60/en/quests/The_Isle_of_Evil_Quest); item names/IDs were checked against Mateuz `items.xml`.
