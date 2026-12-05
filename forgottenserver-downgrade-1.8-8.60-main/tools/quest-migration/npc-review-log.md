@@ -465,3 +465,9 @@ Se añadieron handlers TFS 1.8 en `data/scripts/actions/quests/explorer_society/
 
 - **Avar Tar:** se mantiene la entrega de cookie de What a Foolish Quest (introducida en 8.60): requisito de etapa 31, consumo de la cookie Mateuz 130 (equivalente al ID fuente 8111), storage único, contador de diez entregas para `Allow Cookies?` y reacción/fin de interacción. Se retiró la rama Demon Outfit y sus recompensas, contenido introducido en update 9.80 y fuera del corte. El script Alkuriuis también contiene esa rama posterior, por lo que no se tomó como referencia histórica.
 - **Estado de validación:** comparación estática con [What a Foolish Quest 8.60](https://tibia-wiki.com/8.60/en/quests/What_a_Foolish_Quest), [Allow Cookies? 8.60](https://tibia-wiki.com/8.60/en/Achievements/Allow_Cookies) y [Demon Outfits Quest](https://tibia.gg/en/wiki/demon-outfits-quest). No ejecutado en Astra; falta probar consumo, storage, achievement y liberación del canal NPC.
+
+
+### Revisión parcial: Bozo / What a Foolish Quest, Mission 10
+
+- La guía histórica 8.60 confirma la entrega de cookies a diez NPCs. Se comparó solo esta etapa con Alkuriuis y Mateuz: aceptar `mission` en questline 30 da diez Exploding Cookies (fuente 8111 / Mateuz 130), avanza Mission10 a 1 y questline a 31; el reporte requiere las diez entregas y avanza Mission10 a 2 y questline a 32. Los NPC individuales registran su entrega y el achievement se obtiene al llegar al total de diez.
+- Esta revisión **no cierra la cadena completa de Bozo**: las otras diez misiones, consumos, storages, items, acciones enlazadas y premios siguen por revisar. Tampoco se ejecutó en Astra. Referencia: [What a Foolish Quest 8.60](https://tibia-wiki.com/8.60/en/quests/What_a_Foolish_Quest).
