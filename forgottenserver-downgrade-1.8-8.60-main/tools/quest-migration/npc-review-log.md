@@ -1131,3 +1131,14 @@ No se ejecutó Astra ni se modificó mapa. Conteo recalculado de 393 scripts fue
 Referencias: [Dangerous Depths 11.50](https://tibia.gg/en/wiki/dangerous-depths), [Spirit Hunters 8.70](https://tibia.gg/en/wiki/spirithunters-quest), [Cults of Tibia 11.40](https://tibia.gg/en/wiki/cults-of-tibia), [Gravedigger of Drefia 10.10](https://tibia.gg/en/wiki/the-gravedigger-of-drefia), [The Blessed Stake 8.60](https://tibia-wiki.com/8.60/en/quests/The_Blessed_Stake_Quest), [Travelling Trader 8.60](https://tibia-wiki.com/8.60/en/quests/The_Travelling_Trader_Quest).
 
 No se ejecutó Astra ni se cambió mapa. Recuento: 223 estáticas, 44 parciales, 85 sin quest 8.60/fuera de alcance, 38 pendientes, 2 integrales y 1 sin XML, en 393 filas fuente.
+
+
+### 2026-12-05: corrección Sinatuki (revisión estática)
+
+| NPC / quest | Cambio y cotejo | Estado |
+|---|---|---|
+| Sinatuki — Sinatuki Quest (8.0) | La guía histórica requiere 100 Green Perches y/o Rainbow Trouts en total por acceso Nibelor y entrega cinco Shards. El script Alkuriuis premiaba tanto al entregar 99 como 100 peces, sin persistir progreso ni impedir reclamar el premio repetidamente. Mateuz ahora guarda el conteo acumulado, acepta ambos tipos de pez, consume como máximo hasta 100 y concede cinco Shards una sola vez. La recompensa se intenta añadir antes de consumir el último lote para conservar los peces si no cabe en inventario. | Adaptada estáticamente; recorrido, storages y capacidad pendientes de Astra. |
+
+Referencias: [Sinatuki Quest 8.0 (Tibia-Wiki)](https://tibia-wiki.com/8.0/en/quests/Sinatuki_Quest), [Sinatuki Quest (TibiaGG)](https://tibia.gg/en/wiki/sinatuki-quest). El alcance de la interacción presupone completar Barbarian Test y The Ice Islands hasta Cure the Dogs, como indica la guía.
+
+No se ejecutó Astra, no se compiló el server y no se modificó el mapa. Conteo de las 393 filas fuente: 224 estáticas, 44 parciales, 85 sin quest 8.60/fuera de alcance, 37 pendientes de triage, 2 migraciones integrales pendientes y 1 fuente sin XML. La cifra del usuario de 384 no coincide con esta cola reproducible de 393 scripts y no debe usarse como cantidad de quests únicas.
