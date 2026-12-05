@@ -905,3 +905,13 @@ Referencia: [Wizard Outfits Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Wi
 Commander Stone solo maneja tareas de Bigfoot's Burden, contenido introducido en 9.60. No tiene spawn en el mapa QA. Se eliminó el handler aislado `npc/crystalserver/quests/commander_stone.lua`; no se tocaron otros sistemas ni el mapa.
 
 Referencia: [Bigfoot's Burden (Update 9.60)](https://tibia.gg/en/wiki/bigfoots-burden).
+
+### Cipfried: diálogo y curación de Rookgaard
+
+El cotejo de ambos handlers muestra guía/tutorial, pistas de Rookgaard, bendiciones generales y curación; no hay turn-in, item de quest, storage ni recompensa de misión. La keyword `quest`/`mission` deriva al jugador hacia los ciudadanos y sus quests en ambos códigos. No requiere migrar una misión. **Estado:** revisión estática; solo falta probar carga del NPC y curación en Astra.
+
+### Cornelia: Warrior Outfits Quest, addon 1
+
+La secuencia coincide estáticamente: al llegar a `WarriorShoulderAddon=5`, Cornelia inicia la espera y avanza a 6; fija 3600 segundos para personajes femeninos y 7200 para masculinos; antes del plazo informa que aún no está listo, y al vencer concede el addon 1 a ambos outfits Warrior y pasa el estado a 7. Los storages del source se tradujeron a `Storage.Quest.U7_8.WarriorOutfits`. **Estado:** revisado estáticamente; falta probar el temporizador por sexo, la entrega y la repetición en Astra.
+
+Referencia: [Warrior Outfits Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Warrior_Outfits_Quest).
