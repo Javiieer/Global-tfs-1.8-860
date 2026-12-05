@@ -1669,3 +1669,11 @@ También hice recuperables las entregas que podían fijar storage aunque el item
 La rama NPC sigue cruzando acciones de mapa para Tactical Map/document, rice poison, tres edificios, símbolos/lever, portal, Lion's Den, Keeper y piezas del sceptre. El script NPC revisado estáticamente no confirma esas mecánicas físicas ni la ubicación de spawns/objetos. **Estado:** adaptación/revisión estática de Zalamon; mapa y ejecución end-to-end en Astra pendientes.
 
 Referencias: [Children of the Revolution, 8.60](https://tibia-wiki.com/8.60/en/quests/Children_of_the_Revolution_Quest) y [Wrath of the Emperor, 8.60](https://tibia-wiki.com/8.60/en/quests/Wrath_of_the_Emperor_Quest). La guía registra el prerequisito Mission 08 para Children, y el flujo de la caja y el matraz de veneno para las etapas iniciales de Wrath.
+
+### Skjaar: Noble Armor Quest key handoff
+
+La guía histórica 8.60 confirma el pago de 1,000 gp, el orden `redips` → `7` → `black` y el `yes` final para Copper Key 3142. En Mateuz el item de servidor es Copper Key 2970; Skjaar le asigna ActionID 3142, que es el identificador que debe coincidir con la puerta. Cambié la entrega a `addItemEx`: si no cabe, el diálogo queda en el último paso y se puede reintentar sin repetir examen ni pago; cuando entrega la llave correctamente, cierra el tema para evitar que el mismo `yes` otorgue más llaves gratis. No añadí storage de recompensa única: repetir el examen y pagar de nuevo permanece posible, coherente con que la ficha no establece bloqueo de repetición.
+
+**Estado:** diálogo, requisito económico, respuestas e item/action ID revisados estáticamente; puerta de la cripta, gate de nivel 35, cofres y recorrido Astra pendientes.
+
+Referencia: [Noble Armor Quest, snapshot 8.60](https://tibia-wiki.com/8.60/en/quests/Noble_Armor_Quest), diálogo de Skjaar e ID de la Copper Key.

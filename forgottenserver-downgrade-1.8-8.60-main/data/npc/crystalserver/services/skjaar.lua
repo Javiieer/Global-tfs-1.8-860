@@ -77,11 +77,17 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:say("It seems you are worthy after all. Do you want the key to the crypt?", npc, creature)
 		npcHandler:setTopic(playerId, 6)
 	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 6 then
-		npcHandler:say("Here you are", npc, creature)
-		local key = player:addItem(2970, 1)
-		if key then
-			key:setActionId(3142)
+		local key = Game.createItem(2970, 1)
+		if not key or player:addItemEx(key, false) ~= RETURNVALUE_NOERROR then
+			if key then
+				key:remove()
+			end
+			npcHandler:say("Make room for the key and ask me again.", npc, creature)
+			return true
 		end
+		key:setActionId(3142)
+		npcHandler:say("Here you are", npc, creature)
+		npcHandler:setTopic(playerId, 0)
 	end
 	return true
 end
