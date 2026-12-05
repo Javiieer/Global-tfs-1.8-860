@@ -1641,3 +1641,21 @@ Encontré un límite de reloj: el handler solo habilitaba reclamar cuando `timer
 La rama de Hugo para Postman Mission 06 conserva sus handoffs 1→2 y 11→12, cotejados en la revisión previa. **Estado:** ambas ramas de Hugo cotejadas estáticamente; no es certificación Astra. El flujo de Simon the Beggar (addon 1/2) es parte del arco completo y sigue siendo una revisión enlazada separada, al igual que el ciclo/relogin de la espera y la aparición real del NPC en Astra.
 
 Referencia histórica: [Beggar Outfits Quest, snapshot 8.60](https://tibia-wiki.com/8.60/en/quests/Beggar_Outfits_Quest), que especifica los cuatro materiales, sus cantidades, el orden, el regreso tras 24 horas reales y la entrega de la forma base.
+
+### Simon the Beggar: entrada femenina y addons del Beggar Outfit
+
+La secuencia 8.60 da entradas distintas para comenzar el primer addon: el hombre dice `outfit`, la mujer `beard`; ambos deben tener Beggar Outfit base. Mateuz solo respondía a `beard` para hombres, así que la conversación femenina documentada quedaba sin iniciar. Restauré `beard` para mujer en estado 6 y limité el alias `outfit` de esa primera pregunta al flujo masculino. La respuesta `yes` existente sigue bifurcando correctamente: hombre obtiene la promesa de Instabeard; mujer la oferta Gypsy Dress.
+
+Cotejé el resto de las entregas: el hombre entrega 100 Ape Fur (5883) y 20,000 gp, vuelve a iniciar el timer real de cinco días al hablar de `beard`, y reclama addon 1 por `addon` al vencer; la mujer reclama Gypsy Dress addon 1 sin demora tras la misma entrega. Ambos pasan a estado 10. Luego Simon inicia la misión del staff; el item Mateuz 6107 se consume y otorga addon 2. El catálogo confirma Ape Fur 5883, Staff 6107 y Beggar looktypes 153/157. La ruta mantiene el gate Premium y el estado impide repetir pagos/recompensas.
+
+**Estado:** adaptación estática de diálogo y handoffs NPC contrastados con la guía; Astra pendiente para género, conversación, dinero de inventario/banco, consumo, timer tras relog, aparición/recogida del staff de Edron y no duplicación de addons.
+
+Referencia histórica: [Beggar Outfits Quest, snapshot 8.60](https://tibia-wiki.com/8.60/en/quests/Beggar_Outfits_Quest), pasos 2–3 de las misiones Beard/Dress y Staff.
+
+**Corrección estática de secuencia:** al volver a cotejar el script ejecutable con los pasos completos, el diálogo oficial es `ape fur` y el jugador debe estar en etapa 7 (tras aceptar el trato), no en etapa 6. Corregí ambos guards, tanto al abrir el handoff como al confirmar el pago. El estado no se avanza sin 100 unidades y 20,000 gp. Esto corrige un bloqueo introducido durante la revisión; no es una prueba runtime.
+
+### Tehlim: handoff NPC de Royal Rescue
+
+Cotejé el segmento NPC de Tehlim con los escritores/lectores del mismo arco en Emperor Rehal, Rehon y Xorlosh. Emperor inicia Royal Rescue en 1 después de concluir Justice for All; Tehlim acepta la orden solo entre 1 y 5 y al confirmar fija 6; Rehon consume la llave 9172 únicamente en etapa 6 y avanza a 7; Emperor entrega Dwarven Legs (3398) al confirmar en 7 y cierra en 8, reintentable si falta capacidad. Xorlosh mantiene sus diálogos del libro/equipo mientras etapa 1 está activa. La progresión NPC y su orden de storages son coherentes estáticamente. No cambié scripts: faltan validar generación/obtención de la llave, la prisión, salida, relog y recompensa en Astra; tampoco queda certificada la ruta física del mapa.
+
+**Estado:** handoffs NPC de Royal Rescue cotejados estáticamente; ruta y ejecución Astra pendientes.

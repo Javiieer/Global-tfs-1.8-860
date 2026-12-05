@@ -82,17 +82,26 @@ local function creatureSayCallback(npc, creature, type, message)
 
 	-- Outfits and Addons logic
 	if MsgContains(message, "outfit") then
-		if player:getStorageValue(Storage.Quest.U7_8.BeggarOutfits.BeggarOutfit) == 6 then
-			if player:hasOutfit(player:getSex() == PLAYERSEX_FEMALE and 157 or 153) then
+		if player:getSex() == PLAYERSEX_MALE and player:getStorageValue(Storage.Quest.U7_8.BeggarOutfits.BeggarOutfit) == 6 then
+			if player:hasOutfit(153) then
 				npcHandler:say("Haha, that beard is - well, not fake, but there's a trick behind it. I noticed people tend to be more generous towards a poor gramps. Want to know my trick?", npc, creature)
 				npcHandler:setTopic(playerId, 1)
 			end
 		end
-	elseif MsgContains(message, "100 ape fur") then
-		npcHandler:say("Have you brought me the 100 pieces of ape fur and 20000 gold pieces?", npc, creature)
-		npcHandler:setTopic(playerId, 3)
+	elseif MsgContains(message, "ape fur") then
+		if player:getStorageValue(Storage.Quest.U7_8.BeggarOutfits.BeggarOutfit) ~= 7 then
+			npcHandler:say("First, accept my offer. Then bring me the ape fur.", npc, creature)
+		elseif player:getStorageValue(Storage.Quest.U7_8.BeggarOutfits.BeggarFirstAddonDoor) ~= -1 then
+			npcHandler:say("It seems you already have this addon, don't you try to mock me son!", npc, creature)
+		else
+			npcHandler:say("Have you brought me the 100 pieces of ape fur and 20000 gold pieces?", npc, creature)
+			npcHandler:setTopic(playerId, 3)
+		end
 	elseif MsgContains(message, "beard") then
-		if player:getSex() == PLAYERSEX_MALE then
+		if player:getSex() == PLAYERSEX_FEMALE and player:getStorageValue(Storage.Quest.U7_8.BeggarOutfits.BeggarOutfit) == 6 and player:hasOutfit(157) then
+			npcHandler:say("Haha, that beard is - well, not fake, but there's a trick behind it. I noticed people tend to be more generous towards a poor gramps. Want to know my trick?", npc, creature)
+			npcHandler:setTopic(playerId, 1)
+		elseif player:getSex() == PLAYERSEX_MALE then
 			if player:getStorageValue(Storage.Quest.U7_8.BeggarOutfits.BeggarOutfit) == 8 then
 				npcHandler:say("Hmm, I'm not done yet with your potion. But here, let me sprinkle a few drops of my own potion on your face... there you go. Now you just have to wait.", npc, creature)
 				player:setStorageValue(Storage.Quest.U7_8.BeggarOutfits.BeggarOutfit, 9)
@@ -159,7 +168,9 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 3 then
 			if player:isPremium() then
-				if player:getStorageValue(Storage.Quest.U7_8.BeggarOutfits.BeggarFirstAddonDoor) == -1 then
+				if player:getStorageValue(Storage.Quest.U7_8.BeggarOutfits.BeggarOutfit) ~= 7 then
+					npcHandler:say("First, complete the deal and bring me the ape fur.", npc, creature)
+				elseif player:getStorageValue(Storage.Quest.U7_8.BeggarOutfits.BeggarFirstAddonDoor) == -1 then
 					if player:getItemCount(5883) >= 100 and player:getMoney() + player:getBankBalance() >= 20000 then
 						if player:removeItem(5883, 100) and player:removeMoneyBank(20000) then
 							npcHandler:say("Ahh! Very good. I will start mixing the potion immediately. Come back later. Bye bye.", npc, creature)
