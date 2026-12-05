@@ -1719,3 +1719,11 @@ Contrasté los handlers Mateuz y Alkuriuis y la guía 8.60. Trisha procesa en or
 **Estado:** adaptación estática revisada, Astra pendiente. Falta probar los cuatro turn-ins en orden y fuera de orden, materiales insuficientes, relog durante el plazo, ambos plazos y sexos, persistencia del addon y rechazo de repetición. No afirmo validación de runtime.
 
 Referencias: [Warrior Outfits Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Warrior_Outfits_Quest), [Warrior Outfits Quest 8.0, plazos por sexo](https://tibia-wiki.com/8.0/en/quests/Warrior_Outfits_Quest).
+
+### Uzon: Postman Mission 1 y rutas de tapete
+
+Conservé la transición de The Postman Missions: al confirmar el viaje Femor Hills → Edron, Uzon avanza `Mission01` de 2 a 3, tal como hace el script de Alkuriuis. El orden de ruta y tarifa de 60 gp coincide con la guía snapshot 8.60. Retiré únicamente el destino Issavi del handler Mateuz y de la lista de destinos: esa ciudad no corresponde al alcance histórico 8.60. Se mantienen Eclipse (Inquisition), Farmine/Zao (New Frontier), Edron, Darashia/Darama, Svargrond y Kazordoon; las rutas y el costo 70 gp a Kazordoon requieren recorrido Astra.
+
+**Estado:** revisión estática parcial, Astra pendiente. La comparación del gate Farmine deja un detalle para resolver antes de cierre: Alkuriuis usa `Mission10 != 1`, Mateuz `Mission10[1] != 2`; falta cotejar el significado del storage y su momento de acceso contra el flujo completo New Frontier 8.60. No se certifican NPCs destinos ni travel payment/discount aquí.
+
+Referencias: [Postman Missions 8.60](https://tibia-wiki.com/8.60/en/quests/The_Postman_Missions_Quest), [New Frontier 8.60](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest), [Uzon source Alkuriuis](https://github.com/Javiieer/RealMap-Global-860-darktibia/blob/main/data/npc/scripts/Uzon.lua).
