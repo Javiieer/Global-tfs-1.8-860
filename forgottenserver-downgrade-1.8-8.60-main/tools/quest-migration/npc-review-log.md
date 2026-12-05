@@ -1278,3 +1278,13 @@ De 393 filas fuente: 225 revisiones estáticas, 65 parciales, 100 sin misión 8.
 - The `Mortimer` chest/map action, optional book-room access, boat progression, Isle route/rewards and Astra validation also remain pending. These edits do not complete Isle of Evil.
 
 Reference: [The Isle of Evil Quest, 8.60 guide](https://tibia-wiki.com/8.60/en/quests/The_Isle_of_Evil_Quest). Mateuz catalog references: `items.xml` IDs 9234 (Worm Punisher), 9390 (Machine Crate), and 9308 (Nautical Map). Static review only; Astra and server build were not run.
+
+
+### Tereban: A Father's Burden NPC review (8.60) — capacity and version-scope correction (2026-12-05)
+
+- Compared the shared Tereban helper with the 8.60 guide and Alkuriuis NPC source. The eight hand-ins are one each of Strong Sinew, Exquisite Wood, Spectral Cloth, Exquisite Silk, Magic Crystal, Mystic Root, Old Iron and Flexible Dragon Scale. Mateuz target IDs are 11548, 11547, 11546, 11545, 11552, 11551, 11549 and 11550, respectively; each successful delivery advances its own storage and grants 2,500 experience. The final report requires all eight, then gives Old Cape (11701) and 8,000 experience once.
+- Removed Tereban's unrelated `ThreatenedDreams` Mission 01 branch, which belongs to update 11.40 and was outside the requested 8.60 migration scope.
+- Fixed the final reward order: the Old Cape must now be created and accepted by inventory before quest completion storage and final experience are written. A full inventory leaves the player able to report again after making room.
+- The wiki guide lists New Frontier Mission 01 and White Raven Monastery progress as prerequisites for locating/obtaining the components. The NPC source itself does not gate acceptance on those storages, so no extra NPC gate was invented. Component chest/corpse actions, prerequisite routes and full Astra run remain separately unverified. The guide mentions gold in the dialogue, while the reference script's explicit reward code only gives Old Cape and 8,000 experience; no extra gold amount was added without source evidence.
+
+Reference: [A Father's Burden Quest, 8.60 guide](https://tibia-wiki.com/8.60/en/quests/A_Fathers_Burden_Quest). Static source/catalog review only; Astra and server build were not run.

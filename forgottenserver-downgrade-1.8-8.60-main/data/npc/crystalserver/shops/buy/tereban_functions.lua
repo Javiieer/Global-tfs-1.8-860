@@ -101,8 +101,6 @@ TerebanConfig = {
 		itemId = 11550, -- Flexibe dragon scale
 	},
 }
-local ThreatenedDreams = Storage.Quest.U11_40.ThreatenedDreams
-
 function ClearTerebanMessages(npc, creature)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -113,32 +111,25 @@ function ParseTerebanSay(npc, creature, message, npcHandler)
 	local player = Player(creature)
 	local playerId = player:getId()
 	if npcHandler:getTopic(playerId) == 0 then
-		if MsgContains(message, "cloak") then
-			if player:getStorageValue(ThreatenedDreams.Mission01[1]) == 12 then
-				npcHandler:say({
-					"I met this troll when he was hanging around near the town. He carried something I would consider rather uncharacteristic for a troll: a stunningly beautiful cloak entirely made of white feathers. I was curious and asked him if he would sell it. ...",
-					"He seemed to be more interested in some of my coins and a piece of meat than in this unusual garment. Therefore, we made a trade: He got some meat and coins and I got the cloak. ...",
-					"I had a clue that it was a magical item but nobody in Edron knew something about it. As I have a very lettered friend in Darashia I took a magical carpet flight to visit him and ask him about the cloak. ...",
-					"But then something very annoying happened: During the flight the wind blew so strongly that it tattered the cloak. Feather after feather was blown off the carpet but I didn't realise it. ...",
-					"When I reached Darashia there was no cloak just a handful of feathers. *sighs* I'm not sure whether it makes sense to search for these feathers. There was a small wind gust when we were still above Edron. ...",
-					"But the actual storm began when we were in the air above the Darama. The feathers are now scattered all over the desert I guess. Rather futile to look out for them but if you really want to try: ...",
-					"The magic carpet made a beeline from Edron to Darashia. You should search along this line on the ground. Good luck!",
-				}, npc, creature)
-				player:setStorageValue(ThreatenedDreams.Mission01[1], 13)
-				player:setStorageValue(ThreatenedDreams.Mission01.FeathersCount, 0) -- Start Mission 'Tattered Swan Feathers'
-			else
-				npcHandler:say("You are not on that mission.", npc, creature)
-				npcHandler:setTopic(playerId, 0)
-			end
-		elseif MsgContains(message, "mission") then
+		if MsgContains(message, "mission") then
 			if player:getStorageValue(Storage.Quest.U8_6.AFathersBurden.Status) == 1 then
 				if player:getStorageValue(Storage.Quest.U8_6.AFathersBurden.Progress) ~= 8 then
 					npcHandler:say("Well, I need the parts of a sorcerer's robe, a paladin's bow, a knight's shield, and a druid's rod. If you cannot find one of them, ask me about it and I might provide you with some minor hints.", npc, creature)
 					return true
 				end
 
+				local oldCape = Game.createItem(11701, 1)
+				if not oldCape then
+					npcHandler:say("I cannot prepare your reward right now. Please ask me about your mission again.", npc, creature)
+					return true
+				end
+				local result = player:addItemEx(oldCape, false)
+				if result ~= RETURNVALUE_NOERROR then
+					oldCape:remove()
+					player:sendCancelMessage(Game.getReturnMessage(result))
+					return true
+				end
 				player:setStorageValue(Storage.Quest.U8_6.AFathersBurden.Status, 2)
-				player:addItem(11701, 1)
 				player:addExperience(8000, true)
 				npcHandler:say({
 					"I'm so glad I finally have all the parts for the presents. Your reward is my eternal gratitude. Well, that and some gold of course. ...",
