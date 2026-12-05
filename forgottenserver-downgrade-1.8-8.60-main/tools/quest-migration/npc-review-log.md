@@ -1727,3 +1727,9 @@ Conservé la transición de The Postman Missions: al confirmar el viaje Femor Hi
 **Estado:** revisión estática parcial, Astra pendiente. La comparación del gate Farmine deja un detalle para resolver antes de cierre: Alkuriuis usa `Mission10 != 1`, Mateuz `Mission10[1] != 2`; falta cotejar el significado del storage y su momento de acceso contra el flujo completo New Frontier 8.60. No se certifican NPCs destinos ni travel payment/discount aquí.
 
 Referencias: [Postman Missions 8.60](https://tibia-wiki.com/8.60/en/quests/The_Postman_Missions_Quest), [New Frontier 8.60](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest), [Uzon source Alkuriuis](https://github.com/Javiieer/RealMap-Global-860-darktibia/blob/main/data/npc/scripts/Uzon.lua).
+
+#### Uzon follow-up: equivalencia del acceso a Farmine
+
+Cerré la diferencia del gate Farmine con evidencia del propio flujo completo de New Frontier: Alkuriuis `Ongulf.lua` termina New Horizons con `Mission10 = 1`, y Alkuriuis Uzon permite la ruta solo cuando esa condición se cumple. Mateuz `Ongulf.lua` registra el mismo cierre con `Mission10[1] = 2`, y Uzon permite Farmine solo con ese valor. Son estados distintos de implementación para la misma finalización; no cambié el gate. La ruta queda alineada estáticamente. Astra sigue pendiente para comprobar conversación, tarifa/descuento, pago, landing y etapa Postman.
+
+Referencia histórica: [The New Frontier Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest).
