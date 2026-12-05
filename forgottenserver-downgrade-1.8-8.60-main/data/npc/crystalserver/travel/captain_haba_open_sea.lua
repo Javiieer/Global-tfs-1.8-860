@@ -100,17 +100,27 @@ local function creatureSayCallback(npc, creature, type, message)
 			"If you see it in front of ya, get down at once. And what d'ya gonna say to me?",
 		}, npc, creature)
 		npcHandler:setTopic(playerId, 1)
-	elseif npcHandler:getTopic(playerId) == 1 and message:lower() ~= "straight" then
-		npcHandler:say("Harharhar, landlubber, no no!! The correct command would be STRAIGHT. Remember that! Next, what you gonna say when you see something to left?", npc, creature)
+	elseif npcHandler:getTopic(playerId) == 1 then
+		if message:lower() ~= "straight" then
+			npcHandler:say("Harharhar, landlubber, no no!! The correct command would be STRAIGHT. Remember that! Next, what you gonna say when you see something to left?", npc, creature)
+		else
+			npcHandler:say("Aye, STRAIGHT! Next, what you gonna say when you see something to the left?", npc, creature)
+		end
 		npcHandler:setTopic(playerId, 2)
-	elseif npcHandler:getTopic(playerId) == 1 and message:lower() ~= "larboard" then
-		npcHandler:say("Harharhar, landlubber, ya got it all wrong!! The correct command would be LARBOARD side. Don't forget that, 'kay? Last one, what you gonna say to me when ya see somethin' to the right?", npc, creature)
+	elseif npcHandler:getTopic(playerId) == 2 then
+		if message:lower() ~= "larboard" then
+			npcHandler:say("Harharhar, landlubber, ya got it all wrong!! The correct command would be LARBOARD side. Don't forget that, 'kay? Last one, what you gonna say to me when ya see somethin' to the right?", npc, creature)
+		else
+			npcHandler:say("Correct, LARBOARD! Last one: what you gonna say when ya see somethin' to the right?", npc, creature)
+		end
 		npcHandler:setTopic(playerId, 3)
-	elseif npcHandler:getTopic(playerId) == 1 and message:lower() ~= "starboard" then
-		npcHandler:say({
-			"Ya gotta learn a lot! The correct command would be STARBOARD side. ...",
-			"After you told me about the direction, put a bait on the crane again and go up to the lookout! That would be all sailor, let's go hunt down the sea serpent!!",
-		}, npc, creature)
+	elseif npcHandler:getTopic(playerId) == 3 then
+		if message:lower() ~= "starboard" then
+			npcHandler:say("Ya gotta learn a lot! The correct command would be STARBOARD side. ...", npc, creature)
+		else
+			npcHandler:say("Exactly, STARBOARD!", npc, creature)
+		end
+		npcHandler:say("After you told me about the direction, put a bait on the crane again and go up to the lookout! That would be all sailor, let's go hunt down the sea serpent!!", npc, creature)
 		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message:lower(), "straight") then
 		randomMessagesResult = randomMessages.straight[math.random(#randomMessages.straight)]
