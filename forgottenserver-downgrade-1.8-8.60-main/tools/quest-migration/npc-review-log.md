@@ -861,3 +861,11 @@ La instancia de Captain Max en Calassa ofrece regreso gratis a Liberty Bay `Posi
 **Estado:** ambas filas parciales; se requiere inspección del OTBM/spawn y recorrido Astra para el destino de Yalahar y el retorno desde Calassa.
 
 Referencias: [Captain Max — rutas y requisitos](https://tibia.gg/en/wiki/captain-max), [The Way to Yalahar](https://tibia.gg/en/wiki/in-service-of-yalahar).
+
+### Capitanes: Seagull, Seahorse, Sinbeard y Waverider
+
+Seagull conserva rutas clásicas y el gate de Searoutes Around Yalahar; se retiró Gray Island de la ruta activa y de los seis prompts porque Gray Island se añadió en Update 9.40. Seahorse conserva los destinos clásicos, el avance de Postman Mission 01 al llegar a Venore y su tarifa; se retiraron Krailos (10.90), Gray Island (9.40) y Oramond (10.50), además de sus menciones en los prompts. Sinbeard conserva las rutas y el gate de Yalahar. Su diálogo sí anuncia Travora, que existe desde 8.53, pero no hay una ruta funcional registrada; se clasifica parcial hasta confirmar tarifa/destino históricos, sin retirarla ni inventar coordenadas.
+
+Waverider se cotejó sin cambios: la rama `peg leg` requiere el acceso a Meriana y cobra 50 gp; `passage` cobra 200 gp y lleva a Treasure Island. Las posiciones y el consumo de dinero coinciden semánticamente; `removeMoneyBank` en Mateuz delega al cobro total de inventario y banco, equivalente a `removeMoneyNpc` de la fuente. El retorno y las conversaciones quedan pendientes de Astra.
+
+**Estado:** adaptaciones estáticas de Seagull y Seahorse; Waverider revisado estáticamente; Sinbeard parcial por Travora. No se ejecutó Astra y estos transportes no se marcan como probados. Referencias: [Captain Waverider y su historial (7.8)](https://tibia.gg/en/wiki/captain-waverider), [The Shattered Isles 8.60](https://tibia-wiki.com/8.60/en/quests/The_Shattered_Isles), [Gray Island (Update 9.40)](https://tibia.gg/en/wiki/gray-island), [Krailos (Update 10.90)](https://tibia.gg/en/wiki/krailos), [Oramond (Update 10.50)](https://tibia.gg/en/wiki/oramond), [Travora (Update 8.53)](https://tibia.gg/en/wiki/travora).
