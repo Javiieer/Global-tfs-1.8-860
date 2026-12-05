@@ -70,19 +70,19 @@ local function creatureSayCallback(npc, creature, type, message)
 		local supportState = player:getStorageValue(TheNewFrontier.Mission05.Angus)
 		if supportState == 1 then
 			npcHandler:say("Oh yes, an interesting topic. We had vivid discussions about this discovery. But what is it that you want?", npc, creature)
-			npcHandler:setTopic(playerId, 1)
+			npcHandler:setTopic(playerId, 36)
 		elseif supportState == 3 then
 			npcHandler:say("Our explorers will investigate the new land. Please report our support to Ongulf in Farmine.", npc, creature)
 			npcHandler:setTopic(playerId, 0)
 		else
 			npcHandler:say("You bring up this topic again? I don't think our talks make any sense unless you prove that you are a supporter of science. Do you have some proof for your dedication to science?", npc, creature)
-			npcHandler:setTopic(playerId, 35)
+			npcHandler:setTopic(playerId, 37)
 		end
 	elseif
-		(MsgContains(message, "bluff") or MsgContains(message, "impress") or MsgContains(message, "threaten"))
+		(MsgContains(message, "bluff") or MsgContains(message, "impress"))
 		and player:getStorageValue(TheNewFrontier.Questline) == 14
 		and player:getStorageValue(TheNewFrontier.Mission05.Angus) == 1
-		and (npcHandler:getTopic(playerId) == 1 or npcHandler:getTopic(playerId) == 2)
+		and npcHandler:getTopic(playerId) == 36
 	then
 		if MsgContains(message, "bluff") then
 			npcHandler:say({
@@ -91,8 +91,6 @@ local function creatureSayCallback(npc, creature, type, message)
 			}, npc, creature)
 		elseif MsgContains(message, "impress") then
 			npcHandler:say("A whole new land is indeed very tempting. I can hardly imagine all the wonders that await us there. I doubt I could stop our explorers from going there even if I tried to.", npc, creature)
-		else
-			npcHandler:say("Well, of course we can't allow some amateurs to surpass us in our efforts to explore the land. I think it is mandatory to be ahead of anyone else, and I'll send some of our finest explorers to this strange new land.", npc, creature)
 		end
 		player:setStorageValue(TheNewFrontier.Mission05.Angus, 3)
 		npcHandler:setTopic(playerId, 0)
@@ -581,17 +579,20 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:setTopic(playerId, 0)
 			end
 			-- The New Frontier
-		elseif npcHandler:getTopic(playerId) == 35 then
+		elseif npcHandler:getTopic(playerId) == 37 then
 			if player:getStorageValue(TheNewFrontier.Questline) == 14 and player:getStorageValue(TheNewFrontier.Mission05.Angus) == 2 and player:removeItem(10011, 1) then
 				npcHandler:say("What a strange map. I wonder if any of our explorers recognises this coastal lines. However, you earned yourself another chance to convince me. Why do you think that Farmine would be interesting for us?", npc, creature)
 				player:setStorageValue(TheNewFrontier.Mission05.Angus, 1)
-				npcHandler:setTopic(playerId, 2)
+				npcHandler:setTopic(playerId, 36)
 			end
 		end
 		-- Answer Yes
 		-- Answer No
 	elseif MsgContains(message, "no") then
-		if npcHandler:getTopic(playerId) == 5 then
+		if npcHandler:getTopic(playerId) == 36 or npcHandler:getTopic(playerId) == 37 then
+			npcHandler:say("Very well. Come back when you are ready to discuss Farmine.", npc, creature)
+			npcHandler:setTopic(playerId, 0)
+		elseif npcHandler:getTopic(playerId) == 5 then
 			npcHandler:say("Did it melt away?", npc, creature)
 			npcHandler:setTopic(playerId, 6)
 		elseif npcHandler:getTopic(playerId) == 33 then
@@ -614,9 +615,10 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:setTopic(playerId, 34)
 	else
 		-- The New Frontier
-		if player:getStorageValue(TheNewFrontier.Questline) == 14 and player:getStorageValue(TheNewFrontier.Mission05.Angus) == 1 then
-			npcHandler:say({ "I don't think that's a very convincing argument. I have nothing more to say about {farmine}." }, npc, creature)
+		if player:getStorageValue(TheNewFrontier.Questline) == 14 and player:getStorageValue(TheNewFrontier.Mission05.Angus) == 1 and npcHandler:getTopic(playerId) == 36 then
+			npcHandler:say("I don't think that's a very convincing argument. I have nothing more to say about Farmine.", npc, creature)
 			player:setStorageValue(TheNewFrontier.Mission05.Angus, 2)
+			npcHandler:setTopic(playerId, 0)
 		end
 	end
 	return true

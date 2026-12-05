@@ -1386,11 +1386,11 @@ Al revisar el diálogo contra la guía histórica 8.60 se encontró una incohere
 
 Referencia: [The New Frontier Quest 8.60, Mission 05 — Angus](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest) (sección que especifica `impress` como respuesta exitosa y el flujo de `Map to the Unknown`).
 
-**Corrección estática adicional (2026-12-05).** Angus ahora acepta las tres respuestas que la guía 8.60 lista como válidas (`bluff`, `impress`, `threaten`) cuando Mission05.Angus está activa y la conversación está en topic de negociación/reintento. Se eliminó la lectura/escritura de `Mission05.AngusKeyword`: no existe definición de esa storage en `data`, por lo que el handler dependía de un campo no declarado y Ongulf aleatorizaba una opción que bloqueaba respuestas históricamente válidas. Cada una de las tres respuestas usa su texto de éxito y avanza Angus a estado 3. No se alteró el reintento de respuesta incorrecta ni el consumo de `Map to the Unknown`.
+**Corrección estática adicional (2026-12-05; reemplaza la interpretación anterior).** Una nueva comprobación de la guía 8.60 confirma que Angus acepta `bluff` o `impress`; `threaten` no es correcto para él. Se retiró esa tercera respuesta del éxito. También se separaron los topics del diálogo de Farmine (36/37) de los topics 1/2 usados por Joining the Explorers, para que una respuesta `yes` no contamine la misión de pickaxe. Toda respuesta incorrecta durante la negociación activa guarda estado 2 y cierra el topic; el reintento vuelve a abrirse con Map to the Unknown (item 10011). La lectura/escritura de la storage no declarada `Mission05.AngusKeyword` ya no participa en el flujo.
 
-**Estado actualizado:** el inicio, las tres respuestas correctas y el texto de reintento quedan coherentes estáticamente con la guía 8.60. Astra aún debe confirmar el storage Mission05 y el contador al reportar a Ongulf; la cadena completa de The New Frontier y Explorer Society no está concluida.
+**Estado actualizado:** el inicio, las dos respuestas correctas, el rechazo y el reintento quedan coherentes estáticamente con la guía 8.60. Astra aún debe confirmar los topics, el storage Mission05 y el contador al reportar a Ongulf; la cadena completa de The New Frontier y Explorer Society no está concluida.
 
-Referencia: [The New Frontier Quest 8.60, Mission 05 — Angus](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest), diálogo de Angus: bluff, impress y threaten.
+Referencia: [The New Frontier Quest 8.60, Mission 05 — Angus](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest), sección de respuestas y recuperación para Angus.
 
 ### Jean Pierre: validación de ingredientes al repetir recetas
 
@@ -1549,3 +1549,11 @@ El flujo ya aceptaba `reason`, `flatter` y `plea` como respuestas positivas de M
 **Estado:** revisión estática NPC/catálogo completada para la negociación y su retry. Astra sigue pendiente para probar tres respuestas válidas, tres fallidas, frase ajena al diálogo, Universal Tool ausente/presente, consumo, repetición tras estado 3 y reporte de seis apoyos a Ongulf.
 
 Referencia: [The New Frontier Quest 8.60, Mission 05 — Telas](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest). No se cambió mapa, spawn ni otros servicios de Telas.
+
+### Angus: negociación Mission 05 aislada de Explorer Society
+
+La guía 8.60 asigna a Angus las respuestas `bluff` o `impress` y el objeto de recuperación Map to the Unknown. El handler compartía topics 1/2 con el alta y entrega de la misión Pickaxe de Explorer Society; una respuesta `yes` después de preguntar por Farmine podía entrar accidentalmente en esa cadena. Además, `threaten` estaba siendo tratado como éxito. La conversación de Farmine ahora usa topics libres 36/37, acepta solo `bluff` e `impress`, y limita el fallo al topic activo. Una respuesta incorrecta guarda estado 2 y cierra el topic; `yes` en el prompt de recuperación consume el Map to the Unknown (item Mateuz 10011) y restaura un intento. `no` cierra la conversación sin alterar progreso. El éxito conserva el estado terminal 3 para el reporte a Ongulf.
+
+**Estado:** adaptación estática de Mission 05; no certifica el resto de Explorer Society. Astra pendiente para respuestas válidas/incorrectas, aislamiento del topic de Pickaxe, recuperación con/sin mapa, persistencia y reporte a Ongulf.
+
+Referencia: [The New Frontier Quest 8.60, Mission 05 — Angus](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest). No se modificaron mapa, spawns ni acciones.
