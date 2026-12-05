@@ -725,3 +725,11 @@ La contraparte conserva los handoffs y el cierre tras la venta; incluye una hint
 **Estado:** revisión estática del NPC; no valida The Beginning completa, el estado persistente de `questKV`, la salida de la tienda ni el cruce del puente. Astra pendiente para probar outfit, loot/hunt, venta, quest log, relog y paso normal.
 
 Referencias: [The Beginning — Update 8.20](https://tibia.gg/en/wiki/the-beginning), [Carlos NPC](https://tibia.gg/en/wiki/carlos).
+
+### Chavis: excluir Oramond / To Take Roots (Update 10.50)
+
+La contraparte source/target solo gestiona recolectar cinco Juicy Roots para sumar un voto a la misión de Oramond. La guía de historia fecha a Chavis y la tarea en Update 10.50, posterior a 8.60. El TSV del mapa de QA da cero spawns y no se hallaron otras referencias locales al NPC; se retiró `data/npc/crystalserver/quests/chavis.lua`.
+
+**Estado:** excluido del alcance 8.60 con versión y ausencia de spawn confirmadas; no requiere Astra.
+
+Referencia: [Chavis — Update 10.50](https://tibia.gg/en/wiki/chavis).
