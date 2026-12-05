@@ -46,3 +46,22 @@ Ejecución `bf64e36112c94c2f818869ef09dd243a`. Mapa Client ID
 `b60ae639ec11a4339d12a1fbada6febf118b7b00a3ee9f4932b0e48334b1c91a`.
 TSV `9a1332c840102de62f69b71a2ead329b65b509a412b034d804c88595da00c607`.
 Escenario `tower-defence.lua` del Tester Bot.
+
+## Alcance de esa validación y mapa actual
+
+La evidencia PASS anterior corresponde únicamente al OTBM con hash
+`b60ae639ec11a4339d12a1fbada6febf118b7b00a3ee9f4932b0e48334b1c91a`.
+La configuración actual de la carpeta principal usa `OTMap-ClientID`, cuyo
+SHA-256 leído ahora es `e28aca8065b44d8910c9fb20790d2ef5b54590c1ab2cd1985a576967a3dbfc4a`;
+por tanto, el recorrido PASS no certifica esta versión del mapa.
+
+En la versión actual siguen presentes las dos puertas declaradas por el
+script en `(32600,31758,9)` y `(32605,31754,9)`, además del spawn del Goblin
+Leader que coincide con `(32604,31753,9)`. Sin embargo, el OTBM actual no
+contiene nodos de objeto en las dos posiciones de la cama que usa el script
+`(32606,31756,9)` y `(32606,31757,9)`, y no se encontró suelo ID 429 ni las
+mitades de straw mat 764/765 en ese cuarto. El evento solo crea esas mitades
+si el suelo en dichas posiciones es ID 429. Esto deja el uso del Fire Bug sin
+un objetivo confirmado en este OTBM. Se conserva el resultado histórico, pero
+la prueba Astra debe repetirse después de corregir/verificar el mapa actual.
+No se editó el mapa ni se cambió la posición del evento en este lote.

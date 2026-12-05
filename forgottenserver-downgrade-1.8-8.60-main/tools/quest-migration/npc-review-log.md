@@ -1475,3 +1475,12 @@ La guía 8.60 establece el orden: aceptar misión, entregar Sandals, usarlas en 
 La guía 8.60 y el mapa configurado en Mateuz (`OTMap-ClientID`) cotejados. La pasada de lectura del OTBM halló el caldero grande de laboratorio en `(32288–32289, 32294–32295, 8)` (formas 2008–2011) y el arbusto de blueberry en `(32299,32286,7)`. Se implementó la cadena en `eclesius.lua` y `eclesius_sandals.lua`: stages 3→9, Sandals 3551, par marcado 9131, agua/caldero, cadáver de Skunk, fragancias (blueberry, bread, cookie, red rose, white flower) y premio único de 500 gp + 2,000 XP. La entrega no consume las sandalias normales si no pudo generar el par marcado. El script limita el caldero a esos cuatro tiles; el mapa no se modificó.
 
 **Estado:** código y mapa cotejados estáticamente; Astra pendiente. Falta verificar cada paso, respuestas inválidas, capacidad, persistencia y repetición. Siguen pendientes las cinco tareas diarias y Missions 3–6. Referencia: [Scatterbrained Sorcerer 8.60, Mission 2](https://tibia-wiki.com/8.60/en/quests/The_Scatterbrained_Sorcerer_Quest).
+
+
+### Bunny Bonecrusher / Thanita: Tower Defence chain and current-map regression check
+
+La guía 8.60 confirma el paquete, la cama de paja incendiada con Fire Bug, el crédito al jugador con más daño al Goblin Leader, contraseña por personaje y las cuatro pilas de 50 flechas. El código Mateuz de Bunny/Thanita, la asignación aleatoria persistente de contraseña, el evento de muerte ligado al spawn y la entrega atómica de flechas están presentes.
+
+**Discrepancia de mapa:** la prueba Astra PASS documentada usó OTBM `b60ae639ec11a4339d12a1fbada6febf118b7b00a3ee9f4932b0e48334b1c91a`; el config actual usa `OTMap-ClientID` con hash SHA-256 `e28aca8065b44d8910c9fb20790d2ef5b54590c1ab2cd1985a576967a3dbfc4a`. El parser confirma las dos puertas y el spawn del boss, pero no encuentra tiles con objeto en las dos posiciones que usa el evento para la cama `(32606,31756–31757,9)`; tampoco encuentra allí suelo 429 o las mitades 764/765. El evento requiere suelo 429 para crearlas. No se modificó mapa ni se trasladó el trigger por falta de geometría confirmada. La ejecución Astra anterior no valida el mapa actual: inspeccionar/corregirlo y repetir antes de cerrar.
+
+Referencias: [Tower Defence Quest, guía 8.60](https://tibia-wiki.com/8.60/en/quests/Tower_Defence_Quest), `tools/quest-research/tower-defence-astra.md`.
