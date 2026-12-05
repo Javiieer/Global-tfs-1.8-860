@@ -1187,3 +1187,19 @@ Referencias: [Sea of Light 8.60](https://tibia-wiki.com/8.60/en/quests/Sea_of_Li
 No se inició Astra ni se compiló el servidor. No se cambió el mapa. La única eliminación fue el handler Sholley aislado, comprobado sin referencias restantes en `data/`. El lote no certifica ninguna de estas quests como probada/completa.
 
 Recuento de las 393 fuentes: 225 estáticas, 49 parciales, 92 sin quest 8.60/fuera de alcance, 24 pendientes de triage, 2 migraciones integrales pendientes y 1 sin XML.
+
+
+### 2026-12-05: lote Ferumbras, Rathleton y misiones mixtas (revisión estática)
+
+| NPC / rama | Resultado | Estado |
+|---|---|---|
+| `...` / Tevon | La fuente abre Tarbaz Door con storages de Ferumbras Ascension. Esa cadena llega en Update 10.90; sin spawn en el mapa QA. Se quitó el handler Mateuz aislado `services/....lua`. | Fuera de 8.60. |
+| Strange Pipe (4 fragmentos) | Hero of Rathleton es Update 10.70; cero spawns QA y no quedaron referencias externas a los cuatro handlers. Se retiraron los cuatro archivos Mateuz aislados; mapa sin cambios. | Fuera de 8.60. |
+| Suzy | Banco clásico, sin objetivo/recompensa ni storage de misión. Servicio conservado. | No aplica a migración de quests. |
+| Tesha | Banco y joyería, sin objetivo/recompensa ni storage de misión. Servicio conservado. | No aplica a migración de quests. |
+| Trisha — Warrior Outfit addon 1 | Requisitos en orden: 100 Hardened Bones (5925), 100 Turtle Shells (5899), Fighting Spirit (5884), Dragon Claw (5919). Trisha delega el addon a Cornelia; el handler Mateuz conserva esa separación. | Parcial estática; timer, recompensa y repetición en Cornelia pendientes de Astra. |
+| Ulala — Unnatural Selection, misiones 3–5 | Progresión y requisitos de diálogo cotejados. Source ID `11113` corresponde a Orc Tooth; Mateuz usa el ID de su catálogo `10196`. Consume además 5 Minotaur Leathers (5878) y 5 Lizard Leathers (5876). Solo quedó cotejado el segmento de Ulala. | Parcial estática; cadena total, altar, cristal y retorno pendientes de Astra. |
+
+Referencias: [Warrior Outfits Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Warrior_Outfits_Quest), [Unnatural Selection Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Unnatural_Selection_Quest), [Hero of Rathleton 10.70](https://tibia.gg/en/wiki/hero-of-rathleton), [Ferumbras Ascension 10.90](https://tibia.gg/en/wiki/ferumbras-ascension-quest), [Tesha](https://tibia.gg/en/wiki/tesha), [Suzy](https://www.tibiawiki.com.br/wiki/Suzy).
+
+No se ejecutó Astra, no se compiló el servidor y no se modificó el mapa. Cinco handlers Mateuz aislados fuera del corte se eliminaron; los spawns de Suzy/Tesha/Trisha/Ulala permanecen. De las 393 filas candidatas: 225 revisiones estáticas, 51 parciales, 99 sin misión 8.60/fuera de alcance, 15 pendientes de triage, 2 integrales pendientes y 1 artefacto pendiente de verificar.
