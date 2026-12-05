@@ -1609,3 +1609,11 @@ El helper de receta ahora valida ingredientes y agrega el plato final mediante `
 **Estado:** adaptación estática del flujo de 14 recompensas; Astra no ejecutado. Cookbook I/II todavía requiere verificar las acciones de lectura y el acceso del mapa, así que Hot Cuisine sigue sin certificación completa.
 
 Referencia histórica: [Hot Cuisine Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Hot_Cuisine_Quest), que describe los 14 platos, repetición anual del curso y reutilización de cada receta cada 10 minutos.
+
+### Jerom y Chief Grarkharok: Troll Sabotage 8.60
+
+Cotejé las ramas NPC Mateuz con el recorrido marcado Update 8.60. Jerom ofrece la misión con `mission` → `yes` y escribe etapa 1. Chief Grarkharok requiere esa etapa; la negociación `kill` → `lady` → confirmación → nombre entrega Jerom's Family Necklace (7754) si cabe y avanza a etapa 2. De regreso, `mission` entrega Elvenhair Rope (646), consume el collar y cierra en etapa 3. Si ya no se conserva el collar, paga 200 gp; el callback solo avanza a etapa 3 cuando una de esas recompensas se pudo entregar. Los IDs 7754 y 646 se verificaron por nombre en el catálogo Mateuz. La rama Threatened Dreams de Grarkharok ya fue retirada: corresponde a contenido 11.40 y no pertenece a este corte.
+
+La guía 8.60 especifica Helmet of the Deep o Depth Galea para el paso submarino y Boots of Haste para el salto. El MoveEvent Mateuz valida misión activa, equipo y sentido de entrada, conserva la posición si no se cumple el requisito y permite las variantes de casco cuyos IDs del catálogo nombran Helmet of the Deep/Depth Galea. Esto es cotejo estático; Astra aún debe verificar aparición, secuencia NPC, reward con/sin collar, inventario lleno, persistencia, natación y salto con/sin equipo. No se modificó el mapa ni se presenta la ruta como runtime probada.
+
+Referencia: [Troll Sabotage Quest, snapshot 8.60](https://tibia-wiki.com/8.60/de/quests/Troll_Sabotage_Quest), que registra la conversación, retorno por `mission`, recompensa alternativa de 200 gp y requisitos del recorrido.
