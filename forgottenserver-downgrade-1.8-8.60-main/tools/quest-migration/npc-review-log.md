@@ -1677,3 +1677,11 @@ La guía histórica 8.60 confirma el pago de 1,000 gp, el orden `redips` → `7`
 **Estado:** diálogo, requisito económico, respuestas e item/action ID revisados estáticamente; puerta de la cripta, gate de nivel 35, cofres y recorrido Astra pendientes.
 
 Referencia: [Noble Armor Quest, snapshot 8.60](https://tibia-wiki.com/8.60/en/quests/Noble_Armor_Quest), diálogo de Skjaar e ID de la Copper Key.
+
+### Captain Seagull: rutas de Ab'Dendriel
+
+Reconcilié el archivo fuente de Alkuriuis con Mateuz y los requisitos históricos de viaje. Quedaron las rutas de 8.60 a Thais (130 gp), Carlin (80), Edron (70), Venore (90) y Yalahar (160, sujeto al progreso de Sea Routes Around Yalahar). No añadí Gray Island ni Travora, que son posteriores al corte. El original de Alkuriuis registra `port hope` como viaje y también agrega un rechazo para el mismo keyword; Mateuz conserva el rechazo explícito. La lista de destinos de Captain Seagull tampoco muestra Port Hope. Por ese conflicto no restauro esa ruta sin evidencia histórica más directa.
+
+Restauré `premium = true` en la confirmación del viaje. La nota oficial de CipSoft de octubre de 2024 explica que el viaje en barco entre ciudades free se habilitó entonces para Free Accounts; por tanto, en la época 8.60 los pasajes eran Premium. Corregí el typo `WWhere` en la respuesta a `passage`. **Estado:** revisión estática cerrada; falta Astra para verificar los cinco landings, costo y descuento Postman, bloqueo Premium y acceso de Yalahar.
+
+Referencias: [código fuente Alkuriuis](https://github.com/Javiieer/RealMap-Global-860-darktibia/blob/main/data/npc/scripts/Captain%20Seagull.lua), [Captain Seagull](https://tibia.fandom.com/wiki/Captain_Seagull) y [anuncio oficial Free Account Expansion](https://www.tibia.com/news/?id=8076&subtopic=newsarchive).
