@@ -331,3 +331,21 @@ El diálogo de What a Foolish Quest requiere etapa 31, acepta una sola cookie po
 **Necromancers and Priestesses.** La primera tarea requiere nivel 60 y 4.000 kills del grupo válido; al completarla habilita la entrada única a Necropharus. Tras el encuentro, Lugri ofrece tareas repetibles de 1.000 kills que conceden 40.000 exp. La guía 8.60 especifica que la primera tarea no se repite y no recompensa experiencia; las repetidas sí otorgan 40.000 exp. Las etapas y la recompensa del target Mateuz coinciden, usando el sistema de kill counters de TFS.
 
 **Estado:** revisión estática, sin cambio en este lote; Astra pendiente. Validar niveles bajo/igual 60, cantidad y tipos de kills, una sola entrada a Necropharus, avance después del boss, repetición de 1.000 kills, exp de 40.000 y sacrificios de addon en orden, inventario y reintentos. Referencias: [Wizard Outfits Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Wizard_Outfits_Quest), [Killing in the Name of Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Killing_in_the_Name_of_Quest).
+
+### Lurik: Island of Dragons, Ice Music y Formorgar Mines
+
+Se cotejaron las tres ramas entre `npc/scripts/Lurik.lua` y el NPC Mateuz. Las etapas 56–62 de Explorer Society conservan aceptación, entrega de la escala 7314, premio de 50 platinum coins, entrega del Resonance Crystal y permiso de portal. La rama de The Ice Islands acepta el Memory Crystal 7281, lo consume, espera cinco minutos y avanza Formorgar Mines 1. Los IDs 7314, 7315, 7242 y 7281 están nombrados igual en el catálogo de ítems Mateuz y la referencia.
+
+El cruce del mapa QA actual encontró UID 3017 en 32321,31455,9 (objeto 7295) y UID 3018 en 32078,31217,7 (objeto 6966). Se añadieron acciones RevScript para dar la escala al usar el UID 3017 únicamente con etapa 57, y transformar el Resonance Crystal 7242 en la muestra 7315 al usarlo con UID 3018 únicamente en etapa 60. Se retiraron del NPC dos storages de puerta sin consumidores, pues el flujo original ya deja la etapa 35/62 en la questline. La etapa de diálogo, acciones y triggers están cotejados estáticamente; falta recorrido normal en Astra, incluyendo capacidad, reintentos, intercambio de 5.000 gp, temporizador y portales/puertas.
+
+Referencias: [The Explorer Society 8.60](https://tibia-wiki.com/8.60/en/quests/The_Explorer_Society_Quest), [The Ice Islands 8.0](https://tibia-wiki.com/8.0/en/quests/The_Ice_Islands), [Formorgar Mines 8.60](https://tibia-wiki.com/8.60/en/quests/Formorgar_Mines_Quest).
+
+### Lucius: The Lightbearer (evento 8.50)
+
+La guía 8.60 confirma que The Lightbearer pertenece al corte histórico. El script de Alkurius que cobra 5.000 gp por un Magical Torch reusable y cuenta diez cuencas como misión individual no reproduce el evento original: este usa una antorcha con duración de un día, diez basins compartidos, reencendidos con límite temporal y resultado global de varios días. El contraparte Mateuz Lucius no contiene ese sistema. Se descarta portar el script custom y queda pendiente implementar el evento histórico completo, incluidos los basins y su coordinación; no se marca como adaptado ni funcional.
+
+Referencia: [The Lightbearer 8.60](https://tibia-wiki.com/8.60/en/Events/The_Lightbearer), que identifica el inicio del evento en 8.50 y describe la entrega de la antorcha y el ciclo global.
+
+### Lukosch: servicio de ticket de vagonetas
+
+La fuente y el NPC Mateuz tienen el mismo servicio semanal de 250 gp: revisan la fecha de vencimiento, aceptan o rechazan la compra y guardan siete días de vigencia. No hay misión, entrega de objetos ni recompensa de quest que migrar. El inventario de spawns del mapa QA no encuentra un Lukosch; se registra como candidato sin contenido de quest y no se considera validado en Astra.
