@@ -185,14 +185,20 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 8 then
-			if player:removeItem(8192, 50) then
+			local doll = Game.createItem(8191, 1) -- Vampire Doll
+			if not doll or player:addItemEx(doll, false) ~= RETURNVALUE_NOERROR then
+				if doll then
+					doll:remove()
+				end
+				npcHandler:say("Make room for your reward before handing me the tokens.", npc, creature)
+			elseif not player:removeItem(8192, 50) then
+				doll:remove()
+				npcHandler:say("Ye' don't have enough tokens.", npc, creature)
+			else
 				npcHandler:say("Ye' brought the fifty tokens needed to advance to the last vampire hunter rank. Now that's something. You're razing-amazing! Let me share some of my experience and a little something with ye'!", npc, creature)
-				player:addItem(8191, 1)
 				player:addExperience(100 * 1000, true)
 				player:setStorageValue(Storage.Quest.U8_2.VampireHunterQuest.Rank, 6)
 				player:setStorageValue(Storage.Quest.U8_2.VampireHunterQuest.Door, 1)
-			else
-				npcHandler:say("Ye' don't have enought tokens.", npc, creature)
 			end
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 9 then
