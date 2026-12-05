@@ -98,6 +98,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				"Return to me and talk about the {mammoth} pushing when you are done.",
 			}, npc, creature)
 			player:setStorageValue(Storage.Quest.U8_0.BarbarianTest.Questline, 6)
+			player:setStorageValue(Storage.Quest.U8_0.BarbarianTest.Mission02, 3) -- Questlog Barbarian Test Quest 2: The Bear Hugging
 			player:setStorageValue(Storage.Quest.U8_0.BarbarianTest.Mission03, 1) -- Questlog Barbarian Test Quest Barbarian Test 3: The Mammoth Pushing
 			npcHandler:setTopic(playerId, 0)
 		end
@@ -108,6 +109,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				"We usually solve our problems on our own but some of the people might have a mission for you. Old Iskan, on the ice in the northern part of the town had some trouble with his dogs lately.",
 			}, npc, creature)
 			player:setStorageValue(Storage.Quest.U8_0.BarbarianTest.Questline, 8)
+			player:setStorageValue(Storage.Quest.U8_0.BarbarianTest.Mission03, 3) -- Questlog Barbarian Test Quest 3: The Mammoth Pushing
 			player:addAchievement("Honorary Barbarian")
 			npcHandler:setTopic(playerId, 0)
 		end
