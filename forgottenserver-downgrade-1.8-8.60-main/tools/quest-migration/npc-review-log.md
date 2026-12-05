@@ -1154,3 +1154,17 @@ No se ejecutó Astra, no se compiló el server y no se modificó el mapa. Conteo
 Referencias: [The Inquisition Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Inquisition_Quest), [Topsy NPC 8.60](https://tibia-wiki.com/8.60/es/Npcs/Topsy), [First Wand/Rod reference](https://gameguide.pristineworld.online/en/guide/quests/first-wand-rod-9).
 
 Sin Astra, compilación ni cambios de mapa. Recuento de las 393 fuentes: 225 estáticas, 45 parciales, 85 sin quest 8.60/fuera de alcance, 35 pendientes de triage, 2 migraciones integrales pendientes y 1 sin XML. La línea de trabajo clasifica scripts fuente, no quests únicas; el alcance continúa abierto.
+
+
+### 2026-12-05: clasificación histórica Rock Steady, Xelvar, Zarifan y Shirith
+
+| NPC | Cotejo | Estado |
+|---|---|---|
+| Rock Steady | Su handler usa la línea de progresión Liquid Black/Deeplings, introducida en 9.40; no tiene spawn en el mapa QA auditado. | Fuera de 8.60; sin migrar. |
+| Xelvar | Entrega acceso a teleporters gnómicos/cristales para Bigfoot's Burden, introducida en 9.60; sin spawn QA. | Fuera de 8.60; sin migrar. |
+| Zarifan | Handler es la cadena de palabras de The Gravedigger of Drefia (U10_10); sin spawn QA. | Fuera de 8.60; sin migrar. |
+| Shirith | Dialoga para vender por 50 gp una llave con ActionID 3033; no hay mission storage, objetivo, requisito de quest ni premio. | Servicio, no misión. |
+
+Referencias: [Liquid Black, 9.40](https://tibia.gg/en/wiki/liquid-black), [Bigfoot's Burden, 9.60](https://tibia.gg/en/wiki/bigfoots-burden), [The Gravedigger of Drefia, 10.10](https://tibia.gg/en/wiki/the-gravedigger-of-drefia). No se eliminó ningún archivo ni spawn; los tres NPC posteriores no existen en el mapa QA de esta auditoría. No Astra, compilación ni cambios de mapa.
+
+Recuento de las 393 fuentes: 225 estáticas, 45 parciales, 89 sin quest 8.60/fuera de alcance, 31 pendientes de triage, 2 migraciones integrales pendientes y 1 sin XML.
