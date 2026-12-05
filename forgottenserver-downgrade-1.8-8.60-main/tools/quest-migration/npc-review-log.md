@@ -851,3 +851,13 @@ Referencias: fuente local Alkuriuis 8.60 `Captain Fearless.lua` y `Captain Greyh
 Captain Chelop presta el único servicio de su script: viajes para la misión de Roshamuul. La isla de Roshamuul fue introducida en Update 10.30, fuera del corte solicitado, y el mapa QA tiene cero spawns del NPC. Se retiró el handler Mateuz aislado; no se alteraron las rutas clásicas de barco.
 
 Referencia: [archivo oficial de Tibia: Roshamuul y versión 10.30](https://www.tibia.com/news/?id=3777&subtopic=newsarchive).
+
+### Captain Max: Explorer Society, Yalahar y retorno de Calassa
+
+El capitán de Liberty Bay conserva los gates clásicos de Calassa (Explorer Society) y Yalahar (The Way to Yalahar), con tarifas de 200 y 400 gp. Mateuz usa las storages equivalentes. Sin embargo, la posición de llegada a Yalahar difiere: source `Position(32816,31272,6)`, Mateuz `Position(32804,31270,6)`. No se eligió una coordenada por conjetura: el TSV de IDs de items no valida tiles y el OTBM activo no está en este checkout.
+
+La instancia de Captain Max en Calassa ofrece regreso gratis a Liberty Bay `Position(32298,32895,6)`, igual en ambos handlers. La tabla de mapa solo registra una aparición de Captain Max en Liberty Bay, y las dos definiciones source comparten el mismo nombre; no permite demostrar que el NPC de Calassa tenga su spawn/registro cargado.
+
+**Estado:** ambas filas parciales; se requiere inspección del OTBM/spawn y recorrido Astra para el destino de Yalahar y el retorno desde Calassa.
+
+Referencias: [Captain Max — rutas y requisitos](https://tibia.gg/en/wiki/captain-max), [The Way to Yalahar](https://tibia.gg/en/wiki/in-service-of-yalahar).
