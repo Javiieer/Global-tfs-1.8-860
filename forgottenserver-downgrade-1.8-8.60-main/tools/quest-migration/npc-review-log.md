@@ -671,3 +671,13 @@ Se añadió `data/scripts/actions/quests/ultimate_booze_bottle.lua`: la botella 
 **Estado:** adaptación estática de la ruta de NPC y del objeto. El diálogo, gates por storage, consumo y bloqueo de repetición se inspeccionaron en código; el cask y spawn de NPC se localizaron en los datos de esta instancia. Astra no se ejecutó: quedan por probar la acción de llenar, el regreso a Boozer, recompensa y experiencia, falta de capacidad, bottle incorrecta y repetición tras completar.
 
 Referencia: [The Ultimate Booze Quest — TibiaGG, Update 8.10](https://tibia.gg/en/wiki/the-ultimate-booze-quest); fuente legacy Alkuriuis `UltimateBoozebeerBottle.lua` usada solo para comparar el comportamiento y traducir IDs.
+
+### Billy y Bolfona/Frafnar: canjes clásicos de Rookgaard y Beregar
+
+**Billy — Small Health Potion (Update 8.20):** la guía 8.60 describe el canje de una Pan por una Small Health Potion y permite repetirlo con cada pan adicional. La rama Mateuz utiliza IDs destino `3466` (Pan) y `7876` (Small Health Potion), entrega el premio antes de retirar el requisito mediante `StdModule.exchangeItem`, y conserva las respuestas sin objeto. El NPC aparece en `(32040,32205,7)`. La fuente Alkuriuis `2563→8704` fue cotejada por nombre, sin reutilizar sus IDs.
+
+**Bolfona/Frafnar — Sweet as Chocolate Cake (Update 8.40):** el recorrido consta de aceptar con Frafnar, entregar el Chocolate Cake a Bolfona, contestar `Frafnar` y volver para abrir el acceso occidental de la mina. Bolfona consume el item Mateuz `8019` y cambia el storage de 1→2; Frafnar cierra en 3 y habilita `DoorWestMine`. Si el jugador se equivoca al decir el nombre, el cake se consume, pero la guía confirma que se puede volver a Frafnar y contestar `yes` para continuar. El source usa chocolate cake `8847`; no se copiaron IDs legacy. Spawns: Billy `(32040,32205,7)`, Bolfona `(32533,31437,10)`; Frafnar queda enlazado en su ficha NPC.
+
+**Estado:** revisión estática de estos handoffs NPC; no equivale a completar el mapa ni la cadena de Beregar. Astra pendiente para confirmar intercambio, consumos, storages, reintento, repetición de Billy y acceso a la mina.
+
+Referencias: [Small Health Potion Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Small_Health_Potion_Quest), [The Hidden City of Beregar — Sweet as Chocolate Cake](https://tibia.gg/en/wiki/the-hidden-city-of-beregar).
