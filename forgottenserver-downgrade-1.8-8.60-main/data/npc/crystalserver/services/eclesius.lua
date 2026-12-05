@@ -82,8 +82,23 @@ local function creatureSayCallback(npc, creature, type, message)
 		elseif stage == 1 or stage == 2 then
 			npcHandler:say("Have you brought me the new hat?", npc, creature)
 			npcHandler:setTopic(playerId, 2)
+		elseif stage == 3 then
+			npcHandler:say("My sandals have become terribly smelly. I need a new pair, and we should make them immune to bad smells. Will you help me?", npc, creature)
+			npcHandler:setTopic(playerId, 4)
+		elseif stage == 4 then
+			npcHandler:say("Did you bring me a pair of sandals?", npc, creature)
+			npcHandler:setTopic(playerId, 5)
+		elseif stage == 5 then
+			npcHandler:say("The sandals must first be disinfected in boiling water. Use them on the large cauldron in my laboratory downstairs, then report back.", npc, creature)
+		elseif stage == 6 then
+			npcHandler:say("Good, they are clean. Now use my sandals on the fresh corpse of a Skunk and come back to me.", npc, creature)
+		elseif stage == 7 then
+			npcHandler:say("Now counter that awful smell with a pleasant fragrance. Blueberries, fresh bread or a white flower might do. Use my sandals on one and return.", npc, creature)
+		elseif stage == 8 then
+			npcHandler:say("That is a wonderfully strange smell! The anti-smell-hex worked. May I have my sandals back?", npc, creature)
+			npcHandler:setTopic(playerId, 6)
 		else
-			npcHandler:say("Thank you again for finding me that hat!", npc, creature)
+			npcHandler:say("Thank you for helping with my sandals. I will remember your service!", npc, creature)
 			npcHandler:setTopic(playerId, 0)
 		end
 	elseif npcHandler:getTopic(playerId) == 1 then
@@ -103,6 +118,38 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("Come back if you change your mind.", npc, creature)
 		end
 		npcHandler:setTopic(playerId, 0)
+	elseif npcHandler:getTopic(playerId) == 4 then
+		if MsgContains(message, "yes") then
+			player:setStorageValue(hatMissionStorage, 4)
+			npcHandler:say("Good! Bring me a pair of ordinary sandals, and we will prepare them together.", npc, creature)
+		else
+			npcHandler:say("Come back if you change your mind.", npc, creature)
+		end
+		npcHandler:setTopic(playerId, 0)
+	elseif npcHandler:getTopic(playerId) == 5 then
+		if MsgContains(message, "yes") then
+			if stage ~= 4 or player:getItemCount(3551) < 1 then
+				npcHandler:say("I don't see an ordinary pair of sandals. Please bring one pair.", npc, creature)
+				return true
+			end
+			local markedSandals = Game.createItem(9131, 1)
+			if not markedSandals or not player:removeItem(3551, 1) then
+				if markedSandals then markedSandals:remove() end
+				npcHandler:say("Please show me the ordinary sandals again.", npc, creature)
+				return true
+			end
+			if player:addItemEx(markedSandals, false) ~= RETURNVALUE_NOERROR then
+				markedSandals:remove()
+				player:addItem(3551, 1)
+				npcHandler:say("I could not mark the sandals safely. Please try again after making room.", npc, creature)
+				return true
+			end
+			player:setStorageValue(hatMissionStorage, 5)
+			npcHandler:say("There! I put my name on them. Use them on the large cauldron in my laboratory to disinfect them.", npc, creature)
+		else
+			npcHandler:say("Bring them when you find a pair.", npc, creature)
+		end
+		npcHandler:setTopic(playerId, 0)
 	elseif npcHandler:getTopic(playerId) == 2 then
 		if MsgContains(message, "yes") then
 			if stage ~= 2 or player:getItemCount(darkHatItemId) < 1 then
@@ -119,6 +166,20 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("It's perfect! Here is your reward. You are my favourite assistant!", npc, creature)
 		else
 			npcHandler:say("Bring it back when you are ready.", npc, creature)
+		end
+		npcHandler:setTopic(playerId, 0)
+	elseif npcHandler:getTopic(playerId) == 6 then
+		if MsgContains(message, "yes") then
+			if stage ~= 8 or not player:removeItem(9131, 1) then
+				npcHandler:say("I can't take the sandals yet. Please finish preparing them and bring them back.", npc, creature)
+				return true
+			end
+			player:addMoney(500)
+			player:addExperience(2000, true)
+			player:setStorageValue(hatMissionStorage, 9)
+			npcHandler:say("Thank you, my dear assistant! Here is your reward. We will suffer much less from now on.", npc, creature)
+		else
+			npcHandler:say("Bring them back when you are ready.", npc, creature)
 		end
 		npcHandler:setTopic(playerId, 0)
 	end

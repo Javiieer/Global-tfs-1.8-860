@@ -1468,3 +1468,10 @@ Referencias: [To Appease the Mighty 8.60](https://tibia-wiki.com/8.60/en/quests/
 La guía 8.60 establece el orden: aceptar misión, entregar Sandals, usarlas en el caldero grande del laboratorio, en el cadáver fresco de un Skunk y después en una fragancia; se citan blueberry, bread y white flower. Recompensa final: 500 gp y 2,000 XP. Se cotejaron en el catálogo Mateuz Sandals 3551, Eclesius’ sandals 9131, caldero 2004–2011, cadáver Skunk 6035, blueberry 3588 y arbustos 3699–3700, bread 3600 y white flower 3656.
 
 **Investigación estática; código y Astra pendientes.** No se registró el objeto/trigger exacto del caldero del laboratorio en el OTBM activo; no se amplió la acción a cualquier caldero. Las tareas diarias y Misiones 3–6 siguen pendientes. Ver `eclesius-hat-mission-review.md`. Referencia: [Scatterbrained Sorcerer 8.60, Mission 2](https://tibia-wiki.com/8.60/en/quests/The_Scatterbrained_Sorcerer_Quest).
+
+
+### Eclesius: Mission 2 Walking on Clouds — adaptación estática
+
+La guía 8.60 y el mapa configurado en Mateuz (`OTMap-ClientID`) cotejados. La pasada de lectura del OTBM halló el caldero grande de laboratorio en `(32288–32289, 32294–32295, 8)` (formas 2008–2011) y el arbusto de blueberry en `(32299,32286,7)`. Se implementó la cadena en `eclesius.lua` y `eclesius_sandals.lua`: stages 3→9, Sandals 3551, par marcado 9131, agua/caldero, cadáver de Skunk, fragancias (blueberry, bread, cookie, red rose, white flower) y premio único de 500 gp + 2,000 XP. La entrega no consume las sandalias normales si no pudo generar el par marcado. El script limita el caldero a esos cuatro tiles; el mapa no se modificó.
+
+**Estado:** código y mapa cotejados estáticamente; Astra pendiente. Falta verificar cada paso, respuestas inválidas, capacidad, persistencia y repetición. Siguen pendientes las cinco tareas diarias y Missions 3–6. Referencia: [Scatterbrained Sorcerer 8.60, Mission 2](https://tibia-wiki.com/8.60/en/quests/The_Scatterbrained_Sorcerer_Quest).

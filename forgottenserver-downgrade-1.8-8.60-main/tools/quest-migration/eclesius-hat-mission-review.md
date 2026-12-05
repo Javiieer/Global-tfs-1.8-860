@@ -8,7 +8,7 @@ The final handoff consumes the Hat for Eclesius before awarding 1,000 gp and 2,0
 
 ## Status
 
-**Static adaptation; Astra pending.** Verify one-time assistant acceptance XP, stage persistence, crafting with/without exact materials, inventory failure/retry, exact Hat item, final consumption, 1,000 gp and 2,000 XP, and no repeat reward. This covers only Mission 1. Five daily tasks and Missions 2-6 are still open and must be separately ported against the 8.60 scope.
+**Static adaptation; Astra pending.** Verify one-time assistant acceptance XP, stage persistence, crafting with/without exact materials, inventory failure/retry, exact Hat item, final consumption, 1,000 gp and 2,000 XP, and no repeat reward. Mission 1 and Mission 2 are now adapted statically. Five daily tasks and Missions 3-6 remain open and must be separately ported against the 8.60 scope.
 
 ## Reference
 
@@ -17,8 +17,10 @@ The final handoff consumes the Hat for Eclesius before awarding 1,000 gp and 2,0
 
 ## Mission 2 research checkpoint — Walking on Clouds
 
-The 8.60 guide confirms the next mission requires accepting the task, handing Eclesius one normal pair of Sandals, using the marked pair on the large cauldron in his lab, using it on a fresh dead Skunk, then using it on a pleasant-smelling target. The guide names blueberries, bread and white flower in its dialogue and gives 500 gp plus 2,000 experience on final handoff. The target Mateuz catalog has Sandals 3551, Eclesius' sandals 9131, large cauldron 2004–2011, Skunk corpse 6035, blueberry 3588 / bushes 3699–3700, bread 3600 and white flower 3656.
+The active server config selects `OTMap-ClientID`. A read-only scan of that map found the lab's large cauldron at `(32288-32289, 32294-32295, 8)` and the nearby blueberry bush at `(32299, 32286, 7)`. Catalog IDs: Sandals 3551, Eclesius' sandals 9131, the cauldron forms present on those four tiles 2008–2011, Skunk corpse forms 4227–4229/6035, blueberry 3588/bush 3699–3700, bread 3600 and white flower 3656.
 
-**No Mission 2 code was added in this checkpoint.** The active map trigger/position for the lab cauldron and exact relevant use targets still need to be identified against the active OTBM. A global `use sandals on any cauldron` registration would broaden the historical mechanic without evidence. Find the map-bound targets first, then implement the NPC stage transitions and item-use actions together. This is research evidence only, not a functional quest completion or Astra test.
+Mateuz now advances storage `45215` from Mission 1 completion (3), through Mission 2 acceptance (4), marked sandals (5), cauldron (6), skunk (7), fragrance (8), and one-time handoff/reward (9). `data/scripts/actions/quests/eclesius_sandals.lua` limits the cauldron interaction to the four mapped lab tiles; it accepts the map's blueberry bush and the guide-listed blueberry, bread, cookie, rose and white-flower targets (Mateuz IDs 3588, 3600, 3598, 3658, 3656). The ordinary Sandals are only consumed when the personalized pair can be delivered. The final handoff consumes item 9131 before awarding 500 gp and 2,000 XP. No map file was modified.
+
+**Static code/map adaptation; Astra pending.** Confirm each stage transition, corpse decay variants, each fragrance target, capacity rollback on the handoff, exact reward, repeat prevention and persistence in Astra. The five daily tasks and Missions 3-6 remain open. Static review and map parsing do not establish runtime functionality.
 
 Reference: [The Scatterbrained Sorcerer Quest, 8.60, Mission 2](https://tibia-wiki.com/8.60/en/quests/The_Scatterbrained_Sorcerer_Quest).
