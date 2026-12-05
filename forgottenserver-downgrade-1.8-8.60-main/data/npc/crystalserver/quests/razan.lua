@@ -103,10 +103,16 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
-	if player:getSex() == PLAYERSEX_MALE and MsgContains(message, "outfit") then
-		npcHandler:say("My turban? Eh no, you can't have it. Only oriental weapon masters may wear it after having completed a difficult task.", npc, creature)
-	elseif player:getSex() == PLAYERSEX_MALE and MsgContains(message, "task") then
-		if player:getStorageValue(Storage.Quest.U7_8.OrientalOutfits.SecondOrientalAddon) < 1 then
+	if MsgContains(message, "outfit") then
+		if player:getSex() == PLAYERSEX_FEMALE then
+			npcHandler:say("My turban? I know something better for a pretty girl like you. Why don't you go talk to Miraia?", npc, creature)
+		else
+			npcHandler:say("My turban? Eh no, you can't have it. Only oriental weapon masters may wear it after having completed a difficult task.", npc, creature)
+		end
+	elseif MsgContains(message, "task") then
+		if player:getSex() == PLAYERSEX_FEMALE then
+			npcHandler:say("I really don't want to make girls work for me. If you are looking for a job, ask Miraia.", npc, creature)
+		elseif player:getStorageValue(Storage.Quest.U7_8.OrientalOutfits.SecondOrientalAddon) < 1 then
 			npcHandler:say("You mean, you would like to prove that you deserve to wear such a turban?", npc, creature)
 			npcHandler:setTopic(playerId, 1)
 		end
@@ -147,6 +153,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:setStorageValue(Storage.Quest.U7_8.OrientalOutfits.SecondOrientalAddon, player:getStorageValue(Storage.Quest.U7_8.OrientalOutfits.SecondOrientalAddon) + 1)
 			if player:getStorageValue(Storage.Quest.U7_8.OrientalOutfits.SecondOrientalAddon) == 5 then
 				player:addOutfitAddon(146, 2) -- male addon
+				player:addOutfitAddon(150, 2) -- female addon
 				player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
 			end
 			npcHandler:say(targetMessage.text[3], npc, creature)
