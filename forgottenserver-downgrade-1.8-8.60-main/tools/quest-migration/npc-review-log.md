@@ -705,3 +705,13 @@ El source Alkuriuis y la contraparte Mateuz implementan únicamente Elementalist
 **Estado:** excluido del set de migración 8.60 con causa confirmada en la versión y sin spawn de mapa; no requiere prueba Astra.
 
 Referencia: [Elementalist Outfits Quest — Update 9.10](https://tibia.gg/en/wiki/elementalist-outfits-quest).
+
+### Cael: Tomes of Knowledge y gates de The New Frontier (Update 8.54)
+
+Se cotejó el handler Mateuz completo con Cael de Alkuriuis. El tramo de turn-in requiere New Frontier Mission 08 completada para aceptar los primeros seis tomos y Mission 10 para tomos posteriores; consume un Tome Mateuz `10217`, incrementa `TomeofKnowledge` hasta 12, y en los umbrales 7/8/10 habilita Snake Head Teleport, Corruption Hole y Zao Palace Doors. Con 12 tomos, las entregas posteriores conservan la rama de 5,000 XP del source. También se revisaron los 13 tópicos de respuesta, el intercambio de Red Lantern→Dragon Statue Kit y Red Cloth→Dragon Throne Kit, los crests de Warmaster addons y el acceso al trade desde 6 tomos. El item Mateuz `10217` está nombrado Tome of Knowledge en `items.xml`; el spawn de Cael figura en `(33028,31513,10)`.
+
+La revisión se limita a este NPC: no certifica que los tomos se obtengan, que las puertas/teleports abran o que toda The New Frontier esté completa. El código Mateuz usa los estados del pack y no se portó la storage custom de QuestPoints de Alkuriuis.
+
+**Estado:** cotejo estático/adaptación de Cael dentro del corte 8.54/8.60; Astra y transiciones de mapa pendientes. No se encontró una diferencia inequívoca que amerite cambiar código en este handler.
+
+Referencias: [Tomes of Knowledge Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Tomes_of_Knowledge_Quest), [The New Frontier Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest).
