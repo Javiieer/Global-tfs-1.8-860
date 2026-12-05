@@ -761,3 +761,14 @@ Se cotejaron por separado los handoffs restantes alrededor de Dorian y el NPC qu
 **Estado:** revisión estática de handoffs NPC; Astra pendiente. Esto no cierra The Thieves Guild ni What a Foolish Quest: faltan los recorridos conectados, objetos/acciones de mapa y las verificaciones de Bozo/Chantalle.
 
 Referencias: [The Thieves Guild Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Thieves_Guild_Quest), [What a Foolish Quest 8.60](https://tibia-wiki.com/8.60/en/quests/What_a_Foolish_Quest).
+
+
+### Arkulius y Briasol: Elemental Spheres; Travelling Trader Mission 04
+
+**Arkulius.** La guía 8.60 fecha Elemental Spheres en Update 8.20 y confirma nivel 80 y tres misiones. El diálogo del NPC Mateuz conserva el gate de nivel, la aceptación, los cuatro requisitos elementales por vocación, el paso al estado 2 y el turno final de neutral matter que asigna la recompensa correspondiente. Se cotejaron los nombres de los objetos y la traducción de IDs (fuente → Mateuz): Eternal Flame `8304→946`, Mother Soil `8305→947`, Flawless Ice Crystal `8300→942`, Pure Energy `8306→948`, Neutral Matter `8310→954`; recompensas Dragon Robe `8867→8039`, Greenwood Coat `8869→8041`, The Ironworker `8853→8025` y Windborn Colossus Armor `8883→8055`. La revisión no valida máquinas, portales, boss, grupo de cuatro vocaciones ni el rescate completo de Alverus.
+
+**Briasol.** La rama de Fine Vase solo responde con Travelling Trader Mission 04 activa; cobra 1,000 gp, pasa la misión a etapa 2 y entrega Fine Vase. El ID source `7582` corresponde a Mateuz `227` por nombre de item. El handoff posterior a Rashid y la fragilidad/rotura del objeto quedan fuera de esta revisión.
+
+**Estado:** ambos cotejos son estáticos; no equivalen a completar las quests. Astra pendiente para los flujos normales y sus dependencias de mapa.
+
+Referencias: [Elemental Spheres Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Elemental_Spheres_Quest), [The Travelling Trader Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Travelling_Trader_Quest).
