@@ -829,3 +829,9 @@ Referencia: [The White Raven Monastery Quest 8.0](https://tibia-wiki.com/8.0/en/
 **Denominator** solo ejecuta el examen de Cults of Tibia / Mystery of the Ancient Tome, contenido de Update 11.40. **Doctor Gnomedix** solo atiende la revisión de oído de Bigfoot's Burden, añadido en Update 9.60. El inventario del mapa QA registra cero spawns para ambos. Se eliminaron los handlers Mateuz aislados del pack 8.60; no hay una rama NPC clásica que migrar ni se modificó el mapa.
 
 Referencias: [Cults of Tibia (Update 11.40)](https://tibia.gg/en/wiki/cults-of-tibia), [Bigfoot's Burden (Update 9.60)](https://tibia.gg/en/wiki/bigfoots-burden).
+
+### Dukosch: vendedor de tickets de Ore Wagon
+
+La venta de boletos semanales del Ore Wagon se introdujo con el sistema de Kazordoon (Update 8.20), pero la ficha histórica del NPC específico Dukosch lo registra en Update 9.80. El candidato del mapa QA no tiene ningún spawn Dukosch. Se retiró únicamente su handler Mateuz aislado del datapack 8.60; no se elimina el ticket ni los vendedores clásicos que ya lo ofrecen.
+
+Referencia: [Dukosch — history 9.80](https://tibia.gg/en/wiki/dukosch), [Ore Wagon system — update 8.20](https://tibia.gg/en/wiki/update-8-20).
