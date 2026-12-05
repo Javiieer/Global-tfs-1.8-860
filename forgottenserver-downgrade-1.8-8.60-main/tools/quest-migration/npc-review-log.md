@@ -715,3 +715,13 @@ La revisión se limita a este NPC: no certifica que los tomos se obtengan, que l
 **Estado:** cotejo estático/adaptación de Cael dentro del corte 8.54/8.60; Astra y transiciones de mapa pendientes. No se encontró una diferencia inequívoca que amerite cambiar código en este handler.
 
 Referencias: [Tomes of Knowledge Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Tomes_of_Knowledge_Quest), [The New Frontier Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest).
+
+### Carlos: The Beginning, tutorial de Rookgaard (Update 8.20)
+
+La guía histórica describe el flujo de Carlos: aceptar la ayuda de outfit, volver después de usar Set Outfit, aceptar la tarea de comida, cazar carne o jamón, vender el alimento por 2 gp y continuar hacia el puente. Se cotejaron las etapas de `greeting`/`journal` con el `CarlosNpcGreetStorage`/`CarlosQuestLog` legacy y el uso del intercambio; los items Mateuz `3577` (meat) y `3582` (ham) coinciden por nombre, y el shop conserva 2 gp por unidad. Mateuz usa `questKV("the-beginning"):scoped("carlos")` para guardar greeting, journal y habilitación del trade; el tutorial no es un NPC de misión aislada sino una parte de la cadena inicial junto a Santiago y Zirella.
+
+La contraparte conserva los handoffs y el cierre tras la venta; incluye una hint hacia el puente. El diálogo de despedida omite la nota del source sobre `skip tutorial` en personajes futuros. El check del puente queda en el mapa/script de transición, fuera de este NPC.
+
+**Estado:** revisión estática del NPC; no valida The Beginning completa, el estado persistente de `questKV`, la salida de la tienda ni el cruce del puente. Astra pendiente para probar outfit, loot/hunt, venta, quest log, relog y paso normal.
+
+Referencias: [The Beginning — Update 8.20](https://tibia.gg/en/wiki/the-beginning), [Carlos NPC](https://tibia.gg/en/wiki/carlos).
