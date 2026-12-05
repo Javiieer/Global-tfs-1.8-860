@@ -107,7 +107,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("I think they understood the warning the way it was meant. If not, you will have to visit Venore soon again. But for now it's settled.", npc, creature)
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 7 then
-			if player:removeItem(5956, 1) then
+			if player:removeItem(2814, 1) then
 				player:setStorageValue(Storage.Quest.U8_1.SecretService.TBIMission02, 2)
 				player:setStorageValue(Storage.Quest.U8_1.SecretService.Quest, 5)
 				npcHandler:say("I can only hope that this information are as valuable as we expected it. A good man died for them.", npc, creature)
@@ -116,7 +116,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 8 then
-			if player:removeItem(5952, 1) then
+			if player:removeItem(2815, 1) then
 				player:setStorageValue(Storage.Quest.U8_1.SecretService.TBIMission03, 3)
 				player:setStorageValue(Storage.Quest.U8_1.SecretService.Quest, 7)
 				npcHandler:say("I can only hope that this information are as valuable as we expected it. A good man died for them.", npc, creature)

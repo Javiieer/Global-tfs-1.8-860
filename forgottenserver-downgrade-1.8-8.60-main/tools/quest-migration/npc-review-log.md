@@ -881,3 +881,15 @@ Referencia: [Wrath of the Emperor Quest 8.60](https://tibia-wiki.com/8.60/en/que
 El viaje a Farmine cuesta 60 gp con el descuento de Postman; el source permite el trayecto cuando `Mission10` vale 1 y Mateuz lo restringe hasta el valor 2. La revisión de `Ongulf`/`Chrak` confirma la secuencia destino: Chrak establece 1 tras Mortal Combat y Ongulf termina Mission 10 en 2, así que el gate Mateuz corresponde al cierre de la cadena. Se conserva el alias `zao` hacia Farmine. Se retiraron las rutas de Issavi (12.20) y Marapur (12.90) y sus menciones en `fly`; los destinos clásicos, tarifa, keyword `hills` y descuento permanecen. El NPC no cobra otro objeto ni escribe storage al viajar.
 
 **Estado:** adaptación estática; aún falta comprobar con personajes antes y después de Mission 10, el cobro y destino en Astra. Referencias: [The New Frontier Quest 8.60, Mission 10](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest), [Chemar](https://www.tibiawiki.com.br/wiki/Chemar), [Issavi (Update 12.20)](https://tibia.gg/en/wiki/issavi), [Marapur (Update 12.90)](https://tibia.gg/en/wiki/marapur).
+
+### Chester Kahs: Secret Service, rama TBI
+
+La rama de Thais cubre TBI Missions 1–7, dentro de 8.60. Revisé los turn-ins y las recompensas principales contra el catálogo Mateuz: Life Crystal/Life Ring, Suspicious Signet Ring, Amazon Disguise Kit, Technomancer Beard y Mysterious Package tienen equivalentes por nombre. Corregí dos IDs que no correspondían: Mission 2 pedía el ID Mateuz `5956` (Lottery Ticket) en vez de parchment `2814`; Mission 3 pedía `5952` (Poem Scroll) en vez de scroll `2815`. El reporte de Mission 4 consume Intelligence Reports `348`. No se afirma que los objetos existan en el mapa todavía: el OTBM/acciones de esas zonas y el recorrido normal quedan por validar.
+
+**Estado:** adaptación estática corregida; falta probar diálogo, cada entrega, repeticiones, mapa y quest log en Astra. Referencia: [Secret Service Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Secret_Service_Quest).
+
+### Chondur: corte 8.60 y revisión parcial
+
+Se retiró del handler Mateuz el intercambio de Stampor y la montura, incluido su consumo de productos, porque Stampor Mount fue introducida en Update 8.70. Se conserva el contenido clásico visible en el handler: Shaman Outfit, The Shattered Isles y Friends and Traders. No cierro sus mecánicas todavía: falta comparar en detalle estados de reputación, Counterspell, entrega de Pirate Voodoo Dolls, Blessed Stake, cantidades/IDs de addons y repetición contra fuente y guía. No se ejecutó Astra.
+
+Referencia: [Stampor Mount (Update 8.70)](https://tibia.gg/en/wiki/stampor-mount), [Shaman Outfits Quest](https://tibia-wiki.com/8.60/en/quests/Shaman_Outfits_Quest), [The Shattered Isles](https://tibia-wiki.com/8.60/en/quests/The_Shattered_Isles), [The Blessed Stake](https://tibia-wiki.com/8.60/en/quests/The_Blessed_Stake).

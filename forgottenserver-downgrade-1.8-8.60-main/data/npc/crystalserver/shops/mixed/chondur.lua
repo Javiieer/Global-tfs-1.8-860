@@ -148,15 +148,7 @@ end
 local function handleOtherMessages(npcHandler, npc, creature, message, playerId)
 	local player = Player(creature)
 
-	if MsgContains(message, "stampor") or MsgContains(message, "mount") then
-		if not player:hasMount(11) then
-			npcHandler:say("You did bring all the items I requested, child. Good. Shall I travel to the spirit realm and try finding a stampor companion for you?", npc, creature)
-			npcHandler:setTopic(playerId, 7)
-		else
-			npcHandler:say("You already have stampor mount.", npc, creature)
-			npcHandler:setTopic(playerId, 0)
-		end
-	elseif MsgContains(message, "mission") then
+	if MsgContains(message, "mission") then
 		if player:getStorageValue(Storage.Quest.U7_8.TheShatteredIsles.ReputationInSabrehaven) == 10 then
 			npcHandler:say("The evil cult has placed a curse on one of the captains here. I need at least five of their pirate voodoo dolls to lift that curse.", npc, creature)
 			player:setStorageValue(Storage.Quest.U7_8.TheShatteredIsles.ReputationInSabrehaven, 11)
@@ -166,21 +158,7 @@ local function handleOtherMessages(npcHandler, npc, creature, message, playerId)
 			npcHandler:setTopic(playerId, 8)
 		end
 	elseif MsgContains(message, "yes") then
-		if npcHandler:getTopic(playerId) == 7 then
-			if player:removeItem(12312, 50) and player:removeItem(12314, 30) and player:removeItem(12313, 100) then
-				npcHandler:say({
-					"Ohhhhh Mmmmmmmmmmmm Ammmmmgggggggaaaaaaa ...",
-					"Aaaaaaaaaahhmmmm Mmmaaaaaaaaaa Kaaaaaamaaaa ...",
-					"Brrt! I think it worked! It's a male stampor. I linked this spirit to yours. You can probably already summon him to you ...",
-					"So, since we are done here... I need to prepare another ritual, so please let me work, child.",
-				}, npc, creature)
-				player:addMount(11)
-				player:getPosition():sendMagicEffect(CONST_ME_MAGIC_RED)
-			else
-				npcHandler:say("Sorry you don't have the necessary items.", npc, creature)
-			end
-			npcHandler:setTopic(playerId, 0)
-		elseif npcHandler:getTopic(playerId) == 8 then
+		if npcHandler:getTopic(playerId) == 8 then
 			if player:getStorageValue(Storage.Quest.U7_8.TheShatteredIsles.ReputationInSabrehaven) == 11 then
 				if player:removeItem(5810, 5) then
 					npcHandler:say("Finally I can put an end to that curse. I thank you so much.", npc, creature)
