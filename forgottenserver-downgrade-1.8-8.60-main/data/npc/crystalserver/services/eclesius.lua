@@ -73,13 +73,13 @@ local function creatureSayCallback(npc, creature, type, message)
 
 	local stage = player:getStorageValue(hatMissionStorage)
 	if MsgContains(message, "mission") then
-		if stage < 1 then
-			npcHandler:say("I need a new assistant to find a stylish, manly hat. A tailor in Venore may help. Will you take this mission?", npc, creature)
+		if stage < 0 then
+			npcHandler:say("I need a new assistant to do a few simple tasks and missions for me. Are you interested?", npc, creature)
+			npcHandler:setTopic(playerId, 3)
+		elseif stage == 0 then
+			npcHandler:say("I need a new hat to complete my favourite outfit. A tailor in Venore may help. Will you take this mission?", npc, creature)
 			npcHandler:setTopic(playerId, 1)
-		elseif stage == 1 then
-			npcHandler:say("Have you brought me the new hat?", npc, creature)
-			npcHandler:setTopic(playerId, 2)
-		elseif stage == 2 then
+		elseif stage == 1 or stage == 2 then
 			npcHandler:say("Have you brought me the new hat?", npc, creature)
 			npcHandler:setTopic(playerId, 2)
 		else
@@ -90,6 +90,15 @@ local function creatureSayCallback(npc, creature, type, message)
 		if MsgContains(message, "yes") then
 			player:setStorageValue(hatMissionStorage, 1)
 			npcHandler:say("Good! Speak to Irmana in Venore about a dark hat, then bring it back to me.", npc, creature)
+		else
+			npcHandler:say("Come back if you change your mind.", npc, creature)
+		end
+		npcHandler:setTopic(playerId, 0)
+	elseif npcHandler:getTopic(playerId) == 3 then
+		if MsgContains(message, "yes") then
+			player:setStorageValue(hatMissionStorage, 0)
+			player:addExperience(100, true)
+			npcHandler:say("Really? Good, good! Ask me for a mission whenever you are ready.", npc, creature)
 		else
 			npcHandler:say("Come back if you change your mind.", npc, creature)
 		end
@@ -116,7 +125,24 @@ local function creatureSayCallback(npc, creature, type, message)
 	return true
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Welcome back, my valued assistant! I have tasks and missions for you.")
+local function greetCallback(npc, creature)
+	local player = Player(creature)
+	local playerId = player:getId()
+	if player:getStorageValue(hatMissionStorage) < 0 then
+		if player:getLevel() < 20 then
+			npcHandler:setMessage(MESSAGE_GREET, "Hey, you! You look young and eager. I need a new assistant. Are you interested?")
+		else
+			npcHandler:setMessage(MESSAGE_GREET, "Hey, you! Even though you already seem a bit old, I need a new assistant. Are you interested?")
+		end
+		npcHandler:setTopic(playerId, 3)
+	else
+		npcHandler:setMessage(MESSAGE_GREET, "Welcome back, my valued assistant! I may have another mission for you.")
+		npcHandler:setTopic(playerId, 0)
+	end
+	return true
+end
+
+npcHandler:setCallback(CALLBACK_GREET, greetCallback)
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
