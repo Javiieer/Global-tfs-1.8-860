@@ -1329,3 +1329,12 @@ Reference: [The Spirit Will Get You Quest, 8.60](https://tibia-wiki.com/8.60/en/
 - No Vescu code change was needed. The CSV now marks this NPC segment as statically reviewed, not Astra-verified or as the complete Assassin Outfits Quest. Erayo's cloth/yarn addon and Behemoth Claw/Nose Ring addon, ingredient acquisition, map access and runtime remain separately open.
 
 Reference: [Assassin Outfits Quest, 8.60](https://tibia-wiki.com/8.60/en/quests/Assassin_Outfits_Quest). Static source/catalog review only; no server build or Astra run.
+
+
+### Telas: New Frontier Mission 05 keyword reachability (8.54) — static correction (2026-12-05)
+
+- The 8.60 guide lists **reason**, **flatter** and **plea** as successful strategies for Telas. Mateuz `telas.lua` already handles all three using the per-player `TelasKeyword`; however, Ongulf initialized that value with `math.random(1, 2)`, making the documented `plea` branch unreachable for every new mission.
+- Expanded only Telas's selection range to 1–3. Existing players whose keyword is already set keep their value; no player storage was rewritten. The Alkuriuis source handler's simpler unconditional `reason` response was not copied over the more complete Mateuz negotiation system.
+- This closes the statically proven dead branch, not Mission 05 overall. Verify all six supporters, wrong keyword, gift recovery, repeat dialogue, mission counter/questlog and report to Ongulf in Astra.
+
+Reference: [The New Frontier Quest 8.60, Mission 05](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest). Static source/guide review only; no server build, map edit or Astra execution.
