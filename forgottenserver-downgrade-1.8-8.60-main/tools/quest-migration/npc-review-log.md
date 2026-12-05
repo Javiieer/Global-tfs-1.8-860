@@ -507,3 +507,17 @@ Se añadieron handlers TFS 1.8 en `data/scripts/actions/quests/explorer_society/
 - El código Mateuz usa `questKV("the-beginning")` para la secuencia de Santiago; al entrar en greeting stage 5/6 intenta consumir tres piernas, da 100 XP una vez y avanza a stage 7; las etapas siguientes cubren salud, daño, comida y derivación a Zirella.
 - Se verificó que las IDs de servidor cambiaron entre packs: club fuente `2382` (Alkuriuis) → Mateuz `3270` (nombre `club`, attack 7); cockroach leg fuente `8710` → Mateuz `7882`; coat `3562` se mantiene como `coat`. El código actual usa los IDs Mateuz correctos.
 - **Validación:** estática únicamente. El reporte anterior de que Santiago no avanzaba al entregar tres patas requiere reproducirse en Astra; revisar el `questKV`, el disparador del cofre y el ciclo greet/focus con personaje limpio antes de declarar la etapa funcional.
+
+
+### Lee'Delle: Studded Legs Quest (Rookgaard)
+
+- La guía 8.60 describe la ruta a Wasp Tower, recoger una Honey Flower del parche y cambiarla con Lee'Delle por Studded Legs; cada flor adicional también puede cambiarse. No hay storage ni límite de una sola recompensa.
+- Alkuriuis consume el item server ID `2103` y entrega `2468`. En el catálogo Mateuz los nombres corresponden a `2984` (Honey Flower) y `3362` (Studded Legs); no se copiaron IDs del pack fuente. El NPC Mateuz usa `StdModule.exchangeItem`, que solo consume el objeto después de que el premio cabe en inventario, y permite repetir el intercambio por cada flor.
+- **Dictamen:** flujo de NPC correcto por revisión estática; no hice cambios al handler porque ya coincide. Astra sigue pendiente para diálogo, adquisición de la flor, entrega con capacidad libre/llena y repetición.
+- Referencia histórica: [Studded Legs Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Studded_Legs_Quest).
+
+### Hyacinth: clasificación de candidato
+
+- El script fuente Alkuriuis aporta diálogo, pistas y enseñanza de hechizos, pero no contiene una misión de entrega, storage o premio que portar. Por eso no cuenta como quest NPC 8.60.
+- El target Mateuz tiene injertada The Rookie Guard: Mission 04, que fue añadida en 9.10. Esa rama está fuera del corte histórico y queda señalada para limpieza coordinada con el resto de la cadena Rookie Guard; no se reporta como misión 8.60.
+- Fuentes: [The Rookie Guard, historial 9.10](https://tibia.gg/en/wiki/the-rookie-guard) y `references/alkurius860-source/forgottenserver86/data/npc/scripts/Hyacinth.lua`. No se ejecutó Astra.
