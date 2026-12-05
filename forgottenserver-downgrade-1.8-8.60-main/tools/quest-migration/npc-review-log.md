@@ -1751,3 +1751,11 @@ Cerré la comparación estática de Kevin contra la versión fuente Alkuriuis y 
 La revisión cubre el handler de Kevin, no certifica los 10 tramos en juego. Quedan Astra para capacidad insuficiente, reintento, rangos, storages y repetición; y verificar mapa/acciones: rutas de barco/tapete/steam boat, buzón de Folda, regalo de Dermot, Noodles y muestras, seis medidas, cuerpo de Waldo, Letterbag/mailbox de Vega, Markwin y buzones reales. Los NPC externos y acciones/objetos de mapa pueden bloquear la cadena aunque Kevin esté correcto.
 
 Referencias: [The Postman Missions Quest, snapshot 8.60](https://tibia-wiki.com/8.60/en/quests/The_Postman_Missions_Quest) (diez misiones, secuencia de rangos, requisitos, destinos y recompensas); [Kevin de Alkuriuis](https://github.com/Javiieer/RealMap-Global-860-darktibia/blob/main/data/npc/scripts/Kevin.lua). **Estado: revisión estática de Kevin; Astra y mapa sin verificar.**
+
+### The Orc King: Gemmed Lamp y cookie de What a Foolish Quest
+
+Revisé las ramas compartidas con The Djinn War y What a Foolish Quest contra Alkuriuis y los catálogos de items de ambos datapacks. La Gemmed Lamp fuente 2344 corresponde por nombre a Mateuz 3231; la Exploding Cookie fuente 8111 corresponde a Mateuz 130. Encontré que el target fijaba `DoorToLamp` y `RecievedLamp` antes de entregar la lámpara. Ahora la entrega se intenta primero con `addItem(3231, 1, false)`; si no cabe, mantiene el tema para reintentar con `Malor` y no abre el acceso ni consume la recompensa. Al entregar correctamente, conserva los storages de la facción seleccionada. La rama cookie sigue limitada a What a Foolish Quest Questline 31, consume la cookie al aceptar, registra una sola entrega y mantiene el logro al completar la décima.
+
+**Estado:** corrección y revisión estática del NPC; no probé en Astra. Pendiente validar las dos facciones, item lleno/reintento, acceso y recompensa única, además del diálogo de cookie, consumo y logro. Esto no valida los cofres, puertas ni el recorrido físico del Djinn War.
+
+Referencias: [Djinn War Efreet 8.60](https://tibia-wiki.com/8.60/en/quests/The_Djinn_War_Efreet_Faction), [Djinn War Marid 8.60](https://tibia-wiki.com/8.60/en/quests/The_Djinn_War_Marid_Faction), [What a Foolish Quest 8.60](https://tibia-wiki.com/8.60/en/quests/What_a_Foolish_Quest); scripts Alkuriuis y `items.xml` Mateuz/fuente.

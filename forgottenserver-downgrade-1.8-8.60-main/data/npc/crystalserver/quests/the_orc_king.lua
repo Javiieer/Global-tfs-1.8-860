@@ -94,6 +94,11 @@ local function creatureSayCallback(npc, creature, type, message)
 		-- Mission 3 - Orc Fortress
 	elseif npcHandler:getTopic(playerId) == 1 then
 		if MsgContains(message, "malor") then
+			if not player:addItem(3231, 1, false) then
+				npcHandler:say("Make room for the gemmed lamp and say Malor again.", npc, creature)
+				return true
+			end
+
 			if efreet == 1 then
 				player:setStorageValue(Storage.Quest.U7_4.DjinnWar.EfreetFaction.DoorToLamp, 1)
 			elseif marid == 1 then
@@ -101,7 +106,6 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 
 			player:setStorageValue(Storage.Quest.U7_4.DjinnWar.RecievedLamp, 1)
-			player:addItem(3231, 1)
 			npcHandler:say("I was waiting for this day! Take the lamp and let Malor feel my wrath!", npc, creature)
 		else
 			npcHandler:say("I don't know your enemy, paleskin! Begone!", npc, creature)
