@@ -752,3 +752,12 @@ Se quitó el alias `join`: en la guía y el source clásico la admisión se inic
 **Estado:** cotejo estático/adaptación del handoff de Dorian. Astra pendiente; la cadena completa, sus NPCs de apoyo, mapa, consumos y recompensa de puerta aún requieren recorrido normal antes de declarar la quest completa.
 
 Referencia: [The Thieves Guild Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Thieves_Guild_Quest).
+
+
+### NPCs auxiliares: Herbert y Snake Eye; Theodore Loveless
+
+Se cotejaron por separado los handoffs restantes alrededor de Dorian y el NPC que recibe el cigar de Bozo. **Herbert** solo ofrece la carta para Mission 06 activa; solicita 1,000 gp y entrega `letter to Chantalle` (source `8768` → Mateuz `7940`). **Snake Eye** conserva el avance de Mission 04 de 1 a 2 al preguntar `documents` y remite a Ahmet; su rama separada de Travelling Trader queda fuera de este cotejo. **Theodore Loveless** consume un Cigar al confirmar `yes` en la misión de Bozo, establece la storage de Cigar y reproduce el efecto; el item mapea de `7499` a `141` por nombre.
+
+**Estado:** revisión estática de handoffs NPC; Astra pendiente. Esto no cierra The Thieves Guild ni What a Foolish Quest: faltan los recorridos conectados, objetos/acciones de mapa y las verificaciones de Bozo/Chantalle.
+
+Referencias: [The Thieves Guild Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Thieves_Guild_Quest), [What a Foolish Quest 8.60](https://tibia-wiki.com/8.60/en/quests/What_a_Foolish_Quest).
