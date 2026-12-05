@@ -93,18 +93,40 @@ local function creatureSayCallback(npc, creature, type, message)
 		elseif mission == 3 then
 			npcHandler:say("I have already sent support to our allies in Farmine. Thank you for helping them.", npc, creature)
 		end
-	elseif MsgContains(message, "flatter") and questline == 14 and mission == 1 and npcHandler:getTopic(playerId) == 10 then
-		npcHandler:say("Indeed, indeed. Without the help of Thais, our allies stand no chance! Well, I'll send some money to support their cause.", npc, creature)
+	elseif (MsgContains(message, "flatter") or MsgContains(message, "impress") or MsgContains(message, "reason"))
+		and questline == 14
+		and mission == 1
+		and npcHandler:getTopic(playerId) == 10
+	then
+		if MsgContains(message, "flatter") then
+			npcHandler:say("Indeed, indeed. Without the help of Thais, our allies stand no chance! Well, I'll send some money to support their cause.", npc, creature)
+		elseif MsgContains(message, "impress") then
+			npcHandler:say("Well, the things you tell me about the usefulness of this mine seem a bit exaggerated. Admittedly, it would be a shame though if we weren't participating in gaining all those treasures. I'll send some help to our allies.", npc, creature)
+		else
+			npcHandler:say("Admittedly, we made some promises. My honour obliges me to fulfil these promises even if I'm not convinced that this is a good idea.", npc, creature)
+		end
 		player:setStorageValue(TheNewFrontier.Mission05.KingTibianus, 3)
+		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 6 then
 		if questline == 14 and mission == 2 and player:removeItem(10009, 1) then
 			npcHandler:say("Ah, I vaguely remember that our little allies were eager to build some base. So speak up, what do you want?", npc, creature)
 			player:setStorageValue(TheNewFrontier.Mission05.KingTibianus, 1)
 			npcHandler:setTopic(playerId, 10)
 		end
-	elseif questline == 14 and mission == 1 then
-		npcHandler:say("I don't think that's a very convincing argument. I have nothing more to say about {farmine}.", npc, creature)
+	elseif (MsgContains(message, "plea") or MsgContains(message, "threaten") or MsgContains(message, "bluff"))
+		and questline == 14
+		and mission == 1
+		and npcHandler:getTopic(playerId) == 10
+	then
+		if MsgContains(message, "plea") then
+			npcHandler:say("I'm sorry but I have obligations to my people. I cannot spend money needed here to finance some shaky project.", npc, creature)
+		elseif MsgContains(message, "threaten") then
+			npcHandler:say("How dare you? I'm the sovereign of a vast realm. I don't bow to any threats! Out of my eyes before I have you executed to make an example!", npc, creature)
+		else
+			npcHandler:say("You must take me for a fool. We have our eyes and ears everywhere and we are well aware that you are lying to us! Get out of my sight!", npc, creature)
+		end
 		player:setStorageValue(TheNewFrontier.Mission05.KingTibianus, 2)
+		npcHandler:setTopic(playerId, 0)
 	end
 
 	return true

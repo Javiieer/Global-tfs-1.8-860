@@ -1523,3 +1523,11 @@ Se cotejaron Timothy Alkuriuis, Timothy Mateuz, Wyrdin, ambos catálogos y la gu
 **Estado:** corrección estática y correspondencia de item confirmadas; falta Astra para probar inventario lleno, reintento, entrega persistente, consumo en Wyrdin, pago de 500 gp y handoff a Palimuth. No se declara completa la cadena Way to Yalahar.
 
 Referencia histórica: [The New Frontier Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest). Código verificado: source `data/npc/scripts/Timothy.lua` y `data/npc/scripts/Wyrdin.lua`; Mateuz `data/npc/crystalserver/quests/timothy.lua` y `data/npc/crystalserver/shops/buy/wyrdin.lua`; catálogos `data/items/items.xml` de ambos packs.
+
+### King Tibianus: negociación de Farmine (Mission 05)
+
+La transcripción 8.60 muestra tres respuestas que dan apoyo: `flatter`, `impress` y `reason`; `plea`, `threaten` y `bluff` aparecen como fallos que requieren disculpa. Mateuz aceptaba únicamente `flatter` y, por una rama final demasiado amplia, cualquier mensaje durante la misión podía mandar al estado de fracaso. Ahora los tres argumentos correctos concluyen con el estado 3 y reinician el topic; los otros tres solo provocan estado 2 dentro del topic de negociación activo. La recuperación existente exige confirmar y consume Flask of Crown Polisher 10009 antes de reintentar. La rama independiente de Fan Club Membership Card no se modificó.
+
+**Estado:** adaptación estática de las respuestas y del gate de fallo; Astra pendiente para probar los seis argumentos, frases ajenas al diálogo, recompensa de disculpa, storage y reporte a Ongulf. Mission 05 no se declara concluida: faltan pruebas de todos los NPCs y del contador de seis apoyos.
+
+Referencia: [The New Frontier Quest 8.60, Mission 05 — King Tibianus](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest). Item de recuperación confirmado en `data/items/items.xml`: 10009 `flask of crown polisher`.
