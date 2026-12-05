@@ -1461,3 +1461,10 @@ La guía 8.60 permite hablar primero con Umar o Ubaid y volver a la otra fortale
 **Estado:** adaptación estática; falta Astra para ambos órdenes, atajo, capacidad, storages, persistencia, bloqueo por facción y no repetición. Detalle: `to-appease-the-mighty-review.md`.
 
 Referencias: [To Appease the Mighty 8.60](https://tibia-wiki.com/8.60/en/quests/To_Appease_the_Mighty_Quest), [transcripción histórica de `peace`/`appeasement`](https://tibia.fandom.com/wiki/To_Appease_the_Mighty_Quest).
+
+
+### Eclesius: Mission 2 research checkpoint — Walking on Clouds
+
+La guía 8.60 establece el orden: aceptar misión, entregar Sandals, usarlas en el caldero grande del laboratorio, en el cadáver fresco de un Skunk y después en una fragancia; se citan blueberry, bread y white flower. Recompensa final: 500 gp y 2,000 XP. Se cotejaron en el catálogo Mateuz Sandals 3551, Eclesius’ sandals 9131, caldero 2004–2011, cadáver Skunk 6035, blueberry 3588 y arbustos 3699–3700, bread 3600 y white flower 3656.
+
+**Investigación estática; código y Astra pendientes.** No se registró el objeto/trigger exacto del caldero del laboratorio en el OTBM activo; no se amplió la acción a cualquier caldero. Las tareas diarias y Misiones 3–6 siguen pendientes. Ver `eclesius-hat-mission-review.md`. Referencia: [Scatterbrained Sorcerer 8.60, Mission 2](https://tibia-wiki.com/8.60/en/quests/The_Scatterbrained_Sorcerer_Quest).

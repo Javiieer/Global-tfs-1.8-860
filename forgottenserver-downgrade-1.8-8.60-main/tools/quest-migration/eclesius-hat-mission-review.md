@@ -14,3 +14,11 @@ The final handoff consumes the Hat for Eclesius before awarding 1,000 gp and 2,0
 
 - [The Scatterbrained Sorcerer Quest, 8.60](https://tibia-wiki.com/8.60/en/quests/The_Scatterbrained_Sorcerer_Quest)
 - [Hat for Eclesius (Dark), historical item record](https://tibia.fandom.com/wiki/Hat_for_Eclesius_%28Dark%29)
+
+## Mission 2 research checkpoint — Walking on Clouds
+
+The 8.60 guide confirms the next mission requires accepting the task, handing Eclesius one normal pair of Sandals, using the marked pair on the large cauldron in his lab, using it on a fresh dead Skunk, then using it on a pleasant-smelling target. The guide names blueberries, bread and white flower in its dialogue and gives 500 gp plus 2,000 experience on final handoff. The target Mateuz catalog has Sandals 3551, Eclesius' sandals 9131, large cauldron 2004–2011, Skunk corpse 6035, blueberry 3588 / bushes 3699–3700, bread 3600 and white flower 3656.
+
+**No Mission 2 code was added in this checkpoint.** The active map trigger/position for the lab cauldron and exact relevant use targets still need to be identified against the active OTBM. A global `use sandals on any cauldron` registration would broaden the historical mechanic without evidence. Find the map-bound targets first, then implement the NPC stage transitions and item-use actions together. This is research evidence only, not a functional quest completion or Astra test.
+
+Reference: [The Scatterbrained Sorcerer Quest, 8.60, Mission 2](https://tibia-wiki.com/8.60/en/quests/The_Scatterbrained_Sorcerer_Quest).
