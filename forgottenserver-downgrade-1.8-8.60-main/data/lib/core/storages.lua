@@ -26,6 +26,8 @@ PlayerStorageKeys = {
     isleOfEvilKingReward = 45110,
     -- Isle of Evil 8.50: staged NPC mission progress.
     isleOfEvilQuestline = 100159,
+    -- Isle of Evil 8.50: Scutty's Carrion Worm task, independent of Rapanaio's stages.
+    isleOfEvilWorms = 100160,
     delayWallMirror = 30021,
     madSheepSummon = 30023,
     crateUsable = 30024,

@@ -29,6 +29,8 @@ local isleOfEvilStorage = PlayerStorageKeys.isleOfEvilQuestline
 local item = {
 	MechanicalFishingRod = 9306,
 	MechanicalFish = 9307,
+	MachineCrate = 9390,
+	NauticalMap = 9308,
 	Vial = 2874,
 }
 
@@ -86,7 +88,13 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("Now I need one vial of fruit juice to keep the invention going.", npc, creature)
 			npcHandler:setTopic(playerId, 74)
 		elseif stage == 5 then
-			npcHandler:say("The next part requires a high-quality steam machine. Speak to Scutty about his machine; he may ask you to help with an experiment.", npc, creature)
+			npcHandler:say("Did Scutty give you the high-quality steam machine?", npc, creature)
+			npcHandler:setTopic(playerId, 75)
+		elseif stage == 6 then
+			npcHandler:say("We cannot safely reach the Isle without a nautical map. Find the Explorer's Society map at its northern outpost and bring it to me.", npc, creature)
+			npcHandler:setTopic(playerId, 76)
+		elseif stage == 7 then
+			npcHandler:say("The map is ready. Meet me aboard my ship when you are prepared for the dangerous voyage.", npc, creature)
 		else
 			npcHandler:say("We must continue our work on the Isle of Evil. Ask me again when you are ready for the next mission.", npc, creature)
 		end
@@ -132,6 +140,30 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("Excellent. The next mission requires a steam machine from Scutty.", npc, creature)
 		else
 			npcHandler:say("Return when you have the fruit juice.", npc, creature)
+		end
+		npcHandler:setTopic(playerId, 0)
+	elseif npcHandler:getTopic(playerId) == 75 then
+		if MsgContains(message, "yes") then
+			if stage ~= 5 or not player:removeItem(item.MachineCrate, 1) then
+				npcHandler:say("I need the machine crate Scutty was to lend us. Bring it when you have completed his experiment.", npc, creature)
+				return true
+			end
+			player:setStorageValue(isleOfEvilStorage, 6)
+			npcHandler:say("Excellent. Now we need a nautical map of the reefs around the isle. Ask me about your mission when you have found it.", npc, creature)
+		else
+			npcHandler:say("Speak to Scutty and complete his worm experiment first.", npc, creature)
+		end
+		npcHandler:setTopic(playerId, 0)
+	elseif npcHandler:getTopic(playerId) == 76 then
+		if MsgContains(message, "yes") then
+			if stage ~= 6 or not player:removeItem(item.NauticalMap, 1) then
+				npcHandler:say("I cannot depart without the Nautical Map. Bring it to me when you find it.", npc, creature)
+				return true
+			end
+			player:setStorageValue(isleOfEvilStorage, 7)
+			npcHandler:say("Good, the chart shows the safe passage. Meet me aboard my ship when you are ready to depart.", npc, creature)
+		else
+			npcHandler:say("Find the Nautical Map at the northern Explorer's Society outpost first.", npc, creature)
 		end
 		npcHandler:setTopic(playerId, 0)
 	end

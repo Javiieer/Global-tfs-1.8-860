@@ -1268,3 +1268,13 @@ De 393 filas fuente: 225 revisiones estáticas, 65 parciales, 100 sin misión 8.
 - Used Mateuz item definitions: Mechanical Fishing Rod 9306, Mechanical Fish 9307, Nail 953, vial 2874. Filled vial types use `FLUID_RUM` and `FLUID_FRUITJUICE` from Mateuz `src/const.h`; the old Alkuriuis item/storage numbers were not copied.
 - **Still not complete:** optional book room and its map action, mechanical fishing/nail-bait behavior, Scutty and the steam-machine/hammer sequence, Nautical Map and Mortimer, boat entry/travel, Isle route/boss rewards and Astra. These remain open pending map selector/reward review.
 - Reference: [The Isle of Evil Quest, 8.60 guide](https://tibia-wiki.com/8.60/en/quests/The_Isle_of_Evil_Quest). Static review only; no Astra session or server build was run.
+
+
+### Rapanaio / Scutty: Isle of Evil machine and map handoffs (8.50) — static adaptation (2026-12-05)
+
+- Extended Rapanaio's staged NPC dialogue: after the fruit-juice handoff, the player must retrieve Scutty's Machine Crate and explicitly deliver it before the map mission is offered; the Nautical Map is then consumed only at the matching mission stage. Mateuz item IDs 9390 and 9308 were confirmed by name in `data/items/items.xml`.
+- Replaced Scutty's empty service dialogue with a stage-gated experiment offer, retry-safe Worm Punisher delivery (Mateuz item 9234), instructions for six Carrion Worms, and a one-time Machine Crate handoff (Mateuz item 9390) after the task completion state is present. The separate `isleOfEvilWorms` storage prevents the worm counter from overwriting Rapanaio's mission stage.
+- The historical 8.60 guide specifies heating the hammer for ten seconds, hitting six Carrion Worms, and paying 500 gp/restarting after striking a tame drilling worm. The Alkuriuis `hammer.lua` only converts the hammer on crucible use and kills any target named `Rotworm`; it does not implement those historical rules. No equivalent Mateuz use-action is present, so the six-hit completion state cannot yet be reached through normal play. That action and the 500-gp failure/retry path remain open; no synthetic storage shortcut was added.
+- The `Mortimer` chest/map action, optional book-room access, boat progression, Isle route/rewards and Astra validation also remain pending. These edits do not complete Isle of Evil.
+
+Reference: [The Isle of Evil Quest, 8.60 guide](https://tibia-wiki.com/8.60/en/quests/The_Isle_of_Evil_Quest). Mateuz catalog references: `items.xml` IDs 9234 (Worm Punisher), 9390 (Machine Crate), and 9308 (Nautical Map). Static review only; Astra and server build were not run.
