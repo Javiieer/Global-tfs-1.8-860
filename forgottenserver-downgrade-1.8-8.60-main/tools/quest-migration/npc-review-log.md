@@ -1062,3 +1062,29 @@ Recuento de las 393 filas tras este lote: 211 estáticas, 27 parciales, 60 sin a
 Referencias históricas: [Rottin Wood and the Married Men (8.70)](https://tibia.gg/en/wiki/rottin-wood-and-the-married-men), [Pukosch (9.8)](https://tibiawiki.com.br/wiki/Pukosch), [Their Master’s Voice (9.10)](https://tibia.gg/en/wiki/their-masters-voice-world-change), [Sandomo (10.30)](https://tibia.gg/en/wiki/sandomo), [Knight Outfits 8.60](https://tibia-wiki.com/8.60/en/quests/Knight_Outfits_Quest).
 
 Sin ejecución Astra ni cambios de mapa. Conteo desde las 393 filas: 213 estáticas, 28 parciales, 66 fuera de alcance/no quest, 83 pendientes, 2 integrales pendientes y 1 sin XML.
+
+
+### 2026-12-05: lote T–U (revisión estática)
+
+| NPC | Resultado | Estado |
+|---|---|---|
+| Tamerin | In Service of Yalahar: recuperación de misión y almacenamiento de stages comparados; quedan ítems/rutas. | Estático parcial por handler; Astra pendiente. |
+| Tamoril | Su diálogo pertenece a First Dragon, añadido en 11.02/11.03. El mapa QA todavía tiene un spawn. | Fuera de 8.60; registrar como NPC a retirar en futura revisión con respaldo del mapa. |
+| Tereban | A Father’s Burden (8.60), ocho handoffs de componentes y reporte final. | Parcial: revisar cada ID, cantidad, XP, Old Cape y oro contra fuente. |
+| Telas | New Frontier Mission 05: gate y storage BribeTelas revisados. | Parcial hasta cotejar keywords y resultado de toda la negociación. |
+| Tehlim | Beregar Royal Rescue, transición a stage 4 revisada. | Parcial hasta confirmar ID/consumo de item y cierre con Rehon. |
+| The Beggar King | Rama de Dark Trails/Oramond posterior a 8.60; sin spawn QA. | Fuera de alcance; no se tocó mapa. |
+| The First Dragon | Quest NPC añadida en 11.02/11.03; sin spawn QA. | Fuera de alcance. |
+| The Orc King | Handler mezcla Djinn War Mission 03 con What a Foolish Quest. | Parcial; revisar exclusividad de facción, recompensa y ramas compartidas. |
+| The Queen of the Banshees | Un NPC comparte Queen of the Banshees, Explorer Society y Wizard Outfit. | Parcial; auditar gates, regalos y ramas modernas además del trabajo previo de sellos. |
+| Tim / Walter, The Guard | Handoffs individuales Inquisition Mission 01, flags de guardia y contador comparados. | Estático; probar entrevistas/conteo conjuntos en Astra. |
+| Timothy | Inicio de la cadena Way to Yalahar con transición Questline 1→2 y entrega de objeto. | Estático; confirmar item y acceso en Astra. |
+| Uncle | AVIN Secret Service (misiones 01–07) y trades relacionados. | Parcial por cadena multi-misión; revisar cada consumo, bribe y stage. |
+| Ubaid / Umar | Facciones Efreet/Marid y tratado To Appease the Mighty comparten handlers. | Parcial hasta verificar puertas mutuamente excluyentes, saludos, tratado y premio. |
+| Uzon | Postman Mission 01 report y varios viajes. | Parcial; validar stage, destino/costo y gates por separado. |
+
+Referencias: [A Father’s Burden 8.60](https://tibia-wiki.com/8.60/en/quests/A_Fathers_Burden_Quest), [New Frontier 8.60](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest), [Inquisition 8.60](https://tibia-wiki.com/8.60/en/quests/The_Inquisition_Quest), [Queen of the Banshees 8.60](https://tibia-wiki.com/8.60/en/quests/The_Queen_of_the_Banshees_Quest), [First Dragon update 11.03](https://tibia.gg/en/wiki/update-11-03-4246).
+
+No se ejecutó Astra ni se modificó mapa. Tamoril es el primer hallazgo de este lote que confirma una presencia fuera de versión en el mapa QA; queda como acción de mapeo respaldada pendiente, no como spawn borrado.
+
+Conteo desde las 393 filas: 217 estáticas, 37 parciales, 69 sin alcance 8.60/no quest, 67 pendientes, 2 integrales pendientes y 1 sin XML.
