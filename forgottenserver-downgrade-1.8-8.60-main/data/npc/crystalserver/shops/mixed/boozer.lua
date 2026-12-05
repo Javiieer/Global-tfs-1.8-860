@@ -25,6 +25,8 @@ npcConfig.flags = {
 
 local keywordHandler = KeywordHandler:new()
 local npcHandler = NpcHandler:new(keywordHandler)
+local questStorage = PlayerStorageKeys.ultimateBoozeQuest
+local defaultTibiaTalesStorage = Storage.Quest.U8_1.TibiaTales.DefaultStart
 
 npcType.onThink = function(npc, interval)
 	npcHandler:onThink(npc, interval)
@@ -59,22 +61,58 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 
 	if MsgContains(message, "mission") then
-		if player:getStorageValue(Storage.Quest.U8_1.TibiaTales.UltimateBoozeQuest) == 2 and player:removeItem(136, 1) then
-			player:setStorageValue(Storage.Quest.U8_1.TibiaTales.UltimateBoozeQuest, 3)
+		local progress = player:getStorageValue(questStorage)
+		if progress == 2 then
+			if player:getItemCount(136) < 1 then
+				npcHandler:say("I still need the special dwarvish brown ale. Bring me the filled beer bottle from Kazordoon.", npc, creature)
+				return true
+			end
+
+			local shovel = player:addItem(5710, 1, false)
+			if not shovel then
+				npcHandler:say("Make room for the light shovel and the platinum coins, then ask me about the mission again.", npc, creature)
+				return true
+			end
+
+			local coins = player:addItem(3035, 10, false)
+			if not coins then
+				shovel:remove()
+				npcHandler:say("Make room for the light shovel and the platinum coins, then ask me about the mission again.", npc, creature)
+				return true
+			end
+
+			if not player:removeItem(136, 1) then
+				coins:remove()
+				shovel:remove()
+				npcHandler:say("I still need the special dwarvish brown ale. Bring me the filled beer bottle from Kazordoon.", npc, creature)
+				return true
+			end
+
+			player:setStorageValue(questStorage, 3)
 			npcHandler:setTopic(playerId, 0)
-			player:addItem(5710, 1)
-			player:addItem(3035, 10)
 			player:addExperience(100, true)
 			npcHandler:say("Yessss! Now I only need to build my own small brewery, figure out the secret recipe, duplicate the dwarvish brew and BANG I'll be back in business! Here take this as a reward.", npc, creature)
-		elseif player:getStorageValue(Storage.Quest.U8_1.TibiaTales.UltimateBoozeQuest) < 1 then
+		elseif progress < 1 then
 			npcHandler:setTopic(playerId, 1)
 			npcHandler:say("Shush!! I don't want everybody to know what I am up to. Listen, things are not going too well, I need a new attraction. Do you want to help me?", npc, creature)
+		elseif progress == 1 then
+			npcHandler:setTopic(playerId, 0)
+			npcHandler:say("Take the empty beer bottle to the brewery in Kazordoon, fill it with their special brown ale, and bring it back to me.", npc, creature)
+		else
+			npcHandler:setTopic(playerId, 0)
+			npcHandler:say("Thanks again for the dwarvish brown ale. I am busy with my new brewery now.", npc, creature)
 		end
 	elseif MsgContains(message, "yes") then
-		if npcHandler:getTopic(playerId) == 1 then
-			player:setStorageValue(Storage.Quest.U8_1.TibiaTales.DefaultStart, 1)
-			player:setStorageValue(Storage.Quest.U8_1.TibiaTales.UltimateBoozeQuest, 1)
-			player:addItem(138, 1)
+		if npcHandler:getTopic(playerId) == 1 and player:getStorageValue(questStorage) < 1 then
+			if not player:addItem(138, 1, false) then
+				npcHandler:setTopic(playerId, 0)
+				npcHandler:say("Make room for the empty beer bottle, then ask me about the mission again.", npc, creature)
+				return true
+			end
+
+			player:setStorageValue(defaultTibiaTalesStorage, 1)
+			player:setStorageValue(questStorage, 1)
+			npcHandler:setTopic(playerId, 0)
 			npcHandler:say("Good! Listen closely. Take this bottle and go to Kazordoon. I need a sample of their very special brown ale. You may find a cask in their brewery. Come back as soon as you got it.", npc, creature)
 		end
 	end

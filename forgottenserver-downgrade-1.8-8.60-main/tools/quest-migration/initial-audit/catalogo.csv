@@ -71,7 +71,7 @@ The Queen of the Banshees,50013,7,Carlin,53,quest/Carlin/the queen of the banshe
 The Shattered Isles,12700,8,,1,quests/the sharttered isles/energyBarrier.lua | quests/the sharttered isles/teleport.lua,sin implementar en esta migracion,https://www.tibiawiki.com.br/wiki/Quests,pendiente
 The Thieves Guild,12501,8,Tibia,3,quest/Tibia/the thieves guild/climbingVine.lua | quest/Tibia/the thieves guild/dwarfDisguiseKit.lua | quest/Tibia/the thieves guild/fishnapping.lua | quest/Tibia/the thieves guild/fishnappingDoor.lua | quest/Tibia/the thieves guild/fishnappingKey.lua | quest/Tibia/the thieves guild/note.lua | quests/Thieves Guild Quest/nomad.lua,sin implementar en esta migracion,https://www.tibiawiki.com.br/wiki/Quests,pendiente
 The Travelling Trader Quest,51201,7,Tibia,1,quest/Tibia/the travelling trader/outlawcampdoor.lua,sin implementar en esta migracion,https://www.tibiawiki.com.br/wiki/Quests,pendiente
-The Ultimate Booze,,,Kazordoon,0,quest/Kazordoon/The Ultimate Booze/UltimateBoozebeerBottle.lua,sin implementar en esta migracion,https://www.tibiawiki.com.br/wiki/Quests,pendiente
+The Ultimate Booze,,,Kazordoon,0,quest/Kazordoon/The Ultimate Booze/UltimateBoozebeerBottle.lua,"adaptada estáticamente: NPC Boozer + acción de botella y premio; recorrido Astra pendiente",https://tibia.gg/en/wiki/the-ultimate-booze-quest,adaptación estática
 The Ultimate Challenges,50140,3,,0,,sin implementar en esta migracion,https://www.tibiawiki.com.br/wiki/Quests,pendiente
 The White Raven Monastery,50200,2,,0,,sin implementar en esta migracion,https://www.tibiawiki.com.br/wiki/Quests,pendiente
 Tibia Tales,12650,8,,0,,sin implementar en esta migracion,https://www.tibiawiki.com.br/wiki/Quests,pendiente

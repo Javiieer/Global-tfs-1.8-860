@@ -18,6 +18,8 @@ PlayerStorageKeys = {
     towerDefenceDoor = 54890,
     -- Classic Killing in the Name Of sign-up flag (legacy JOIN_STOR, verified against the Alkuriuis quest library).
     killingInTheNameOfJoin = 100157,
+    -- Classic Tibia Tales: The Ultimate Booze Quest (8.10).
+    ultimateBoozeQuest = 100158,
     delayWallMirror = 30021,
     madSheepSummon = 30023,
     crateUsable = 30024,

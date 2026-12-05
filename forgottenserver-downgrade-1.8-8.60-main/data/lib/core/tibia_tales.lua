@@ -30,6 +30,17 @@ function TibiaTales.registerQuest()
 				},
 			},
 			{
+				name = "The Ultimate Booze Quest",
+				storageId = PlayerStorageKeys.ultimateBoozeQuest,
+				startValue = 1,
+				endValue = 3,
+				description = {
+					"Boozer in Venore asked you to bring him a sample of the special dwarvish brown ale from Kazordoon.",
+					"You filled the empty beer bottle with dwarvish brown ale. Bring it back to Boozer.",
+					"You helped Boozer obtain the dwarvish brown ale and received his reward.",
+				},
+			},
+			{
 				name = "Password from Thanita",
 				storageId = PlayerStorageKeys.towerDefence,
 				startValue = 4,
