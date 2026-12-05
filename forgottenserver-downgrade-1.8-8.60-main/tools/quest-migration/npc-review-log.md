@@ -822,6 +822,10 @@ Ambas cadenas pertenecen al corte 8.60 (An Uneasy Alliance, Update 8.54). El han
 
 **Corrección estática de recompensa (2026-12-05).** En el estado `AnUneasyAlliance.Questline == 4`, Curos avanzaba directamente a 5 y llamaba `addItem(10217)` sin comprobar si el Tome of Knowledge cabía; con inventario lleno podía perderse la recompensa y quedar bloqueada la repetición del diálogo. Ahora primero crea y entrega el tomo con `addItemEx`; si falla, elimina el objeto temporal, conserva el stage 4 y permite reintentar tras hacer espacio. La storage solo avanza después de entregar el tomo. El ID 10217 coincide con el nombre del reward de Mateuz y corresponde por nombre al source Alkuriuis 11134. No resuelve los setters de `QuestDoor`/stage 4 ni valida los mecanismos en Astra.
 
+**Diálogo de Days of Doom (2026-12-05).** La guía 8.60 detalla el orden `mission` → `prove` → `test`; Mateuz pedía `mission` y luego saltaba directamente a `test`. Restauré el paso `prove`, su respuesta de transición y el topic separado; `test` ahora solo inicia el examen si el jugador mantiene Questline 16 y está en el topic correcto. La finalización del combate, acceso al ring y avance post-combate siguen sin probarse porque no se halló el evento de mapa que completa el examen. Esto no cierra Days of Doom ni An Uneasy Alliance.
+
+Referencia: [The New Frontier Quest 8.60, Mission 06](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest).
+
 **Estado actualizado:** parcial; handoff del tomo recuperable está adaptado estáticamente; triggers de mapa, progresión de las dos quests y recorrido Astra siguen pendientes.
 
 Referencias: [The New Frontier Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest), [An Uneasy Alliance Quest 8.60](https://tibia-wiki.com/8.60/en/quests/An_Uneasy_Alliance).

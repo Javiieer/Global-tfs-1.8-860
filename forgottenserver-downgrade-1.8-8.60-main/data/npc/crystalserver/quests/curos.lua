@@ -57,7 +57,7 @@ local function creatureSayCallback(npc, creature, type, message)
 
 	if MsgContains(message, "mission") then
 		if player:getStorageValue(TheNewFrontier.Questline) == 16 then
-			npcHandler:say("You come here to ask us to spare your people? This land has no tolerance for the weak, we have it neither. If you want us to consider you as useful for us, you'll have to prove it in a {test} of strength and courage. ", npc, creature)
+			npcHandler:say("You come here to ask us to spare your people? This land has no tolerance for the weak, we have it neither. If you want us to consider you as useful for us, you'll have to {prove} yourself.", npc, creature)
 			npcHandler:setTopic(playerId, 1)
 		elseif player:getStorageValue(TheNewFrontier.Questline) == 18 then
 			npcHandler:say({
@@ -108,8 +108,13 @@ local function creatureSayCallback(npc, creature, type, message)
 			}, npc, creature)
 			player:setStorageValue(AnUneasyAlliance.Questline, 5)
 		end
+	elseif MsgContains(message, "prove") then
+		if player:getStorageValue(TheNewFrontier.Questline) == 16 and npcHandler:getTopic(playerId) == 1 then
+			npcHandler:say("Strength and courage might gain you our respect. Time will tell if you have the honour to earn our trust. Ask me about the {test} when you are ready.", npc, creature)
+			npcHandler:setTopic(playerId, 2)
+		end
 	elseif MsgContains(message, "test") then
-		if npcHandler:getTopic(playerId) == 1 then
+		if player:getStorageValue(TheNewFrontier.Questline) == 16 and npcHandler:getTopic(playerId) == 2 then
 			npcHandler:say({
 				"First we will test your strength and endurance. You'll have to face one of the most experienced Mooh'Tah masters. As you don't stand a chance to beat such an opponent, your test will be simply to survive. ...",
 				"Face him in a battle and survive for two minutes. If you do, we will be willing to assume that your are prepared for the life in these lands. Enter the ring of battle, close to my quarter. Return to me after you have passed this test.",
