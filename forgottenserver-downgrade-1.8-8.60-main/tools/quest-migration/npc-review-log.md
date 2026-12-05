@@ -1347,3 +1347,12 @@ Reference: [The New Frontier Quest 8.60, Mission 05](https://tibia-wiki.com/8.60
 - This corrects only the reported response on an already-successful branch. The full six-NPC negotiation matrix, rejection/gift recovery, mission report and Astra remain unverified.
 
 Reference: [The New Frontier Quest 8.60, Mission 05 — Leeland dialogue](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest). Static code/guide review only; no server build or Astra execution.
+
+
+### Mortimer: duplicate Mission 05 supporter removed from noncanonical NPC (8.54) — static correction (2026-12-05)
+
+- The Alkuriuis source duplicates the same Farmine-support conversation in both `Mortimer.lua` and `Angus.lua`, using the Explorer Society support flag. The 8.60 quest guide names **Angus** at the Port Hope Explorer Society as the supporter; it does not list Mortimer as a seventh supporter. Mateuz had copied Angus's `Mission05.Angus` branches into Mortimer, allowing the same quest flag and dialogue at both NPCs.
+- Removed only the Farmine/Angus conversation, `topic 35` bribe retry, and wrong-word state mutation from Mortimer. The actual Angus implementation remains intact in `shops/mixed/angus.lua`; Mortimer's separate Explorer Society join/missions, trades and rewards remain untouched.
+- This is a scope correction for the named 8.60 NPC flow, based on the six-supporter requirement in the historical guide. Verify the canonical Angus route, Mission 05 count and Mortimer's remaining Explorer Society branches in Astra before marking either chain complete.
+
+Reference: [The New Frontier Quest 8.60, Mission 05 supporter list](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest). Static source/guide review only; no build or Astra run.
