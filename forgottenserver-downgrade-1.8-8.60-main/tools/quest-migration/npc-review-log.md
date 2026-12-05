@@ -1020,3 +1020,25 @@ Recuento recalculado directamente desde las 393 filas: 197 estáticas, 24 parcia
 Referencias: [Oriental Outfits 8.60](https://tibia-wiki.com/8.60/en/quests/Oriental_Outfits_Quest), [The New Frontier 8.60](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest), [Wrath of the Emperor 8.60](https://tibia-wiki.com/8.60/en/quests/Wrath_of_the_Emperor_Quest), [Hot Cuisine 8.60](https://tibia-wiki.com/8.60/en/quests/Hot_Cuisine_Quest), [Bigfoot’s Burden 9.60](https://tibia-wiki.com/live/en/quests/Bigfoots_Burden_Quest).
 
 El triage sigue siendo estático: no hubo recorrido Astra ni cambios de mapa. Los cinco handlers fuera de 8.60 se mantienen aislados y sin spawn confirmado; no se borraron automáticamente.
+
+
+### 2026-12-05: lote K–L (revisión estática)
+
+| NPC | Resultado | Estado |
+|---|---|---|
+| Karith | Searoutes: contador de cinco ciudades únicas y ocho rutas clásicas cotejados; no aparece Travora en el target. | Estático; verificar ofertas, contador, tarifas y viajes en Astra. |
+| Karl | AVIN Mission 03: barril de cerveza se mapea de source 7706 a Mateuz 404; ambos catálogo dicen barrel of beer. | Estático; probar entrega/consumo y retorno. |
+| Kawill | Solo otorga Spark of the Phoenix blessing flag; no contiene misión u objetivo de quest. | No aplica a migración de misiones; conservar como servicio clásico. |
+| Kazzan | To Appease the Mighty está en alcance (Update 8.1), pero comparte handler con What a Foolish Quest. | Parcial; reconciliar ambos árboles completos y gates de facción. |
+| Klom Stonecutter | Handler de Dangerous Depths/Subterranean, posterior a 8.60; sin spawn QA. | Fuera de alcance; no borrar script/mapa automáticamente. |
+| Kulag, The Guard | Inquisition Mission 01 y avance guard/storage cotejados. | Estático; probar secuencia completa en Astra. |
+| Lazaran | Unnatural Selection (8.54) y New Frontier aparecen mezcladas con tareas repetibles de color, mushroom y hunt cuya fecha debe aislarse. | Parcial; portar solo las ramas demostradas 8.60. |
+| Leeland | New Frontier Mission 05, frase de negociación y resultado persistentemente almacenado cotejados. | Estático; probar aciertos/errores y retry. |
+| Legola | Hunter Outfit addon 2: consume Sniper Gloves y habilita addons; guía 8.60 confirma entrega a Legola o Elane. | Estático; Astra pendiente. |
+| Rabaz | An Interest in Botany: misión, acceso al almanaque, muestras y recompensa cotejados; item objetivo 11699 en Mateuz. | Estático; falta probar acciones del mapa y recuperación/recompensa. |
+| Rachel | First Mage Weapon: elige recompensa por vocación y marca concesión única. | Estático; probar cuatro vocaciones/capacidad en Astra. |
+| Rehon | Royal Rescue: entrega de Royal Seal, consumo y transición cotejados con fuente. | Estático; probar el objeto y estado en Astra. |
+
+Referencias históricas: [Searoutes / In Service of Yalahar 8.60](https://tibia-wiki.com/8.60/en/quests/In_Service_of_Yalahar_Quest), [Secret Service 8.60](https://tibia-wiki.com/8.60/en/quests/Secret_Service_Quest), [To Appease the Mighty 8.60](https://tibia-wiki.com/8.60/en/quests/To_Appease_the_Mighty_Quest), [Unnatural Selection 8.60](https://tibia-wiki.com/8.60/en/quests/Unnatural_Selection_Quest), [Hunter Outfits 8.60](https://tibia-wiki.com/8.60/en/quests/Hunter_Outfits_Quest), [An Interest in Botany 8.60](https://tibia-wiki.com/8.60/en/quests/An_Interest_In_Botany_Quest).
+
+Recuento de las 393 filas tras este lote: 211 estáticas, 27 parciales, 60 sin alcance 8.60/no quest, 92 pendientes, 2 integrales pendientes y 1 sin registro XML. Revisión estática únicamente; Astra no ejecutado, mapa sin modificar.
