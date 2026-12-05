@@ -24,3 +24,21 @@ Mateuz now advances storage `45215` from Mission 1 completion (3), through Missi
 **Static code/map adaptation; Astra pending.** Confirm each stage transition, corpse decay variants, each fragrance target, capacity rollback on the handoff, exact reward, repeat prevention and persistence in Astra. The five daily tasks and Missions 3-6 remain open. Static review and map parsing do not establish runtime functionality.
 
 Reference: [The Scatterbrained Sorcerer Quest, 8.60, Mission 2](https://tibia-wiki.com/8.60/en/quests/The_Scatterbrained_Sorcerer_Quest).
+
+## Full 8.60 NPC-chain inventory — migration still open
+
+The guide labels this as five daily tasks plus six missions. The source archive contains only `forgottenserver86/data/npc/scripts/Eclesius.lua`; that file only handles the Dark Hat handoff and does not implement the other missions or daily tasks. Treat it as a dialogue clue, not a complete source implementation. The target Mateuz NPC currently contains the assistant signup and M1/M2 handoffs; the action file covers M2 item transformations. This is a static inventory, not a claim that the chain is complete or runtime-tested.
+
+| 8.60 flow | Relevant NPCs / mechanics | Historical outcome | Migration status |
+|---|---|---|---|
+| Five repeatable daily tasks | Eclesius; sweep, crystal-ball polish, fish, attic bats (protect the white cat), prevent apocalypse/demon cage | Task-specific dialogue and rewards; daily availability | Not ported/reconciled. Inspect task tiles/items and exact cooldown/rewards before implementation. |
+| Mission 1 — A Hat for the Sane | Eclesius → Irmana → Eclesius; Dark Hat | 1,000 gp + 2,000 XP at handoff; assistant signup separately gives 100 XP | Static NPC/action adaptation present; Astra pending. |
+| Mission 2 — Walking on Clouds | Eclesius; Sandals → named sandals → cauldron → fresh Skunk corpse → fragrance | 500 gp + 2,000 XP | Static NPC/action/map adaptation present; Astra pending. |
+| Mission 3 — Love Potion / Dwelves | Eclesius → Frodo and several city NPCs → Eclesius; answer questions about Amarie and Grodrik, then three-lever encounter | 750 gp + 2,500 XP | Not ported; source archive has no implementation. Requires NPC/dialogue and map/lever review. |
+| Mission 4 — Books of Many Colours | Eclesius; six book-colour answers | 1,000 XP; guide allows immediate retry after a wrong solution | Not ported; book locations/colours and answer order need map/catalog review. |
+| Mission 5 — A Drink to Remember | Eclesius → Frodo → NPC trail → Xodet → Eclesius; recover the Formula for a Memory Potion | 500 gp + 1,000 XP | Not ported; source archive has no implementation. Verify every NPC handoff and formula item against Mateuz. |
+| Mission 6 — The Unhappy Frog | Eclesius → Queen Eloise → Bunny Bonecrusher → frog/counterspell/release plan → Eclesius; later frog at Alatar Lake | 750 gp + 2,000 XP for final reported completion | Not ported; source archive has no implementation. Requires costume, item checks, frog dialogue/actions, and map-route reconciliation. |
+
+Do not activate or claim these missing flows based on this inventory alone. The guide confirms scope and historical behavior; it does not establish that the installed Mateuz map has every corresponding NPC, object, lever, creature or route. Keep all runtime states “unverified” until Astra records normal-player evidence.
+
+Reference for all rows: [The Scatterbrained Sorcerer Quest, Tibia-Wiki 8.60](https://tibia-wiki.com/8.60/en/quests/The_Scatterbrained_Sorcerer_Quest), especially the task, Mission 3–6, reward and retry sections.

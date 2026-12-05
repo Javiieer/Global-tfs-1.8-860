@@ -1583,3 +1583,9 @@ La guía 8.60 muestra que, después de que Eclesius entrega la misión, el jugad
 **Estado:** adaptación estática de la rama NPC Hat for the Sane; Astra pendiente para entrada, selección, materiales, capacidad, persistencia/repetición y entrega final a Eclesius. Los servicios de Nobleman Outfit no se certifican aquí.
 
 Referencia: [The Scatterbrained Sorcerer Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Scatterbrained_Sorcerer_Quest), misión 1 y diálogo de Irmana. El item 9127 se cotejó en el catálogo Mateuz como Hat for Eclesius.
+
+### Eclesius: inventario completo de tareas y misiones NPC 8.60
+
+La página 8.60 define cinco tareas diarias y seis misiones. El RAR de Alkuriuis solo incluye `Eclesius.lua`, un stub del Hat for the Sane; no trae lógica para el resto de la cadena. Mateuz tiene las ramas NPC/acción estáticas de M1 y M2. Se añadió `eclesius-hat-mission-review.md` como desglose auditable del alcance que falta: daily sweep/polish/fish/exterminate/prevent, M3 Love Potion/Dwelves (Frodo y NPCs de varias ciudades, tres palancas), M4 Books of Many Colours, M5 A Drink to Remember (Frodo→trail→Xodet) y M6 The Unhappy Frog (Eloise/Bunny Bonecrusher, frog, counterspell y Alatar Lake). Se registraron las recompensas listadas en la guía 8.60 y se dejó explícito que las dependencias de mapa y la existencia/configuración de cada NPC todavía requieren reconciliación.
+
+**Estado:** documentación y clasificación estática; no se añadió código para M3–M6 ni tareas porque el source de Alkuriuis no contiene su implementación y no se verificaron aún los NPCs/objetos/lever del mapa ni los scripts Mateuz contraparte. M1/M2 y la revisión de Irmana siguen como adaptación estática, Astra pendiente. Referencia: [The Scatterbrained Sorcerer Quest, 8.60](https://tibia-wiki.com/8.60/en/quests/The_Scatterbrained_Sorcerer_Quest).
