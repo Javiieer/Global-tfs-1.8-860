@@ -636,15 +636,16 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 
 		if not targetValue.yes then
+			if targetValue.addItem and not player:addItem(targetValue.addItem.itemId, targetValue.addItem.count or 1, false) then
+				npcHandler:say("You need enough room and capacity to take the item.", npc, creature)
+				return true
+			end
+
 			if targetValue.updateStorages then
 				for i = 1, #targetValue.updateStorages do
 					local storage = targetValue.updateStorages[i]
 					player:setStorageValue(storage.key, storage.value)
 				end
-			end
-
-			if targetValue.addItem then
-				player:addItem(targetValue.addItem.itemId, targetValue.addItem.count or 1)
 			end
 		end
 
@@ -728,15 +729,27 @@ local function creatureSayCallback(npc, creature, type, message)
 				end
 			end
 
+			if targetValue.removeItem then
+				local requiredCount = targetValue.removeItem.count or 1
+				local requiredSubtype = targetValue.removeItem.subType or -1
+				if player:getItemCount(targetValue.removeItem.itemId, requiredSubtype) < requiredCount then
+					npcHandler:say(targetValue.text[2], npc, creature)
+					npcHandler:setTopic(playerId, 0)
+					return true
+				end
+			end
+
+			if targetValue.addItem and not player:addItem(targetValue.addItem.itemId, targetValue.addItem.count or 1, false) then
+				npcHandler:say("You need enough room and capacity to take the reward. Your items have not been used.", npc, creature)
+				npcHandler:setTopic(playerId, 0)
+				return true
+			end
+
 			if targetValue.updateStorages then
 				for i = 1, #targetValue.updateStorages do
 					local storage = targetValue.updateStorages[i]
 					player:setStorageValue(storage.key, storage.value)
 				end
-			end
-
-			if targetValue.addItem then
-				player:addItem(targetValue.addItem.itemId, targetValue.addItem.count or 1)
 			end
 
 			if targetValue.addon then
@@ -791,7 +804,10 @@ local function creatureSayCallback(npc, creature, type, message)
 			elseif player:getStorageValue(Storage.Quest.U8_1.WhatAFoolishQuest.Questline) == 30 then
 				npcHandler:say("You won't be successful in the fool's world with such an attitude.", npc, creature)
 			elseif player:getStorageValue(Storage.Quest.U8_1.WhatAFoolishQuest.Questline) == 35 and player:getStorageValue(Storage.Quest.U8_1.WhatAFoolishQuest.LostDisguise) ~= 1 then
-				player:addItem(144, 1)
+				if not player:addItem(144, 1, false) then
+					npcHandler:say("You need enough room and capacity to take another disguise.", npc, creature)
+					return true
+				end
 				player:setStorageValue(Storage.Quest.U8_1.WhatAFoolishQuest.LostDisguise, 1)
 				npcHandler:say("You wasted the disguise?? Why do only fools apply for the fools guild? Here... try again, but be wittier this time.", npc, creature)
 			else

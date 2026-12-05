@@ -10,9 +10,9 @@ Wyda then checks the claim, asks for confirmation, adds Witchesbroom `3211` befo
 
 The Wyda cookie branch requires mission 10 (`Questline == 31`), limits delivery to once, consumes one Exploding Cookie, and applies the expected fire damage. The target catalog identifies item `130` as Exploding Cookie. The 8.60 wiki lists Wyda among the cookie recipients and marks the `Allow Cookies?` achievement as added in 8.60.
 
-## Item mapping discrepancy
+## Server item IDs versus map-conversion IDs
 
-The Alkuriuis source item catalog names ID `8111` **Exploding Cookie**, while the target Mateuz catalog names ID `130` **Exploding Cookie** and ID `3598` **cookie**. However `data/world/OTMap.otbm.item-ids.tsv` maps `8111 -> 3598`. This looks inconsistent with the item names used by both NPC scripts. The TSV is a map-conversion record and may have other semantics; do not change it without the map's original protocol/catalog evidence. Confirm the intended OTBM remap separately before any map conversion.
+There is no confirmed NPC reward-ID discrepancy. Alkuriuis names source item `8111` **Exploding Cookie**; Mateuz names server item `130` **exploding cookie**, which is what the NPC handler consumes. The `8111 -> 3598` entry in `OTMap.otbm.item-ids.tsv` is applied only while loading OTBM map nodes (`resolveMapItemId` in `src/iomap.cpp`); it converts a legacy map item ID to a Mateuz map item ID. It does not translate NPC script item references. Mateuz item `3598` is the ordinary cookie, so the TSV row must not be used to infer the NPC hand-in ID or changed as part of this dialogue migration.
 
 ## Status
 
