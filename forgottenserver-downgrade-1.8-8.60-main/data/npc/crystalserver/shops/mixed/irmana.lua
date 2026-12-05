@@ -239,6 +239,13 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:say("To create the dark hat, I need one piece of minotaur leather and two bat wings. Do you have them?", npc, creature)
 		npcHandler:setTopic(playerId, 41)
 		return true
+	elseif MsgContains(message, "hat") then
+		if hatMissionStage == 1 then
+			npcHandler:say("Yes, I can help you make a hat for your master. I can sew a dark, pink or wooden hat. Eclesius asked for the {dark hat}.", npc, creature)
+		else
+			npcHandler:say("I can help with Eclesius's hat only after he has sent you to me.", npc, creature)
+		end
+		return true
 	end
 
 	if npcHandler:getTopic(playerId) == 5 then

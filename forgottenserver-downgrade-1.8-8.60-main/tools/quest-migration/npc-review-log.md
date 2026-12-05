@@ -1575,3 +1575,11 @@ La guía 8.60 exige nivel 60 para completar el séptimo sello. El handler Mateuz
 En la misma revisión se cotejaron las otras dos ramas del NPC: Spectral Dress conserva el gate Explorer Society 48 y su permiso de puerta; Wizard addon mantiene etapas 5→6→7, solicita y consume 50 Holy Orchids (5922), otorga los dos addons de género y la misma achievement que la fuente. No encontré ramas posteriores a 8.60 en este handler.
 
 Referencia: [The Queen of the Banshees Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Queen_of_the_Banshees_Quest), que especifica nivel mínimo 60 para la secuencia del beso y teletransporte.
+
+### Irmana: entrada de diálogo `hat` para Hat for the Sane
+
+La guía 8.60 muestra que, después de que Eclesius entrega la misión, el jugador pregunta `hat`; Irmana explica que puede hacer tres modelos y pide elegir `dark hat`. Mateuz ya tenía el gate de etapa, la pregunta de materiales y una entrega segura del Hat for Eclesius (item 9127): primero intenta insertar la recompensa, y solo entonces consume 1 Minotaur Leather (5878), 2 Bat Wings (5894) y avanza la storage. Faltaba la palabra de entrada `hat`, por lo que el diálogo documentado quedaba sin respuesta salvo que el jugador adivinara `dark hat`. Añadí la selección y el recordatorio de que la misión de Eclesius necesita el modelo oscuro. También se mantiene fuera el trato de Threatened Dreams, posterior a 8.60.
+
+**Estado:** adaptación estática de la rama NPC Hat for the Sane; Astra pendiente para entrada, selección, materiales, capacidad, persistencia/repetición y entrega final a Eclesius. Los servicios de Nobleman Outfit no se certifican aquí.
+
+Referencia: [The Scatterbrained Sorcerer Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Scatterbrained_Sorcerer_Quest), misión 1 y diálogo de Irmana. El item 9127 se cotejó en el catálogo Mateuz como Hat for Eclesius.
