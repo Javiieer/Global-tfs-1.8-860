@@ -780,13 +780,13 @@ Referencias: [Elemental Spheres Quest 8.60](https://tibia-wiki.com/8.60/en/quest
 
 ### Revisión parcial: Buddel y Captain Haba
 
-**Buddel.** La fuente Alkuriuis exige completar Barbarian Test antes de viajar. El Mateuz actual añade la opción clásica de Dwarven Ring y destinos erróneos por ebriedad, respaldados por referencias históricas; también tiene un bloqueo adicional para Helheim basado en The Ice Islands Questline que no aparece en el NPC fuente. No se cerró hasta cotejar ese gate, la secuencia `no`/`yes`, consumo del anillo, probabilidad/destino y rutas de regreso.
+**Buddel.** La fuente Alkuriuis exige Barbarian Test antes de viajar. El Mateuz actual añade la opción clásica de Dwarven Ring y destinos erróneos por ebriedad, respaldados por referencias históricas. La revisión posterior confirmó que el bloqueo de Helheim antes de Ice Islands Questline 30 corresponde al permiso que Hjaern concede en la cadena 8.60; no se debe retirar como custom. La secuencia `no`/`yes`, consumo del anillo, probabilidad/destino exactos y rutas de regreso aún requieren cotejo.
 
 **Captain Haba.** La guía 8.60 fecha The Hunt for the Sea Serpent en Update 8.20 y describe dos misiones. El NPC source consume cinco Fish, Northern Pike, Green Perch y Rainbow Trout en ese orden; Mateuz conserva cuatro handoffs con los stages `FishForASerpent` 1→5 y los items mapean por nombre. La aventura no queda cerrada: Mateuz abre el viaje estableciendo `QuestLine=1`, pero la rama de saludo y cuevas espera `QuestLine=2`; una búsqueda exhaustiva del pack no halló el setter de 2. Tampoco aparece un setter para `Direction`, aunque el Captain Haba (Open Sea) depende de ese valor para resolver las respuestas al vigía. El teletransporte difiere entre source (`31947,31045,6`) y Mateuz (`31942,31047,6`); falta verificar ambos en el mapa.
 
 **Corrección estática del quiz de instrucciones (2026-12-05).** En `captain_haba_open_sea.lua`, los tres condicionales comparaban `getTopic()==1`; las respuestas `straight`, `larboard` y `starboard` no podían avanzar de forma ordenada, y caían en las ramas de navegación real que escriben `SuccessSwitch`/`Direction`. Ahora cada topic (1/2/3) valida una respuesta, muestra corrección si falla, avanza o cierra el quiz y evita ejecutar la lógica de la cacería durante el tutorial. Esto arregla solo el entrenamiento conversacional; no completa el teletransporte, el estado de descubrimiento, los disparadores del telescopio/grúa ni la cacería.
 
-**Estado:** revisión y adaptación parcial; faltan conectar disparadores/estados de mapa, cotejar Helheim y completar recorrido en Astra. No se alteró el estado de la quest ni las posiciones hasta localizar el evento/mapa que debe producir la transición de la cacería.
+**Estado:** revisión y adaptación parcial; el gate Helheim de Buddel queda reconciliado estáticamente. Captain Haba aún requiere disparadores/estados de mapa y recorrido en Astra; Buddel requiere reconciliar detalles de viaje y runtime. No se alteró el estado de la quest ni las posiciones hasta localizar el evento/mapa que debe producir la transición de la cacería.
 
 Referencias: [The Hunt for the Sea Serpent Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Hunt_for_the_Sea_Serpent_Quest), [The Ice Islands Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Ice_Islands), [Buddel — mechanics and ring travel](https://tibia.fandom.com/wiki/Buddel).
 
@@ -1557,3 +1557,11 @@ La guía 8.60 asigna a Angus las respuestas `bluff` o `impress` y el objeto de r
 **Estado:** adaptación estática de Mission 05; no certifica el resto de Explorer Society. Astra pendiente para respuestas válidas/incorrectas, aislamiento del topic de Pickaxe, recuperación con/sin mapa, persistencia y reporte a Ongulf.
 
 Referencia: [The New Frontier Quest 8.60, Mission 05 — Angus](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest). No se modificaron mapa, spawns ni acciones.
+
+### Buddel: gate de Helheim cotejado con la cadena Ice Islands
+
+Revisé el handler y la puerta de keyword de Helheim: antes del acceso, Mateuz devuelve el diálogo informativo y no abre la rama de viaje; después de que Hjaern registra The Ice Islands en Questline 30, permite continuar con la misma lógica de pasaje que el NPC. La guía 8.60 indica que Hjaern concede el permiso antes de enviar al jugador con Buddel, así que el gate no es una rama custom que deba retirarse. Aún falta reconciliar con evidencia de la versión los destinos exactos, el precio de 50 gp, el orden de respuesta cuando hay Dwarven Ring, su consumo, el desvío por ebriedad y todos los retornos.
+
+**Estado:** revisión estática parcial; no se modificó el código ni se afirma que Buddel esté completo. Astra pendiente.
+
+Referencias: [The Ice Islands Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Ice_Islands), que documenta la concesión de permiso de Hjaern; [Buddel](https://tibia.fandom.com/wiki/Buddel), con descripción de viajes y anillo, usada solo como apoyo secundario y no como prueba histórica concluyente.
