@@ -229,6 +229,10 @@ También se eliminó de Angus y Mortimer el diálogo de entrega de Explorer Broo
 
 **Estado parcial, no cierre de Angus/Mortimer:** aún falta cotejar las cadenas completas del Explorer Society y The New Frontier, cada storage/objeto de las misiones, handoffs Angus↔Mortimer, tasas/reintentos y comercio. Astra no ejecutada. Referencia: [The Explorer Society Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Explorer_Society_Quest), secciones Additional 5/6.
 
+**Revisión detallada de los handoffs Angus/Mortimer (estática):** el script fuente 8.60 de Alkuriuis y ambos handlers Mateuz consumen un Skull of Ratha o un Giant Smithhammer después del `yes`; la negativa cierra el tema sin consumir. El catálogo Mateuz confirma `3207 = skull of Ratha`, `3208 = giant smithhammer`, `3035 = platinum coin` y `3031 = gold coin`. El cruce con TibiaWiki confirma que Skull of Ratha y Giant Smithhammer valen 250 gp y que Angus y Mortimer figuran como compradores; la recompensa histórica fuente, 2 platinum + 50 gold, suma 250 gp. Las ramas Mateuz usan una storage distinta por entrega, escriben `1` tras retirar el objeto y bloquean un segundo hand-in. Se comprobó la existencia del spawn de ambos NPCs en el TSV de la instancia; esta evidencia estática no demuestra que el personaje llegue al NPC ni que el mapa permita el recorrido.
+
+**Alcance aún abierto:** solo se cierran estáticamente estos dos handoffs dentro de Angus/Mortimer; no se certifica toda Explorer Society ni el resto de sus diálogos. En particular, falta probar inventario lleno, entrega repetida, rechazo, persistencia tras relog, acceso a ambos NPCs, enlace de la cadena, catálogo runtime y Astra. Referencias adicionales: [Skull of Ratha](https://tibia.fandom.com/wiki/Skull_of_Ratha), [Giant Smithhammer](https://tibia.fandom.com/wiki/Giant_Smithhammer), [The Explorer Society Quest](https://tibia.fandom.com/wiki/The_Explorer_Society_Quest).
+
 
 ### Appaloosa: excluir NPC de caballos (Update 9.10)
 
