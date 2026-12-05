@@ -772,3 +772,14 @@ Referencias: [The Thieves Guild Quest 8.60](https://tibia-wiki.com/8.60/en/quest
 **Estado:** ambos cotejos son estáticos; no equivalen a completar las quests. Astra pendiente para los flujos normales y sus dependencias de mapa.
 
 Referencias: [Elemental Spheres Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Elemental_Spheres_Quest), [The Travelling Trader Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Travelling_Trader_Quest).
+
+
+### Revisión parcial: Buddel y Captain Haba
+
+**Buddel.** La fuente Alkuriuis exige completar Barbarian Test antes de viajar. El Mateuz actual añade la opción clásica de Dwarven Ring y destinos erróneos por ebriedad, respaldados por referencias históricas; también tiene un bloqueo adicional para Helheim basado en The Ice Islands Questline que no aparece en el NPC fuente. No se cerró hasta cotejar ese gate, la secuencia `no`/`yes`, consumo del anillo, probabilidad/destino y rutas de regreso.
+
+**Captain Haba.** La guía 8.60 fecha The Hunt for the Sea Serpent en Update 8.20 y describe dos misiones. El NPC source consume cinco Fish, Northern Pike, Green Perch y Rainbow Trout en ese orden; Mateuz conserva cuatro handoffs con los stages `FishForASerpent` 1→5 y los items mapean por nombre. La aventura no queda cerrada: Mateuz abre el viaje estableciendo `QuestLine=1`, pero la rama de saludo y cuevas espera `QuestLine=2`; una búsqueda exhaustiva del pack no halló el setter de 2. Tampoco aparece un setter para `Direction`, aunque el Captain Haba (Open Sea) depende de ese valor para resolver las respuestas al vigía. El teletransporte difiere entre source (`31947,31045,6`) y Mateuz (`31942,31047,6`); falta verificar ambos en el mapa.
+
+**Estado:** revisiones parciales; faltan conectar disparadores/estados de mapa, cotejar Helheim y completar recorrido en Astra. No se implementó un parche especulativo porque no se ha localizado el evento que debe producir la transición de la cacería.
+
+Referencias: [The Hunt for the Sea Serpent Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Hunt_for_the_Sea_Serpent_Quest), [The Ice Islands Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Ice_Islands), [Buddel — mechanics and ring travel](https://tibia.fandom.com/wiki/Buddel).
