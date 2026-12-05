@@ -1288,3 +1288,12 @@ Reference: [The Isle of Evil Quest, 8.60 guide](https://tibia-wiki.com/8.60/en/q
 - The wiki guide lists New Frontier Mission 01 and White Raven Monastery progress as prerequisites for locating/obtaining the components. The NPC source itself does not gate acceptance on those storages, so no extra NPC gate was invented. Component chest/corpse actions, prerequisite routes and full Astra run remain separately unverified. The guide mentions gold in the dialogue, while the reference script's explicit reward code only gives Old Cape and 8,000 experience; no extra gold amount was added without source evidence.
 
 Reference: [A Father's Burden Quest, 8.60 guide](https://tibia-wiki.com/8.60/en/quests/A_Fathers_Burden_Quest). Static source/catalog review only; Astra and server build were not run.
+
+
+### Mortimer: Explorer Society retry-safe mission tools (8.60) — static correction (2026-12-05)
+
+- Corrected six tool handoffs in Mateuz `mortimer.lua`: ice pick (4872), butterfly preparation kit (4863), botanist's container (4867), tracing paper (4842), ectoplasm container (4852), and spectral stone (4840). Each grant now checks item creation and `player:addItemEx`; the corresponding quest/questline storages and topic reset happen only after a successful delivery. If capacity/room prevents delivery, the topic remains active for retry and the mission stage does not advance.
+- Kept the existing 8.60 dialogue, stage values, and item IDs. This is a delivery-state reliability fix; it does not claim the complete Explorer Society chain or its map actions are implemented.
+- The Mateuz NPC helper and existing quest chest handlers use the same `Game.createItem` / `addItemEx` / `RETURNVALUE_NOERROR` pattern. The `Mortimer` row in `initial-audit/npc-migration-status.csv` now records this partial static update.
+
+**Validation:** source review and diff only. No server build or Astra run; dialogue reachability, every mission prerequisite/consumption/reward, map linkage and end-to-end return remain to verify. No quest is marked complete by this change.

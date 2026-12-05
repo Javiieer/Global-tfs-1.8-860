@@ -26,6 +26,22 @@ npcConfig.flags = {
 local keywordHandler = KeywordHandler:new()
 local npcHandler = NpcHandler:new(keywordHandler)
 
+local function giveQuestItem(player, itemId, count)
+	local item = Game.createItem(itemId, count or 1)
+	if not item then
+		player:sendCancelMessage("The mission item is unavailable. Please try again later.")
+		return false
+	end
+
+	local result = player:addItemEx(item, false)
+	if result ~= RETURNVALUE_NOERROR then
+		item:remove()
+		player:sendCancelMessage(Game.getReturnMessage(result))
+		return false
+	end
+	return true
+end
+
 npcType.onThink = function(npc, interval)
 	npcHandler:onThink(npc, interval)
 end
@@ -340,11 +356,12 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:setTopic(playerId, 0)
 			end
 		elseif npcHandler:getTopic(playerId) == 4 then
-			player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.TheIceDelivery, 6)
-			player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.QuestLine, 6)
-			npcHandler:say({ "So listen please: Take this ice pick and use it on a block of ice in the caves beneath Folda. Get some ice and bring it here as fast as you can ...", "Should the ice melt away, report on your ice delivery mission anyway. I will then tell you if the time is right to start another mission." }, npc, creature)
-			npcHandler:setTopic(playerId, 0)
-			player:addItem(4872, 1)
+			if giveQuestItem(player, 4872) then
+				player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.TheIceDelivery, 6)
+				player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.QuestLine, 6)
+				npcHandler:say({ "So listen please: Take this ice pick and use it on a block of ice in the caves beneath Folda. Get some ice and bring it here as fast as you can ...", "Should the ice melt away, report on your ice delivery mission anyway. I will then tell you if the time is right to start another mission." }, npc, creature)
+				npcHandler:setTopic(playerId, 0)
+			end
 		elseif npcHandler:getTopic(playerId) == 5 then
 			if player:removeItem(4837, 1) then
 				player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.TheIceDelivery, 8)
@@ -359,11 +376,12 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:setTopic(playerId, 0)
 			-- Butterfly Hunt
 		elseif npcHandler:getTopic(playerId) == 7 then
-			player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.TheButterflyHunt, 9)
-			player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.QuestLine, 9)
-			npcHandler:say({ "This preparation kit will allow you to collect a purple butterfly you have killed ...", "Just use it on the fresh corpse of a purple butterfly, return the prepared butterfly to me and give me a report of your butterfly hunt." }, npc, creature)
-			npcHandler:setTopic(playerId, 0)
-			player:addItem(4863, 1)
+			if giveQuestItem(player, 4863) then
+				player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.TheButterflyHunt, 9)
+				player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.QuestLine, 9)
+				npcHandler:say({ "This preparation kit will allow you to collect a purple butterfly you have killed ...", "Just use it on the fresh corpse of a purple butterfly, return the prepared butterfly to me and give me a report of your butterfly hunt." }, npc, creature)
+				npcHandler:setTopic(playerId, 0)
+			end
 		elseif npcHandler:getTopic(playerId) == 8 then
 			if player:removeItem(4865, 1) then
 				player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.TheButterflyHunt, 11)
@@ -388,11 +406,12 @@ local function creatureSayCallback(npc, creature, type, message)
 			-- Butterfly Hunt
 			-- Plant Collection
 		elseif npcHandler:getTopic(playerId) == 11 then
-			player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.ThePlantCollection, 18)
-			player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.QuestLine, 18)
-			npcHandler:say("Fine! Here take this botanist's container. Use it on a jungle bells plant to collect a sample for us. Report about your plant collection when you have been successful.", npc, creature)
-			npcHandler:setTopic(playerId, 0)
-			player:addItem(4867, 1)
+			if giveQuestItem(player, 4867) then
+				player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.ThePlantCollection, 18)
+				player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.QuestLine, 18)
+				npcHandler:say("Fine! Here take this botanist's container. Use it on a jungle bells plant to collect a sample for us. Report about your plant collection when you have been successful.", npc, creature)
+				npcHandler:setTopic(playerId, 0)
+			end
 		elseif npcHandler:getTopic(playerId) == 12 then
 			if player:removeItem(4868, 1) then
 				player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.ThePlantCollection, 20)
@@ -492,11 +511,12 @@ local function creatureSayCallback(npc, creature, type, message)
 			-- Memory Stone
 			-- Rune Writings
 		elseif npcHandler:getTopic(playerId) == 25 then
-			player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.TheRuneWritings, 42)
-			player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.QuestLine, 42)
-			npcHandler:say("Excellent! Here, take this tracing paper and use it on the object you will find there to create a copy of the ancient runes.", npc, creature)
-			npcHandler:setTopic(playerId, 0)
-			player:addItem(4842, 1)
+			if giveQuestItem(player, 4842) then
+				player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.TheRuneWritings, 42)
+				player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.QuestLine, 42)
+				npcHandler:say("Excellent! Here, take this tracing paper and use it on the object you will find there to create a copy of the ancient runes.", npc, creature)
+				npcHandler:setTopic(playerId, 0)
+			end
 		elseif npcHandler:getTopic(playerId) == 26 then
 			if player:removeItem(4843, 1) then
 				player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.TheRuneWritings, 44)
@@ -514,12 +534,13 @@ local function creatureSayCallback(npc, creature, type, message)
 			}, npc, creature)
 			npcHandler:setTopic(playerId, 28)
 		elseif npcHandler:getTopic(playerId) == 28 then
-			npcHandler:say("Good! Take this container and use it on a ghost that was recently slain. Return with the collected ectoplasm and hand me that container ...", npc, creature)
-			npcHandler:say("Don't lose the container. They are expensive!", npc, creature)
-			npcHandler:setTopic(playerId, 0)
-			player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.TheEctoplasm, 45)
-			player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.QuestLine, 45)
-			player:addItem(4852, 1)
+			if giveQuestItem(player, 4852) then
+				npcHandler:say("Good! Take this container and use it on a ghost that was recently slain. Return with the collected ectoplasm and hand me that container ...", npc, creature)
+				npcHandler:say("Don't lose the container. They are expensive!", npc, creature)
+				npcHandler:setTopic(playerId, 0)
+				player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.TheEctoplasm, 45)
+				player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.QuestLine, 45)
+			end
 		elseif npcHandler:getTopic(playerId) == 29 then
 			if player:removeItem(4853, 1) then
 				player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.TheEctoplasm, 47)
@@ -547,15 +568,16 @@ local function creatureSayCallback(npc, creature, type, message)
 			-- Spectral Dress
 			-- Spectral Stone
 		elseif npcHandler:getTopic(playerId) == 32 then
-			npcHandler:say({
-				"Good, just take this spectral essence and use it on the strange carving in this building as well as on the corresponding tile in our base at Port Hope ...",
-				"As soon as you have charged the portal tiles that way, report about the spectral portals.",
-			}, npc, creature)
-			player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.TheSpectralStone, 53)
-			player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.SpectralStoneDoor, 1)
-			player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.QuestLine, 53)
-			player:addItem(4840, 1) -- Spectral stone
-			npcHandler:setTopic(playerId, 0)
+			if giveQuestItem(player, 4840) then -- Spectral stone
+				npcHandler:say({
+					"Good, just take this spectral essence and use it on the strange carving in this building as well as on the corresponding tile in our base at Port Hope ...",
+					"As soon as you have charged the portal tiles that way, report about the spectral portals.",
+				}, npc, creature)
+				player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.TheSpectralStone, 53)
+				player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.SpectralStoneDoor, 1)
+				player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.QuestLine, 53)
+				npcHandler:setTopic(playerId, 0)
+			end
 			-- Spectral Stone
 			-- Skull Of Ratha / Giant Smithhammer
 		elseif npcHandler:getTopic(playerId) == 33 then
