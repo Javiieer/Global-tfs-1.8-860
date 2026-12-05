@@ -629,3 +629,17 @@ También se cotejaron las cuatro tareas de Daniel descritas para Edron en la gu�
 **Corrección compartida:** el árbol fuente Alkuriuis define `JOIN_STOR=100157` en su librería Killing in the Name Of. Mateuz tenía referencias sin definición en Budrik, Daniel Steelsoul, Grizzly Adams, Gabel, Malor, Lugri y Raymond Striker. Se agregó `PlayerStorageKeys.killingInTheNameOfJoin=100157` como clave nombrada del destino y se reemplazaron las referencias en esos siete handlers. La búsqueda estática confirmó que ya no quedan usos de `JOIN_STOR` sin resolver en `data/npc`; no se ejecutó el servidor/Astra. Se conserva el identificador histórico porque la librería fuente lo utiliza como estado compartido de inscripción/rango y no existe otro uso de `100157` en el datapack Mateuz antes de esta adición.
 
 Referencias: [Killing in the Name Of Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Killing_in_the_Name_of_Quest), [Against the Spider Cult Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Against_the_Spider_Cult_Quest).
+
+
+### Brodrosch: transporte de Cormaya y Farmine, exclusión de Gnomprona
+
+Se cotejó el NPC fuente con Mateuz. Se conserva la ruta a Cormaya y el cambio de Postman Mission 01 de 4→5 al tomar el viaje; también la ruta a Farmine con destinos según etapa de The New Frontier (Update 8.54). Se retiró del handler Mateuz la ruta y la opción de diálogo a Gnomprona: esa zona fue añadida en Update 12.90 y no pertenece al mundo 8.60.
+
+El spawn del inventario es Brodrosch `(32659,31957,15)`. Estado: adaptación estática del NPC y limpieza de la rama posterior; sin pruebas Astra. Pendiente validar precio/condición, los distintos pisos de Farmine, Postman handoff, llegada a Cormaya y retornos. Fuentes: [The New Frontier Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest), [Gnomprona](https://tibia.fandom.com/wiki/Gnomprona) (Update 12.90).
+
+
+### Azalea: corte de Adventurer’s Stone 9.80
+
+La comparación del candidato no encontró misión clásica de Azalea en Alkuriuis: el NPC maneja bendiciones, curación y diálogo. Retiré del handler Mateuz la rama de reemplazo de Adventurer’s Stone, incluidos item 16277 y storage `Storage.Quest.U9_80.AdventurersGuild.FreeStone.Alia`; la piedra fue implementada en Update 9.80. Se conservaron las bendiciones y servicios clásicos, que quedan fuera de esta migración. Estado: revisión estática; no se ejecutó Astra.
+
+Referencia histórica: [Adventurer’s Stone](https://tibia.gg/en/wiki/adventurers-stone), historial de implementación 9.80.
