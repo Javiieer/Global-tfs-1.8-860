@@ -1659,3 +1659,13 @@ Referencia histórica: [Beggar Outfits Quest, snapshot 8.60](https://tibia-wiki.
 Cotejé el segmento NPC de Tehlim con los escritores/lectores del mismo arco en Emperor Rehal, Rehon y Xorlosh. Emperor inicia Royal Rescue en 1 después de concluir Justice for All; Tehlim acepta la orden solo entre 1 y 5 y al confirmar fija 6; Rehon consume la llave 9172 únicamente en etapa 6 y avanza a 7; Emperor entrega Dwarven Legs (3398) al confirmar en 7 y cierra en 8, reintentable si falta capacidad. Xorlosh mantiene sus diálogos del libro/equipo mientras etapa 1 está activa. La progresión NPC y su orden de storages son coherentes estáticamente. No cambié scripts: faltan validar generación/obtención de la llave, la prisión, salida, relog y recompensa en Astra; tampoco queda certificada la ruta física del mapa.
 
 **Estado:** handoffs NPC de Royal Rescue cotejados estáticamente; ruta y ejecución Astra pendientes.
+
+### Zalamon: Children of the Revolution + Wrath of the Emperor
+
+Revisé las ramas NPC contra las guías históricas 8.60 y los handoffs de `TheNewFrontier`, `Ztiss` y `Chrak`. **Ambas quests caben en el corte:** Children of the Revolution es Update 8.54; Wrath of the Emperor es Update 8.60. La guía de Children exige terminar New Frontier Mission 08; Mateuz registra ese cierre en `TheNewFrontier.Questline == 24` desde Ztiss. Zalamon antes iniciaba el arco con Children questline vacío sin revisar el requisito, así que ahora lo comprueba al abrir y confirma de nuevo antes de fijar la etapa 1.
+
+También hice recuperables las entregas que podían fijar storage aunque el item no cupiera: Tome of Knowledge (10217), Serpent Crest (10199), Marked Crate (11328) y Flask of Plant Poison (11364). Las entradas/recompensas se insertan primero con `addItemEx`; si falla, se conserva la etapa de misión para reintentar. Las tres Nails (953) y Wood (5901) solo se consumen cuando la caja se pudo entregar. Si faltan materiales, Zalamon ahora explica exactamente cuáles necesita. No modifiqué mapa ni acciones.
+
+La rama NPC sigue cruzando acciones de mapa para Tactical Map/document, rice poison, tres edificios, símbolos/lever, portal, Lion's Den, Keeper y piezas del sceptre. El script NPC revisado estáticamente no confirma esas mecánicas físicas ni la ubicación de spawns/objetos. **Estado:** adaptación/revisión estática de Zalamon; mapa y ejecución end-to-end en Astra pendientes.
+
+Referencias: [Children of the Revolution, 8.60](https://tibia-wiki.com/8.60/en/quests/Children_of_the_Revolution_Quest) y [Wrath of the Emperor, 8.60](https://tibia-wiki.com/8.60/en/quests/Wrath_of_the_Emperor_Quest). La guía registra el prerequisito Mission 08 para Children, y el flujo de la caja y el matraz de veneno para las etapas iniciales de Wrath.

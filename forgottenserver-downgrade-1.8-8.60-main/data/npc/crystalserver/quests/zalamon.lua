@@ -58,6 +58,17 @@ local marks = {
 	},
 }
 
+local function giveQuestItem(player, itemId, count)
+	local item = Game.createItem(itemId, count or 1)
+	if not item or player:addItemEx(item, false) ~= RETURNVALUE_NOERROR then
+		if item then
+			item:remove()
+		end
+		return false
+	end
+	return true
+end
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -69,11 +80,16 @@ local function creatureSayCallback(npc, creature, type, message)
 	if MsgContains(message, "mission") then
 		-- CHILDREN OF REVOLUTION QUEST
 		if player:getStorageValue(Storage.Quest.U8_54.ChildrenOfTheRevolution.Questline) < 1 then
-			npcHandler:say({
-				"Zzo you are offering your help to a lizzard? Hmm, unuzzual. I don't know if I can fully truzzt you yet. ...",
-				"You'll have to work to earn my truzzt. Are you zzure you want to offer me your help?",
-			}, npc, creature)
-			npcHandler:setTopic(playerId, 1)
+			if player:getStorageValue(Storage.Quest.U8_54.TheNewFrontier.Questline) < 24 then
+				npcHandler:say("Prove yourself in Farmine first. Return after completing the eighth mission for the people there.", npc, creature)
+				npcHandler:setTopic(playerId, 0)
+			else
+				npcHandler:say({
+					"Zzo you are offering your help to a lizzard? Hmm, unuzzual. I don't know if I can fully truzzt you yet. ...",
+					"You'll have to work to earn my truzzt. Are you zzure you want to offer me your help?",
+				}, npc, creature)
+				npcHandler:setTopic(playerId, 1)
+			end
 		elseif player:getStorageValue(Storage.Quest.U8_54.ChildrenOfTheRevolution.Questline) == 2 then
 			npcHandler:say("What newzz do you bring? Did you find any cluezz about zzeir whereaboutzz? ", npc, creature)
 			npcHandler:setTopic(playerId, 3)
@@ -148,6 +164,11 @@ local function creatureSayCallback(npc, creature, type, message)
 			}, npc, creature)
 			npcHandler:setTopic(playerId, 13)
 		elseif player:getStorageValue(Storage.Quest.U8_54.ChildrenOfTheRevolution.Questline) == 20 then
+			if not giveQuestItem(player, 10199, 1) then
+				npcHandler:say("Make room for your reward and ask me about your mission again.", npc, creature)
+				npcHandler:setTopic(playerId, 0)
+				return true
+			end
 			npcHandler:say({
 				"Too clozze, far too clozze. I felt a huge impact not long after you left. Zze war machinery of zze emperor muzzt finally have been zztarted. ...",
 				"I focuzzed and could only hope zzat I would reach you before everyzzing wazz too late. If I hadn't been able to tranzzport you here, our cauzze would have been lozzt. ...",
@@ -157,7 +178,6 @@ local function creatureSayCallback(npc, creature, type, message)
 			}, npc, creature)
 			player:setStorageValue(Storage.Quest.U8_54.ChildrenOfTheRevolution.Questline, 21)
 			player:setStorageValue(Storage.Quest.U8_54.ChildrenOfTheRevolution.Mission05, 3) --Questlog, Children of the Revolution "Mission 5: Phantom Army"
-			player:addItem(10199, 1)
 			player:addExperience(10000, true)
 			npcHandler:setTopic(playerId, 0)
 			-- CHILDREN OF REVOLUTION QUEST
@@ -255,6 +275,11 @@ local function creatureSayCallback(npc, creature, type, message)
 			}, npc, creature)
 			npcHandler:setTopic(playerId, 2)
 		elseif npcHandler:getTopic(playerId) == 2 then
+			if player:getStorageValue(Storage.Quest.U8_54.TheNewFrontier.Questline) < 24 then
+				npcHandler:say("Prove yourself in Farmine first. Return after completing the eighth mission for the people there.", npc, creature)
+				npcHandler:setTopic(playerId, 0)
+				return true
+			end
 			npcHandler:say("Be warned. Zze mountain pazzezz have been dezzerted for zzeveral weekzz now. No one made it acrozz and I fear you won't meet a zzingle friendly zzoul up zzere.", npc, creature)
 			player:setStorageValue(Storage.Quest.U8_54.ChildrenOfTheRevolution.Questline, 1)
 			player:setStorageValue(Storage.Quest.U8_54.ChildrenOfTheRevolution.Mission00, 1) --Questlog, Children of the Revolution "Prove Your Worzz!"
@@ -325,12 +350,16 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:setStorageValue(Storage.Quest.U8_54.ChildrenOfTheRevolution.Mission04, 3) --Questlog, Children of the Revolution "Mission 4: Zze Way of Zztonezz"
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 12 then
+			if not giveQuestItem(player, 10217, 1) then
+				npcHandler:say("Make room for the tome and ask me about your mission again.", npc, creature)
+				npcHandler:setTopic(playerId, 0)
+				return true
+			end
 			npcHandler:say({
 				"Zzen zzizz izz zze way which will lead you to zze great gate. ...",
 				"By zze way, before I forget it - zzinzze you are zzkilled in zzolving riddlezz, maybe you can make uzze of zzizz old tome I've found? It containzz ancient knowledge and truly izz a tezztament of our culture, treat it wizz care. ...",
 				"I may alzzo have anozzer mizzion for you if you are interezzted.",
 			}, npc, creature)
-			player:addItem(10217, 1)
 			player:setStorageValue(Storage.Quest.U8_54.ChildrenOfTheRevolution.Questline, 18)
 			player:setStorageValue(Storage.Quest.U8_54.ChildrenOfTheRevolution.Mission04, 6) --Questlog, Children of the Revolution "Mission 4: Zze Way of Zztonezz"
 			npcHandler:setTopic(playerId, 0)
@@ -371,11 +400,15 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:setTopic(playerId, 17)
 		elseif npcHandler:getTopic(playerId) == 18 then
 			if player:getItemCount(953) >= 3 and player:getItemCount(5901) >= 1 then
+				if not giveQuestItem(player, 11328, 1) then
+					npcHandler:say("Make room for the marked crate, then ask me about the crate again.", npc, creature)
+					npcHandler:setTopic(playerId, 0)
+					return true
+				end
 				player:removeItem(5901, 1)
 				player:removeItem(953, 3)
 				player:setStorageValue(Storage.Quest.U8_6.WrathOfTheEmperor.Questline, 2)
 				player:setStorageValue(Storage.Quest.U8_6.WrathOfTheEmperor.Mission01, 2) --Questlog, Wrath of the Emperor "Mission 01: Catering the Lions Den"
-				player:addItem(11328, 1)
 				npcHandler:say({
 					"Alright. Let uzz create a crate. Hm. Let me zzee. ... ",
 					"Good. Zzat will do. ... ",
@@ -388,15 +421,22 @@ local function creatureSayCallback(npc, creature, type, message)
 					player:addMapMark(mark.position, 19, mark.description)
 				end
 				npcHandler:setTopic(playerId, 0)
+			else
+				npcHandler:say("I still need 3 nails and a piece of wood. Return when you have all four items.", npc, creature)
+				npcHandler:setTopic(playerId, 0)
 			end
 		elseif npcHandler:getTopic(playerId) == 19 then
+			if not giveQuestItem(player, 11364, 1) then
+				npcHandler:say("Make room for the plant poison and ask me about your mission again.", npc, creature)
+				npcHandler:setTopic(playerId, 0)
+				return true
+			end
 			npcHandler:say({
 				"Fine. I guezz poizzoning zzome of hizz plantzz will be enough to lure him out of hizz conzzealment. Zzizz plant poizzon here should allow you to do zzome zzignificant damage, take it. ... ",
 				"You can find him eazzt of zze corrupted gardenzz. Zzere uzzed to be a zzmall domizzile zzere but it hazz probably been conzzumed by zze corruption zzo beware. And now - go. ",
 			}, npc, creature)
 			player:setStorageValue(Storage.Quest.U8_6.WrathOfTheEmperor.Questline, 7)
 			player:setStorageValue(Storage.Quest.U8_6.WrathOfTheEmperor.Mission03, 1) --Questlog, Wrath of the Emperor "Mission 03: The Keeper"
-			player:addItem(11364, 1)
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 20 then
 			if player:removeItem(11367, 1) then
