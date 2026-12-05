@@ -1631,3 +1631,13 @@ Al reabrir los cuatro handlers para cotejar la secuencia encontré que aún cons
 La lectura estática contra el walkthrough 8.60 confirma la secuencia de diálogo: Bureaucrat 1 da el encargo; el 4 bloquea Form 356 hasta tener Form 145; el 3 condiciona Form 145 a Form 411; el 1 habilita Form 287 tras contestar `no` a si ya se tiene; el 2 lo concede; y 411/145/356 cierran el trámite antes del acceso. El `bribe` no forma parte del walkthrough. No se modificó el mapa y no se probó el diálogo ni la puerta en Astra; estado sigue pendiente de runtime.
 
 Referencias: [The Pits of Inferno Quest 8.60, misión de Pumin](https://tibia-wiki.com/8.60/en/quests/The_Pits_of_Inferno_Quest); [CipSoft, lanzamiento del Monk](https://www.cipsoft.com/en/press/press-releases/380-tibia-release-monk), 8 de abril de 2025.
+
+### Hugo: Beggar Outfit base mission and Postman handoff
+
+Revisé la rama completa de Hugo para Beggar Outfit contra el snapshot 8.60. Premium + `outfit` inicia el diálogo; con dos `yes` se fija etapa 1. Las entregas ordenadas aceptan 20 Brown Pieces of Cloth (5913), 50 Minotaur Leathers (5878), 10 Bat Wings (5894) y 30 Heaven Blossoms (5921); cada `yes` consume el lote requerido y avanza una etapa, y una cantidad insuficiente no la avanza. El último hand-in fija la hora de entrega a 24 horas reales. Al vencer, `outfit` + `yes` entrega las dos formas base (looktypes 153/157) y fija estado 6. IDs/nombres se cotejaron en `items.xml` y los looktypes en `outfits.xml`.
+
+Encontré un límite de reloj: el handler solo habilitaba reclamar cuando `timer < os.time()`. Si el jugador consultaba justo en el segundo exacto de vencimiento, ninguna rama respondía. Cambié la condición a `timer <= os.time()`, que permite reclamar en cuanto se cumplen las 24 horas descritas por la guía. No cambié cantidades ni cooldown histórico.
+
+La rama de Hugo para Postman Mission 06 conserva sus handoffs 1→2 y 11→12, cotejados en la revisión previa. **Estado:** ambas ramas de Hugo cotejadas estáticamente; no es certificación Astra. El flujo de Simon the Beggar (addon 1/2) es parte del arco completo y sigue siendo una revisión enlazada separada, al igual que el ciclo/relogin de la espera y la aparición real del NPC en Astra.
+
+Referencia histórica: [Beggar Outfits Quest, snapshot 8.60](https://tibia-wiki.com/8.60/en/quests/Beggar_Outfits_Quest), que especifica los cuatro materiales, sus cantidades, el orden, el regreso tras 24 horas reales y la entrega de la forma base.
