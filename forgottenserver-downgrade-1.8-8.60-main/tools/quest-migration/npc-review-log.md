@@ -681,3 +681,11 @@ Referencia: [The Ultimate Booze Quest — TibiaGG, Update 8.10](https://tibia.gg
 **Estado:** revisión estática de estos handoffs NPC; no equivale a completar el mapa ni la cadena de Beregar. Astra pendiente para confirmar intercambio, consumos, storages, reintento, repetición de Billy y acceso a la mina.
 
 Referencias: [Small Health Potion Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Small_Health_Potion_Quest), [The Hidden City of Beregar — Sweet as Chocolate Cake](https://tibia.gg/en/wiki/the-hidden-city-of-beregar).
+
+### Carina: What a Foolish Quest — Scared Carina (Update 8.10)
+
+Se cotejó la rama de miedo con el handler Mateuz: al responder `yes` al diálogo de mouse, consume el Toy Mouse `123` y fija `ScaredCarina=1`, igual que el source con el ID legacy `7487`. También se revisó el intercambio secundario de la carta de Chantalle por el Precious Necklace: source `8768→8767`, Mateuz `7940→7939`; el pago de 5,000 gp usa `removeMoneyBank`, que conserva el cobro entre inventario y banco. El spawn del NPC está en `(33015,32047,6)`.
+
+**Estado:** adaptación estática de la rama NPC y traducción de IDs; no se ejecutó en Astra. Pendiente probar requisito del toy mouse, storage, pago, consumo de carta, entrega del collar, capacidad y diálogo/reintento.
+
+Referencia: [What a Foolish Quest 8.60](https://tibia-wiki.com/8.60/en/quests/What_a_Foolish_Quest).
