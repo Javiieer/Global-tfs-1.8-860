@@ -845,3 +845,9 @@ Referencia: [Dukosch — history 9.80](https://tibia.gg/en/wiki/dukosch), [Ore W
 **Estado:** adaptación estática; Astra pendiente para tarifas cobradas, destinos, descuentos, gate de Yalahar y la variante aleatoria de Darashia. No se validó el transporte en runtime.
 
 Referencias: fuente local Alkuriuis 8.60 `Captain Fearless.lua` y `Captain Greyhound.lua`; [referencia histórica 8.60](https://tibia-wiki.com/8.60/en). La exclusión se contrastó con las implementaciones de Gray Island (9.40), Krailos (10.90) e Issavi (12.0).
+
+### Exclusión de Captain Chelop
+
+Captain Chelop presta el único servicio de su script: viajes para la misión de Roshamuul. La isla de Roshamuul fue introducida en Update 10.30, fuera del corte solicitado, y el mapa QA tiene cero spawns del NPC. Se retiró el handler Mateuz aislado; no se alteraron las rutas clásicas de barco.
+
+Referencia: [archivo oficial de Tibia: Roshamuul y versión 10.30](https://www.tibia.com/news/?id=3777&subtopic=newsarchive).
