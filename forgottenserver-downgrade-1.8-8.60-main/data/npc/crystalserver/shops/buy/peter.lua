@@ -66,7 +66,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:setTopic(playerId, 0)
 		end
 	elseif table.contains({ "pass", "gate" }, message:lower()) then
-		npcHandler:say("Pass the gate? If it must be. Are you headed for the {factory} or the former {trade quarter}?", npc, creature)
+		npcHandler:say("Pass the gate? If it must be. Are you headed for the {factory} or the {trade quarter}?", npc, creature)
 		npcHandler:setTopic(playerId, 1)
 	elseif MsgContains(message, "factory") then
 		if npcHandler:getTopic(playerId) == 1 then
