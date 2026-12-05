@@ -1168,3 +1168,22 @@ Sin Astra, compilación ni cambios de mapa. Recuento de las 393 fuentes: 225 est
 Referencias: [Liquid Black, 9.40](https://tibia.gg/en/wiki/liquid-black), [Bigfoot's Burden, 9.60](https://tibia.gg/en/wiki/bigfoots-burden), [The Gravedigger of Drefia, 10.10](https://tibia.gg/en/wiki/the-gravedigger-of-drefia). No se eliminó ningún archivo ni spawn; los tres NPC posteriores no existen en el mapa QA de esta auditoría. No Astra, compilación ni cambios de mapa.
 
 Recuento de las 393 fuentes: 225 estáticas, 45 parciales, 89 sin quest 8.60/fuera de alcance, 31 pendientes de triage, 2 migraciones integrales pendientes y 1 sin XML.
+
+
+### 2026-12-05: lote de historias NPC R–S (revisión estática)
+
+| NPC / rama | Revisión o cambio | Estado |
+|---|---|---|
+| Promo Bug | Source entrega promoción premium sin los requisitos clásicos de nivel 20 y 20,000 gp; no hay spawn del mapa QA ni contraparte Mateuz. | No es una quest; servicio custom excluido. |
+| Rock in a Hard Place / Rock With A Soft Spot | Blessings/healing y reposición de Adventurer Stone; no hay objetivo/recompensa de misión ni spawn QA. | Servicio, no misión; no contar en la cola de quests. |
+| Ruprecht | Present Bag → Christmas Token es histórico. La tienda incluye un conjunto de recompensas por tokens que necesita corte individual por fecha; se mantienen abiertos consumos y pool 8.60. | Parcial; cotejar ítem por ítem. |
+| Shoddy Beggar — Sea of Light (8.54) | Secuencia `spare`/1 gp, `device`, `scientist`/1 gp y diálogo de historia confirmada en guía 8.60. Mateuz ahora no adelanta los storages ni consume el diálogo si el inventario no acepta Plans for a Strange Device. | Parcial estática; recorrido y entrega a Spectulus pendientes de Astra. |
+| Sholley | Dark Trails 10.50; no spawn del mapa QA. Se comprobó que no hubiera referencias de datos fuera de su handler y se quitó el archivo aislado de Mateuz. | Excluida por fecha; sin tocar el mapa. |
+| Skjaar — Noble Armor Quest | Quiz `redips` → `7` → `black`, pago de 1,000 gp y Copper Key (Mateuz item 2970) con ActionID 3142; requisito y premio de la quest histórica cotejados. | Parcial estática; llave, puerta y ruta del crypt requieren Astra. |
+| Spectulus — Sea of Light (8.54) | El handler Mateuz tiene etapas de planes, timer de 30 min, Rare Crystal, Collector y Carrying Device. Se delimita la rama posterior Spirit Hunters presente en la referencia y fuera del alcance 8.60. | Parcial estática; dependencias del mapa y cadena completa requieren Astra. |
+
+Referencias: [Sea of Light 8.60](https://tibia-wiki.com/8.60/en/quests/Sea_of_Light_Quest), [Noble Armor Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Noble_Armor_Quest), [Christmas 8.0](https://tibia-wiki.com/8.0/en/Events/Christmas), [Dark Trails 10.50](https://tibia.gg/en/wiki/dark-trails), [promotion requirements](https://www.tibia.com/support/?entryid=85&subtopic=gethelp).
+
+No se inició Astra ni se compiló el servidor. No se cambió el mapa. La única eliminación fue el handler Sholley aislado, comprobado sin referencias restantes en `data/`. El lote no certifica ninguna de estas quests como probada/completa.
+
+Recuento de las 393 fuentes: 225 estáticas, 49 parciales, 92 sin quest 8.60/fuera de alcance, 24 pendientes de triage, 2 migraciones integrales pendientes y 1 sin XML.
