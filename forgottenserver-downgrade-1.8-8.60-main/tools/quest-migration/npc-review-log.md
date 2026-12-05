@@ -307,3 +307,13 @@ Se añadieron handlers RevScriptSys Mateuz para usar la caja como disfraz, activ
 **Lorbas.** Para What a Foolish Quest, los dos handlers requieren la misión en etapa 31, bloquean el segundo cookie de Lorbas, consumen un Exploding Cookie (8111 en fuente, 130 en Mateuz), persisten la entrega individual y solo otorgan `Allow Cookies?` al completar el contador de diez NPCs. No se necesitó cambio de código.
 
 **Estado:** ambas ramas revisadas estáticamente; Astra pendiente. En Lokur: completar paso previo de Postman, hablar, ver el avance una sola vez y comprobar persistencia. En Lorbas: probar sin misión, con misión, sin cookie, hand-in exitoso, segundo intento y logro solo al llegar al décimo NPC. Referencias: [The Postman Missions Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Postman_Missions_Quest) y [What a Foolish Quest 8.60](https://tibia-wiki.com/8.60/en/quests/What_a_Foolish_Quest).
+
+### Loui, Lubo y Lynda: Rookgaard, Citizen addon y Mage/Summoner Wand
+
+**Loui.** Fuente y Mateuz conservan los mismos diálogos de Rookgaard. Loui declara no tener quests; no tiene condiciones, storages, consumo ni recompensas asociados. Se retiene como lore/tutorial, no como una quest pendiente de portar.
+
+**Lubo.** El intercambio del Citizen Backpack addon pide 100 Minotaur Leathers, los consume al aceptar el trabajo, bloquea durante dos horas y después concede el primer addon una sola vez. La rama de relato de Paradox Tower también existe en Mateuz; la guía 8.60 confirma sus palabras clave sobre Crunor's Cottage, flower guys, accident y stable. La rama de servicio de tienda queda fuera de esta ficha.
+
+**Lynda.** El relevo de Angelina inicia el Wand addon con las cinco rods y cinco wands históricas, 10 oz de Magic Sulphur, una Soul Stone y 20 Ankhs. Mateuz separa las cuatro entregas por etapa, consume sus cantidades, aplica tres horas de espera y concede el addon una sola vez. El target usa los IDs del catálogo Mateuz y el addon correspondiente al sexo/outfit Mage-Summoner.
+
+**Estado:** revisión estática confirmada en código; no se cambió código en este lote. Astra pendiente para Lubo: aceptar/rechazar, 99/100/100 leather, consumo, espera de 2 h, repetición; para Lynda: handoff desde Angelina, ausencia de cada ingrediente, consumo exacto por etapa, timer de 3 h con relog y premio por sexo. Loui requiere solo confirmar que el NPC cargue y responda. Referencias: [Citizen Outfits Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Citizen_Outfits_Quest), [Mage Outfits Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Mage_Outfits_Quest), [Summoner Outfits Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Summoner_Outfits_Quest) y [The Paradox Tower Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Paradox_Tower_Quest).
