@@ -1107,3 +1107,27 @@ Conteo desde las 393 filas: 217 estáticas, 37 parciales, 69 sin alcance 8.60/no
 Referencias: [Studded Shield Quest (6.0)](https://tibia.gg/en/wiki/studded-shield-quest), [The Travelling Trader Quest](https://raelam.tech/encyclopedia.php?lang=en&quest=the-travelling-trader-quest), [Zirella (8.20)](https://tibia.gg/en/wiki/zirella), [Zedrulon the Fallen (10.30)](https://tibia.gg/en/wiki/zedrulon-the-fallen), [Wrath of the Emperor 8.60](https://tibia-wiki.com/8.60/en/quests/Wrath_of_the_Emperor_Quest), [The New Frontier 8.60](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest).
 
 No se ejecutó Astra ni se modificó mapa. Conteo recalculado de 393 scripts fuente: 222 estáticos, 38 parciales, 74 no quest/fuera de alcance, 56 pendientes, 2 integrales pendientes y 1 no registrado. “Estático” no equivale a probado en juego.
+
+
+### 2026-12-05: lote de servicios y cadenas R–T (revisión estática)
+
+| NPC | Resultado | Estado |
+|---|---|---|
+| Kaya, Kepar, Plunderpurse, Rokyn | Handlers de banca/transferencia; sin misión/objetivo/recompensa NPC. | No aplica a migración de quests. |
+| Raffael | Cambio de denominaciones monetarias únicamente. | No aplica. |
+| Sane Mage | Menciona slimes en diálogo, sin implementar tarea, storage ni reward. | No aplica. |
+| Siestaar | Servicio de banco, no quest. | No aplica. |
+| Lardoc Bashsmite | Dangerous Depths, 11.50; sin spawn QA. | Fuera de 8.60. |
+| Sinclair | Spirit Hunters, 8.70; sin spawn QA. | Fuera de 8.60. |
+| Tigo | Cults of Tibia, 11.40; sin spawn QA. | Fuera de 8.60. |
+| Tomruk The Ruddy | Gravedigger of Drefia, 10.10; sin spawn QA. | Fuera de 8.60. |
+| Tibra | Blessed Stake: stage 2 recibe prayer line y avanza a stage 3; luego dirige a Maealil. | Estático; Astra pendiente. |
+| Rashid | Travelling Trader comparte handler entre 9 spawns, siete días/misiones y tienda. | Parcial; revisar horarios, cooldown, entregas y recompensa por misión. |
+| Sandra | Mage outfit addon con múltiples materiales, stages y ramas alternativas. | Parcial; revisar todos los consumos y addons. |
+| The Bone Master / The Dream Master | Brotherhood/Nightmare outfits; handlers emparejados con stages y gastos altos. | Parcial; cotejo completo de requisitos y faction exclusivity. |
+| Vescu | Varias entregas en cadena (Bonelord Eyes, Red Dragon Scales, Lizard Scales y siguientes). | Parcial; falta cotejo de cantidades/IDs/reward de la cadena completa. |
+| Santa Claus | Presente estacional, no cadena permanente. La selección de recompensas debe cotejarse y el cooldown/evento queda sin verificar. | Parcial/evento; no contar como quest funcional. |
+
+Referencias: [Dangerous Depths 11.50](https://tibia.gg/en/wiki/dangerous-depths), [Spirit Hunters 8.70](https://tibia.gg/en/wiki/spirithunters-quest), [Cults of Tibia 11.40](https://tibia.gg/en/wiki/cults-of-tibia), [Gravedigger of Drefia 10.10](https://tibia.gg/en/wiki/the-gravedigger-of-drefia), [The Blessed Stake 8.60](https://tibia-wiki.com/8.60/en/quests/The_Blessed_Stake_Quest), [Travelling Trader 8.60](https://tibia-wiki.com/8.60/en/quests/The_Travelling_Trader_Quest).
+
+No se ejecutó Astra ni se cambió mapa. Recuento: 223 estáticas, 44 parciales, 85 sin quest 8.60/fuera de alcance, 38 pendientes, 2 integrales y 1 sin XML, en 393 filas fuente.
