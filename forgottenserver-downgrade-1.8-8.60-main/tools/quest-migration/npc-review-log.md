@@ -1484,3 +1484,10 @@ La guía 8.60 confirma el paquete, la cama de paja incendiada con Fire Bug, el c
 **Discrepancia de mapa:** la prueba Astra PASS documentada usó OTBM `b60ae639ec11a4339d12a1fbada6febf118b7b00a3ee9f4932b0e48334b1c91a`; el config actual usa `OTMap-ClientID` con hash SHA-256 `e28aca8065b44d8910c9fb20790d2ef5b54590c1ab2cd1985a576967a3dbfc4a`. El parser confirma las dos puertas y el spawn del boss, pero no encuentra tiles con objeto en las dos posiciones que usa el evento para la cama `(32606,31756–31757,9)`; tampoco encuentra allí suelo 429 o las mitades 764/765. El evento requiere suelo 429 para crearlas. No se modificó mapa ni se trasladó el trigger por falta de geometría confirmada. La ejecución Astra anterior no valida el mapa actual: inspeccionar/corregirlo y repetir antes de cerrar.
 
 Referencias: [Tower Defence Quest, guía 8.60](https://tibia-wiki.com/8.60/en/quests/Tower_Defence_Quest), `tools/quest-research/tower-defence-astra.md`.
+
+
+### Angus: estado de éxito de The New Frontier Mission 05
+
+La guía 8.60 identifica `bluff`, `impress` y `threaten` como respuestas positivas en Angus; el handler Mateuz las acepta solo durante la negociación activa y pone `Mission05.Angus=3`, estado que Ongulf requiere para completar el grupo de seis apoyos. Se detectó que después del éxito la respuesta repetida a `farmine` todavía ofrecía la prueba/mapa de recuperación, aunque esa ruta solo corresponde a state 2. Angus ahora responde con confirmación de apoyo cuando está en state 3 y cierra el tópico al acreditar éxito, sin entregar premios repetidos ni consumir el mapa.
+
+**Estado:** corrección estática del handoff Farmine; no se ejecutó Astra. Esto no cierra las otras ramas de Explorer Society de Angus, que se mantienen en la cola. Referencia: [The New Frontier 8.60, Mission 05](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest), incluye las tres respuestas válidas de Angus y el handoff a Ongulf.

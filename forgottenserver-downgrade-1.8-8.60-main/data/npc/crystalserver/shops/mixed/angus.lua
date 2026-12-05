@@ -67,9 +67,13 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 		-- The New Frontier Start
 	elseif MsgContains(message, "farmine") and player:getStorageValue(TheNewFrontier.Questline) == 14 then
-		if player:getStorageValue(TheNewFrontier.Mission05.Angus) == 1 then
+		local supportState = player:getStorageValue(TheNewFrontier.Mission05.Angus)
+		if supportState == 1 then
 			npcHandler:say("Oh yes, an interesting topic. We had vivid discussions about this discovery. But what is it that you want?", npc, creature)
 			npcHandler:setTopic(playerId, 1)
+		elseif supportState == 3 then
+			npcHandler:say("Our explorers will investigate the new land. Please report our support to Ongulf in Farmine.", npc, creature)
+			npcHandler:setTopic(playerId, 0)
 		else
 			npcHandler:say("You bring up this topic again? I don't think our talks make any sense unless you prove that you are a supporter of science. Do you have some proof for your dedication to science?", npc, creature)
 			npcHandler:setTopic(playerId, 35)
@@ -91,6 +95,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("Well, of course we can't allow some amateurs to surpass us in our efforts to explore the land. I think it is mandatory to be ahead of anyone else, and I'll send some of our finest explorers to this strange new land.", npc, creature)
 		end
 		player:setStorageValue(TheNewFrontier.Mission05.Angus, 3)
+		npcHandler:setTopic(playerId, 0)
 		-- The New Frontier End
 		-- Mission Check
 	elseif MsgContains(message, "mission") then
