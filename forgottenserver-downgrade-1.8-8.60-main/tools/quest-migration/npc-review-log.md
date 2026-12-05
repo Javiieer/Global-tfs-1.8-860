@@ -1299,6 +1299,15 @@ Reference: [A Father's Burden Quest, 8.60 guide](https://tibia-wiki.com/8.60/en/
 **Validation:** source review and diff only. No server build or Astra run; dialogue reachability, every mission prerequisite/consumption/reward, map linkage and end-to-end return remain to verify. No quest is marked complete by this change.
 
 
+### Cranky Lizard Crone: The Spirit Will Get You NPC segment (8.60) — static adaptation, map/Astra pending (2026-12-05)
+
+- Alkuriuis's Cranky handler has only the Wayfarer addon exchanges; the 8.60 guide establishes the omitted NPC mission: accept the Wrath of the Emperor storyline, ask Cranky for a mission, collect three Faded Last Wills, report them, and receive 50 experience per player level plus access to the Wayfarer addon path.
+- Added a Mateuz NPC flow gated by Wrath of the Emperor Questline >= 1. It starts once, requests exactly three Faded Last Wills, consumes Mateuz item 11544 (source Alkuriuis item 12500; both catalog names are Faded Last Will), and advances completion/reward storages only after all three are available and removed. Completion grants `player:getLevel() * 50` experience once. Existing Old Cape/Sedge Hat addon exchanges remain separate.
+- This is **not complete gameplay validation**: the current evidence did not establish the three container coordinates/reward contents or their action/UID bindings on the active QA map. No chest, map tile or synthetic acquisition shortcut was added. The updated NPC row remains partial until map linkage, questlog/persistence behavior and Astra traversal/turn-in are verified.
+
+Reference: [The Spirit Will Get You Quest, 8.60](https://tibia-wiki.com/8.60/en/quests/The_Spirit_Will_Get_You_Quest) (mission, Northern Zao/Wrath prerequisite, three wills); [historical spoiler/reward](https://tibia.fandom.com/wiki/The_Spirit_Will_Get_You_Quest/Spoiler) (50 experience per level and addon-path access). Static review only; no server build or Astra run.
+
+
 ### Vescu: Assassin base outfit NPC segment (7.8, present in 8.60) — static review (2026-12-05)
 
 - Reconciled the full Vescu NPC branch in Alkuriuis against Mateuz and the 8.60 Assassin Outfit guide. The target dialogue correctly requires drunkenness, then uses `sober` → `potion` → two `yes` responses before starting the first ingredient stage. This matches the historical walkthrough even though the Alkuriuis source compresses the first prompt to `potion`.
