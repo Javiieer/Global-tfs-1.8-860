@@ -689,3 +689,11 @@ Se cotejó la rama de miedo con el handler Mateuz: al responder `yes` al diálog
 **Estado:** adaptación estática de la rama NPC y traducción de IDs; no se ejecutó en Astra. Pendiente probar requisito del toy mouse, storage, pago, consumo de carta, entrega del collar, capacidad y diálogo/reintento.
 
 Referencia: [What a Foolish Quest 8.60](https://tibia-wiki.com/8.60/en/quests/What_a_Foolish_Quest).
+
+### Charlotta: The Errand — The Shattered Isles (8.0)
+
+La guía 8.60 indica que Eleonore entrega 200 gp; Charlotta recibe el pago y devuelve al jugador con la contraseña `peg leg`. El script fuente consume 200 gp con `removeMoneyNpc` y avanza `TheErrand` de 1 a 2. La contraparte Mateuz conserva los mismos estados, diálogo y pago usando `removeMoneyBank`, con el helper del destino que cubre el saldo del inventario y el banco. El spawn registrado es `(32268,32841,7)`.
+
+**Estado:** revisión estática del handoff NPC; sin ejecución Astra. Falta probar la ruta desde Eleonore, pago exacto, estado 2, contraseña con Eleonore y pasos siguientes de The Shattered Isles.
+
+Referencia: [The Shattered Isles Quest 8.60 — Mission 2: The Errand](https://tibia-wiki.com/8.60/en/quests/The_Shattered_Isles_Quest).
