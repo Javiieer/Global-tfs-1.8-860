@@ -50,6 +50,23 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
+local function consumeEssencesWithReward(player, amount, rewardItemId)
+	if player:getItemCount(6499) < amount then
+		return false, "essence"
+	end
+
+	local rewardItem = player:addItem(rewardItemId, 1)
+	if not rewardItem then
+		return false, "capacity"
+	end
+
+	if not player:removeItem(6499, amount) then
+		rewardItem:remove()
+		return false, "essence"
+	end
+	return true
+end
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -95,28 +112,23 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:setStorageValue(Storage.Quest.U7_9.BrotherhoodOutfits.Outfits, 1)
 			player:addAchievement("Bone Brother")
 			npcHandler:setTopic(playerId, 0)
-			player:addItem(768, 1)
-			player:setStorageValue(Storage.Quest.U7_9.NightmareOutfits.KnightwatchTowerDoor, 1)
 		elseif npcHandler:getTopic(playerId) == 3 then
 			if player:removeItem(6499, 500) then
 				player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
 				player:setStorageValue(Storage.Quest.U7_9.BrotherhoodOutfits.Outfits, 2)
-				player:addItem(769, 1)
 				npcHandler:say("You advanced to {Hyaena} rank! You are now able to use teleports of second floor of Knightwatch Tower.", npc, creature)
 			else
 				npcHandler:say("Come back when you gather all essences.", npc, creature)
 			end
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 4 then
-			if player:removeItem(6499, 1000) then
+			local advanced, reason = consumeEssencesWithReward(player, 1000, 6432)
+			if advanced then
 				player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
 				player:setStorageValue(Storage.Quest.U7_9.BrotherhoodOutfits.Outfits, 3)
-				player:addItem(770, 1)
-				player:addItem(6432, 1)
-				player:addAchievement("Skull and Bones")
 				npcHandler:say("You advanced to {Death Dealer} rank!", npc, creature)
 			else
-				npcHandler:say("Come back when you gather all essences.", npc, creature)
+				npcHandler:say(reason == "capacity" and "Make room for your reward and ask me again." or "Come back when you gather all essences.", npc, creature)
 			end
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 5 then
@@ -124,6 +136,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
 				player:setStorageValue(Storage.Quest.U7_9.BrotherhoodOutfits.Outfits, 4)
 				player:setStorageValue(Storage.Quest.U7_9.BrotherhoodOutfits.Door, 1)
+				player:setStorageValue(Storage.Quest.U7_9.NightmareOutfits.KnightwatchTowerDoor, 1)
 				player:addAchievement("Dread Lord")
 				npcHandler:say("You advanced to {Dread Lord} rank! You are now able to use teleports of fourth floor of Knightwatch Tower and to create addon scrolls.", npc, creature)
 			else

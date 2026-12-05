@@ -50,6 +50,28 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
+local function consumeEssences(player, amount, rewardItemId)
+	if player:getItemCount(6499) < amount then
+		return false, "essence"
+	end
+
+	local rewardItem
+	if rewardItemId then
+		rewardItem = player:addItem(rewardItemId, 1)
+		if not rewardItem then
+			return false, "capacity"
+		end
+	end
+
+	if not player:removeItem(6499, amount) then
+		if rewardItem then
+			rewardItem:remove()
+		end
+		return false, "essence"
+	end
+	return true
+end
+
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -88,14 +110,12 @@ local function creatureSayCallback(npc, creature, type, message)
 				"So I welcome you as the latest member of the order of the Nightmare Knights. You entered this place as a stranger, butyou will leave this place as a friend ...",
 				"You can always ask me about your current rank and about the privileges the ranks grant to those who hold them.",
 			}, npc, creature)
-			player:addItem(768, 1)
 			player:setStorageValue(Storage.Quest.U7_9.NightmareOutfits.Outfits, 1)
 			player:addAchievement("Nightmare Knight")
-			player:setStorageValue(Storage.Quest.U7_9.NightmareOutfits.KnightwatchTowerDoor, 1)
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 3 then
-			if player:removeItem(6499, 500) then
-				player:addItem(769, 1)
+			local advanced = consumeEssences(player, 500)
+			if advanced then
 				player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
 				player:setStorageValue(Storage.Quest.U7_9.NightmareOutfits.Outfits, 2)
 				npcHandler:say("You advanced to {Initiate} rank! You are now able to use teleports of second floor of Knightwatch Tower.", npc, creature)
@@ -104,22 +124,22 @@ local function creatureSayCallback(npc, creature, type, message)
 			end
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 4 then
-			if player:removeItem(6499, 1000) then
+			local advanced, reason = consumeEssences(player, 1000, 6390)
+			if advanced then
 				player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
 				player:setStorageValue(Storage.Quest.U7_9.NightmareOutfits.Outfits, 3)
-				player:addItem(770, 1)
-				player:addItem(6390, 1)
-				player:addAchievement("Nightmare Walker")
 				npcHandler:say("You advanced to {Dreamer} rank!", npc, creature)
 			else
-				npcHandler:say("Come back when you gather all essences.", npc, creature)
+				npcHandler:say(reason == "capacity" and "Make room for your reward and ask me again." or "Come back when you gather all essences.", npc, creature)
 			end
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 5 then
-			if player:removeItem(6499, 1500) then
+			local advanced = consumeEssences(player, 1500)
+			if advanced then
 				player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
 				player:setStorageValue(Storage.Quest.U7_9.NightmareOutfits.Outfits, 4)
 				player:setStorageValue(Storage.Quest.U7_9.NightmareOutfits.Door, 1)
+				player:setStorageValue(Storage.Quest.U7_9.NightmareOutfits.KnightwatchTowerDoor, 1)
 				player:addAchievement("Lord Protector")
 				npcHandler:say("You advanced to {Lord Protector} rank! You are now able to use teleports of fourth floor of Knightwatch Tower and to create addon scrolls.", npc, creature)
 			else

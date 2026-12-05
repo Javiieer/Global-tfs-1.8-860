@@ -1733,3 +1733,13 @@ Referencias: [Postman Missions 8.60](https://tibia-wiki.com/8.60/en/quests/The_P
 Cerré la diferencia del gate Farmine con evidencia del propio flujo completo de New Frontier: Alkuriuis `Ongulf.lua` termina New Horizons con `Mission10 = 1`, y Alkuriuis Uzon permite la ruta solo cuando esa condición se cumple. Mateuz `Ongulf.lua` registra el mismo cierre con `Mission10[1] = 2`, y Uzon permite Farmine solo con ese valor. Son estados distintos de implementación para la misma finalización; no cambié el gate. La ruta queda alineada estáticamente. Astra sigue pendiente para comprobar conversación, tarifa/descuento, pago, landing y etapa Postman.
 
 Referencia histórica: [The New Frontier Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest).
+
+### The Bone Master y The Dream Master: facción, rangos y documentos (8.60)
+
+Revisé ambos handlers Mateuz contra Alkuriuis y las fichas 8.60 de Brotherhood/Nightmare Outfits. La facción es excluyente. Los ascensos exigen y consumen 500, 1.000 adicionales y 1.500 adicionales de Demonic Essence; al llegar a Death Dealer/Dreamer se entrega respectivamente el Necromancer Shield de Mateuz (6432) o el Nightmare Shield (6390). Cambié ese hand-in para reservar primero el escudo y consumir las esencias solo si la recompensa cabe, dejando el intento reintentable por capacidad.
+
+Retiré los documentos 768–770 de los hand-ins NPC: la guía 8.60 indica que se obtienen al completar las misiones hasta la 7 y que outfit/addons se desbloquean usando el documento correspondiente después del rango exigido. También moví la escritura de acceso Knightwatch desde la adhesión inicial al rango final. Quité `Nightmare Walker` y `Skull and Bones`: ambos se añadieron en 8.62, fuera del corte 8.60. Se conservan los logros clásicos de adhesión y rango final.
+
+**Estado:** adaptación estática de las ramas NPC revisada; sin prueba Astra. La creación/uso de documentos, sus tiles del mapa y la persistencia de outfits siguen pendientes como mecánicas separadas; no encontré en `data/` un handler Mateuz para documentos 768–770 durante esta revisión. No marco la cadena completa como funcional hasta localizar o portar esa parte y probar los hand-ins en Astra.
+
+Referencias: [Brotherhood Outfits Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Brotherhood_Outfits_Quest), [Nightmare Outfits Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Nightmare_Outfits_Quest), [Dreamer's Challenge Quest 8.0](https://tibia-wiki.com/8.0/en/quests/Dreamers_Challenge_Quest), [Skull and Bones history](https://tibia-wiki.com/8.60/en/Achievements/Skull_and_Bones), [Nightmare Walker history](https://tibia.gg/en/wiki/nightmare-walker).
