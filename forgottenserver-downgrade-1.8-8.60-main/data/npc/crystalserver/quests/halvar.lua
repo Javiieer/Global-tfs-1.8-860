@@ -2,6 +2,20 @@ local internalNpcName = "Halvar"
 local npcType = Game.createNpcType(internalNpcName)
 local npcConfig = {}
 
+-- Classic Barbarian Arena storages used by the 8.60 datapack. Keep these
+-- local until Mateuz has a canonical Storage namespace for this quest.
+local arenaStorage = {
+	Arena = 1100,
+	Pit = 13100,
+	QuestLog = { 50140, 50141, 50142 },
+}
+
+local arenas = {
+	[1] = { name = "Greenhorn", price = 1000 },
+	[2] = { name = "Scrapper", price = 5000 },
+	[3] = { name = "Warlord", price = 10000 },
+}
+
 npcConfig.name = internalNpcName
 npcConfig.description = internalNpcName
 
@@ -71,20 +85,20 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
-	local arenaId = player:getStorageValue(Storage.Quest.U8_0.BarbarianArena.Arena)
+	local arenaId = player:getStorageValue(arenaStorage.Arena)
 	if MsgContains(message, "fight") or MsgContains(message, "pit") or MsgContains(message, "challenge") or MsgContains(message, "arena") then
-		if player:getStorageValue(Storage.Quest.U8_0.BarbarianArena.PitDoor) == 1 then
+		if player:getStorageValue(arenaStorage.Pit) == 1 then
 			npcHandler:say("You already paid the fee, go and fight!", npc, creature)
 			return true
 		end
 
 		if arenaId < 1 then
 			arenaId = 1
-			player:setStorageValue(Storage.Quest.U8_0.BarbarianArena.Arena, arenaId)
+			player:setStorageValue(arenaStorage.Arena, arenaId)
 		end
 
-		if ARENA[arenaId] then
-			npcHandler:say("So you agree with the {rules} and want to participate in the {challenge}? The {fee} for one try in {" .. ARENA[arenaId].name .. "} is " .. ARENA[arenaId].price .. " gold pieces. Do you really want to participate and pay the {fee}?", npc, creature)
+		if arenas[arenaId] then
+			npcHandler:say("So you agree with the {rules} and want to participate in the {challenge}? The {fee} for one try in {" .. arenas[arenaId].name .. "} is " .. arenas[arenaId].price .. " gold pieces. Do you really want to participate and pay the {fee}?", npc, creature)
 			npcHandler:setTopic(playerId, 1)
 		else
 			npcHandler:say("You've already completed the arena in all {difficulty levels}.", npc, creature)
@@ -92,16 +106,16 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 	elseif npcHandler:getTopic(playerId) == 1 then
 		if MsgContains(message, "yes") then
-			if not ARENA[arenaId] then
+			if not arenas[arenaId] then
 				npcHandler:setTopic(playerId, 0)
 				return true
 			end
 
-			if player:removeMoneyBank(ARENA[arenaId].price) then
-				player:setStorageValue(Storage.Quest.U8_0.BarbarianArena.PitDoor, 1)
+			if player:removeMoney(arenas[arenaId].price) then
+				player:setStorageValue(arenaStorage.Pit, 1)
 				npcHandler:say("As you wish! You can pass the door now and enter the teleporter to the pits.", npc, creature)
 
-				local cStorage = ARENA[arenaId].questLog
+				local cStorage = arenaStorage.QuestLog[arenaId]
 				if player:getStorageValue(cStorage) ~= 1 then
 					player:setStorageValue(cStorage, 1)
 				end

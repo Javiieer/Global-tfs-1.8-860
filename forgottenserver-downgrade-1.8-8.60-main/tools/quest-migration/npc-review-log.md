@@ -1236,3 +1236,11 @@ Pythius the Rotten remains pending map/source reconciliation despite being an 8.
 Referencia: [Hidden City of Beregar 8.60](https://tibia-wiki.com/8.60/en/quests/The_Hidden_City_of_Beregar_Quest), [Spike Tasks](https://tibia.gg/en/wiki/spike-tasks). No se ejecutó Astra ni se compiló el servidor.
 
 De 393 filas fuente: 225 revisiones estáticas, 65 parciales, 100 sin misión 8.60/fuera de alcance, 0 pendientes de triage, 2 migraciones integrales pendientes y 1 script fuente no registrado. Las dos migraciones integrales aún sin código completo son Svargrond Arena (Halvar) e Isle of Evil (Rapanaio). Eclesius/Irmana también necesitan la cadena Scatterbrained Sorcerer 8.60, pero están clasificadas parciales porque el source Alkuriuis solo trae un stub incompleto. La fila no registrada es ChrakNPC.lua; confirmar si el mapa lo usa antes de excluirlo. La validación Astra sigue pendiente para todos los estados estáticos/parciales.
+
+
+### Halvar: NPC fee callback repaired; Barbarian Arena still open (2026-12-05)
+
+- Static change in Mateuz: localized the classic arena storages (1100, 13100, 50140-50142), defined the three fee/name choices locally, and changed the charge to carried money (`removeMoney`) to match the source NPC behavior. This removes the undefined `ARENA` reference and dependence on a storage namespace that is not declared in this Mateuz checkout.
+- Map evidence was read from the current QA OTBM/cache only: entrance AID 25100, exits AID 25300 and trophy UIDs 23201-23203 are present; AID 25200 is expected to be created dynamically after each kill. No map file was modified.
+- **Not complete:** all 10 pit transitions, per-player kill progression, timeout/death recovery, arena reset, trophy spawning/reward gating, and Astra runtime remain open. The item transformations from Alkuriuis cannot be copied by numeric ID until reconciled to Mateuz's item catalog.
+- Validation level: static diff only; Astra not run, no server build.
