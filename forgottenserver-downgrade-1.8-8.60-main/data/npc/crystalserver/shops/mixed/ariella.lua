@@ -81,7 +81,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:removeInteraction(npc, creature)
 		npcHandler:resetNpc(creature)
 		player:setStorageValue(Storage.Quest.U8_1.WhatAFoolishQuest.CookieDelivery.Ariella, 1)
-		if not player:hasAchievement("Allow Cookies?") then
+		if player:getCookiesDelivered() == 10 then
 			player:addAchievement("Allow Cookies?")
 		end
 		npcHandler:setTopic(playerId, 0)

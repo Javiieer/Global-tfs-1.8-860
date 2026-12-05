@@ -237,11 +237,15 @@ La fuente y Mateuz solo implementan alquiler de caballos/montura, world change d
 **Pendiente de arranque:** revisar log TFS para confirmar que ningún registro externo invoque el script retirado. Referencias: [Appaloosa](https://tibia.gg/en/wiki/appaloosa) y [Horse Station World Change](https://tibia.gg/en/wiki/horse-station-world-change), ambos Update 9.10.
 
 
-### Ariella: cookie achievement y tres líneas de misión (revisión parcial)
+### Ariella: cookie, Pirate Hat addon y The Shattered Isles
 
 La guía 8.60 de What a Foolish Quest pide entregar una Exploding Cookie a diez NPCs y concede “Allow Cookies?” al completar el conjunto; el item está correctamente adaptado en Mateuz por nombre (fuente 8111 → target 130). Ariella ya persistía su `CookieDelivery.Ariella`, pero el script otorgaba el achievement tras entregar solo esa cookie. Lo cambié para usar `player:getCookiesDelivered() == 10`, el mismo gate usado por los demás NPCs del pack.
 
-Ariella además tiene ramas históricas de Pirate Hat addon y The Shattered Isles (100 bread y whisper beer); la guía confirma que Shattered Isles está en el corte 8.60. Sus flujos y gates quedan pendientes de cotejo integral, y toda la interacción está pendiente de Astra. Referencias: [What a Foolish Quest 8.60](https://tibia-wiki.com/8.60/en/quests/What_a_Foolish_Quest) y [The Shattered Isles 8.60](https://tibia-wiki.com/8.60/en/quests/The_Shattered_Isles_Quest).
+Ariella también entrega Pirate Hat addon por cuatro botines: Ron's sabre 6101, Deadeye's eye patch 6102, Lissy's shirt 6100 y Brutus' hat 6099; el script los consume y concede los addons 2 de outfits pirate male/female (155 y 151). El diálogo separa oferta, aceptación, hand-in y premio; `PirateHatAddon` en 1 permite la entrega y en 2 impide repetirla. Los cuatro IDs coinciden por nombre con `items.xml` Mateuz.
+
+La cadena The Shattered Isles está completa en Mateuz: `ReputationInSabrehaven` 1→2 ofrece la entrega, 100 breads (3600) avanzan 2→3 solo al consumirlos; el siguiente `mission` ofrece Whisper Beer y deja 4; entregar el item 6106 avanza a 5. El ítem de cerveza y el pan corresponden por nombre en el catálogo. La secuencia, cantidades y diálogos coinciden con la guía 8.60. Esta rama no aparece en el script local de Ariella de Alkuriuis, por lo que se cotejó directamente con la guía de 8.60 y el código Mateuz vigente; no se presenta como una copia de la referencia.
+
+**Estado:** las tres ramas NPC revisadas estáticamente para 8.60; la corrección de cookie ya está en el código. Astra pendiente: probar cookie con misión activa y desactivada y total de diez entregas; aceptar/rechazar Pirate Hat, cuatro premios requeridos, consumo único y repetición bloqueada; entregar exactamente 100 breads, luego una Whisper Beer, fallar con cantidad/tipo incorrectos, relog y persistencia en etapa 5. Referencias: [What a Foolish Quest 8.60](https://tibia-wiki.com/8.60/en/quests/What_a_Foolish_Quest), [Pirate Outfits Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Pirate_Outfits_Quest) y [The Shattered Isles Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Shattered_Isles_Quest).
 
 
 ### Thieves Guild Mission 6: llaves de Bertram y Chantalle
