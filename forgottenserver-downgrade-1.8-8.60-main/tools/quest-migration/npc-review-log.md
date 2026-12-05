@@ -605,3 +605,16 @@ En Mission07, Kevin inicia en 1 y pide seis contribuciones: Benjamin, Kroox (la 
 **Alcance y estado:** adaptación estática de los handoffs de Dermot, Dove, Liane, Talphion, Benjamin y Chrystal; Kevin/Hugo son parciales porque Kevin conserva otras misiones pendientes y Hugo incluye la rama Beggar Outfit; Kroox es parcial porque también contiene Sam's Old Backpack. Lokur y Olrik tenían fichas previas; se corrigió Lokur y no se volvió a validar Olrik. Todos requieren Astra para validar conversación, consumos, dados, persistencia, recompensa, orden libre y cierre; no se ejecutó el cliente en este lote.
 
 Referencias: [The Postman Missions Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Postman_Missions_Quest), [guía histórica del Mission 05–06](https://tibia.fandom.com/wiki/The_Postman_Missions_Quest/Spoiler), scripts fuente `Kevin.lua`, `Dermot.lua`, `Hugo.lua`, `Talphion.lua`, `Benjamin.lua`, `Kroox.lua`, `Dove.lua`, `Liane.lua` y `Chrystal.lua`.
+
+
+### Lote T: Budrik, Bron y Bunny Bonecrusher
+
+**Budrik — To Outfox a Fox (Update 8.1):** la guía 8.60 describe aceptar con `mission`/`yes`, llevar el Mining Helmet y reportarlo con `mission`; se entrega otro Mining Helmet. Source Alkuriuis usa IDs 7497 y 7939, ambos catalogados allí como Mining Helmet; Mateuz utiliza 139 y 875, igualmente llamados Mining Helmet en su catálogo. El handoff y el avance 0→1→2 están presentes estáticamente. No confundir esos IDs entre packs.
+
+La misma fuente inicia también la tarea de Killing in the Name Of: 5,000 minotaurs, seguida por el Horned Fox. Mateuz conserva etapas y diálogo, pero el `yes` ejecuta `setStorageValue(JOIN_STOR, 1)`. `JOIN_STOR=100157` existe en la librería legacy Alkuriuis, no aparece definido en el árbol Mateuz; falta identificar el storage equivalente y todos sus consumidores de rango antes de migrar esa rama. Por eso Budrik queda parcial; no se ejecutó Astra.
+
+**Bron — Barbarian Outfits Quest (Update 7.8):** comparación estática de la rama Bronze/source y Mateuz: la secuencia de diálogo con Ajax, Fighting Spirit (5884), 50 piezas verdes y 50 rojas, 10 spools of yarn (5886), Warrior’s Sweat (5885) y addon 2 coincide con la guía. El handler consume los materiales de las etapas esperadas y concede addon a ambos sexos. Esta ficha cubre a Bron, no la ejecución integral de Ajax, los comerciantes de materiales ni persistencia; Astra pendiente.
+
+**Bunny Bonecrusher — Tower Defence (Update 8.1):** el script fuente Alkuriuis solo contiene diálogo militar y no implementa la quest. Mateuz ya tiene un handler que da el paquete, valida el password de Thanita y otorga cuatro tipos de flechas. No presentarlo como portación hecha desde ese script. Queda parcial porque falta cotejar en Mateuz el handoff con Thanita, la acción Fire Bug sobre la cama, el paso/puerta del Goblin Leader, el password por personaje, capacity y consumos; Astra pendiente.
+
+Referencias históricas: [To Outfox a Fox Quest 8.60](https://tibia-wiki.com/8.60/en/quests/To_Outfox_a_Fox_Quest), [Barbarian Outfits Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Barbarian_Outfits_Quest), [Tower Defence Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Tower_Defence_Quest).
