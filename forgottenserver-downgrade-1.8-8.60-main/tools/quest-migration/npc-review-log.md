@@ -783,3 +783,12 @@ Referencias: [Elemental Spheres Quest 8.60](https://tibia-wiki.com/8.60/en/quest
 **Estado:** revisiones parciales; faltan conectar disparadores/estados de mapa, cotejar Helheim y completar recorrido en Astra. No se implementó un parche especulativo porque no se ha localizado el evento que debe producir la transición de la cacería.
 
 Referencias: [The Hunt for the Sea Serpent Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Hunt_for_the_Sea_Serpent_Quest), [The Ice Islands Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Ice_Islands), [Buddel — mechanics and ring travel](https://tibia.fandom.com/wiki/Buddel).
+
+
+### Captain Bluebear: Postman Mission 01 y corte de rutas 8.60
+
+Se cotejó el handoff de viaje a Carlin: al completar la travesía, si Postman Mission 01 estaba en etapa 1, Mateuz la avanza a 2 como el source. Se eliminaron del NPC Mateuz las rutas y menciones de Roshamuul, Oramond y Krailos: fueron incorporadas en updates 10.30, 10.50 y 10.90 respectivamente. Se conservaron las rutas clásicas del source (Carlin, Ab'Dendriel, Edron, Venore, Port Hope, Svargrond, Liberty Bay y Yalahar) y el gate de Searoutes Around Yalahar.
+
+**Estado:** adaptación estática del NPC dentro de 8.60. Astra pendiente para precios, destinos, requisito de Yalahar y la progresión de Postman Mission 01.
+
+Referencias: [anuncio oficial del Update 10.30: Roshamuul](https://www.tibia.com/news/?id=2626&subtopic=newsarchive), [Oramond — Update 10.50](https://tibia.fandom.com/wiki/Updates/10.50), [Krailos — Update 10.90](https://tibia.gg/en/wiki/krailos).
