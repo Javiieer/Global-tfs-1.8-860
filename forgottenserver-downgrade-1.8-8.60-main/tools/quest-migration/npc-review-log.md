@@ -1260,3 +1260,11 @@ De 393 filas fuente: 225 revisiones estáticas, 65 parciales, 100 sin misión 8.
 - Kept this branch separate from the existing New Frontier Mission 05 dialogue. No Rapanaio chain or map actions were modified by this change.
 - This closes only the King reward handoff statically. Isle of Evil missions 1-7, the Scutty encounter, fishing/hammer mechanics, map route/transport and Astra validation remain open.
 - Reference: [The Isle of Evil Quest, 8.60 guide](https://tibia-wiki.com/8.60/en/quests/The_Isle_of_Evil_Quest); item names/IDs were checked against Mateuz `items.xml`.
+
+
+### Rapanaio: Isle of Evil Missions 1-3 NPC handoffs (8.50) — static adaptation (2026-12-05)
+
+- Added the 35+ quest start, one-time Mechanical Fishing Rod issue, Mechanical Fish hand-in, exactly ten rum-filled vials, and one fruit-juice vial hand-in. Staged storage advances only when each required item is successfully delivered. Failed rod delivery leaves the quest retryable.
+- Used Mateuz item definitions: Mechanical Fishing Rod 9306, Mechanical Fish 9307, Nail 953, vial 2874. Filled vial types use `FLUID_RUM` and `FLUID_FRUITJUICE` from Mateuz `src/const.h`; the old Alkuriuis item/storage numbers were not copied.
+- **Still not complete:** optional book room and its map action, mechanical fishing/nail-bait behavior, Scutty and the steam-machine/hammer sequence, Nautical Map and Mortimer, boat entry/travel, Isle route/boss rewards and Astra. These remain open pending map selector/reward review.
+- Reference: [The Isle of Evil Quest, 8.60 guide](https://tibia-wiki.com/8.60/en/quests/The_Isle_of_Evil_Quest). Static review only; no Astra session or server build was run.

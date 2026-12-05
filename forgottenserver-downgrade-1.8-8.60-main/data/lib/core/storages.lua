@@ -24,6 +24,8 @@ PlayerStorageKeys = {
     scatterbrainedSorcerer = 45215,
     -- Isle of Evil 8.50: King Tibianus reward claimed once.
     isleOfEvilKingReward = 45110,
+    -- Isle of Evil 8.50: staged NPC mission progress.
+    isleOfEvilQuestline = 100159,
     delayWallMirror = 30021,
     madSheepSummon = 30023,
     crateUsable = 30024,
