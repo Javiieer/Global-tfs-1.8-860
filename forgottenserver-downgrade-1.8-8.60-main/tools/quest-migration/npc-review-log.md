@@ -741,3 +741,14 @@ El NPC source/target solo contiene el handoff de Dark Trails hacia el Beggar Kin
 **Estado:** excluido de 8.60 por ser parte de Dark Trails 10.50 y no tener spawn; no requiere Astra.
 
 Referencia: [Dark Trails Quest — Update 10.50](https://tibia.gg/en/wiki/dark-trails).
+
+
+### Dorian: The Thieves Guild Quest (Update 8.20; 8 misiones)
+
+Se comparó `Dorian.lua` de Alkuriuis con `data/npc/crystalserver/shops/mixed/dorian.lua` de Mateuz y con los IDs/nombres de ambos `items.xml`. Los ocho handoffs mantienen el orden de etapas, el diálogo para unirse con `thieves`, las preguntas de confirmación y los consumos: 10 tusks (`3956` source → `3044` Mateuz), valuable vase (`8760` → `227`), invitation (`8761` → `7933`), Mina Losa painting (`8699` → `7871`), stolen golden goblet (`8698` → `7870`), fishnapped goldfish (`8764` → `7936`) y compromising letter (`8763` → `7935`). En la misión 8 Dorian entrega el note (`8701` → `7873`); al reportar completion actualiza misión 8, questline y `Door`. El árbol de storage de Mateuz usa el namespace compat `Storage.Quest.U8_2.TheThievesGuildQuest`, compartido por sus NPCs relacionados.
+
+Se quitó el alias `join`: en la guía y el source clásico la admisión se inicia con `thieves`. No se detectó divergencia adicional en este handler. La guía confirma ocho misiones y fecha la quest en Update 8.20. Las rutas de Oswald, Ahmet, Percybald, Nurik, Snake Eye, Herbert, Chantalle/Bertram, el portal y la recompensa de la puerta no quedan certificadas por esta revisión individual.
+
+**Estado:** cotejo estático/adaptación del handoff de Dorian. Astra pendiente; la cadena completa, sus NPCs de apoyo, mapa, consumos y recompensa de puerta aún requieren recorrido normal antes de declarar la quest completa.
+
+Referencia: [The Thieves Guild Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Thieves_Guild_Quest).
