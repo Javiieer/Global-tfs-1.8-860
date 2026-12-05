@@ -242,6 +242,11 @@ local function questDoorAccess(player, item)
 	if item.actionid <= 0 then
 		return false
 	end
+	if item.actionid == 1093 then
+		local calassaQuest = Storage.Quest.U7_6.ExplorerSociety.CalassaQuest
+		local questProgress = player:getStorageValue(calassaQuest)
+		return questProgress >= 1 and questProgress < 3
+	end
 	if player:getGroup():getAccess() then
 		return true
 	end

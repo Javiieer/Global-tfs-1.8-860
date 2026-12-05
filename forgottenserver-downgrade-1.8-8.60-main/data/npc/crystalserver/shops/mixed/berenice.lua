@@ -62,7 +62,11 @@ local function creatureSayCallback(npc, creature, type, message)
 		if player:getStorageValue(Storage.Quest.U7_6.ExplorerSociety.CalassaQuest) == 2 then
 			npcHandler:say("OH! So you have safely returned from Calassa! Congratulations, were you able to retrieve the logbook?", npc, creature)
 			npcHandler:setTopic(playerId, 5)
-		elseif player:getStorageValue(Storage.Quest.U7_6.ExplorerSociety.TheOrcPowder) > 34 and player:getStorageValue(Storage.Quest.U7_6.ExplorerSociety.QuestLine) > 44 then
+		elseif
+			player:getStorageValue(Storage.Quest.U7_6.ExplorerSociety.TheLizardUrn) == 29
+			and player:getStorageValue(Storage.Quest.U7_6.ExplorerSociety.TheBonelordSecret) == 32
+			and player:getStorageValue(Storage.Quest.U7_6.ExplorerSociety.TheOrcPowder) == 35
+		then
 			npcHandler:say("The most important mission we currently have is an expedition to {Calassa}.", npc, creature)
 			npcHandler:setTopic(playerId, 1)
 		end
@@ -93,10 +97,9 @@ local function creatureSayCallback(npc, creature, type, message)
 		elseif npcHandler:getTopic(playerId) == 3 then
 			npcHandler:say("Excellent! I will immediately inform Captain Max to bring you to {Calassa} whenever you are ready. Don't forget to make thorough preparations!", npc, creature)
 			player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.CalassaQuest, 1)
-			player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.CalassaDoor, 1)
 			npcHandler:setTopic(playerId, 4)
 		elseif npcHandler:getTopic(playerId) == 5 then
-			if player:removeItem(21378, 1) then
+			if player:removeItem(6124, 1) then
 				player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.CalassaQuest, 3)
 				npcHandler:say("Yes! That's the logbook! However... it seems that the water has already destroyed many of the pages. This is not your fault though, you did your best. Thank you!", npc, creature)
 				npcHandler:setTopic(playerId, 0)

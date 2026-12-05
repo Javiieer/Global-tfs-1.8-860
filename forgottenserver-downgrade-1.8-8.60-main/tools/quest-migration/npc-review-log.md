@@ -530,3 +530,21 @@ Se añadieron handlers TFS 1.8 en `data/scripts/actions/quests/explorer_society/
 - **Dictamen:** adaptación consistente por revisión estática; Astra pendiente para aceptación, inventario insuficiente/suficiente, doble cobro, outfit persistente tras relogueo y requisito premium.
 - El mismo target `tom.lua` también trae The Rookie Guard Mission 06, contenido 9.10. Se excluye de esta ficha 8.60; no se confunde con el addon clásico de Tom.
 - Referencias: [Druid Outfits Quest on Rook 8.0](https://tibia-wiki.com/8.0/en/quests/Druid_Outfits_Quest_on_Rook), [Druid Outfit 8.60](https://tibia-wiki.com/8.60/en/Outfits/Druid), [The Rookie Guard, historial 9.10](https://tibia.gg/en/wiki/the-rookie-guard).
+
+
+### Tom: Druid Outfits Quest on Rook (addon 1)
+
+- La fuente 8.60 exige 50 Bear Paws y 50 Wolf Paws; al confirmar, consume ambas cantidades y concede el primer addon del Druid Outfit. La versión Rookgaard está dentro del alcance (Update 7.8).
+- Mateuz conserva el flujo con storage dedicado `DruidBodyAddonRook`, requiere ambos lotes antes de consumir, cambia a estado completado y concede addon 1 para los dos sexos (`148` y `144`). La revisión comparada con Alkuriuis confirma que no se copió un server ID distinto para las patas.
+- **Dictamen:** adaptación consistente por revisión estática; Astra pendiente para aceptación, inventario insuficiente/suficiente, doble cobro, outfit persistente tras relogueo y requisito premium.
+- El mismo target `tom.lua` también trae The Rookie Guard Mission 06, contenido 9.10. Se excluye de esta ficha 8.60; no se confunde con el addon clásico de Tom.
+- Referencias: [Druid Outfits Quest on Rook 8.0](https://tibia-wiki.com/8.0/en/quests/Druid_Outfits_Quest_on_Rook), [Druid Outfit 8.60](https://tibia-wiki.com/8.60/en/Outfits/Druid), [The Rookie Guard, historial 9.10](https://tibia.gg/en/wiki/the-rookie-guard).
+
+
+### Berenice: The Undersea Kingdom — Calassa handoff
+
+- La guía 8.60 clasifica el envío a Calassa como misión adicional que requiere rango **Relic Hunter**; indica que ese rango llega después de terminar las tres misiones Journeyman. Berenice en Mateuz pedía `TheOrcPowder > 34` y `QuestLine > 44`, lo cual no expresaba el rango requerido. El handler ahora exige los tres cierres que escriben Angus/Mortimer: Lizard Urn `29`, Bonelord Secret `32` y Orc Powder `35`.
+- El hand-in anterior consumía `21378` (`torn log book`). El NPC fuente y el catálogo Mateuz identifican el objeto de la quest como server ID `6124`, `damaged logbook`; ahora consume ese ID. Se quitó también el setter `CalassaDoor`, que no tenía consumidor en el datapack.
+- Revisión del OTBM Cliente ID activo confirmó el cofre UID `3114` / AID `2001` en `(31937, 32771, 13)` y la puerta AID `1093` / UID `3113` en `(31939, 32771, 13)`. El target no tenía trigger para el UID del cofre: se añadió la acción que entrega `6124` y cambia CalassaQuest `1 → 2` solo cuando el objeto cabe en inventario. La puerta genérica ahora valida AID `1093` mientras CalassaQuest está en `1..2`; fuera de ese estado permanece sellada.
+- **Dictamen:** NPC, trigger del logbook y acceso a puerta adaptados estáticamente a Mateuz. No probado en Astra. Pendientes recorrido hasta Calassa, ranking, puerta, cofre con capacidad llena/libre, entrega a Berenice, transición `2 → 3`, reintento y regreso por ruta normal.
+- Referencias: [The Explorer Society Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Explorer_Society_Quest), secciones sobre el ascenso a Relic Hunter y The Undersea Kingdom.
