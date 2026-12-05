@@ -20,6 +20,8 @@ PlayerStorageKeys = {
     killingInTheNameOfJoin = 100157,
     -- Classic Tibia Tales: The Ultimate Booze Quest (8.10).
     ultimateBoozeQuest = 100158,
+    -- Scatterbrained Sorcerer Quest (8.50): Mission 1, Hat for the Sane.
+    scatterbrainedSorcerer = 45215,
     delayWallMirror = 30021,
     madSheepSummon = 30023,
     crateUsable = 30024,

@@ -1244,3 +1244,11 @@ De 393 filas fuente: 225 revisiones estáticas, 65 parciales, 100 sin misión 8.
 - Map evidence was read from the current QA OTBM/cache only: entrance AID 25100, exits AID 25300 and trophy UIDs 23201-23203 are present; AID 25200 is expected to be created dynamically after each kill. No map file was modified.
 - **Not complete:** all 10 pit transitions, per-player kill progression, timeout/death recovery, arena reset, trophy spawning/reward gating, and Astra runtime remain open. The item transformations from Alkuriuis cannot be copied by numeric ID until reconciled to Mateuz's item catalog.
 - Validation level: static diff only; Astra not run, no server build.
+
+
+### Eclesius / Irmana: Hat for the Sane (8.50) — first mission adapted (2026-12-05)
+
+- Added Eclesius acceptance storage, mission-state dialogue, dark-hat turn-in and the historical reward of 1,000 gp plus 2,000 experience. Added Irmana's stage-gated craft using one Minotaur Leather and two Bat Wings; materials are removed only after the hat is delivered successfully. Mateuz catalog maps the Hat for Eclesius (Dark) to item ID 9127; the 8.60 source used item 10046.
+- Removed Irmana's unrelated Threatened Dreams wolf-whelp-fur purchase branch (post-8.60) from this classic pack handler. Preserved her other shop, outfit and exchange interactions.
+- The guide describes five daily tasks and six missions in total. Only Mission 1 is represented by this code change; daily tasks, Missions 2-6, map action/cooldown behavior and Astra are still open. This is **partial static adaptation**, not a completed quest.
+- Static evidence: [8.60 quest guide](https://tibia-wiki.com/8.60/en/quests/The_Scatterbrained_Sorcerer_Quest) and Mateuz `items.xml`. No Astra session or server build was run.

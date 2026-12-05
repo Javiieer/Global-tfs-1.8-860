@@ -200,25 +200,48 @@ local function creatureSayCallbackMale(npc, creature, type, message)
 	return true
 end
 
-local ThreatenedDreams = Storage.Quest.U11_40.ThreatenedDreams
 local function creatureSayCallback(npc, creature, type, message)
 	local player = Player(creature)
 	local playerId = player:getId()
 	local playerSex = player:getSex()
+	local hatMissionStage = player:getStorageValue(PlayerStorageKeys.scatterbrainedSorcerer)
 
-	if MsgContains(message, "fur") then
-		if player:getStorageValue(ThreatenedDreams.Mission01[1]) == 7 and player:getStorageValue(ThreatenedDreams.Mission01.PoacherNotes) == 1 then
-			npcHandler:say({
-				"A wolf whelp fur? Well, some months ago a hunter came here - a rather scruffy, smelly guy. I would have thrown him out instantly, but he had to offer some fine pelts. One of them was the fur of a very young wolf. ...",
-				"I was not delighted that he obviously killed such a young animal. When I confronted him, he said he wanted to raise it as a companion but it unfortunately died. A sad story. In the end, I bought some of his pelts, among them the whelp fur. ...",
-				"You can have it if this is important for you. I would sell it for 1000 gold. Are you interested?",
-			}, npc, creature)
-			npcHandler:setTopic(playerId, 8)
+	-- Scatterbrained Sorcerer 8.50, Mission 1. This independent topic keeps
+	-- the classic quest exchange separate from Irmana's outfit and shop flows.
+	if npcHandler:getTopic(playerId) == 41 then
+		if MsgContains(message, "yes") then
+			if hatMissionStage ~= 1 or player:getItemCount(5878) < 1 or player:getItemCount(5894) < 2 then
+				npcHandler:say("I need one piece of minotaur leather and two bat wings to make the dark hat.", npc, creature)
+				npcHandler:setTopic(playerId, 0)
+				return true
+			end
+			local hat = Game.createItem(9127, 1)
+			if not hat or player:addItemEx(hat, false) ~= RETURNVALUE_NOERROR then
+				if hat then hat:remove() end
+				npcHandler:say("Make some room before I start sewing the hat.", npc, creature)
+				npcHandler:setTopic(playerId, 0)
+				return true
+			end
+			player:removeItem(5878, 1)
+			player:removeItem(5894, 2)
+			player:setStorageValue(PlayerStorageKeys.scatterbrainedSorcerer, 2)
+			npcHandler:say("A little stitch here and there... here is the dark hat for your master.", npc, creature)
 		else
-			npcHandler:say("You are not on that mission.", npc, creature)
-			npcHandler:setTopic(playerId, 0)
+			npcHandler:say("Come back with the materials when you are ready.", npc, creature)
 		end
-	elseif npcHandler:getTopic(playerId) == 5 then
+		npcHandler:setTopic(playerId, 0)
+		return true
+	elseif MsgContains(message, "dark hat") then
+		if hatMissionStage ~= 1 then
+			npcHandler:say("I can make that hat for Eclesius only when he has sent you to me.", npc, creature)
+			return true
+		end
+		npcHandler:say("To create the dark hat, I need one piece of minotaur leather and two bat wings. Do you have them?", npc, creature)
+		npcHandler:setTopic(playerId, 41)
+		return true
+	end
+
+	if npcHandler:getTopic(playerId) == 5 then
 		if player:getItemCount(3566) >= 1 then
 			player:removeItem(3566, 1)
 			npcHandler:say("A {Red Robe}! Great. Here, take this red piece of cloth, I don't need it anyway.", npc, creature)
@@ -241,16 +264,6 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:removeItem(3563, 150)
 			npcHandler:say("A 150 {Green Tunic}! Great. Here, take this green piece of cloth, I don't need it anyway.", npc, creature)
 			player:addItem(5910, 1)
-			npcHandler:setTopic(playerId, 0)
-		else
-			npcHandler:say("Are you trying to mess with me?!", npc, creature)
-		end
-	elseif npcHandler:getTopic(playerId) == 8 then
-		if player:getMoney() >= 1000 then
-			player:removeMoney(1000)
-			player:addItem(25238, 1) -- Fur of a Wolf Whelp
-			npcHandler:say("Alright. Here is the fur.", npc, creature)
-			player:setStorageValue(ThreatenedDreams.Mission01[1], 8)
 			npcHandler:setTopic(playerId, 0)
 		else
 			npcHandler:say("Are you trying to mess with me?!", npc, creature)

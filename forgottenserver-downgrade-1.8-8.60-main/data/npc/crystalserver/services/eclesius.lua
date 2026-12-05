@@ -37,6 +37,9 @@ npcConfig.voices = {
 local keywordHandler = KeywordHandler:new()
 local npcHandler = NpcHandler:new(keywordHandler)
 
+local hatMissionStorage = PlayerStorageKeys.scatterbrainedSorcerer
+local darkHatItemId = 9127 -- Mateuz item catalog: Hat for Eclesius (Dark)
+
 npcType.onThink = function(npc, interval)
 	npcHandler:onThink(npc, interval)
 end
@@ -61,7 +64,61 @@ npcType.onCloseChannel = function(npc, creature)
 	npcHandler:onCloseChannel(npc, creature)
 end
 
-npcHandler:setMessage(MESSAGE_GREET, "Who are you? What do you want? You seem too experienced to become my assistant. Please leave.")
+local function creatureSayCallback(npc, creature, type, message)
+	local player = Player(creature)
+	local playerId = player:getId()
+	if not npcHandler:checkInteraction(npc, creature) then
+		return false
+	end
+
+	local stage = player:getStorageValue(hatMissionStorage)
+	if MsgContains(message, "mission") then
+		if stage < 1 then
+			npcHandler:say("I need a new assistant to find a stylish, manly hat. A tailor in Venore may help. Will you take this mission?", npc, creature)
+			npcHandler:setTopic(playerId, 1)
+		elseif stage == 1 then
+			npcHandler:say("Have you brought me the new hat?", npc, creature)
+			npcHandler:setTopic(playerId, 2)
+		elseif stage == 2 then
+			npcHandler:say("Have you brought me the new hat?", npc, creature)
+			npcHandler:setTopic(playerId, 2)
+		else
+			npcHandler:say("Thank you again for finding me that hat!", npc, creature)
+			npcHandler:setTopic(playerId, 0)
+		end
+	elseif npcHandler:getTopic(playerId) == 1 then
+		if MsgContains(message, "yes") then
+			player:setStorageValue(hatMissionStorage, 1)
+			player:addExperience(100, true)
+			npcHandler:say("Good! Speak to Irmana in Venore about a dark hat, then bring it back to me.", npc, creature)
+		else
+			npcHandler:say("Come back if you change your mind.", npc, creature)
+		end
+		npcHandler:setTopic(playerId, 0)
+	elseif npcHandler:getTopic(playerId) == 2 then
+		if MsgContains(message, "yes") then
+			if stage ~= 2 or player:getItemCount(darkHatItemId) < 1 then
+				npcHandler:say("I don't see the dark hat yet. Ask Irmana to make one for you.", npc, creature)
+				return true
+			end
+			if not player:removeItem(darkHatItemId, 1) then
+				npcHandler:say("Please show me the dark hat again.", npc, creature)
+				return true
+			end
+			player:addMoney(1000)
+			player:addExperience(2000, true)
+			player:setStorageValue(hatMissionStorage, 3)
+			npcHandler:say("It's perfect! Here is your reward. You are my favourite assistant!", npc, creature)
+		else
+			npcHandler:say("Bring it back when you are ready.", npc, creature)
+		end
+		npcHandler:setTopic(playerId, 0)
+	end
+	return true
+end
+
+npcHandler:setMessage(MESSAGE_GREET, "Welcome back, my valued assistant! I have tasks and missions for you.")
+npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
