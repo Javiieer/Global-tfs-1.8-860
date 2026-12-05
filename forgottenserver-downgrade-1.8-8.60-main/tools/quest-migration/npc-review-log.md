@@ -996,3 +996,27 @@ No se ejecutó Astra en este lote. No se modificó mapa ni producción.
 Fuentes históricas: [Knight Outfits 8.60](https://tibia-wiki.com/8.60/en/quests/Knight_Outfits_Quest), [The Ape City 8.50](https://tibia-wiki.com/8.50/en/quests/The_Ape_City), [The Inquisition 8.60](https://tibia-wiki.com/8.60/en/quests/The_Inquisition_Quest), [Beregar 8.60](https://tibia-wiki.com/8.60/en/quests/The_Hidden_City_of_Beregar_Quest), [The New Frontier 8.60](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest), [Bigfoot’s Burden (Update 9.60)](https://tibia-wiki.com/live/en/quests/Bigfoots_Burden_Quest).
 
 Recuento recalculado directamente desde las 393 filas: 197 estáticas, 24 parciales, 50 sin alcance 8.60/no quest, 119 pendientes, 2 integrales pendientes y 1 sin registro XML. No hubo ejecución Astra ni cambio de mapa en este lote.
+
+
+### 2026-12-05: lote I–J (revisión estática)
+
+| NPC | Hallazgo | Estado |
+|---|---|---|
+| Grof, The Guard | Inquisition Mission 01; misma secuencia del handoff GrofGuard y avance Mission01 que el counterpart. | Estático; Astra pendiente con Henricus y guards. |
+| Ishina | Oriental Outfit addon 1: rama femenina, comienza la misión y entrega Jewelled Belt al devolver Coral Comb. | Estático; confirmar gate/consumo en Astra. |
+| Ivalisse | Rama Forgotten Knowledge, posterior a 8.60, sin spawn en el mapa QA. | Fuera de alcance; no se cambió mapa/registro. |
+| Iwar | Rama Cults of Tibia, posterior a 8.60; no aparece en el mapa QA. | Fuera de alcance. |
+| Iyad | The New Frontier Mission 10, handoff de diálogo y storage. | Estático; Astra pendiente. |
+| Izsh | Wrath of the Emperor: reporte de misión y transición al magistrado. | Estático; Astra pendiente. |
+| Jacob | Oramond/abandoned sewer access posterior a 8.60; sin spawn QA. | Fuera de alcance. |
+| Jamesfrancis | Cults of Tibia Minotaur tasks, posterior a 8.60; sin spawn QA. | Fuera de alcance. |
+| Jean Pierre | Hot Cuisine mezcla numerosas recetas y consumibles; no se cerró aún el cotejo completo de ingredientes, cantidades y set histórico exacto. | Parcial; revisar plato por plato. |
+| Jefrey, Jessica | NPCs de banco/transferencias, sin transición de quest ni recompensa de misión. | No aplica a migración de quests. |
+| Jerom | Handoff de Family Necklace a Elvenhair Rope con storage; counterparts cotejados. | Estático; probar consumo/repetición Astra. |
+| Jondrin | Handoff de medición de Oramond (storage 10050), posterior a 8.60; sin spawn QA. | Fuera de alcance. |
+| Jorge | Saludo/servicio sin estado de quest en la fuente. | No aplica. |
+| Julius | Blood Brothers: storage, misión y acceso a Vengoth cotejados con fuente. | Estático; Astra pendiente. |
+
+Referencias: [Oriental Outfits 8.60](https://tibia-wiki.com/8.60/en/quests/Oriental_Outfits_Quest), [The New Frontier 8.60](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest), [Wrath of the Emperor 8.60](https://tibia-wiki.com/8.60/en/quests/Wrath_of_the_Emperor_Quest), [Hot Cuisine 8.60](https://tibia-wiki.com/8.60/en/quests/Hot_Cuisine_Quest), [Bigfoot’s Burden 9.60](https://tibia-wiki.com/live/en/quests/Bigfoots_Burden_Quest).
+
+El triage sigue siendo estático: no hubo recorrido Astra ni cambios de mapa. Los cinco handlers fuera de 8.60 se mantienen aislados y sin spawn confirmado; no se borraron automáticamente.
