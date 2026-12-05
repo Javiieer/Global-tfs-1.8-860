@@ -552,3 +552,11 @@ Se añadieron handlers TFS 1.8 en `data/scripts/actions/quests/explorer_society/
 - Revisión del OTBM Cliente ID activo confirmó el cofre UID `3114` / AID `2001` en `(31937, 32771, 13)` y la puerta AID `1093` / UID `3113` en `(31939, 32771, 13)`. El target no tenía trigger para el UID del cofre: se añadió la acción que entrega `6124` y cambia CalassaQuest `1 → 2` solo cuando el objeto cabe en inventario. La puerta genérica ahora valida AID `1093` mientras CalassaQuest está en `1..2`; fuera de ese estado permanece sellada.
 - **Dictamen:** NPC, trigger del logbook y acceso a puerta adaptados estáticamente a Mateuz. No probado en Astra. Pendientes recorrido hasta Calassa, ranking, puerta, cofre con capacidad llena/libre, entrega a Berenice, transición `2 → 3`, reintento y regreso por ruta normal.
 - Referencias: [The Explorer Society Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Explorer_Society_Quest), secciones sobre el ascenso a Relic Hunter y The Undersea Kingdom.
+
+### Barry: reporte de Mission 02 y paso entre quarters
+
+El handler original Alkuriuis y Mateuz coinciden estáticamente: `report` avanza Questline 9→10 o 11→12 y suma uno a Mission02; `pass` ofrece Magician o Sunken y teletransporta a los mismos destinos de fuente, `(32885,31157,7)` y `(32884,31162,7)`. No hay requisito de item ni recompensa en este diálogo; Astra queda pendiente para verificar etapas, salida y retorno real en el mapa. TibiaWiki ubica a Barry entre Magician y Sunken Quarter y describe el diálogo `pass` seguido del quarter elegido.
+
+Al cotejar spawn, se detectó que el auditor sumaba el atributo `z` del NPC al `centerz`. El loader Mateuz define el `z` opcional del hijo como piso absoluto y usa `centerz` solo si falta; `x/y` sí son offsets. Corregí `audit_alkurius.py` y regeneré las coordenadas derivadas en ambos CSV sin reemplazar estados manuales. Barry queda en `(32884,31160,7)`, coincidiendo con el spawn XML y la ubicación wiki; también se recalcularon los pisos de todos los NPCs candidatos.
+
+**Estado:** revisión estática del flujo de Barry; no probado en Astra. La corrección del auditor no certifica que cada NPC pueda alcanzarse por ruta ni que todos los tiles de destino existan. Referencias: [Yalahar Guard NPCs](https://tibia.fandom.com/wiki/Yalahar_Guard_NPCs), [Barry](https://tibia.fandom.com/wiki/Barry).

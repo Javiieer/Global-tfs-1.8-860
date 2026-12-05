@@ -209,10 +209,13 @@ def main() -> None:
             center = tuple(int(spawn.attrib.get(axis, "0")) for axis in ("centerx", "centery", "centerz"))
             for npc in spawn.findall("npc"):
                 name = npc.attrib.get("name", "")
-                offset = tuple(int(npc.attrib.get(axis, "0")) for axis in ("x", "y", "z"))
-                position = tuple(center[i] + offset[i] for i in range(3))
+                x = center[0] + int(npc.attrib.get("x", "0"))
+                y = center[1] + int(npc.attrib.get("y", "0"))
+                # TFS uses x/y as offsets, but an NPC's optional z is an
+                # absolute floor; if omitted, it inherits centerz.
+                z = int(npc.attrib["z"]) if "z" in npc.attrib else center[2]
                 map_npc_spawns[normalized_name(name)].append(
-                    f"{name}@{position[0]},{position[1]},{position[2]}"
+                    f"{name}@{x},{y},{z}"
                 )
     target_npcs: dict[str, list[str]] = defaultdict(list)
     if target_npc_root.is_dir():
