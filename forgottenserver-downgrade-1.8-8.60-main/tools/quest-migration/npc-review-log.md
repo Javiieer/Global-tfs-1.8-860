@@ -835,3 +835,13 @@ Referencias: [Cults of Tibia (Update 11.40)](https://tibia.gg/en/wiki/cults-of-t
 La venta de boletos semanales del Ore Wagon se introdujo con el sistema de Kazordoon (Update 8.20), pero la ficha histórica del NPC específico Dukosch lo registra en Update 9.80. El candidato del mapa QA no tiene ningún spawn Dukosch. Se retiró únicamente su handler Mateuz aislado del datapack 8.60; no se elimina el ticket ni los vendedores clásicos que ya lo ofrecen.
 
 Referencia: [Dukosch — history 9.80](https://tibia.gg/en/wiki/dukosch), [Ore Wagon system — update 8.20](https://tibia.gg/en/wiki/update-8-20).
+
+### Capitanes: Fearless y Greyhound
+
+**Captain Fearless:** el handler ya conservaba fares, destinos, descuento Postman y la condición de Searoutes Around Yalahar del source; se eliminaron Krailos, Gray Island e Issavi por ser contenido posterior a 8.60, también de voces y prompts. Se mantuvieron las rutas clásicas y la alternativa de Darashia por barco fantasma.
+
+**Captain Greyhound:** el script Mateuz omitía Port Hope presente en el source. Se restauró el trayecto de 160 gp a `Position(32527,32784,6)` y se agregó Port Hope a los seis prompts de viaje. Las demás rutas/condiciones cotejadas coinciden con el source 8.60.
+
+**Estado:** adaptación estática; Astra pendiente para tarifas cobradas, destinos, descuentos, gate de Yalahar y la variante aleatoria de Darashia. No se validó el transporte en runtime.
+
+Referencias: fuente local Alkuriuis 8.60 `Captain Fearless.lua` y `Captain Greyhound.lua`; [referencia histórica 8.60](https://tibia-wiki.com/8.60/en). La exclusión se contrastó con las implementaciones de Gray Island (9.40), Krailos (10.90) e Issavi (12.0).
