@@ -1417,13 +1417,13 @@ Referencia: [The Djinn War - Marid Faction, guía 8.60](https://tibia-wiki.com/8
 
 ### Kazzan: cobro del tratado en ambas rutas 8.60
 
-La guía 8.60 permite volver con el tratado tras visitar ambas fortalezas y documenta como alternativa corta hablar con Umar solamente. El handler Mateuz solo permitía cobrar en el storage 3: servía la ruta que pasa por Umar y luego Ubaid, pero dejaba sin recompensa la alternativa de Umar (storage 2). Ahora Kazzan acepta ambos estados, entrega las 20 Platinum Coins (item Mateuz 3035) y avanza el storage únicamente si `addItem` tuvo éxito; sin espacio, informa y conserva el estado para reintentar. El siguiente estado queda 3 para la ruta corta o 4 para la ruta de ambas fortalezas, impidiendo reclamar de nuevo.
+**Nota reemplazada por la revisión más reciente:** la secuencia original asumía Umar antes de Ubaid, no aceptaba `peace` y dejaba la ruta corta en estado 3. La migración actual registra ambas visitas por separado, acepta ambos órdenes, implementa el atajo de Umar, cobra solo al decir `mission` y fija estado terminal 4 tras añadir 20 Platinum Coins (item Mateuz 3035). Revisión estática; falta Astra. Ver `to-appease-the-mighty-review.md` para las etapas y la compatibilidad de estados legados.
 
-La fuente Alkuriuis también condicionaba el cobro a la etapa 2 y no protegía la transición frente a fallo de inventario. En este punto se siguió la guía histórica para admitir los dos recorridos expresos, manteniendo el paso y premio clásicos. No se cambia la exclusión al iniciar la misión después de elegir facción.
+### Kazzan: susto final de What a Foolish Quest
 
-**Estado:** adaptación estática de las dos rutas de cobro y guardia de inventario. Falta verificar en Astra el inicio bloqueado para miembros de facción, ruta corta Umar, ruta Umar+Ubaid, 20 monedas exactas, falta de capacidad, persistencia y ausencia de cobro repetido. No es cierre funcional todavía.
+En la etapa final (Questline 35), el NPC responde al saludo solo si el jugador lleva el outfit de momia (lookType 65) y no ha completado antes el susto (`ScaredKazzan ~= 1`). Grita `WAAAAAHHH!!!`, guarda `ScaredKazzan = 1` y cierra la conversación. Se cotejó con el handler Alkuriuis, el handler Mateuz y el paso 11 de la guía 8.60: usar Mummy Disguise y saludar a Kazzan dentro de diez segundos. El premio Jester Hat/addon lo entrega Bozo al reportar; Kazzan no debe recompensar.
 
-Referencia: [To Appease the Mighty Quest 8.60, pasos 1 y recompensa](https://tibia-wiki.com/8.60/en/quests/To_Appease_the_Mighty_Quest). Comparación estática con Kazzan, Umar y Ubaid de Alkuriuis y Mateuz; no se ejecutó Astra.
+**Estado:** revisión estática del disparador NPC, sin discrepancia funcional localizada. Falta Astra para comprobar ventana temporal, saludo, grito único, storage y posterior reporte a Bozo. Referencia: [What a Foolish Quest 8.60, Misión 11](https://tibia-wiki.com/8.60/en/quests/What_a_Foolish_Quest).
 
 
 ### Captain Haba: respuesta de entregas incompletas
