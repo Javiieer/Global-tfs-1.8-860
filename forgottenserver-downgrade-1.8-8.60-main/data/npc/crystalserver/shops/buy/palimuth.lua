@@ -62,7 +62,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		player:setStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.Questline, 3)
 	end
 
-	if MsgContains(message, "job") and not player:getStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.Questline) == 54 then
+	if MsgContains(message, "job") and player:getStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.Questline) ~= 54 then
 		npcHandler:say("I'm an Augur of the city of Yalahar. My special duty consists of coordinating the efforts to keep the city and its services running.", npc, creature)
 	elseif MsgContains(message, "job") then
 		if player:getStorageValue(Storage.Quest.U8_4.InServiceOfYalahar.Questline) == 54 then
