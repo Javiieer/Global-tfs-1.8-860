@@ -1400,3 +1400,11 @@ El callback de saludo de Mateuz exigía `DJANNI'HAH` en cada conversación, incl
 **Estado:** corrección estática del gate de saludo, contrastada entre los dos handlers. Falta validar en Astra la primera visita con/sin palabra, aceptación Efreet, saludo normal posterior y que un personaje Marid no pueda incorporarse a Efreet. La cadena To Appease the Mighty, el tratado en ambas fortalezas, premio y persistencia siguen sin revisión completa.
 
 Referencias: [The Djinn War - Efreet Faction, guía 8.60](https://tibia-wiki.com/8.60/en/quests/The_Djinn_War_Efreet_Faction) y [To Appease the Mighty, guía 8.60](https://tibia-wiki.com/8.60/en/quests/To_Appease_the_Mighty_Quest). La primera indica `DJANNI'HAH` al entrar por primera vez; los handlers localizados acreditan el permiso de saludo normal tras unirse. Revisión estática; no se ejecutó Astra.
+
+### Umar: saludo después de unirse a los Marid
+
+La misma discrepancia estaba en Umar: Mateuz exigía `DJANNI'HAH` en cada saludo, mientras Alkuriuis permite un saludo normal cuando `Faction.Marid == 1`. Alineé el gate con el storage Mateuz `Faction.MaridDoor == 1`; se conserva el bloqueo de personajes que eligieron Efreet, así como el gate de palabra para el primer acceso.
+
+**Estado:** corrección estática de saludo simétrica a Ubaid. Pendiente probar en Astra primera visita, entrada a la conversación de To Appease, aceptación Marid, saludo normal posterior y exclusión de Efreet. Los pasos/recompensa del tratado y la persistencia de la elección todavía no tienen validación runtime.
+
+Referencia: [The Djinn War - Marid Faction, guía 8.60](https://tibia-wiki.com/8.60/en/quests/The_Djinn_War_Marid_Faction). Contraste de script Alkuriuis y Mateuz; no se ejecutó Astra.
