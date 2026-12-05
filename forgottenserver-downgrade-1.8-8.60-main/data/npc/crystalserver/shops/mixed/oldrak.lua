@@ -100,11 +100,11 @@ local function creatureSayCallback(npc, creature, type, message)
 
 	-- Demon oak quest
 	if MsgContains(message, "mission") or MsgContains(message, "demon oak") then
-		if player:getStorageValue(Storage.Quest.U8_2.TheDemonOak.Done) < 1 then
+		if player:getStorageValue(Storage.Quest.U8_2.TheDemonOak.Progress) == 2 and player:getStorageValue(Storage.Quest.U8_2.TheDemonOak.Done) < 1 then
+			npcHandler:say("You better don't return here until you've defeated the Demon Oak.", npc, creature)
+		elseif player:getStorageValue(Storage.Quest.U8_2.TheDemonOak.Done) < 1 then
 			npcHandler:say("How do you know? Did you go into the infested area?", npc, creature)
 			npcHandler:setTopic(playerId, 1)
-		elseif player:getStorageValue(Storage.Quest.U8_2.TheDemonOak.Progress) == 2 and player:getStorageValue(Storage.Quest.U8_2.TheDemonOak.Done) < 1 then
-			npcHandler:say("You better don't return here until you've defeated the Demon Oak.", npc, creature)
 		elseif player:getStorageValue(Storage.Quest.U8_2.TheDemonOak.Done) == 1 then
 			npcHandler:say({
 				"You chopped down the demon oak?!? Unbelievable!! Let's hope it doesn't come back. As long as evil is still existent in the soil of the plains, it won't be over. Still, the demons suffered a setback, that's for sure. ...",
