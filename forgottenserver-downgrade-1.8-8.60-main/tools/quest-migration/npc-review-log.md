@@ -1685,3 +1685,14 @@ Reconcilié el archivo fuente de Alkuriuis con Mateuz y los requisitos históric
 Restauré `premium = true` en la confirmación del viaje. La nota oficial de CipSoft de octubre de 2024 explica que el viaje en barco entre ciudades free se habilitó entonces para Free Accounts; por tanto, en la época 8.60 los pasajes eran Premium. Corregí el typo `WWhere` en la respuesta a `passage`. **Estado:** revisión estática cerrada; falta Astra para verificar los cinco landings, costo y descuento Postman, bloqueo Premium y acceso de Yalahar.
 
 Referencias: [código fuente Alkuriuis](https://github.com/Javiieer/RealMap-Global-860-darktibia/blob/main/data/npc/scripts/Captain%20Seagull.lua), [Captain Seagull](https://tibia.fandom.com/wiki/Captain_Seagull) y [anuncio oficial Free Account Expansion](https://www.tibia.com/news/?id=8076&subtopic=newsarchive).
+
+
+### Uzgod: Explorer Society, Obsidian Knife y Crimson Sword
+
+Revisé los tres intercambios de misión de Uzgod en el código Mateuz y contrasté el flujo de la Dwarven Pickaxe con la guía de The Explorer Society para 8.60. La cadena de la broche queda en este orden: aceptar el encargo de la sociedad, hablar de `pickaxe`, aceptar las dos confirmaciones, entregar `Family Brooch` y reclamar `Dwarven Pickaxe`. Si el personaje no tiene espacio al reclamar, el estado no avanza y puede volver a intentarlo. La broche no se entrega cuando falta el objeto.
+
+En el cambio de `Piece of Draconian Steel` + `Obsidian Lance` por `Obsidian Knife`, la recompensa ahora se entrega antes de consumir materiales y registrar la misión; si no cabe, los objetos y el estado se conservan. Para la Mission 05 de The Travelling Trader, el Crimson Sword exige tres `Iron Ore` y 250 gp; ahora la falta de espacio no consume materiales ni dinero y el estado no se completa antes de obtener el arma.
+
+Ajusté el catálogo de Uzgod a la lista de la ficha histórica 8.60: retiré ofertas de quivers, exercise weapons y armas Monk, corregí la venta de Halberd de 310 a 400 gp y añadí las compras de Orcish Axe, Small Axe y Studded Club que faltaban. Los IDs de los objetos de las misiones se cotejaron con `data/items/items.xml`. **Estado:** revisión estática de las ramas de misión y catálogo cerrada; no hubo ejecución en Astra. Falta validar los diálogos exactos, entrega normal y con capacidad llena, cobros, consumos, storages, repetición y tienda en Astra; también comprobar el mapa por separado.
+
+Referencias: [The Explorer Society Quest, snapshot 8.60](https://tibia-wiki.com/8.60/en/quests/The_Explorer_Society_Quest), [Uzgod, ficha 8.60](https://tibia-wiki.com/8.60/en/Npcs/Uzgod), [Crimson Sword (Uzgod)](https://tibia.fandom.com/wiki/Crimson_Sword_%28Uzgod%29).

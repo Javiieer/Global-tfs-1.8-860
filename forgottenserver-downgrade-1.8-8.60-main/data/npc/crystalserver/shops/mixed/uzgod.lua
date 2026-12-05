@@ -62,11 +62,14 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:setTopic(playerId, 15)
 	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 15 then
 		if player:getItemCount(5889) >= 1 and player:getItemCount(3313) >= 1 then
-			if player:removeItem(5889, 1) and player:removeItem(3313, 1) then
+			if player:addItem(5908, 1, false) then
+				player:removeItem(5889, 1)
+				player:removeItem(3313, 1)
 				npcHandler:say("Here you have it.", npc, creature)
-				player:addItem(5908, 1)
 				player:setStorageValue(Storage.Quest.U7_8.ObsidianKnife, 1)
 				npcHandler:setTopic(playerId, 0)
+			else
+				npcHandler:say("You need enough room to take the obsidian knife.", npc, creature)
 			end
 		else
 			npcHandler:say("You don't have these items.", npc, creature)
@@ -108,24 +111,35 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.DwacatraDoor, 1)
 			player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.QuestLine, 2)
 		elseif npcHandler:getTopic(playerId) == 3 then
-			if player:removeItem(4834, 1) then -----
+			if player:removeItem(4834, 1) then
 				npcHandler:say("Thanking you for brooch. Me guessing you now want your pickaxe?", npc, creature)
 				npcHandler:setTopic(playerId, 4)
+			else
+				npcHandler:say("You don't have my family brooch.", npc, creature)
 			end
 		elseif npcHandler:getTopic(playerId) == 4 then
-			npcHandler:say("Here you have it.", npc, creature)
-			player:addItem(4845, 1)
-			player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.JoiningTheExplorers, 4)
-			player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.QuestLine, 4)
-			npcHandler:setTopic(playerId, 0)
+			if player:addItem(4845, 1, false) then
+				npcHandler:say("Here you have it.", npc, creature)
+				player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.JoiningTheExplorers, 4)
+				player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.QuestLine, 4)
+				npcHandler:setTopic(playerId, 0)
+			else
+				npcHandler:say("You need enough room to take the pickaxe.", npc, creature)
+			end
 		elseif npcHandler:getTopic(playerId) == 9 then
 			if player:getMoney() + player:getBankBalance() >= 250 and player:getItemCount(5880) >= 3 then
-				if player:removeMoneyBank(250) and player:removeItem(5880, 3) then
+				if player:addItem(860, 1, false) then
+					player:removeMoneyBank(250)
+					player:removeItem(5880, 3)
 					npcHandler:say("Ah, that's how me like me customers. Ok, me do this... <pling pling> ... another fine swing of the hammer here and there... <ploing>... here you have it!", npc, creature)
-					player:addItem(860, 1)
 					player:setStorageValue(Storage.Quest.U8_1.TheTravellingTrader.Mission05, 2)
 					npcHandler:setTopic(playerId, 0)
+				else
+					npcHandler:say("You need enough room to take the crimson sword.", npc, creature)
 				end
+			else
+				npcHandler:say("You need three iron ores and 250 gold pieces.", npc, creature)
+				npcHandler:setTopic(playerId, 0)
 			end
 		end
 	elseif MsgContains(message, "no") then
@@ -155,7 +169,6 @@ npcConfig.shop = {
 	{ itemName = "axe", clientId = 3274, buy = 20, sell = 7 },
 	{ itemName = "battle axe", clientId = 3266, buy = 235, sell = 80 },
 	{ itemName = "battle hammer", clientId = 3305, buy = 350, sell = 120 },
-	{ itemName = "blue quiver", clientId = 35848, buy = 400 },
 	{ itemName = "bolt", clientId = 3446, buy = 4 },
 	{ itemName = "bone club", clientId = 3337, sell = 5 },
 	{ itemName = "bone sword", clientId = 3338, buy = 75, sell = 20 },
@@ -166,35 +179,15 @@ npcConfig.shop = {
 	{ itemName = "crowbar", clientId = 3304, buy = 260, sell = 50 },
 	{ itemName = "dagger", clientId = 3267, buy = 5, sell = 2 },
 	{ itemName = "double axe", clientId = 3275, sell = 260 },
-	{ itemName = "durable exercise axe", clientId = 35280, buy = 1250000, count = 1800 },
-	{ itemName = "durable exercise bow", clientId = 35282, buy = 1250000, count = 1800 },
-	{ itemName = "durable exercise club", clientId = 35281, buy = 1250000, count = 1800 },
-	{ itemName = "durable exercise shield", clientId = 44066, buy = 1250000, count = 1800 },
-	{ itemName = "durable exercise sword", clientId = 35279, buy = 1250000, count = 1800 },
-	{ itemName = "durable exercise wraps", clientId = 50294, buy = 1250000, subType = 1800 },
-	{ itemName = "exercise axe", clientId = 28553, buy = 347222, count = 500 },
-	{ itemName = "exercise bow", clientId = 28555, buy = 347222, count = 500 },
-	{ itemName = "exercise club", clientId = 28554, buy = 347222, count = 500 },
-	{ itemName = "exercise shield", clientId = 44065, buy = 347222, count = 500 },
-	{ itemName = "exercise sword", clientId = 28552, buy = 347222, count = 500 },
-	{ itemName = "exercise wraps", clientId = 50293, buy = 347222, subType = 500 },
 	{ itemName = "fire sword", clientId = 3280, sell = 1000 },
-	{ itemName = "halberd", clientId = 3269, sell = 310 },
+	{ itemName = "halberd", clientId = 3269, sell = 400 },
 	{ itemName = "hand axe", clientId = 3268, buy = 8, sell = 4 },
 	{ itemName = "hatchet", clientId = 3276, sell = 25 },
 	{ itemName = "katana", clientId = 3300, sell = 35 },
-	{ itemName = "lasting exercise axe", clientId = 35286, buy = 10000000, count = 14400 },
-	{ itemName = "lasting exercise bow", clientId = 35288, buy = 10000000, count = 14400 },
-	{ itemName = "lasting exercise club", clientId = 35287, buy = 10000000, count = 14400 },
-	{ itemName = "lasting exercise shield", clientId = 44067, buy = 10000000, count = 14400 },
-	{ itemName = "lasting exercise sword", clientId = 35285, buy = 10000000, count = 14400 },
-	{ itemName = "lasting exercise wraps", clientId = 50295, buy = 10000000, subType = 14400 },
 	{ itemName = "longsword", clientId = 3285, buy = 160, sell = 51 },
 	{ itemName = "mace", clientId = 3286, buy = 90 },
 	{ itemName = "morning star", clientId = 3282, buy = 430 },
-	{ itemName = "quiver", clientId = 35562, buy = 400 },
 	{ itemName = "rapier", clientId = 3272, buy = 15 },
-	{ itemName = "red quiver", clientId = 35849, buy = 400 },
 	{ itemName = "sabre", clientId = 3273, buy = 35 },
 	{ itemName = "short sword", clientId = 3294, buy = 26 },
 	{ itemName = "sickle", clientId = 3293, buy = 7 },
@@ -204,9 +197,9 @@ npcConfig.shop = {
 	{ itemName = "throwing knife", clientId = 3298, buy = 25 },
 	{ itemName = "two handed sword", clientId = 3265, buy = 950 },
 	{ itemName = "war hammer", clientId = 3279, buy = 10000 },
-	{ itemName = "pair of monk fists", clientId = 50181, buy = 270, sell = 90 },
-	{ itemName = "nunchaku", clientId = 50182, buy = 405, sell = 135 },
-	{ itemName = "sai", clientId = 50183, buy = 540, sell = 180 },
+	{ itemName = "orcish axe", clientId = 3316, sell = 350 },
+	{ itemName = "small axe", clientId = 3462, sell = 5 },
+	{ itemName = "studded club", clientId = 3336, sell = 10 },
 }
 -- On buy npc shop message
 npcType.onBuyItem = function(npc, player, itemId, subType, amount, ignore, inBackpacks, totalCost)
