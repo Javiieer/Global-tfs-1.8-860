@@ -697,3 +697,11 @@ La guía 8.60 indica que Eleonore entrega 200 gp; Charlotta recibe el pago y dev
 **Estado:** revisión estática del handoff NPC; sin ejecución Astra. Falta probar la ruta desde Eleonore, pago exacto, estado 2, contraseña con Eleonore y pasos siguientes de The Shattered Isles.
 
 Referencia: [The Shattered Isles Quest 8.60 — Mission 2: The Errand](https://tibia-wiki.com/8.60/en/quests/The_Shattered_Isles_Quest).
+
+### Broken Servant Sentry: excluir Elementalist Outfits (Update 9.10)
+
+El source Alkuriuis y la contraparte Mateuz implementan únicamente Elementalist Outfit y sus addons: 20 Slime Moulds, Mage's Cap y Elemental Spikes. La fuente oficial de historia la fecha en Update 9.10, fuera del corte 8.60. El inventario del mapa de QA no contiene spawn del NPC y no se encontraron otras referencias de uso al script Mateuz, por lo que se retiró `data/npc/crystalserver/quests/broken_servant_sentry.lua`.
+
+**Estado:** excluido del set de migración 8.60 con causa confirmada en la versión y sin spawn de mapa; no requiere prueba Astra.
+
+Referencia: [Elementalist Outfits Quest — Update 9.10](https://tibia.gg/en/wiki/elementalist-outfits-quest).
