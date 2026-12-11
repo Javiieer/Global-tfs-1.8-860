@@ -27,6 +27,7 @@ Las coordenadas enlazadas por la guía apuntan a la tumba en `(33139,31276,7)` y
 - Obsidian Knife: item 5908 en `data/items/items.xml`.
 - Wooden Flute: item 2948 en `data/items/items.xml`; el script de música general ya reconoce ese instrumento, por lo que la tarea debe integrarse sin romper su efecto global.
 - `The Milkman` aparece declarado en `data/lib/core/achievements.lua`. La representación exacta de Bucket of Milk (contenedor y tipo de fluido en este OTB) aún requiere confirmar en runtime o en la tabla de fluidos del motor.
+- El Killer Caiman Mateuz genera cadáver ID 10221 (`dead killer caiman`), que decae a 10222. La acción Obsidian Knife ya existe en `data/scripts/actions/tools/skinning.lua` y registra IDs de cadáveres mediante una tabla de probabilidad, luego entrega el producto y transforma el cadáver. La tarea debe añadirse en ese flujo existente, solo mientras To Feed a Beast esté activa; registrar una acción paralela sobre item 5908 podría competir con el registro actual y eludir consumo/decay. No encontré una probabilidad histórica verificable para obtener el steak, así que no añadiré una tasa arbitraria. TibiaWiki/TibiaGG confirma el objeto fuente y la interacción, pero omite el porcentaje.
 
 ## Salvaguardas de implementación y QA
 
