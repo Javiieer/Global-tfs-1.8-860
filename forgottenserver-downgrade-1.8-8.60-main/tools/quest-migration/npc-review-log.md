@@ -1721,6 +1721,14 @@ La referencia 8.60 confirma que Travora ya existía (introducida en 8.53), y una
 
 Referencias: [Travora, ficha 8.60](https://tibia-wiki.com/8.60/es/Locations/Travora) (existencia y alta en 8.53); [tabla de rutas de transporte](https://tibia.gg/en/wiki/transport-routes) (tarifa actual de 1.000 gp y asignación a Sinbeard); [Captain Sinbeard, ficha actual](https://tibia.gg/en/wiki/captain-sinbeard).
 
+### Captain Sinbeard follow-up: rutas clásicas y carga de Scarab Cheese (revisión estática)
+
+Volví a comparar los dos handlers completos. Las seis rutas clásicas de Alkuriuis y Mateuz conservan nombres, precios (Edron 160, Venore 150, Port Hope 80, Liberty Bay 90, Darashia 100, Yalahar 230), posiciones de llegada, descuento Postman y la misma condición de Searoutes para Yalahar. El bloqueo de viaje con Scarab Cheese de Mateuz coincide con el requisito de la Wednesday mission de The Travelling Trader: la guía 8.60 indica que no se puede usar barco al cargar el queso y hay que caminar desde Ankrahmun a Port Hope. Alkuriuis omitía esa protección.
+
+El segmento Travora sigue abierto: aparece en la lista de conversación Mateuz, pero no se registra un handler de transporte en ninguno de los dos paquetes. Su existencia desde 8.53 y la tarifa actual no demuestran por sí solas que la ruta de 1.000 gp estuviera disponible en el Tibia 8.60 histórico. No añadí coordenadas ni un destino inventado. Ver matriz y alcance en [`Captain Sinbeard — rutas clásicas`](captain-sinbeard-review.md).
+
+**Estado:** seis rutas clásicas conciliadas estáticamente; Travora no resuelta; sin ejecución Astra. Falta validar en runtime las tarifas reales, Postman, bloqueo con queso, el gate Yalahar y los tiles de llegada.
+
 
 ### Zoltan: The Paradox Tower y addon del sombrero de Ferumbras
 
