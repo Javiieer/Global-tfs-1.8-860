@@ -130,6 +130,26 @@ function questReward.onUse(player, item, fromPosition, itemEx, toPosition)
 		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The " .. getItemName(setting.itemId) .. " is empty.")
 		return true
 	end
+	if setting.rewardFromChest then
+		local rewardDefinition = setting.reward[1]
+		local rewardContainer = Container(item.uid)
+		local rewardItem = rewardContainer and rewardContainer:getItem(0)
+		if not rewardItem or rewardItem:getId() ~= rewardDefinition[1] or rewardItem:getCount() ~= rewardDefinition[2] then
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "The " .. getItemName(setting.itemId) .. " is empty.")
+			return true
+		end
+
+		local result = player:addItemEx(rewardItem, false)
+		if result ~= RETURNVALUE_NOERROR then
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You cannot carry the reward: " .. Game.getReturnMessage(result))
+			return true
+		end
+
+		local rewardDescription = getItemDescriptions(rewardDefinition[1])
+		player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have found " .. rewardDescription.article .. " " .. rewardDescription.name .. ".")
+		player:setStorageValue(setting.storage, 1)
+		return true
+	end
 	if setting.randomReward then
 		local randomReward = math.random(#setting.randomReward)
 		setting.reward[1][1] = setting.randomReward[randomReward][1]

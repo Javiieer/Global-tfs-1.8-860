@@ -50,6 +50,7 @@ ChestUnique = {
 		itemId = 2473,
 		itemPos = { x = 32576, y = 31572, z = 10 },
 		reward = { { 9308, 1 } },
+		rewardFromChest = true,
 		storage = PlayerStorageKeys.isleOfEvilNauticalMapChest
 	},
 	-- The annihilator quests
