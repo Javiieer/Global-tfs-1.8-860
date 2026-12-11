@@ -43,10 +43,37 @@ local grodrikMissionStorage = PlayerStorageKeys.scatterbrainedSorcererGrodrik
 local commonAnswerStorage = PlayerStorageKeys.scatterbrainedSorcererCommonAnswer
 local amarieQuestionsStorage = PlayerStorageKeys.scatterbrainedSorcererAmarieQuestions
 local grodrikQuestionsStorage = PlayerStorageKeys.scatterbrainedSorcererGrodrikQuestions
+local bookQuestionStorage = PlayerStorageKeys.scatterbrainedSorcererBookQuestion
 local darkHatItemId = 9127 -- Mateuz item catalog: Hat for Eclesius (Dark)
 local amarieBookItemId = 9143
 local grodrikAxeItemId = 9142
 local lovePotionItemId = 9173
+
+local bookColorQuestions = {
+	{ title = "the Great Encyclopedia of the Magiverse", color = "light blue" },
+	{ title = "Necromancing at its Most Romantic", color = "light green" },
+	{ title = "the Collection of Counterspells against Counterspells", color = "brown" },
+	{ title = "Interesting Trivia about Grass Growth", color = "red" },
+	{ title = "Mathemagics for Dummies and Forgetful People", color = "dark blue" },
+	{ title = "How to Transmute Gold into Lead and Other Useful Conversions", color = "dark green" },
+}
+
+local bookColorHints = {
+	"The book in the middle of the room is about counter spells.",
+	"The book about conversions is not blue.",
+	"The Great Encyclopedia is not a big book, and it is not green.",
+	"The book next to the broken bottle was not written by a professor.",
+	"The light green book was written by a woman.",
+	"The book about grass growth is not the colour you might expect.",
+}
+
+local function getBookColorPrompt(index)
+	local question = bookColorQuestions[index]
+	if not question then
+		return "That concludes my questioning. I guess now you would like to know whether you succeeded in the mission."
+	end
+	return string.format("There are six colours: red, brown, light blue, dark blue, light green and dark green. What colour is %s?", question.title)
+end
 
 npcType.onThink = function(npc, interval)
 	npcHandler:onThink(npc, interval)
@@ -139,7 +166,24 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:say("Make sure both Amarie and Grodrik drank their dose, then report back to me.", npc, creature)
 			end
 		elseif stage == 14 then
-			npcHandler:say("The potion experiment is reported. I need to prepare the next part of my plan. Ask me about your mission later.", npc, creature)
+			player:setStorageValue(hatMissionStorage, 15)
+			player:setStorageValue(bookQuestionStorage, 1)
+			npcHandler:say("I thought your legs could use a break after all that travelling. Let's exercise your brain instead. Tell me the colour of each book, one after another. You can ask me for a hint. " .. getBookColorPrompt(1), npc, creature)
+			npcHandler:setTopic(playerId, 12)
+		elseif stage == 15 then
+			local questionIndex = player:getStorageValue(bookQuestionStorage)
+			if questionIndex < 1 then
+				questionIndex = 1
+				player:setStorageValue(bookQuestionStorage, questionIndex)
+			end
+			npcHandler:say(getBookColorPrompt(questionIndex), npc, creature)
+			if questionIndex < 7 then
+				npcHandler:setTopic(playerId, 12)
+			else
+				npcHandler:setTopic(playerId, 13)
+			end
+		elseif stage == 16 then
+			npcHandler:say("You answered all the book questions correctly. I may have another task for you later.", npc, creature)
 		else
 			npcHandler:say("Thank you for helping with my sandals. I will remember your service!", npc, creature)
 			npcHandler:setTopic(playerId, 0)
@@ -267,6 +311,44 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("MUAHAHA! My plan worked! You did well. I will make sure you get an extra bonus. Now, let me think about the next step.", npc, creature)
 		else
 			npcHandler:say("Think about what happened to both of them after they drank the potion.", npc, creature)
+		end
+		npcHandler:setTopic(playerId, 0)
+	elseif npcHandler:getTopic(playerId) == 12 then
+		local questionIndex = player:getStorageValue(bookQuestionStorage)
+		if stage ~= 15 or questionIndex < 1 or questionIndex > 6 then
+			npcHandler:say("Ask me about your mission when you are ready to continue the book questions.", npc, creature)
+			npcHandler:setTopic(playerId, 0)
+			return true
+		end
+		if MsgContains(message, "hint") then
+			npcHandler:say(bookColorHints[math.random(#bookColorHints)], npc, creature)
+			return true
+		end
+		local question = bookColorQuestions[questionIndex]
+		if not MsgContains(message, question.color) then
+			npcHandler:say("I don't think that is the colour I remember. You can try again or ask me for a hint. " .. getBookColorPrompt(questionIndex), npc, creature)
+			return true
+		end
+		questionIndex = questionIndex + 1
+		player:setStorageValue(bookQuestionStorage, questionIndex)
+		if questionIndex <= 6 then
+			npcHandler:say("I see. " .. getBookColorPrompt(questionIndex), npc, creature)
+		else
+			npcHandler:say(getBookColorPrompt(questionIndex), npc, creature)
+			npcHandler:setTopic(playerId, 13)
+		end
+	elseif npcHandler:getTopic(playerId) == 13 then
+		if stage ~= 15 or player:getStorageValue(bookQuestionStorage) ~= 7 then
+			npcHandler:say("Answer all six book questions first.", npc, creature)
+			npcHandler:setTopic(playerId, 0)
+			return true
+		end
+		if MsgContains(message, "yes") then
+			player:addExperience(1000, true)
+			player:setStorageValue(hatMissionStorage, 16)
+			npcHandler:say("You answered all the questions correctly. Congratulations! The reward is symbolic, but it is the thought that counts.", npc, creature)
+		else
+			npcHandler:say("Come back when you are ready to report your answers.", npc, creature)
 		end
 		npcHandler:setTopic(playerId, 0)
 	elseif npcHandler:getTopic(playerId) == 4 then

@@ -30,6 +30,8 @@ PlayerStorageKeys = {
     scatterbrainedSorcererCommonAnswer = 45218,
     scatterbrainedSorcererAmarieQuestions = 45219,
     scatterbrainedSorcererGrodrikQuestions = 45220,
+    -- Scatterbrained Sorcerer Mission 4: current book-color question (1-6, 7 ready to report).
+    scatterbrainedSorcererBookQuestion = 45221,
     -- Isle of Evil 8.50: King Tibianus reward claimed once.
     isleOfEvilKingReward = 45110,
     -- Isle of Evil 8.50: staged NPC mission progress.

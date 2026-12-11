@@ -2271,6 +2271,14 @@ Añadí el handoff de regreso a Eclesius para el estado 13. El NPC solo abre la 
 **Estado:** código y gates revisados estáticamente; Astra pendiente. Esto no completa Mission 3: siguen sin estar verificados o implementados el acceso/retorno de la dimensión, las tres palancas en orden, reporte final, 750 gp y 2,500 XP. No se validó que los storages del mapa permitan esa secuencia.
 
 Referencias: [transcript de The Scatterbrained Sorcerer Quest](https://www.tibiawiki.com.br/index.php?stableid=393514&title=The_Scatterbrained_Sorcerer_Quest) (reporte `both`, achievement y continuidad de la misión), [Update 8.60](https://tibia.gg/en/wiki/update-8-60) (introducción de achievements).
+
+### Eclesius Mission 4: Books of Many Colours (adaptación estática)
+
+Porté al NPC el cuestionario secuencial de seis libros de la guía 8.60: Great Encyclopedia → light blue; Necromancing at its Most Romantic → light green; Collection of Counterspells against Counterspells → brown; Interesting Trivia about Grass Growth → red; Mathemagics for Dummies and Forgetful People → dark blue; How to Transmute Gold into Lead and Other Useful Conversions → dark green. Se guarda el índice actual del jugador en storage 45221, el NPC puede dar una pista aleatoria, un color incorrecto conserva el índice para reintento y una respuesta `yes` tras las seis respuestas concede 1,000 XP y fija el estado de misión 16. El storage de progreso evita repetir la recompensa tras completar el handoff.
+
+Corregí la pista central al texto de la guía específica 8.60 (“counter spells”); una traducción de otro transcript podía leerse como “counting spells”. El código es estático: no confirmé que los seis libros visibles estén colocados con esos colores en el mapa configurado, ni probé que el handler cargue o persista correctamente en Astra. Mission 4 no se considera terminada hasta esa verificación. Mission 5, Mission 6 y las cinco tareas diarias de Eclesius siguen fuera del código migrado.
+
+Referencia: [The Scatterbrained Sorcerer Quest, snapshot 8.60](https://tibia-wiki.com/8.60/en/quests/The_Scatterbrained_Sorcerer_Quest), secciones Mission 4, respuestas, pistas, reintento y recompensa.
 ### Santa Claus: calendario, reclamo seguro y premio Lightbearer (adaptación estática)
 
 La guía snapshot 8.60 limita la visita del 12 al 31 de diciembre, permite un presente regular por jugador durante el evento y documenta por separado el Blazebringer para quien completó Lightbearer y encendió los diez basins. La contraparte Mateuz no comprobaba calendario, usaba un storage permanente (`840293 = 1`), daba el item antes de guardar el estado y podía marcar el reclamo aunque el contenedor no cupiera. También podía ejecutar `math.random(0)` cuando el roll 91–100 no elegía ningún tier.
