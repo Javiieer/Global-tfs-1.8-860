@@ -131,18 +131,23 @@ The migration is organized around **behavior and evidence**, not just script fil
 
 ### Review status
 
-- **Static review/adaptation** means code, item mappings and historical references were inspected. It does not prove that the NPC appears, the route is reachable, or the flow works in game.
-- **Partial** means one or more pieces remain absent or unverified; the review log names the gap.
-- **Astra verified** is reserved for a recorded in-client run with the relevant character, prerequisites, dialogue, map interaction, reward and persistence checked. Do not infer this status from compilation or Lua syntax alone.
-- **Out of scope** means the feature is custom or newer than the 8.60 cutoff and should not be migrated as classic content.
+- **Implemented, static review** means the Mateuz code was adapted and inspected for state transitions, item IDs, consumption, rewards and failure paths. It does not prove that the NPC appears, the route is reachable or that the flow works in game.
+- **Partial / needs evidence** means at least one required step, map dependency or runtime result remains unresolved. The status CSV and review log should name the exact gap.
+- **Astra verified** is reserved for a recorded in-client run with the relevant character, prerequisites, dialogue, map interaction, reward and persistence checked. Compilation or Lua syntax alone never qualifies.
+- **Out of scope** means the candidate is custom, duplicated, absent from the map or newer than the 8.60 cutoff; the reason should be recorded so it is not accidentally reintroduced.
+
+An interaction is only **functionally concluded** when its historical scope is established, its map/NPC dependency is present, the successful and rejected paths behave correctly, required items are consumed exactly once, rewards can be claimed under the intended capacity/repeat rules, and persistent progress survives relog where applicable. If any of these checks is untested, keep the status open and state what remains.
 
 ### Migration records
 
-- **Candidate inventory:** [`npc-script-candidates.csv`](tools/quest-migration/initial-audit/npc-script-candidates.csv)
-- **Migration status:** [`npc-migration-status.csv`](tools/quest-migration/initial-audit/npc-migration-status.csv)
-- **Review log and evidence:** [`npc-review-log.md`](tools/quest-migration/npc-review-log.md)
+- **How to read this project:** [`tools/quest-migration/README.md`](tools/quest-migration/README.md) — audit workflow, files and evidence conventions.
+- **Candidate inventory:** [`npc-script-candidates.csv`](tools/quest-migration/initial-audit/npc-script-candidates.csv) — source NPC scripts and discovered relationships.
+- **Migration status:** [`npc-migration-status.csv`](tools/quest-migration/initial-audit/npc-migration-status.csv) — source, Mateuz counterpart, classification and next evidence needed.
+- **Historical exclusions:** [`fuera-de-version.csv`](tools/quest-migration/initial-audit/fuera-de-version.csv) — candidates excluded from the 8.60 scope and their recorded reason.
+- **Review log:** [`npc-review-log.md`](tools/quest-migration/npc-review-log.md) — dated findings, changes, references and open QA items.
+- **Quest dossiers:** [`tools/quest-migration/`](tools/quest-migration/) — focused reviews for NPC chains and individual missions.
 
-Use the candidate inventory to locate Alkuriuis scripts, the status CSV to see the Mateuz counterpart and next evidence needed, and the review log for the reasoning and historical references. The log records migration batches rather than claiming every listed NPC or quest is complete.
+Use the inventory to locate candidates, the status CSV to see the Mateuz counterpart and next evidence needed, and the review log or dossier for reasoning and historical references. The records track migration work; they do not imply that every listed NPC or quest is complete.
 
 ### Scope and QA rules
 
