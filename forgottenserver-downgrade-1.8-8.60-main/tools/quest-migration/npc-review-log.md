@@ -1099,7 +1099,7 @@ Sin ejecución Astra ni cambios de mapa. Conteo desde las 393 filas: 213 estáti
 | NPC | Resultado | Estado |
 |---|---|---|
 | Tamerin | In Service of Yalahar: recuperación de misión y almacenamiento de stages comparados; quedan ítems/rutas. | Estático parcial por handler; Astra pendiente. |
-| Tamoril | Su diálogo pertenece a First Dragon, añadido en 11.02/11.03. El mapa QA todavía tiene un spawn. | Fuera de 8.60; registrar como NPC a retirar en futura revisión con respaldo del mapa. |
+| Tamoril | La rama First Dragon pertenece a Update 11.02/11.03; Tamoril como NPC de Yalahar se añadió en 8.40 y conserva funciones de entrenador/recolector. | Retirar solo la rama posterior; conservar NPC y spawn clásico. |
 | Tereban | A Father’s Burden (8.60), ocho handoffs de componentes y reporte final. | Parcial: revisar cada ID, cantidad, XP, Old Cape y oro contra fuente. |
 | Telas | New Frontier Mission 05: gate y storage BribeTelas revisados. | Parcial hasta cotejar keywords y resultado de toda la negociación. |
 | Tehlim | Beregar Royal Rescue, transición a stage 4 revisada. | Parcial hasta confirmar ID/consumo de item y cierre con Rehon. |
@@ -1115,9 +1115,18 @@ Sin ejecución Astra ni cambios de mapa. Conteo desde las 393 filas: 213 estáti
 
 Referencias: [A Father’s Burden 8.60](https://tibia-wiki.com/8.60/en/quests/A_Fathers_Burden_Quest), [New Frontier 8.60](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest), [Inquisition 8.60](https://tibia-wiki.com/8.60/en/quests/The_Inquisition_Quest), [Queen of the Banshees 8.60](https://tibia-wiki.com/8.60/en/quests/The_Queen_of_the_Banshees_Quest), [First Dragon update 11.03](https://tibia.gg/en/wiki/update-11-03-4246).
 
-No se ejecutó Astra ni se modificó mapa. Tamoril es el primer hallazgo de este lote que confirma una presencia fuera de versión en el mapa QA; queda como acción de mapeo respaldada pendiente, no como spawn borrado.
+No se ejecutó Astra ni se modificó mapa. La rama posterior de Tamoril quedó marcada para extracción; el spawn corresponde al NPC clásico y no es una presencia posterior.
 
 Conteo desde las 393 filas: 217 estáticas, 37 parciales, 69 sin alcance 8.60/no quest, 67 pendientes, 2 integrales pendientes y 1 sin XML.
+
+
+### Tamoril follow-up: retirar solo First Dragon y conservar el NPC clásico
+
+La revisión anterior había clasificado el NPC completo por su diálogo de The First Dragon. La guía de Tamoril confirma que es un sorcerer trainer y collector agregado en 8.40; la quest First Dragon se agregó en Update 11.02. Removí del handler Mateuz únicamente el gate estacional enero 14–febrero 12, los topics First Dragon y sus escrituras `Storage.Quest.U11_02.TheFirstDragon.*`. Conservé el registro de Tamoril, el saludo, las keywords de hechizos y la tienda; no alteré el mapa ni la posición (32912,31018,5).
+
+**Estado:** rama 11.02 retirada estáticamente; se conserva el NPC clásico. No se ejecutó Astra: confirmar al iniciar el server que Tamoril enseña hechizos, mantiene el catálogo clásico y compra los seis objetos de su lista; confirmar además que ya no responde a First Dragon fuera de la versión. El inventario de habilidades/spells de Tamoril requiere una comparación aparte con la página 8.60 antes de dar por limpia toda la tienda.
+
+Referencias: [Tamoril 8.60](https://tibia-wiki.com/8.60/en/Npcs/Tamoril) (NPC introducido en 8.40 y funciones históricas), [The First Dragon Quest](https://tibia.gg/en/wiki/the-first-dragon-quest) (Update 11.02); fuente Alkuriuis `npc/scripts/Tamoril.lua`; destino `data/npc/crystalserver/shops/mixed/tamoril.lua`.
 
 
 ### 2026-12-05: lote V–Z (revisión estática)

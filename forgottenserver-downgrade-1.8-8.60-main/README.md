@@ -75,6 +75,18 @@ Use the ClientID-compatible map editor for this source:
 
 ---
 
+## Global 8.60 Content Migration
+
+This project includes an ongoing, evidence-based port of classic Global 8.60 quests and NPC behavior to the Mateuz TFS 1.8 datapack. Alkuriuis is used as a comparison source; its custom and post-8.60 content is not copied as-is.
+
+- **Candidate inventory:** [`npc-script-candidates.csv`](tools/quest-migration/initial-audit/npc-script-candidates.csv)
+- **Migration status:** [`npc-migration-status.csv`](tools/quest-migration/initial-audit/npc-migration-status.csv)
+- **Review log and evidence:** [`npc-review-log.md`](tools/quest-migration/npc-review-log.md)
+
+Status labels distinguish static code review from in-game Astra verification. A script review alone does not mean the route, map objects, item consumption, reward, or full quest has passed runtime QA. Map edits require a backup and are tracked separately from server-script changes.
+
+---
+
 ## Optional Systems
 
 Optional systems are listed in `config.lua.dist` and controlled individually in `config.lua`. Set a system to `true` to enable it or `false` to disable it, choosing only the features that fit your server.
