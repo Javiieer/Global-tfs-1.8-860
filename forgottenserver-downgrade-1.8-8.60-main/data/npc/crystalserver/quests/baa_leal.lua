@@ -59,8 +59,10 @@ local function greetCallback(npc, creature, message)
 	local player = Player(creature)
 	local playerId = player:getId()
 
-	if not MsgContains(message, "djanni'hah") then
-		npcHandler:say("Shove off, little one! Humans are not welcome here, |PLAYERNAME|!", npc, creature)
+	if not player:getCondition(CONDITION_FIRE) and not MsgContains(message, "djanni'hah") then
+		player:getPosition():sendMagicEffect(CONST_ME_EXPLOSIONAREA)
+		player:addCondition(condition)
+		npcHandler:say("Take this!", npc, creature)
 		endConversationWithDelay(npcHandler, npc, creature)
 		return false
 	end

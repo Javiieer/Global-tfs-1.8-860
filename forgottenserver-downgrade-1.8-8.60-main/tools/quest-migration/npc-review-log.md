@@ -2205,3 +2205,11 @@ La captura de la guía 8.60 exige un Bucket of Milk y no un vial. El catálogo M
 ### Astra runtime target check — sesión abierta en entorno distinto (2026-12-11)
 
 La única ventana Astra visible era `AstraClient - OTCv8` y mostraba el servidor `Alkurius Compat Test` con el personaje `Rook Campaign Scout`. La conexión local activa en TCP 7172 pertenecía a `tfs.exe` bajo `Documents\BOT TIBIA TESTER\astra-global-bot\runtime-local\...`, no a la compilación/configuración Mateuz de este repositorio. No envié comandos ni cambié estado de personaje. Esta sesión no sirve para validar los handlers migrados de Mateuz; las pruebas Astra de los lotes quedan pendientes hasta abrir la instancia QA que cargue este servidor.
+
+### Baa'Leal: saludo Efreet y Soulfire (8.60)
+
+La rama Mateuz de Baa'Leal acepta `DJANNI'HAH` como saludo; una bienvenida normal sin esa clave aplica efecto visual, condición de fuego y corta el diálogo. Se comparó con `data/npc/scripts/Baa'leal.lua` del snapshot Alkurius: ambos usan `CONDITION_FIRE`, `condition:addDamage(150, 2000, -10)` y el saludo `djanni'hah`. La guía histórica confirma que el jugador debe saludar con esa palabra y recibe Soulfire si usa `hi`; The Djinn War se introdujo en 7.4, dentro del corte 8.60.
+
+La adaptación solo cubre el saludo y el castigo; no certifica las misiones de Baa'Leal, que requieren revisar en cadena las storages de la facción, el handoff de Partos, la entrega de 600 gp y el paso hacia Alesar. **Astra pendiente:** confirmar duración/efecto, rechazo del diálogo con `hi`, aceptación de `DJANNI'HAH` y comportamiento con Soulfire activo.
+
+Referencias: [The Djinn War — Efreet Faction, snapshot 8.60](https://tibia-wiki.com/8.60/en/quests/The_Djinn_War_Efreet_Faction) · [historial de The Djinn War](https://tibia-wiki.com/8.60/en/quests).
