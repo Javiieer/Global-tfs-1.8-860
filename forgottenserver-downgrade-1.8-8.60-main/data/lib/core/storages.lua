@@ -35,6 +35,8 @@ PlayerStorageKeys = {
     -- Isle of Evil 8.50: Scutty's Carrion Worm count and restart fee state.
     isleOfEvilWormCount = 100167,
     isleOfEvilWormPenalty = 100168,
+    -- Isle of Evil 8.50: one-time Nautical Map chest reward.
+    isleOfEvilNauticalMapChest = 100169,
     -- The Shattered Isles (7.8): Chondur's five separate pirate voodoo doll hand-ins.
     chondurPirateVoodooDolls = 100163,
     -- Raymond Striker's repeat count for the classic pirate task.

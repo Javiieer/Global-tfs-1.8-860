@@ -45,11 +45,15 @@ local function playerAddItem(params, item)
 			keyItem:setActionId(params.storage)
 		end
 	else
-		addItem = player:addItem(params.itemid, params.count)
+		local rewardItem = player:addItem(params.itemid, params.count)
+		if not rewardItem then
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have no room to take the reward.")
+			return false
+		end
 		-- If the item is writeable, just put its unique and the text in the "AttributeTable"
 		local attribute = AttributeTable[item.uid]
 		if attribute then
-			addItem:setAttribute(ITEM_ATTRIBUTE_TEXT, attribute.text)
+			rewardItem:setAttribute(ITEM_ATTRIBUTE_TEXT, attribute.text)
 		end
 		local achievement = achievementTable[item.uid]
 		if achievement then
@@ -131,7 +135,14 @@ function questReward.onUse(player, item, fromPosition, itemEx, toPosition)
 		setting.reward[1][1] = setting.randomReward[randomReward][1]
 		setting.reward[1][2] = setting.randomReward[randomReward][2]
 	end
-	local container = player:addItem(setting.container)
+	local container
+	if setting.container then
+		container = player:addItem(setting.container)
+		if not container then
+			player:sendTextMessage(MESSAGE_EVENT_ADVANCE, "You have no room to take the reward.")
+			return true
+		end
+	end
 	for i = 1, #setting.reward do
 		local itemid = setting.reward[i][1]
 		local count = setting.reward[i][2]

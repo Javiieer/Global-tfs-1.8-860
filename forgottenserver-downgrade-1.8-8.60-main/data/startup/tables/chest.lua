@@ -45,6 +45,13 @@
 }
 
 ChestUnique = {
+	-- The Isle of Evil: Explorer Society map chest in Northport.
+	[11933] = {
+		itemId = 2473,
+		itemPos = { x = 32576, y = 31572, z = 10 },
+		reward = { { 9308, 1 } },
+		storage = PlayerStorageKeys.isleOfEvilNauticalMapChest
+	},
 	-- The annihilator quests
 	-- Demon armor
 	-- example
