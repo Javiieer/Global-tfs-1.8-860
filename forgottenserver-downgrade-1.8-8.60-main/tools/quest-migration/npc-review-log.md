@@ -346,9 +346,7 @@ Referencias: [The Explorer Society 8.60](https://tibia-wiki.com/8.60/en/quests/T
 
 ### Lucius: The Lightbearer (evento 8.50)
 
-La guía 8.60 confirma que The Lightbearer pertenece al corte histórico. El script de Alkurius que cobra 5.000 gp por un Magical Torch reusable y cuenta diez cuencas como misión individual no reproduce el evento original: este usa una antorcha con duración de un día, diez basins compartidos, reencendidos con límite temporal y resultado global de varios días. El contraparte Mateuz Lucius no contiene ese sistema. Se descarta portar el script custom y queda pendiente implementar el evento histórico completo, incluidos los basins y su coordinación; no se marca como adaptado ni funcional.
-
-Referencia: [The Lightbearer 8.60](https://tibia-wiki.com/8.60/en/Events/The_Lightbearer), que identifica el inicio del evento en 8.50 y describe la entrega de la antorcha y el ciclo global.
+La revisión ampliada y la evidencia de mapa se encuentran en [lucius-lightbearer-review.md](lucius-lightbearer-review.md). El evento queda pendiente: el handler Mateuz es vacío, el mapa QA contiene quince nodos 9043 sin AID/UID, el catálogo Mateuz nombra 9043 como `yalahar coal basin` mientras la guía histórica identifica el ClientID como Lightbringer's Basin, y la guía discrepa entre cuatro días (encabezado) y cinco (diálogo). No portar el script Alkurius de antorcha reusable de 5.000 gp ni su contador personal. Sin cambio de código, mapa o validación Astra; estado no migrado.
 
 ### Lukosch: servicio de ticket de vagonetas
 
