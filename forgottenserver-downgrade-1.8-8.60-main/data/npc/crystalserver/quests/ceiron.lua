@@ -140,10 +140,14 @@ local function creatureSayCallback(npc, creature, type, message)
 			}, npc, creature)
 			npcHandler:setTopic(playerId, 4)
 		elseif npcHandler:getTopic(playerId) == 4 then
+			if not player:addItem(4867, 1, false) then
+				npcHandler:say("Make room for the botanist's container and answer yes again.", npc, creature)
+				return true
+			end
+
 			npcHandler:say("Alright then. Take this botanist's container and return to me once you were able to retrieve a sample. Don't lose patience!", npc, creature)
 			player:setStorageValue(Storage.Quest.U7_8.DruidOutfits.DruidHatAddon, 1)
 			player:setStorageValue(Storage.Quest.U7_8.DruidOutfits.DefaultStart, 1) --this for default start of Outfit and Addon Quests
-			player:addItem(4867, 1)
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 5 then
 			if player:removeItem(5937, 1) then
@@ -152,9 +156,13 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:setTopic(playerId, 0)
 			end
 		elseif npcHandler:getTopic(playerId) == 6 then
+			if not player:addItem(5938, 1, false) then
+				npcHandler:say("Make room for my waterskin and answer yes again.", npc, creature)
+				return true
+			end
+
 			npcHandler:say("Great! Here, take my waterskin and try to fill it with water from this special trickle. Don't lose my waterskin, I will not accept some random dirty waterskin.", npc, creature)
 			player:setStorageValue(Storage.Quest.U7_8.DruidOutfits.DruidHatAddon, 3)
-			player:addItem(5938, 1)
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 7 then
 			if player:removeItem(5939, 1) then
@@ -187,9 +195,18 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("I can give you a new one, but I fear that I have to take a small fee for it. Would you like to buy a waterskin for 1000 gold?", npc, creature)
 			npcHandler:setTopic(playerId, 13)
 		elseif npcHandler:getTopic(playerId) == 13 then
+			local waterskin = player:addItem(5938, 1, false)
+			if not waterskin then
+				npcHandler:say("Make room for the replacement waterskin and answer yes again.", npc, creature)
+				return true
+			end
+
 			if player:removeMoneyBank(1000) then
-				player:addItem(5938, 1)
+				npcHandler:say("Here you are.", npc, creature)
 				npcHandler:setTopic(playerId, 0)
+			else
+				waterskin:remove(1)
+				npcHandler:say("You don't have enough money.", npc, creature)
 			end
 		end
 	end
