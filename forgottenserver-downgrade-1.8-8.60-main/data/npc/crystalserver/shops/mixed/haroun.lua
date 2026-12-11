@@ -51,6 +51,27 @@ local function endConversationWithDelay(npcHandler, npc, creature)
 	end, 1000)
 end
 
+local function tradeItemExchange(npc, creature, player, offer)
+	if player:getItemCount(offer.NeedItem) < offer.Ncount then
+		npcHandler:say("Sorry but you don't have the required items.", npc, creature)
+		return true
+	end
+
+	if not player:removeItem(offer.NeedItem, offer.Ncount) then
+		npcHandler:say("I cannot take those items from you right now. Please try again.", npc, creature)
+		return true
+	end
+
+	if not player:addItem(offer.GiveItem, offer.Gcount, false) then
+		player:addItem(offer.NeedItem, offer.Ncount, false)
+		npcHandler:say("Please make room for the reward. I have returned your items.", npc, creature)
+		return true
+	end
+
+	npcHandler:say("Here you are.", npc, creature)
+	return true
+end
+
 local function greetCallback(npc, creature, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -109,13 +130,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			{ NeedItem = 3392, Ncount = 2, GiveItem = 5884, Gcount = 1 }, -- Spirit Container
 			{ NeedItem = 3280, Ncount = 3, GiveItem = 5904, Gcount = 1 }, -- Magic Sulphur
 		}
-		if player:getItemCount(trade[npcHandler:getTopic(playerId)].NeedItem) >= trade[npcHandler:getTopic(playerId)].Ncount then
-			player:removeItem(trade[npcHandler:getTopic(playerId)].NeedItem, trade[npcHandler:getTopic(playerId)].Ncount)
-			player:addItem(trade[npcHandler:getTopic(playerId)].GiveItem, trade[npcHandler:getTopic(playerId)].Gcount)
-			return npcHandler:say("Here you are.", npc, creature)
-		else
-			npcHandler:say("Sorry but you don't have the item.", npc, creature)
-		end
+		return tradeItemExchange(npc, creature, player, trade[npcHandler:getTopic(playerId)])
 	elseif MsgContains(message, "no") and (npcHandler:getTopic(playerId) >= 1 and npcHandler:getTopic(playerId) <= 5) then
 		npcHandler:say("Ok then.", npc, creature)
 		npcHandler:setTopic(playerId, 0)
@@ -164,10 +179,8 @@ npcConfig.shop = {
 	{ itemName = "sword ring", clientId = 3091, buy = 500, sell = 100 },
 	{ itemName = "wand of cosmic energy", clientId = 3073, sell = 2000 },
 	{ itemName = "wand of decay", clientId = 3072, sell = 1000 },
-	{ itemName = "wand of defiance", clientId = 16096, sell = 6500 },
 	{ itemName = "wand of draconia", clientId = 8093, sell = 1500 },
 	{ itemName = "wand of dragonbreath", clientId = 3075, sell = 200 },
-	{ itemName = "wand of everblazing", clientId = 16115, sell = 6000 },
 	{ itemName = "wand of inferno", clientId = 3071, sell = 3000 },
 	{ itemName = "wand of starstorm", clientId = 8092, sell = 3600 },
 	{ itemName = "wand of voodoo", clientId = 8094, sell = 4400 },

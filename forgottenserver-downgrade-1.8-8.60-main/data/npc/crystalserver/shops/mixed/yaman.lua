@@ -51,6 +51,27 @@ local function endConversationWithDelay(npcHandler, npc, creature)
 	end, 1000)
 end
 
+local function tradeItemExchange(npc, creature, player, offer)
+	if player:getItemCount(offer.NeedItem) < offer.Ncount then
+		npcHandler:say("Sorry but you don't have the required items.", npc, creature)
+		return true
+	end
+
+	if not player:removeItem(offer.NeedItem, offer.Ncount) then
+		npcHandler:say("I cannot take those items from you right now. Please try again.", npc, creature)
+		return true
+	end
+
+	if not player:addItem(offer.GiveItem, offer.Gcount, false) then
+		player:addItem(offer.NeedItem, offer.Ncount, false)
+		npcHandler:say("Please make room for the reward. I have returned your items.", npc, creature)
+		return true
+	end
+
+	npcHandler:say("Here you are.", npc, creature)
+	return true
+end
+
 local function greetCallback(npc, creature, message)
 	local player = Player(creature)
 	local playerId = player:getId()
@@ -115,13 +136,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				{ NeedItem = 3392, Ncount = 2, GiveItem = 5884, Gcount = 1 }, -- Spirit Container
 				{ NeedItem = 3280, Ncount = 3, GiveItem = 5904, Gcount = 1 }, -- Magic Sulphur
 			}
-			if player:getItemCount(trade[npcHandler:getTopic(playerId)].NeedItem) >= trade[npcHandler:getTopic(playerId)].Ncount then
-				player:removeItem(trade[npcHandler:getTopic(playerId)].NeedItem, trade[npcHandler:getTopic(playerId)].Ncount)
-				player:addItem(trade[npcHandler:getTopic(playerId)].GiveItem, trade[npcHandler:getTopic(playerId)].Gcount)
-				return npcHandler:say("Here you are.", npc, creature)
-			else
-				npcHandler:say("Sorry but you don't have the item.", npc, creature)
-			end
+			return tradeItemExchange(npc, creature, player, trade[npcHandler:getTopic(playerId)])
 		elseif npcHandler:getTopic(playerId) == 5 then
 			if not player:removeItem(130, 1) then
 				npcHandler:say("You have no cookie that I'd like.", npc, creature)
@@ -179,12 +194,10 @@ npcConfig.shop = {
 	{ itemName = "dragon necklace", clientId = 3085, buy = 1000, sell = 100, count = 200 },
 	{ itemName = "dwarven ring", clientId = 3097, buy = 2000, sell = 100 },
 	{ itemName = "energy ring", clientId = 3051, buy = 2000, sell = 100 },
-	{ itemName = "glacial rod", clientId = 16118, sell = 6500 },
 	{ itemName = "hailstorm rod", clientId = 3067, sell = 3000 },
 	{ itemName = "life ring", clientId = 3052, buy = 900, sell = 50 },
 	{ itemName = "might ring", clientId = 3048, buy = 25000, sell = 250, count = 20 },
 	{ itemName = "moonlight rod", clientId = 3070, sell = 200 },
-	{ itemName = "muck rod", clientId = 16117, sell = 6000 },
 	{ itemName = "mysterious fetish", clientId = 3078, sell = 50 },
 	{ itemName = "necrotic rod", clientId = 3069, sell = 1000 },
 	{ itemName = "northwind rod", clientId = 8083, sell = 1500 },
