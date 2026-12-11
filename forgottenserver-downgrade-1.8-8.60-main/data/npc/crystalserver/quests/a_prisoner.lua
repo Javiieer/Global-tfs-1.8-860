@@ -26,6 +26,10 @@ npcConfig.flags = {
 local keywordHandler = KeywordHandler:new()
 local npcHandler = NpcHandler:new(keywordHandler)
 
+local blankRuneShop = {
+	{ itemName = "blank rune", clientId = 3147, sell = 10 },
+}
+
 npcType.onThink = function(npc, interval)
 	npcHandler:onThink(npc, interval)
 end
@@ -154,7 +158,10 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:setTopic(playerId, 9)
 	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 9 then
 		npcHandler:say("Ok. Take my money. I can summon new money anytime - hehehe.", npc, creature)
+		npc:openShopWindowTable(player, blankRuneShop)
 		npcHandler:setTopic(playerId, 0)
+	elseif MsgContains(message, "trade") then
+		npc:openShopWindowTable(player, blankRuneShop)
 	end
 
 	-- Apple topic
@@ -206,6 +213,10 @@ keywordHandler:addKeyword({ "conjure" }, StdModule.say, { npcHandler = npcHandle
 keywordHandler:addKeyword({ "home" }, StdModule.say, { npcHandler = npcHandler, text = "Yeah! There are many monsters guarding my home. Only the bravest hero will be able to slay them!." })
 
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
+
+npcType.onSellItem = function(npc, player, itemId, subtype, amount, ignore, name, totalCost)
+	player:sendTextMessage(MESSAGE_INFO_DESCR, string.format("Sold %ix %s for %i gold.", amount, name, totalCost))
+end
 
 -- npcType registering the npcConfig table
 npcType:register(npcConfig)
