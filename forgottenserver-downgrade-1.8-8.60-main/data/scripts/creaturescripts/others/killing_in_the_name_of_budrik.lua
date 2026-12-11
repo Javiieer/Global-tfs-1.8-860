@@ -22,6 +22,72 @@ local pirateBosses = {
 	["ron the ripper"] = true,
 }
 
+-- Daniel Steelsoul's four classic Edron tasks (8.5/8.60).
+-- The 2009 task rules count the character who dealt the most damage;
+-- party members who only shared experience do not receive credit.
+local edronHunts = {
+	["troll"] = {
+		task = Storage.Quest.U8_5.KillingInTheNameOf.TrollTask,
+		count = Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.TrollCount,
+		alternate = Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.TrollCount,
+		limit = 100,
+	},
+	["troll champion"] = {
+		task = Storage.Quest.U8_5.KillingInTheNameOf.TrollTask,
+		count = Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.TrollCount,
+		alternate = Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.TrollChampionCount,
+		limit = 100,
+	},
+	["goblin"] = {
+		task = Storage.Quest.U8_5.KillingInTheNameOf.GoblinTask,
+		count = Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.GoblinCount,
+		alternate = Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.GoblinCount,
+		limit = 150,
+	},
+	["goblin scavenger"] = {
+		task = Storage.Quest.U8_5.KillingInTheNameOf.GoblinTask,
+		count = Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.GoblinCount,
+		alternate = Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.GoblinScavengerCount,
+		limit = 150,
+	},
+	["goblin assassin"] = {
+		task = Storage.Quest.U8_5.KillingInTheNameOf.GoblinTask,
+		count = Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.GoblinCount,
+		alternate = Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.GoblinAssassinCount,
+		limit = 150,
+	},
+	["rotworm"] = {
+		task = Storage.Quest.U8_5.KillingInTheNameOf.RotwormTask,
+		count = Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.RotwormCount,
+		alternate = Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.RotwormCount,
+		limit = 300,
+	},
+	["carrion worm"] = {
+		task = Storage.Quest.U8_5.KillingInTheNameOf.RotwormTask,
+		count = Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.RotwormCount,
+		alternate = Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.CarrionWormnCount,
+		limit = 300,
+	},
+	["cyclops"] = {
+		task = Storage.Quest.U8_5.KillingInTheNameOf.CyclopsTask,
+		count = Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.CyclopsCount,
+		alternate = Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.CyclopsCount,
+		limit = 500,
+	},
+	["cyclops drone"] = {
+		task = Storage.Quest.U8_5.KillingInTheNameOf.CyclopsTask,
+		count = Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.CyclopsCount,
+		alternate = Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.CyclopsDroneCount,
+		limit = 500,
+	},
+	["cyclops smith"] = {
+		task = Storage.Quest.U8_5.KillingInTheNameOf.CyclopsTask,
+		count = Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.CyclopsCount,
+		alternate = Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.CyclopsSmithCount,
+		limit = 500,
+	},
+}
+
 local function getPlayerFromAttacker(attacker)
 	if not attacker then
 		return nil
@@ -68,8 +134,24 @@ function killCounter.onDeath(creature, corpse, killer, mostDamageKiller)
 	local pirateCounter = pirateKills[name]
 	local isPirate = pirateCounter ~= nil
 	local isPirateBoss = pirateBosses[name] == true
-	if not isMinotaur and not isHornedFox and not isPirate and not isPirateBoss then
+	local edronHunt = edronHunts[name]
+	if not isMinotaur and not isHornedFox and not isPirate and not isPirateBoss and not edronHunt then
 		return true
+	end
+
+	-- Edron kill tasks use the classic most-damage credit rule. A summon kill
+	-- resolves to its player master through getPlayerFromAttacker().
+	if edronHunt then
+		local player = getPlayerFromAttacker(mostDamageKiller or killer)
+		if player
+			and player:getStorageValue(PlayerStorageKeys.killingInTheNameOfJoin) == 1
+			and player:getStorageValue(edronHunt.task) == 0 then
+			local current = math.max(0, player:getStorageValue(edronHunt.count))
+			if current < edronHunt.limit then
+				player:setStorageValue(edronHunt.count, current + 1)
+				player:setStorageValue(edronHunt.alternate, math.max(0, player:getStorageValue(edronHunt.alternate)) + 1)
+			end
+		end
 	end
 
 	for _, player in pairs(getContributors(creature, killer, mostDamageKiller)) do
