@@ -46,6 +46,12 @@ La guía 8.60 de In Service of Yalahar confirma que Yalahari envía al jugador a
 
 **Estado:** corrección puntual revisada estáticamente; la cadena completa de Yalahar sigue parcial y Astra pendiente. Verificar el bloqueo por capacidad y reintento, uso del charm sobre el carving, tres residuos, handoff de Charged Ghost Charm a Palimuth o Azerus, storages/questlog y puertas del Cemetery Quarter. Referencia: [In Service of Yalahar Quest, snapshot 8.60](https://tibia-wiki.com/8.60/en/quests/In_Service_of_Yalahar_Quest).
 
+### Nilsor: Waterskin de Cure the Dogs
+
+La guía 8.60 confirma que Nilsor vende su Waterskin por 25 gp para recoger agua de géiser inactivo, y que el jugador entrega siete ingredientes en secuencia antes de recibir acceso al dog sled. El fuente Alkuriuis cobraba primero y luego añadía el objeto con entrega al suelo habilitada. Mateuz ahora crea el Waterskin 7286 con `canDropOnMap=false` antes de cobrar; si no hay espacio, conserva el tópico para reintentar, y si el cobro falla retira el objeto recién creado sin cobrar. No se modificó el orden de ingredientes ni la progresión 20→28/29.
+
+**Estado:** transacción del waterskin revisada estáticamente; no probado en Astra. Pendiente verificar falta de espacio/reintento, pago con inventario y banco, pago insuficiente, los siete turn-ins, persistencia y acceso/regreso del dog sled. Referencia: [The Ice Islands Quest, snapshot 8.60](https://tibia-wiki.com/8.60/en/quests/The_Ice_Islands).
+
 
 ### Enlace de Chrak en los spawns del mapa
 

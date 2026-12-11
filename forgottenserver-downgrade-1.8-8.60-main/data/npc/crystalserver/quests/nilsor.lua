@@ -145,13 +145,23 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 2 then
 			if player:getMoney() + player:getBankBalance() >= 25 then
-				player:removeMoneyBank(25)
-				npcHandler:say("Here you are. A waterskin!", npc, creature)
-				player:addItem(7286, 1)
+				local waterskin = player:addItem(7286, 1, false)
+				if not waterskin then
+					npcHandler:say("Make room for the waterskin and answer yes again.", npc, creature)
+					return true
+				end
+
+				if player:removeMoneyBank(25) then
+					npcHandler:say("Here you are. A waterskin!", npc, creature)
+				else
+					waterskin:remove(1)
+					npcHandler:say("You don't have enough money.", npc, creature)
+				end
+				npcHandler:setTopic(playerId, 0)
 			else
 				npcHandler:say("You don't have enough money.", npc, creature)
+				npcHandler:setTopic(playerId, 0)
 			end
-			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 3 then
 			if player:removeItem(7245, 1) then
 				npcHandler:say("Thank you for this ingredient. Now bring me Geyser {Water} in a Waterskin. ", npc, creature)
