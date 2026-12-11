@@ -1975,3 +1975,11 @@ Corregí dos handoffs en `data/npc/crystalserver/shops/buy/lazaran.lua`. Al devo
 La misma guía snapshot lista también tareas repetibles de color, hongos y caza, pero no demuestra cuándo se añadieron ni si son parte del corte 8.60; no incorporé esas ramas ni las clasifiqué como custom. El handler Mateuz actual no las implementa. **Estado:** correcciones estáticas de dos handoffs; Astra pendiente para inventario lleno, entrega, consumos, storages y regreso. La clasificación histórica de las tareas repetibles sigue abierta.
 
 Referencia: [Unnatural Selection Quest, snapshot 8.60](https://tibia-wiki.com/8.60/en/quests/Unnatural_Selection_Quest).
+
+### Eroth: To Blind the Enemy — handoffs con capacidad (8.1)
+
+La guía snapshot 8.60 marca To Blind the Enemy como Update 8.1 y concede un Mirror al aceptar; al completar el objetivo de la esfera, la recompensa del NPC es Elven Amulet y 10 Platinum Coins. El candidato Eroth de Alkuriuis solo tiene enseñanza de hechizos; la misión ya existe en Mateuz, así que esta corrección se registra como reparación de Mateuz guiada por la wiki, no como código migrado desde Alkuriuis.
+
+El inicio ahora entrega Mirror `3463` antes de guardar Questline 1 y conserva el diálogo de confirmación si no cabe. Al terminar, el script intenta entregar Elven Amulet `3082` y 10 Platinum Coins `3035` antes de guardar Questline 3; si falla la segunda entrega, quita el amuleto temporal y deja la misión reclamable. Los nombres de los tres IDs se verificaron en el catálogo Mateuz.
+
+**Estado:** adaptación estática; no probado en Astra. Quedan capacidad, ruta del espejo, storages de la esfera y respuesta tras completar por comprobar. Detalle: [`to-blind-the-enemy-review.md`](to-blind-the-enemy-review.md). Referencia: [snapshot 8.60 de To Blind the Enemy](https://tibia-wiki.com/8.60/en/quests/To_Blind_the_Enemy_Quest).

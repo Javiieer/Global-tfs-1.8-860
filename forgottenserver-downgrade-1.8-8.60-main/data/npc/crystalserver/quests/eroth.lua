@@ -62,20 +62,36 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:setTopic(playerId, 1)
 		-- Check if player has completed certain objectives
 		elseif player:getStorageValue(Storage.Quest.U8_1.ToBlindTheEnemy.Questline) == 2 and player:getStorageValue(Storage.Quest.U8_1.ToBlindTheEnemy.DwarvenShield) == 1 and player:getStorageValue(Storage.Quest.U8_1.ToBlindTheEnemy.MorningStar) == 1 and player:getStorageValue(Storage.Quest.U8_1.ToBlindTheEnemy.BP1) == 1 and player:getStorageValue(Storage.Quest.U8_1.ToBlindTheEnemy.BP2) == 1 then
+			local amulet = player:addItem(3082, 1, false)
+			if not amulet then
+				npcHandler:say("Make room for your reward and ask me about the mission again.", npc, creature)
+				return true
+			end
+
+			local coins = player:addItem(3035, 10, false)
+			if not coins then
+				amulet:remove()
+				npcHandler:say("Make room for your reward and ask me about the mission again.", npc, creature)
+				return true
+			end
+
 			npcHandler:say("I heard the blow! The reflection must have caused a overcharge of magical energy leading to the contraction and the implosion. Just like I hoped! Please take this as a reward. Thank you very much.", npc, creature)
-			player:addItem(3082, 1)
-			player:addItem(3035, 10)
 			player:setStorageValue(Storage.Quest.U8_1.ToBlindTheEnemy.Questline, 3)
 			npcHandler:setTopic(playerId, 0)
 		end
 	-- Check if the player has accepted the mission
 	elseif npcHandler:getTopic(playerId) == 1 and MsgContains(message, "yes") then
+		local mirror = player:addItem(3463, 1, false)
+		if not mirror then
+			npcHandler:say("Make room for the mirror and answer yes again when you are ready.", npc, creature)
+			return true
+		end
+
 		npcHandler:say({
 			"Recently we found out that they are in the possession of a scrying crystal ball. They can hear all our discussions about tactics and upcoming attacks. ...",
 			"No wonder that they always have been so well prepared. Now you come into play, destroy the scrying crystal ball in Elvenbane. It should be on the top floor. ...",
 			"We don't really know how to destroy it but we suppose it may work if you reflect the invisible power of the ball. The beam should be adjusted to Ab'Dendriel. Take this mirror and give it a try. Good luck.",
 		}, npc, creature)
-		player:addItem(3463, 1)
 		player:setStorageValue(Storage.Quest.U8_1.ToBlindTheEnemy.Questline, 1)
 		npcHandler:setTopic(playerId, 0)
 	end
