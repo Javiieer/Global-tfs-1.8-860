@@ -26,6 +26,41 @@ npcConfig.flags = {
 local keywordHandler = KeywordHandler:new()
 local npcHandler = NpcHandler:new(keywordHandler)
 
+local function giveQuestItem(player, itemId, count)
+	local item = Game.createItem(itemId, count or 1)
+	if not item or player:addItemEx(item, false, INDEX_WHEREEVER, FLAG_IGNOREAUTOSTACK) ~= RETURNVALUE_NOERROR then
+		if item then
+			item:remove()
+		end
+		return false
+	end
+	return true
+end
+
+local function giveExplorerCoins(player)
+	local rewards = {}
+	for _, reward in ipairs({ { 3035, 2 }, { 3031, 50 } }) do
+		local item = Game.createItem(reward[1], reward[2])
+		if not item or player:addItemEx(item, false, INDEX_WHEREEVER, FLAG_IGNOREAUTOSTACK) ~= RETURNVALUE_NOERROR then
+			if item then
+				item:remove()
+			end
+			for _, delivered in ipairs(rewards) do
+				delivered:remove()
+			end
+			return nil
+		end
+		rewards[#rewards + 1] = item
+	end
+	return rewards
+end
+
+local function removeExplorerCoins(rewards)
+	for _, item in ipairs(rewards) do
+		item:remove()
+	end
+end
+
 npcType.onThink = function(npc, interval)
 	npcHandler:onThink(npc, interval)
 end
@@ -545,6 +580,10 @@ local function creatureSayCallback(npc, creature, type, message)
 			-- Spectral Dress
 			-- Spectral Stone
 		elseif npcHandler:getTopic(playerId) == 32 then
+			if not giveQuestItem(player, 4840) then
+				npcHandler:say("Make room for the spectral essence and answer yes again when you are ready.", npc, creature)
+				return true
+			end
 			npcHandler:say({
 				"Good, just take this spectral essence and use it on the strange carving in this building as well as on the corresponding tile in our base at Northport ...",
 				"As soon as you have charged the portal tiles that way, report about the spectral portals.",
@@ -552,30 +591,45 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.TheSpectralStone, 53)
 			player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.SpectralStoneDoor, 1)
 			player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.QuestLine, 53)
-			player:addItem(4840, 1) -- Spectral stone
 			npcHandler:setTopic(playerId, 0)
 			-- Spectral Stone
 			-- Skull Of Ratha / Giant Smithhammer
 		elseif npcHandler:getTopic(playerId) == 33 then
-			if player:removeItem(3207, 1) then
-				npcHandler:say("Poor Ratha. Thank you for returning this skull to the society. We will see to a honourable burial of Ratha.", npc, creature)
-				player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.SkullOfRatha.Bag1, 1)
-				player:addItem(3035, 2)
-				player:addItem(3031, 50)
+			if player:getItemCount(3207) < 1 then
+				npcHandler:say("Come back when you find any information.", npc, creature)
 				npcHandler:setTopic(playerId, 0)
 			else
-				npcHandler:say("Come back when you find any information.", npc, creature)
+				local rewards = giveExplorerCoins(player)
+				if not rewards then
+					npcHandler:say("Make room for the reward before handing over Ratha's skull.", npc, creature)
+					return true
+				end
+				if not player:removeItem(3207, 1) then
+					removeExplorerCoins(rewards)
+					npcHandler:say("I could not take the skull. Keep it and try again.", npc, creature)
+					return true
+				end
+				npcHandler:say("Poor Ratha. Thank you for returning this skull to the society. We will see to a honourable burial of Ratha.", npc, creature)
+				player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.SkullOfRatha.Bag1, 1)
 				npcHandler:setTopic(playerId, 0)
 			end
 		elseif npcHandler:getTopic(playerId) == 34 then
-			if player:removeItem(3208, 1) then
-				npcHandler:say("Marvellous! You brought a giant smith hammer for the explorer society!", npc, creature)
-				player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.GiantSmithHammer.Hammer, 1)
-				player:addItem(3035, 2)
-				player:addItem(3031, 50)
+			if player:getItemCount(3208) < 1 then
+				npcHandler:say("No, you don't have it.", npc, creature)
 				npcHandler:setTopic(playerId, 0)
 			else
-				npcHandler:say("No you don't.", npc, creature)
+				local rewards = giveExplorerCoins(player)
+				if not rewards then
+					npcHandler:say("Make room for the reward before handing over the giant smith hammer.", npc, creature)
+					return true
+				end
+				if not player:removeItem(3208, 1) then
+					removeExplorerCoins(rewards)
+					npcHandler:say("I could not take the hammer. Keep it and try again.", npc, creature)
+					return true
+				end
+				npcHandler:say("Marvellous! You brought a giant smith hammer for the explorer society!", npc, creature)
+				player:setStorageValue(Storage.Quest.U7_6.ExplorerSociety.GiantSmithHammer.Hammer, 1)
 				npcHandler:setTopic(playerId, 0)
 			end
 			-- The New Frontier
