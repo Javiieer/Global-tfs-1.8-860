@@ -102,15 +102,22 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("Even if the present has not improved our relations, the weapons will enable the barbarians to put more pressure on Svargrond and Carlin. So in any case we profited from the present.", npc, creature)
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 8 then
-			if player:removeItem(396, 1) then
-				player:setStorageValue(Storage.Quest.U8_1.SecretService.Mission07, 2)
-				player:setStorageValue(Storage.Quest.U8_1.SecretService.Quest, 15)
-				player:addAchievement("Top AVIN Agent")
-				player:addItem(899, 1)
-				npcHandler:say({
-					"You have proven yourself as very efficient. The future may hold great things for you in store ...",
-					"Take this token of gratitude. I hope you can use well what you will find inside!",
-				}, npc, creature)
+			if player:getItemCount(396) > 0 then
+				local package = player:addItem(899, 1, false)
+				if package and player:removeItem(396, 1) then
+					player:setStorageValue(Storage.Quest.U8_1.SecretService.Mission07, 2)
+					player:setStorageValue(Storage.Quest.U8_1.SecretService.Quest, 15)
+					player:addAchievement("Top AVIN Agent")
+					npcHandler:say({
+						"You have proven yourself as very efficient. The future may hold great things for you in store ...",
+						"Take this token of gratitude. I hope you can use well what you will find inside!",
+					}, npc, creature)
+				else
+					if package then
+						package:remove()
+					end
+					npcHandler:say("Please make room for the package, and keep the Technomancer Beard with you.", npc, creature)
+				end
 			else
 				npcHandler:say("Please bring me proof of the mad technomancers defeat!", npc, creature)
 			end
@@ -131,10 +138,13 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 	elseif MsgContains(message, "mission") then
 		if player:getStorageValue(Storage.Quest.U8_1.SecretService.Quest) == 1 and player:getStorageValue(Storage.Quest.U8_1.SecretService.TBIMission01) < 1 and player:getStorageValue(Storage.Quest.U8_1.SecretService.CGBMission01) < 1 then
-			player:setStorageValue(Storage.Quest.U8_1.SecretService.Quest, 2)
-			player:setStorageValue(Storage.Quest.U8_1.SecretService.AVINMission01, 1)
-			player:addItem(402, 1)
-			npcHandler:say("Let's start with a rather simple job. There is a contact in Thais with that we need to get in touch again. Deliver this note to Gamel in Thais. Get an answer from him. If he is a bit reluctant, be 'persuasive'.", npc, creature)
+			if player:addItem(402, 1, false) then
+				player:setStorageValue(Storage.Quest.U8_1.SecretService.Quest, 2)
+				player:setStorageValue(Storage.Quest.U8_1.SecretService.AVINMission01, 1)
+				npcHandler:say("Let's start with a rather simple job. There is a contact in Thais with that we need to get in touch again. Deliver this note to Gamel in Thais. Get an answer from him. If he is a bit reluctant, be 'persuasive'.", npc, creature)
+			else
+				npcHandler:say("Please make room for the letter first.", npc, creature)
+			end
 			npcHandler:setTopic(playerId, 0)
 		elseif player:getStorageValue(Storage.Quest.U8_1.SecretService.AVINMission01) == 3 then
 			npcHandler:say("Do you have news to make old Uncle happy?", npc, creature)
@@ -152,13 +162,16 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("Do you have news to make old Uncle happy?", npc, creature)
 			npcHandler:setTopic(playerId, 3)
 		elseif player:getStorageValue(Storage.Quest.U8_1.SecretService.AVINMission02) == 2 and player:getStorageValue(Storage.Quest.U8_1.SecretService.Quest) == 5 then
-			player:setStorageValue(Storage.Quest.U8_1.SecretService.Quest, 6)
-			player:setStorageValue(Storage.Quest.U8_1.SecretService.AVINMission03, 1)
-			player:addItem(404, 1)
-			npcHandler:say({
-				"The oppression of Carlin's men by their lunatic women is unbearable to some of our authorities. We see it as our honourable duty to support the male resistance in Carlin ...",
-				"The poor guys have some speakeasy in the sewers. Bring them this barrel of beer with our kind regards to strengthen their resistance.",
-			}, npc, creature)
+			if player:addItem(404, 1, false) then
+				player:setStorageValue(Storage.Quest.U8_1.SecretService.Quest, 6)
+				player:setStorageValue(Storage.Quest.U8_1.SecretService.AVINMission03, 1)
+				npcHandler:say({
+					"The oppression of Carlin's men by their lunatic women is unbearable to some of our authorities. We see it as our honourable duty to support the male resistance in Carlin ...",
+					"The poor guys have some speakeasy in the sewers. Bring them this barrel of beer with our kind regards to strengthen their resistance.",
+				}, npc, creature)
+			else
+				npcHandler:say("Please make room for the barrel of beer first.", npc, creature)
+			end
 			npcHandler:setTopic(playerId, 0)
 		elseif player:getStorageValue(Storage.Quest.U8_1.SecretService.AVINMission03) == 3 then
 			npcHandler:say("Do you have news to make old Uncle happy? Don't tell me you need another barrel of beer, though.", npc, creature)
@@ -187,15 +200,18 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("Do you have news to make old Uncle happy?", npc, creature)
 			npcHandler:setTopic(playerId, 6)
 		elseif player:getStorageValue(Storage.Quest.U8_1.SecretService.AVINMission05) == 2 and player:getStorageValue(Storage.Quest.U8_1.SecretService.Quest) == 11 then
-			player:setStorageValue(Storage.Quest.U8_1.SecretService.Quest, 12)
-			player:setStorageValue(Storage.Quest.U8_1.SecretService.AVINMission06, 1)
-			player:addItem(405, 1)
-			npcHandler:say({
-				"We try to establish new trade agreements with various potential customers. Sometimes we have to offer some presents in advance to ensure that trade is prospering and flourishing. It will be your task to deliver one of those little presents ...",
-				"The northern barbarians are extremely hostile to us. The ones living in Svargrond are poisoned by the lies of agitators from Carlin. The barbarians that are also known as raiders are another story though ...",
-				"Of course they are extremely wild and hostile but we believe that we will sooner or later profit from it when we are able to improve our relations. Please deliver this chest of weapons to the barbarians as a sign of our good will ...",
-				"Unfortunately, most of them will attack you on sight. It will probably take some time until you find somebody that is willing to talk to you and to accept the weapons.",
-			}, npc, creature)
+			if player:addItem(405, 1, false) then
+				player:setStorageValue(Storage.Quest.U8_1.SecretService.Quest, 12)
+				player:setStorageValue(Storage.Quest.U8_1.SecretService.AVINMission06, 1)
+				npcHandler:say({
+					"We try to establish new trade agreements with various potential customers. Sometimes we have to offer some presents in advance to ensure that trade is prospering and flourishing. It will be your task to deliver one of those little presents ...",
+					"The northern barbarians are extremely hostile to us. The ones living in Svargrond are poisoned by the lies of agitators from Carlin. The barbarians that are also known as raiders are another story though ...",
+					"Of course they are extremely wild and hostile but we believe that we will sooner or later profit from it when we are able to improve our relations. Please deliver this chest of weapons to the barbarians as a sign of our good will ...",
+					"Unfortunately, most of them will attack you on sight. It will probably take some time until you find somebody that is willing to talk to you and to accept the weapons.",
+				}, npc, creature)
+			else
+				npcHandler:say("Please make room for the weapons crate first.", npc, creature)
+			end
 			npcHandler:setTopic(playerId, 0)
 		elseif player:getStorageValue(Storage.Quest.U8_1.SecretService.AVINMission06) == 2 then
 			npcHandler:say("Do you have news to make old Uncle happy?", npc, creature)

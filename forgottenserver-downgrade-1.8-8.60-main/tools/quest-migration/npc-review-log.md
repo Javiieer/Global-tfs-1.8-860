@@ -2015,8 +2015,20 @@ Fuentes: [discusión contemporánea de julio de 2009](https://tibia.fandom.com/w
 
 La guía de Summoner Outfits con corte 8.60 describe que Sandra permite inscribirse o salir del programa diciendo `bonus`; para participar en la lotería se entregan 100 frascos vacíos del mismo tipo por boleto. El boleto común `5957` se convierte al ganar en boleto ganador `5958`; Sandra canjea este último por el addon del cinturón para Mage femenino y Summoner masculino. La rama actual no ofrecía la opción de salir y retiraba los frascos antes de comprobar si el personaje podía recibir el boleto.
 
-Corregí `data/npc/crystalserver/shops/mixed/sandra.lua`: `bonus` ofrece alta o baja según el estado, el canje exige 100 unidades de uno de los IDs `283`, `284` o `285`, crea primero el boleto sin permitir que caiga al suelo y solo entonces consume los frascos; si el consumo falla, revierte el boleto. Se permite cobrar un boleto ganador aunque el personaje haya salido del programa. La acción de `5957` ya no incrementa el logro `Jinx`, contenido ajeno al corte 8.60; la probabilidad existente se mantuvo, pues la evidencia consultada no establece su valor histórico exacto.
+Corregí `data/npc/crystalserver/shops/mixed/sandra.lua`: `bonus` ofrece alta o baja según el estado, el canje exige 100 unidades de uno de los IDs `283`, `284` o `285`, crea primero el boleto sin permitir que caiga al suelo y solo entonces consume los frascos; si el consumo falla, revierte el boleto. Se permite cobrar un boleto ganador aunque el personaje haya salido del programa. **Corrección de auditoría:** `Jinx` sí pertenece al corte 8.60, así que la acción `5957` conserva su progreso por boletos perdedores; la retirada temporal de esa línea fue revertida. La probabilidad existente se mantuvo, pues la evidencia consultada no establece su valor histórico exacto.
 
 **Estado:** reparación estática parcial de la rama de lotería. No ejecuté Astra. Faltan validar alta/baja, cantidades mixtas, inventario lleno, conversión aleatoria del boleto, premio, persistencia tras relog y los demás intercambios/misiones de Sandra. La migración total de Sandra sigue abierta.
 
 Referencia histórica de mecánica y diálogo: [Summoner Outfits Quest, snapshot 8.60](https://tibia-wiki.com/8.60/en/quests/Summoner_Outfits_Quest), en especial los pasos de Sandra y las respuestas `bonus`.
+
+La lista de los 93 logros añadidos en 8.60 incluye `Jinx`, y la ficha especifica 500 boletos perdedores: [Achievements 8.60](https://tibia-wiki.com/8.60/pt/Achievements), [Jinx](https://tibia-wiki.com/15.00/en/Achievements/Jinx).
+
+### Uncle: AVIN, entrega segura de objetos de misión (8.1)
+
+La guía 8.60 incluye la rama AVIN de siete misiones y sus NPC de apoyo. Confirmé en `items.xml` los objetos que entrega Uncle: Secret Letter `402`, Barrel of Beer `404`, Weapons Crate `405` y Mysterious Package `899`; el Technomancer Beard de retorno es `396`. También confirmé que `Secret Agent` y `Top AVIN Agent` están en el catálogo de logros del proyecto y son recompensas históricas del corte 8.60.
+
+Reparé las entregas iniciales de las misiones 1, 3 y 6 para que Uncle cree cada objeto con `canDropOnMap=false` y solo avance los storages si la entrega cabe. En la misión 7, crea primero el paquete con la misma restricción y consume el beard después; si no hay capacidad conserva la prueba y la misión se puede reclamar de nuevo. Si el consumo inesperadamente falla, revierte el paquete. No cambié las reglas de kill ni la cadena de Gamel, Karl y Freezhild.
+
+**Estado:** reparación estática de transacciones para los cuatro objetos que entrega Uncle. No ejecuté Astra. Falta recorrer la cadena completa, verificar diálogo/requisitos y consumo cruzado en Gamel, Karl y Freezhild, registrar la muerte del Black Knight y del Mad Technomancer, probar inventario lleno, persistencia tras relog y apertura del paquete. La rama AVIN no está marcada completa.
+
+Referencia: [Secret Service Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Secret_Service_Quest), que identifica la rama AVIN, sus siete misiones, los NPC de entrega, los requisitos previos de la ruta y el paquete final. Los logros se verificaron contra [Achievements 8.60](https://tibia-wiki.com/8.60/pt/Achievements), que incluye `Secret Agent`, `Top AVIN Agent` y `Jinx`.
