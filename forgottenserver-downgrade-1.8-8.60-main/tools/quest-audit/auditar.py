@@ -36,6 +36,7 @@ VERIFIED = {
     "doublet": ("8.60 o anterior", "https://tibia-wiki.com/8.60/en/quests/Doublet_Quest"),
     "the desert dungeon": ("8.60 o anterior", "https://tibia-wiki.com/8.60/en/quests/The_Desert_Dungeon_Quest"),
     "the exterminator": ("8.10", "https://tibia-wiki.com/8.60/en/quests/The_Exterminator_Quest"),
+    "the inquisition": ("8.20", "https://tibia-wiki.com/8.60/en/quests/The_Inquisition_Quest"),
     "parchment room": ("7.2", "https://tibia-wiki.com/8.60/en/quests/Parchment_Room_Quest"),
     "plate armor": ("8.60 o anterior", "https://www.tibiawiki.com.br/wiki/Plate_Armor_Quest"),
     "sea of light": ("8.54", "https://www.tibiawiki.com.br/wiki/Sea_of_Light_Quest"),
@@ -315,7 +316,8 @@ def audit(args):
              ("item_mateuz", "aid", "uid", "x", "y", "z", "referencia_action",
               "referencia_movement", "registros_literales_mateuz", "uid_duplicado"), records)
     status = {
-        "annihilator": "implementacion Mateuz; verificacion completa pendiente",
+        "annihilator": "cuatro scouts y cuatro premios excluyentes verificados en Astra",
+        "parchment room": "pico y trampa de cuatro Demons; bolsa y regreso verificados en Astra",
         "behemoth": "palanca, puerta nivel 80, cuatro cofres y regreso verificados en Astra",
         "alawars vault": "palanca de Senja y dos cofres adaptados; ruta de Folda pendiente",
         "katana": "palanca y tres cobros comprobados; recorrido completo pendiente",
@@ -325,8 +327,8 @@ def audit(args):
         "demon helmet": "puerta 6010 y paso cooperativo verificados en Astra junto a la sala y regreso",
         "doublet": "tabla de recompensa adaptada",
         "the desert dungeon": "palanca y dos cofres adaptados; prueba de cuatro jugadores pendiente",
+        "the inquisition": "cuatro palancas adaptadas a ClientID y guarda de capacidad de Vampire Doll; Storkus revisado; cadena completa pendiente de validar en Astra",
         "the exterminator": "frasco AID 4207, diario y cuatro gemas comprobados en Astra",
-        "parchment room": "cofre y trampa adaptados; recorrido pendiente",
         "plate armor": "premio implementado en Mateuz; acceso y cobro pendientes",
     }
     catalog = []

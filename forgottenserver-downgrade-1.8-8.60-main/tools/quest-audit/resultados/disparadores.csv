@@ -1433,11 +1433,11 @@
 1949,0,2164,33175,31713,14,,quests/inquisition/teleportMain.lua,,False
 1949,0,2170,33170,31719,14,,quests/inquisition/teleportMain.lua,,False
 1949,0,2151,33157,31728,11,,quests/inquisition/teleportMain.lua,,False
-2772,0,9018,33224,31722,11,quest/Tibia/inquisition/brotherLever.lua,,,False
-2772,0,9017,33240,31722,11,quest/Tibia/inquisition/brotherLever.lua,,,False
-2772,0,9019,33224,31734,11,quest/Tibia/inquisition/brotherLever.lua,,,False
+2772,0,9018,33224,31722,11,quest/Tibia/inquisition/brotherLever.lua,,data/scripts/quests/alkurius/inquisition_brother_levers.lua,False
+2772,0,9017,33240,31722,11,quest/Tibia/inquisition/brotherLever.lua,,data/scripts/quests/alkurius/inquisition_brother_levers.lua,False
+2772,0,9019,33224,31734,11,quest/Tibia/inquisition/brotherLever.lua,,data/scripts/quests/alkurius/inquisition_brother_levers.lua,False
 1949,0,2168,33232,31734,11,,quests/inquisition/teleportMain.lua,,False
-2772,0,9020,33240,31734,11,quest/Tibia/inquisition/brotherLever.lua,,,False
+2772,0,9020,33240,31734,11,quest/Tibia/inquisition/brotherLever.lua,,data/scripts/quests/alkurius/inquisition_brother_levers.lua,False
 2472,2000,2214,33313,31574,15,quest/systems/system.lua,,,False
 2472,2000,2213,33313,31575,15,quest/systems/system.lua,,,False
 2472,2000,2212,33313,31576,15,quest/systems/system.lua,,,False
