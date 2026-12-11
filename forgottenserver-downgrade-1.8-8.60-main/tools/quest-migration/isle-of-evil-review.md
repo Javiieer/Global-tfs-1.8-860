@@ -1,0 +1,53 @@
+# Isle of Evil / Rapanaio and Scutty (8.50; cutoff 8.60)
+
+## Status
+
+**Partial static adaptation; not runtime verified.** Mateuz has NPC handoffs for Rapanaio missions 1–5, Scutty's acceptance/reward handoff, and King Tibianus's final card exchange. The current data does not yet implement the complete fishing, Scutty worm, map recovery, submarine confirmation, island boss/reward, and return mechanics. Do not label the quest complete.
+
+## Historical scope and required behavior
+
+The 8.60 snapshot identifies the quest as Update 8.50, level 35, with eight quest-log missions. Scutty's mechanic requires using the Worm Punisher on the red crucible to transform it into a Heated Worm Punisher for ten seconds, then using the hot tool on six Carrion Worms. Hitting an ordinary/drilling worm requires a 500 gp penalty and restarting the task. Mission 6 is an eight-confirmation dialogue on the underwater boat; Mission 7 covers the Isle route, six bosses, ordered corpse rewards, the Fan Club Membership Card handoff to Rapanaio, and the final King Tibianus reward (6,666 experience, Fan Doll, King Tibianus Fan achievement).
+
+Reference: [The Isle of Evil Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Isle_of_Evil_Quest), especially lines 31, 249–294, and 353–448 in the captured page.
+
+## Mateuz static review
+
+- `data/npc/crystalserver/quests/rapanaio.lua` implements level-35 signup, item handoffs for the Mechanical Fish, ten rum vials, fruit juice, Machine Crate, and Nautical Map. It stops at stage 7; no eight-yes departure sequence or completed island stages are implemented there.
+- `data/npc/crystalserver/services/scutty.lua` gates the request behind Rapanaio stage 5, awards Worm Punisher and Machine Crate, and checks free capacity before the crate. It currently has no crucible action, hot-tool creature action, six-worm counter, wrong-worm penalty/payment, or `Worm Whacker` award.
+- `data/npc/crystalserver/travel/rapanaio_boat.lua` is a Kazordoon travel NPC to Kazordoon; it does not implement the Isle submarine route.
+- `data/npc/crystalserver/services/rapanaio_isle_of_evil.lua` is also a generic Kazordoon boat service. Its name/config and the spawn name `Rapanaioisleofevil` need runtime binding verification; it is not evidence of an implemented island return.
+- `data/npc/crystalserver/quests/king_tibianus.lua` exchanges the Fan Club Membership Card (9391) for the doll (9389), 6,666 experience and achievement once, with capacity checked before consuming the card.
+- No static adaptation in this review copies the Alkuriuis hardcoded storage shortcut or its incomplete worm action.
+
+## Configured QA map evidence
+
+Map: `C:\ASTRA Global 860\forgottenserver-downgrade-1.8-8.60-main\data\world\OTMap-ClientID.otbm`  
+SHA-256: `FF8A454A8228800C69440ECA08805149844ACC306CE7AA219D5AA13BC36DAD89`  
+Spawn file: matching server `data/world/OTMap-spawn.xml`.
+
+Read-only scan of the configured OTBM found the Mateuz crucible objects:
+
+| Item | Position | Catalog meaning |
+| ---: | --- | --- |
+| 9244 | (32569, 31931, 12) | Crucible; timed transform to 9242 |
+| 9243 | (32580, 31925, 12) | Crucible; timed transform to 9242 |
+| 9242 | (32581, 31941, 12) | Crucible; timed transform to 9243 |
+
+Spawn XML places Scutty at `(32575, 31912, 12)` (relative to spawn center `(32575, 31913, 12)`). The same spawn file contains zero `Carrion Worm`, `Drillworm`, or `Drilling Worm` entries within 100 weighted tiles of that NPC. This is a concrete QA gap to investigate, **not proof that a wall or missing area exists**: the authoritative kennel bounds and full traversal have not been established, so no monster coordinates are inferred here.
+
+Mortimer is listed at `(32500, 31627, 7)`; the source XML also lists `Rapanaioisleofevil` at `(32667, 31454, 6)`, Rapanaio at `(32683, 31987, 14)`, and Rapanaioboat at `(32700, 31992, 14)`. XML entries alone do not prove their runtime script binding, accessibility, or the complete submerged route.
+
+The item scanner was run in read-only mode against that OTBM and returned the crucibles above. It did not edit the map. No Astra session, server build, chest-content traversal, or player route was performed for this review.
+
+## Remaining work before completion
+
+1. Verify NPC runtime names/bindings and the level-gated entrance/submarine route in the same QA instance.
+2. Confirm kennel bounds from the map and compare its actual monster roster with the active spawn XML; do not invent spawn coordinates.
+3. Port the original ten-second heat, six Carrion Worm counter, wrong-worm 500 gp/restart penalty and one-time `Worm Whacker` award with separate namespaced storages.
+4. Verify Mortimer's map chest and its exact map selector/contents, then adapt the eight yes confirmations and island departure/return.
+5. Reconcile all six boss corpses, their unique 8.60 items and ordering; finish Rapanaio's card stage and preserve King Tibianus's capacity-safe one-time reward.
+6. Validate dialogue, item consumption, storages, repeat/failure paths and the full route in Astra before marking any mission complete.
+
+## Result
+
+This document records static code review and read-only map/spawn evidence only. The NPC chain is still partial and the quest remains incomplete pending map reconciliation and Astra validation.
