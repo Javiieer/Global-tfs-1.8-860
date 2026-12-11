@@ -65,13 +65,28 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
-	if table.contains({ "vial", "ticket", "bonus", "deposit" }, message) then
-		if player:getStorageValue(Storage.Quest.U7_8.MageAndSummonerOutfits.AddonBelt) < 1 then
+	local addonBelt = player:getStorageValue(Storage.Quest.U7_8.MageAndSummonerOutfits.AddonBelt)
+	if MsgContains(message, "bonus") then
+		if addonBelt < 1 then
 			npcHandler:say("We have a special offer right now for depositing vials. Are you interested in hearing it?", npc, creature)
 			npcHandler:setTopic(playerId, 1)
-		elseif player:getStorageValue(Storage.Quest.U7_8.MageAndSummonerOutfits.AddonBelt) >= 1 then
+		elseif addonBelt == 1 then
+			npcHandler:say("Would you like to leave our bonus system?", npc, creature)
+			npcHandler:setTopic(playerId, 7)
+		else
+			npcHandler:say("You have already won the potion belt accessory.", npc, creature)
+			npcHandler:setTopic(playerId, 0)
+		end
+	elseif table.contains({ "vial", "ticket", "deposit" }, message) then
+		if addonBelt < 1 then
+			npcHandler:say("We have a special offer right now for depositing vials. Are you interested in hearing it?", npc, creature)
+			npcHandler:setTopic(playerId, 1)
+		elseif addonBelt == 1 then
 			npcHandler:say("Would you like to get a lottery ticket instead of the deposit for your vials?", npc, creature)
 			npcHandler:setTopic(playerId, 3)
+		else
+			npcHandler:say("You have already won the potion belt accessory.", npc, creature)
+			npcHandler:setTopic(playerId, 0)
 		end
 	elseif MsgContains(message, "prize") then
 		npcHandler:say("Are you here to claim a prize?", npc, creature)
@@ -105,16 +120,27 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:setStorageValue(Storage.OutfitQuest.DefaultStart, 1) --this for default start of Outfit and Addon Quests
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 3 then
-			if player:removeItem(283, 100) or player:removeItem(284, 100) or player:removeItem(285, 100) then
+			local vialId
+			for _, candidateId in ipairs({ 283, 284, 285 }) do
+				if player:getItemCount(candidateId) >= 100 then
+					vialId = candidateId
+					break
+				end
+			end
+
+			local ticket = vialId and player:addItem(5957, 1, false)
+			if ticket and player:removeItem(vialId, 100) then
 				npcHandler:say("Alright, thank you very much! Here is your lottery ticket, good luck. Would you like to deposit more vials that way?", npc, creature)
-				player:addItem(5957, 1)
 				npcHandler:setTopic(playerId, 0)
 			else
+				if ticket then
+					ticket:remove()
+				end
 				npcHandler:say("Sorry, but you don't have 100 empty flasks or vials of the SAME kind and thus don't qualify for the lottery. Would you like to deposit the vials you have as usual and receive 5 gold per vial?", npc, creature)
 				npcHandler:setTopic(playerId, 0)
 			end
 		elseif npcHandler:getTopic(playerId) == 4 then
-			if player:getStorageValue(Storage.Quest.U7_8.MageAndSummonerOutfits.AddonBelt) == 1 and player:removeItem(5958, 1) then
+			if player:getStorageValue(Storage.Quest.U7_8.MageAndSummonerOutfits.AddonBelt) < 2 and player:removeItem(5958, 1) then
 				npcHandler:say("Congratulations! Here, from now on you can wear our lovely potion belt as accessory.", npc, creature)
 				player:setStorageValue(Storage.Quest.U7_8.MageAndSummonerOutfits.AddonBelt, 2)
 				player:addOutfitAddon(138, 1) --female mage addon
@@ -124,14 +150,22 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:say("Sorry, but you don't have your lottery ticket with you.", npc, creature)
 			end
 			npcHandler:setTopic(playerId, 0)
+		elseif npcHandler:getTopic(playerId) == 7 then
+			npcHandler:say("Alright. I removed your name from our list. If you want to join again, just ask me for the bonus.", npc, creature)
+			player:setStorageValue(Storage.Quest.U7_8.MageAndSummonerOutfits.AddonBelt, 0)
+			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 5 then
 			if player:getStorageValue(Storage.Quest.U7_8.TheShatteredIsles.RaysMission1) == 1 then
 				npcHandler:say("Finally. You have no idea how difficult it is to keep something secret here. And you brought me all the crystal coins I demanded?", npc, creature)
 				npcHandler:setTopic(playerId, 6)
 			end
 		end
+	elseif MsgContains(message, "no") and npcHandler:getTopic(playerId) == 7 then
+		npcHandler:say("Very well. You are still part of our bonus system.", npc, creature)
+		npcHandler:setTopic(playerId, 0)
 		return true
 	end
+	return true
 end
 
 keywordHandler:addKeyword({ "shop" }, StdModule.say, {

@@ -2010,3 +2010,13 @@ La transcripción 8.60 sirve para comprobar diálogos y las cantidades individua
 **Estado:** investigación archivística; no se modificó el handler. La matriz completa de tasks, las cuotas/recompensas de las tareas individuales y los criterios de nivel 8.60 todavía deben reconstruirse de fuentes históricas anteriores al revamp. El código Mateuz sigue sin registry `tasks.GrizzlyAdams`, sin `Player:getStartedTasks()`/`canStartTask()` y sin el evento genérico de kills; activar ahora el NPC dejaría dependencias y reglas incompatibles. No es funcional ni está probado en Astra.
 
 Fuentes: [discusión contemporánea de julio de 2009](https://tibia.fandom.com/wiki/Talk:Killing_in_the_Name_of..._Quest/Spoiler/Archive_1), especialmente “Grizzly Adams tasks” y “Monster count”; [guía snapshot servida bajo 8.60](https://tibia-wiki.com/8.60/en/quests/Killing_in_the_Name_of_Quest), que advierte que el límite de tres tasks empieza en 9.2; [anuncio del revamp 9.2 de CipSoft](https://www.tibia.com/news/?id=1826&subtopic=newsarchive).
+
+### Sandra: lotería del cinturón y programa de frascos (Update 7.8)
+
+La guía de Summoner Outfits con corte 8.60 describe que Sandra permite inscribirse o salir del programa diciendo `bonus`; para participar en la lotería se entregan 100 frascos vacíos del mismo tipo por boleto. El boleto común `5957` se convierte al ganar en boleto ganador `5958`; Sandra canjea este último por el addon del cinturón para Mage femenino y Summoner masculino. La rama actual no ofrecía la opción de salir y retiraba los frascos antes de comprobar si el personaje podía recibir el boleto.
+
+Corregí `data/npc/crystalserver/shops/mixed/sandra.lua`: `bonus` ofrece alta o baja según el estado, el canje exige 100 unidades de uno de los IDs `283`, `284` o `285`, crea primero el boleto sin permitir que caiga al suelo y solo entonces consume los frascos; si el consumo falla, revierte el boleto. Se permite cobrar un boleto ganador aunque el personaje haya salido del programa. La acción de `5957` ya no incrementa el logro `Jinx`, contenido ajeno al corte 8.60; la probabilidad existente se mantuvo, pues la evidencia consultada no establece su valor histórico exacto.
+
+**Estado:** reparación estática parcial de la rama de lotería. No ejecuté Astra. Faltan validar alta/baja, cantidades mixtas, inventario lleno, conversión aleatoria del boleto, premio, persistencia tras relog y los demás intercambios/misiones de Sandra. La migración total de Sandra sigue abierta.
+
+Referencia histórica de mecánica y diálogo: [Summoner Outfits Quest, snapshot 8.60](https://tibia-wiki.com/8.60/en/quests/Summoner_Outfits_Quest), en especial los pasos de Sandra y las respuestas `bonus`.
