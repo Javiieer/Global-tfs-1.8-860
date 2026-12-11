@@ -346,7 +346,7 @@ Referencias: [The Explorer Society 8.60](https://tibia-wiki.com/8.60/en/quests/T
 
 ### Lucius: The Lightbearer (evento 8.50)
 
-La revisión ampliada y la evidencia de mapa se encuentran en [lucius-lightbearer-review.md](lucius-lightbearer-review.md). El evento queda pendiente: el handler Mateuz es vacío, el mapa QA contiene quince nodos 9043 sin AID/UID, el catálogo Mateuz nombra 9043 como `yalahar coal basin` mientras la guía histórica identifica el ClientID como Lightbringer's Basin, y la guía discrepa entre cuatro días (encabezado) y cinco (diálogo). No portar el script Alkurius de antorcha reusable de 5.000 gp ni su contador personal. Sin cambio de código, mapa o validación Astra; estado no migrado.
+La revisión ampliada y la evidencia de mapa se encuentran en [lucius-lightbearer-review.md](lucius-lightbearer-review.md). El evento queda pendiente: el handler Mateuz es vacío, el mapa QA contiene quince nodos 9043 sin AID/UID, NexaMap etiqueta el ClientID 9043 como `yalahar coal basin` y solo un nodo fue contrastado visualmente (compatible con el candidato helado de Formorgar, sin seleccionar el objeto), y la guía discrepa entre cuatro días (encabezado) y cinco (diálogo). No portar el script Alkurius de antorcha reusable de 5.000 gp ni su contador personal. Sin cambio de código, mapa o validación Astra; estado no migrado.
 
 ### Lukosch: servicio de ticket de vagonetas
 
