@@ -128,6 +128,7 @@ function killCounter.onDeath(creature, corpse, killer, mostDamageKiller)
 	end
 
 	local name = creature:getName():lower()
+	local isGamelBandit = name == "bandit" and creature:getStorageValue(PlayerStorageKeys.avinGamelBanditOwner) > 0
 	local isBlackKnight = name == "black knight"
 	local altCounter = minotaurKills[name]
 	local isMinotaur = altCounter ~= nil
@@ -136,7 +137,7 @@ function killCounter.onDeath(creature, corpse, killer, mostDamageKiller)
 	local isPirate = pirateCounter ~= nil
 	local isPirateBoss = pirateBosses[name] == true
 	local edronHunt = edronHunts[name]
-	if not isBlackKnight and not isMinotaur and not isHornedFox and not isPirate and not isPirateBoss and not edronHunt then
+	if not isGamelBandit and not isBlackKnight and not isMinotaur and not isHornedFox and not isPirate and not isPirateBoss and not edronHunt then
 		return true
 	end
 
@@ -165,7 +166,13 @@ function killCounter.onDeath(creature, corpse, killer, mostDamageKiller)
 	end
 
 	for _, player in pairs(getContributors(creature, killer, mostDamageKiller)) do
-		if isMinotaur
+		if isGamelBandit
+			and player:getGuid() == creature:getStorageValue(PlayerStorageKeys.avinGamelBanditOwner)
+			and player:getStorageValue(Storage.Quest.U8_1.SecretService.AVINMission01) == 2 then
+			local kills = math.min(2, math.max(0, player:getStorageValue(PlayerStorageKeys.avinGamelBanditKills)) + 1)
+			player:setStorageValue(PlayerStorageKeys.avinGamelBanditKills, kills)
+			player:sendTextMessage(MESSAGE_STATUS_CONSOLE_BLUE, string.format("Gamel's bandits defeated: %d/2.", kills))
+		elseif isMinotaur
 			and player:getStorageValue(PlayerStorageKeys.killingInTheNameOfJoin) == 1
 			and player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.BudrikMinos) == 0 then
 			local totalKey = Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.MinotaurCount

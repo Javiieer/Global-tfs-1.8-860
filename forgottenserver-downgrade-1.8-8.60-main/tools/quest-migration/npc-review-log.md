@@ -2034,3 +2034,13 @@ Encontré además que ningún script actual escribía `AVINMission04 = 2`, por l
 **Estado:** reparación estática de las cuatro entregas de Uncle y del crédito de kill de AVIN Mission 04. No ejecuté Astra. Falta recorrer la cadena completa, verificar diálogo/requisitos y consumo cruzado en Gamel, Karl y Freezhild, probar inventario lleno, persistencia tras relog y apertura del paquete. La rama AVIN no está marcada completa.
 
 Referencia: [Secret Service Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Secret_Service_Quest), que identifica la rama AVIN, sus siete misiones, los NPC de entrega, los requisitos previos de la ruta y el paquete final. Los logros se verificaron contra [Achievements 8.60](https://tibia-wiki.com/8.60/pt/Achievements), que incluye `Secret Agent`, `Top AVIN Agent` y `Jinx`.
+
+### AVIN Mission 01: muerte de los dos bandidos de Gamel
+
+La guía 8.60 describe el orden de la misión como: Gamel invoca dos Bandits, el jugador los derrota, vuelve a hablar con Gamel y entrega la Secret Letter. El handler anterior avanzaba a `AVINMission01 = 3` y consumía la carta sin comprobar las muertes, por lo que se podía omitir el combate.
+
+Añadí dos storages dedicadas: los dos Bandits creados por Gamel reciben el GUID del jugador que inició la emboscada, y el evento global de muerte incrementa su contador únicamente para ese jugador mientras AVIN Mission 01 está en etapa 2. Gamel acepta el tema `letter` solo al llegar a 2/2; matar Bandits ajenos no cuenta. El contador se limita a dos y se reinicia al iniciar la emboscada.
+
+**Estado:** adaptación estática; no ejecuté Astra. Pendiente verificar que ambos monstruos aparezcan y se marquen, crédito de muertes normales y por summon, bloqueo de entrega a 0/2 y 1/2, aceptación a 2/2, consumo único de la carta y comportamiento tras reinicio si la emboscada queda incompleta. AVIN sigue parcial.
+
+Fuente histórica: [Secret Service Quest, captura 8.60, AVIN Mission 1](https://tibia-wiki.com/8.60/en/quests/Secret_Service_Quest), que indica matar los dos Bandits antes de hablar de nuevo con Gamel y entregar la carta.

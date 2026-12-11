@@ -62,9 +62,13 @@ local function greetCallback(npc, creature)
 
 	if player:getStorageValue(Storage.Quest.U8_1.SecretService.AVINMission01) == 1 and player:getItemCount(402) > 0 then
 		player:setStorageValue(Storage.Quest.U8_1.SecretService.AVINMission01, 2)
+		player:setStorageValue(PlayerStorageKeys.avinGamelBanditKills, 0)
 		npcHandler:say("I don't like the way you look. Help me boys!", npc, creature)
 		for i = 1, 2 do
-			Game.createMonster("Bandit", npc:getPosition())
+			local bandit = Game.createMonster("Bandit", npc:getPosition())
+			if bandit then
+				bandit:setStorageValue(PlayerStorageKeys.avinGamelBanditOwner, player:getGuid())
+			end
 		end
 		npcHandler:setTopic(playerId, 0)
 	else
@@ -83,8 +87,12 @@ local function creatureSayCallback(npc, creature, type, message)
 
 	if MsgContains(message, "letter") then
 		if player:getStorageValue(Storage.Quest.U8_1.SecretService.AVINMission01) == 2 then
-			npcHandler:say("You have a letter for me?", npc, creature)
-			npcHandler:setTopic(playerId, 1)
+			if player:getStorageValue(PlayerStorageKeys.avinGamelBanditKills) >= 2 then
+				npcHandler:say("You have a letter for me?", npc, creature)
+				npcHandler:setTopic(playerId, 1)
+			else
+				npcHandler:say("Deal with my boys first, then we can talk about the letter.", npc, creature)
+			end
 		end
 	elseif MsgContains(message, "yes") then
 		if npcHandler:getTopic(playerId) == 1 then

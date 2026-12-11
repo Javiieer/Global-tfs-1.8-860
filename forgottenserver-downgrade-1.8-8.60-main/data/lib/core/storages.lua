@@ -36,6 +36,9 @@ PlayerStorageKeys = {
     chondurPirateVoodooDolls = 100163,
     -- Raymond Striker's repeat count for the classic pirate task.
     raymondPirateTaskRepeatCount = 100164,
+    -- Secret Service AVIN Mission 01: count Gamel's two spawned Bandits.
+    avinGamelBanditKills = 100165,
+    avinGamelBanditOwner = 100166,
     -- To Appease the Mighty (8.1): remember which treaty fortresses were visited.
     toAppeaseUmarVisited = 100161,
     toAppeaseUbaidVisited = 100162,
