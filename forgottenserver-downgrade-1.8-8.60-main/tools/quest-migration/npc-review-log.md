@@ -2213,3 +2213,19 @@ La rama Mateuz de Baa'Leal acepta `DJANNI'HAH` como saludo; una bienvenida norma
 La adaptación solo cubre el saludo y el castigo; no certifica las misiones de Baa'Leal, que requieren revisar en cadena las storages de la facción, el handoff de Partos, la entrega de 600 gp y el paso hacia Alesar. **Astra pendiente:** confirmar duración/efecto, rechazo del diálogo con `hi`, aceptación de `DJANNI'HAH` y comportamiento con Soulfire activo.
 
 Referencias: [The Djinn War — Efreet Faction, snapshot 8.60](https://tibia-wiki.com/8.60/en/quests/The_Djinn_War_Efreet_Faction) · [historial de The Djinn War](https://tibia-wiki.com/8.60/en/quests).
+
+### Elathriel: comprar Copper Key sin perder el pago (8.60)
+
+La contraparte Alkurius cobra 5.000 gp con `removeMoneyNpc`, entrega la Copper Key y le asigna ActionID 3012. Mateuz conserva el mismo precio y AID con el item 2970; el mapa usa AID 3012 en la puerta de Hellgate. Revisé que su handler usara `removeMoneyBank` para conservar la regla Mateuz de descontar primero del inventario y después del banco. Encontré que cobraba antes de verificar que la llave pudiera entrar al inventario. Ahora crea la llave con caída al suelo deshabilitada, cobra solo después de crearla y la elimina si el pago falla; el AID se asigna después del cobro correcto. La interacción conserva la pregunta `key` → `yes` y el mismo precio.
+
+**Estado:** adaptación estática de la transacción. Astra pendiente: probar fondos en inventario, fondos en banco, saldo insuficiente y capacidad llena; comprobar que no aparezca una llave en el suelo, que no se cobre sin recompensa, que la llave abra AID 3012 y que un reintento funcione tras liberar espacio.
+
+Fuente: `data/npc/scripts/Elathriel.lua` de Alkurius y los catálogos de items de ambos datapacks; guías de [Draconia 8.60](https://tibia-wiki.com/8.60/en/quests/Draconia_Quest) y [Hellgate](https://tibia-wiki.com/8.60/en/quests/Hellgate_Quest).
+
+### Xorlosh: diálogo del ascensor y pistas de Royal Rescue (8.60)
+
+Cotejé `npc/scripts/Xorlosh.lua` del snapshot Alkurius con el NPC de Mateuz y la guía 8.60 de Hidden City of Beregar. El flujo de Going Down coincide: `mission` ofrece el trabajo cuando GoingDown < 1; `yes` con el tema activo fija GoingDown=1 y DefaultStart=1; repetir `mission` en etapa 1 consume exactamente tres Gear Wheels y fija GoingDown=2. El ID origen 9690 y el de Mateuz 8775 se llaman `gear wheel` en sus respectivos catálogos. El NPC no entrega premio en este handoff; habilita la siguiente transición del ascensor.
+
+Las pistas `tunnel` y `book` de Mateuz solo responden con RoyalRescue=1. El snapshot original ofrece el libro durante ese mismo estado y dirige al jugador a la biblioteca; la respuesta `book` adicional de Mateuz es un alias sin cambio de progreso. En esta revisión no encontré una divergencia que justifique cambiar el script. La guía y las menciones del log no bastan para certificar el elevador: faltan verificar visualmente el dispositivo en el OTBM de QA, sus transiciones, el consumo de 3 ruedas, el bloqueo/reintento, el quest log, y la ida y salida de la mina en Astra.
+
+**Estado:** reconciliación NPC estática; sin cambio de código. El NPC sigue parcial hasta resolver el mapa y ejecutar las pruebas en la instancia Mateuz. Fuente: [Hidden City of Beregar Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Hidden_City_of_Beregar_Quest).
