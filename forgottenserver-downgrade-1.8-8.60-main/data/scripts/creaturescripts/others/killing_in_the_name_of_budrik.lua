@@ -128,6 +128,7 @@ function killCounter.onDeath(creature, corpse, killer, mostDamageKiller)
 	end
 
 	local name = creature:getName():lower()
+	local isBlackKnight = name == "black knight"
 	local altCounter = minotaurKills[name]
 	local isMinotaur = altCounter ~= nil
 	local isHornedFox = name == "the horned fox"
@@ -135,8 +136,17 @@ function killCounter.onDeath(creature, corpse, killer, mostDamageKiller)
 	local isPirate = pirateCounter ~= nil
 	local isPirateBoss = pirateBosses[name] == true
 	local edronHunt = edronHunts[name]
-	if not isMinotaur and not isHornedFox and not isPirate and not isPirateBoss and not edronHunt then
+	if not isBlackKnight and not isMinotaur and not isHornedFox and not isPirate and not isPirateBoss and not edronHunt then
 		return true
+	end
+
+	-- AVIN Mission 4 (Secret Service, 8.1): only the player who dealt the
+	-- most damage gets credit for killing the Black Knight.
+	if isBlackKnight then
+		local player = getPlayerFromAttacker(mostDamageKiller or killer)
+		if player and player:getStorageValue(Storage.Quest.U8_1.SecretService.AVINMission04) == 1 then
+			player:setStorageValue(Storage.Quest.U8_1.SecretService.AVINMission04, 2)
+		end
 	end
 
 	-- Edron kill tasks use the classic most-damage credit rule. A summon kill
