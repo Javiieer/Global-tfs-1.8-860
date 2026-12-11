@@ -38,6 +38,7 @@ local keywordHandler = KeywordHandler:new()
 local npcHandler = NpcHandler:new(keywordHandler)
 
 local hatMissionStorage = PlayerStorageKeys.scatterbrainedSorcerer
+local amarieMissionStorage = PlayerStorageKeys.scatterbrainedSorcererAmarie
 local darkHatItemId = 9127 -- Mateuz item catalog: Hat for Eclesius (Dark)
 
 npcType.onThink = function(npc, interval)
@@ -97,6 +98,11 @@ local function creatureSayCallback(npc, creature, type, message)
 		elseif stage == 8 then
 			npcHandler:say("That is a wonderfully strange smell! The anti-smell-hex worked. May I have my sandals back?", npc, creature)
 			npcHandler:setTopic(playerId, 6)
+		elseif stage == 9 then
+			npcHandler:say("There is something else you can do for me. I want to match an elf and a dwarf who are looking for a partner. Will you find them and bring me one personal item from each?", npc, creature)
+			npcHandler:setTopic(playerId, 7)
+		elseif stage == 10 then
+			npcHandler:say("Find Amarie in the Ab'Dendriel library and Grodrik in the Kazordoon tavern. Convince them to join my dating experiment and bring their personal items back to me.", npc, creature)
 		else
 			npcHandler:say("Thank you for helping with my sandals. I will remember your service!", npc, creature)
 			npcHandler:setTopic(playerId, 0)
@@ -116,6 +122,19 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("Really? Good, good! Ask me for a mission whenever you are ready.", npc, creature)
 		else
 			npcHandler:say("Come back if you change your mind.", npc, creature)
+		end
+		npcHandler:setTopic(playerId, 0)
+	elseif npcHandler:getTopic(playerId) == 7 then
+		if MsgContains(message, "yes") then
+			if stage ~= 9 then
+				npcHandler:say("We should finish the current task before starting another experiment.", npc, creature)
+				return true
+			end
+			player:setStorageValue(hatMissionStorage, 10)
+			player:setStorageValue(amarieMissionStorage, 0)
+			npcHandler:say("Excellent! Visit Amarie in the Ab'Dendriel library and Grodrik in the Kazordoon tavern. Each should give you a personal item for the experiment.", npc, creature)
+		else
+			npcHandler:say("Come back when you are ready to help with my experiment.", npc, creature)
 		end
 		npcHandler:setTopic(playerId, 0)
 	elseif npcHandler:getTopic(playerId) == 4 then

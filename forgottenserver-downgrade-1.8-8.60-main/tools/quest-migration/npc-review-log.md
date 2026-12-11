@@ -1879,3 +1879,9 @@ No añadí el logro `In Shining Armor`: su ficha lo fecha en Update 8.62, fuera 
 **Estado:** rama del addon revisada estáticamente, con corrección de borde de tiempo; sin prueba Astra. Verificar con personaje normal que no acepte antes de Gregor/estadio 5, que la espera persista tras relog, que quede bloqueada antes de 7,200 segundos y acepte al llegar al deadline, otorgue addon 2 a ambos sexos y no ofrezca contenido posterior a 8.60.
 
 Referencias: [Knight Outfits Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Knight_Outfits_Quest), [In Shining Armor, Update 8.62](https://tibia.gg/en/wiki/in-shining-armor); fuentes `npc/scripts/Sam.lua`, `npc/scripts/Gregor.lua` y `storages.lua`; destino `data/npc/crystalserver/shops/mixed/sam.lua` y `data/npc/crystalserver/quests/gregor.lua`.
+
+### Eclesius / Amarie: inicio de Mission 3 (revisión estática, 2026-12-11)
+
+La referencia 8.60 confirma el orden de conversación de Amarie y la entrega de su libro personal al aceptar el programa de citas. Alkuriuis solo conserva diálogo ambiental en `Amarie.lua`; no se copió un flujo inexistente. Mateuz ahora permite aceptar Mission 3 desde la etapa 9 de Scatterbrained Sorcerer, avanza a etapa 10 y procesa en orden los temas de Amarie. Storage `45216` conserva el subestado de diálogo; item Mateuz `9143` se verificó en `items.xml`. La entrega solo avanza si `addItemEx` inserta el libro; con capacidad insuficiente se puede repetir el último `yes`.
+
+**Estado: parcial estático, Astra pendiente.** Esto no cierra Mission 3: Grodrik, su consumo de cerveza y hacha, entrega de ambos objetos a Eclesius, cuestionario, pociones, encuentro de tres palancas, recompensa y repetición continúan pendientes. La aparición de NPCs en el XML de spawn no demuestra esos mecanismos. Referencia: [The Scatterbrained Sorcerer Quest 8.60, Mission 3](https://tibia-wiki.com/8.60/en/quests/The_Scatterbrained_Sorcerer_Quest).

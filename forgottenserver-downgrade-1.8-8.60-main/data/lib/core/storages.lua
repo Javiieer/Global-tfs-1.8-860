@@ -22,6 +22,8 @@ PlayerStorageKeys = {
     ultimateBoozeQuest = 100158,
     -- Scatterbrained Sorcerer Quest (8.50): Mission 1, Hat for the Sane.
     scatterbrainedSorcerer = 45215,
+    -- Scatterbrained Sorcerer Quest (8.50): Amarie's Mission 3 conversation state.
+    scatterbrainedSorcererAmarie = 45216,
     -- Isle of Evil 8.50: King Tibianus reward claimed once.
     isleOfEvilKingReward = 45110,
     -- Isle of Evil 8.50: staged NPC mission progress.
