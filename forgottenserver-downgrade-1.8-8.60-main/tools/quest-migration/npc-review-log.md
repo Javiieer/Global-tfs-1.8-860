@@ -1686,6 +1686,14 @@ El helper de receta ahora valida ingredientes y agrega el plato final mediante `
 
 Referencia histórica: [Hot Cuisine Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Hot_Cuisine_Quest), que describe los 14 platos, repetición anual del curso y reutilización de cada receta cada 10 minutos.
 
+### Jean Pierre: subtype de fluidos del catálogo Mateuz
+
+Al comparar las 14 listas de ingredientes con el script fuente Alkuriuis, el diálogo y el catálogo Mateuz, encontré seis subtypes incorrectos en las recetas repetibles. `Player:getItemCount` y `Player:removeItem` comparan el subtype guardado del fluido, así que estos valores controlan tanto la validación como el consumo. Corregí las recetas 2, 4, 5, 7, 10 y 11: wine `15`, coconut milk `14`, milk `6` y mead `43`. Se conservan los valores correctos de beer `3` y water `1`. Los números son los `FluidTypes_t` del motor Mateuz; el índice visual del cliente no se usa como subtype del servidor.
+
+Esto evita que el NPC rechace viales válidos o acepte el fluido equivocado en esas seis recetas. **Estado:** corrección estática de subtypes; falta confirmar en Astra cada vial lleno/vacío, consumo exacto, falta de capacidad/reintento y persistencia. La paridad de recompensas por receta y el acceso a ambos cookbooks siguen pendientes; Hot Cuisine no queda cerrada.
+
+Evidencia de API: `src/luaplayer.cpp` pasa el argumento de subtype a `Player::getItemTypeCount`; `src/item.h`/`src/item.cpp` comparan el subtype del objeto con `getFluidType()`. Catálogo de fluidos: `src/const.h`, `FluidTypes_t` y `clientToServerFluidMap`. Referencia: [Hot Cuisine Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Hot_Cuisine_Quest).
+
 ### Jerom y Chief Grarkharok: Troll Sabotage 8.60
 
 Cotejé las ramas NPC Mateuz con el recorrido marcado Update 8.60. Jerom ofrece la misión con `mission` → `yes` y escribe etapa 1. Chief Grarkharok requiere esa etapa; la negociación `kill` → `lady` → confirmación → nombre entrega Jerom's Family Necklace (7754) si cabe y avanza a etapa 2. De regreso, `mission` entrega Elvenhair Rope (646), consume el collar y cierra en etapa 3. Si ya no se conserva el collar, paga 200 gp; el callback solo avanza a etapa 3 cuando una de esas recompensas se pudo entregar. Los IDs 7754 y 646 se verificaron por nombre en el catálogo Mateuz. La rama Threatened Dreams de Grarkharok ya fue retirada: corresponde a contenido 11.40 y no pertenece a este corte.
