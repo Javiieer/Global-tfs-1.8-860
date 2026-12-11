@@ -1995,3 +1995,18 @@ Extendí `data/scripts/creaturescripts/others/killing_in_the_name_of_budrik.lua`
 **Estado:** reparación estática de los contadores para las cuatro ramas; no prueba Astra. Quedan por verificar en servidor las variantes, summon/daño compartido, topes, diálogo de reportar, recompensa y relog. No se cambia mapa ni configuración.
 
 Fuentes: [Killing in the Name of... 8.60](https://tibia-wiki.com/8.60/en/quests/Killing_in_the_Name_of_Quest), que describe las cuatro misiones de Edron y quién puede contar; [archivo de discusión contemporáneo de julio de 2009](https://tibia.fandom.com/wiki/Talk:Killing_in_the_Name_of..._Quest/Spoiler/Archive_1), que confirma que cuenta el participante con más daño y que la regla se mantiene al compartir experiencia. Contrapartes: `data/npc/crystalserver/quests/daniel_steelsoul.lua` y `data/scripts/creaturescripts/others/killing_in_the_name_of_budrik.lua`.
+
+### Grizzly Adams: reglas pre-9.2 (evidencia contemporánea)
+
+El archivo de discusión de julio de 2009 aporta reglas que permiten separar la versión 8.60 del sistema que aparece en el texto actual servido bajo la URL `/8.60`:
+
+- Solo se podía mantener **una task de Grizzly a la vez**. Cambiar de encargo era posible, pero el contador anterior se reiniciaba. El handler Mateuz actual anuncia “three unfinished tasks”; esa regla de tres está documentada como cambio de Update 9.2, así que no debe quedar en el comportamiento clásico.
+- Para crédito de kills cuenta quien hizo **más daño**. El archivo distingue esto de compartir experiencia y del dueño de summon; antes de reutilizar el evento moderno compartido de kill hay que mantener la regla histórica.
+- La discusión contemporánea informa **5 tasks para Huntsman** y **10 para Ranger**. No tomar como 8.60 los umbrales 20/30/50 o el rango 130+ que aparecen en el script Mateuz actual sin una referencia anterior a 9.2.
+- La discusión atribuye al encargo Minotaur una condición de inicio alrededor de nivel 1–39/40 y carácter no repetible, pero sus propios mensajes dejan el límite exacto incierto. Las tasks bajas muestran criterios de nivel contradictorios entre questlog y jugadores; no fijar umbrales exactos basándose solo en esa conversación.
+
+La transcripción 8.60 sirve para comprobar diálogos y las cantidades individuales, pero su encabezado declara “52 Active Missions” e incluye explícitamente mecánicas posteriores, además de Werewolves/Vengoth. La nota de la página dice que desde Update 9.2 se pueden tener hasta tres tasks concurrentes; la búsqueda de la noticia oficial de 9.2 también describe el revamp y el aumento de tareas. Por tanto, una ruta `/8.60` no basta como snapshot histórico completo.
+
+**Estado:** investigación archivística; no se modificó el handler. La matriz completa de tasks, las cuotas/recompensas de las tareas individuales y los criterios de nivel 8.60 todavía deben reconstruirse de fuentes históricas anteriores al revamp. El código Mateuz sigue sin registry `tasks.GrizzlyAdams`, sin `Player:getStartedTasks()`/`canStartTask()` y sin el evento genérico de kills; activar ahora el NPC dejaría dependencias y reglas incompatibles. No es funcional ni está probado en Astra.
+
+Fuentes: [discusión contemporánea de julio de 2009](https://tibia.fandom.com/wiki/Talk:Killing_in_the_Name_of..._Quest/Spoiler/Archive_1), especialmente “Grizzly Adams tasks” y “Monster count”; [guía snapshot servida bajo 8.60](https://tibia-wiki.com/8.60/en/quests/Killing_in_the_Name_of_Quest), que advierte que el límite de tres tasks empieza en 9.2; [anuncio del revamp 9.2 de CipSoft](https://www.tibia.com/news/?id=1826&subtopic=newsarchive).
