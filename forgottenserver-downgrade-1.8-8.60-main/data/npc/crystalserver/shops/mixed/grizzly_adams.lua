@@ -40,7 +40,6 @@ npcConfig.shop = {
 	{ clientId = 9648, sell = 30, itemName = "frosty ear of a troll", storageKey = Storage.Quest.U8_5.KillingInTheNameOf.Points, storageValue = 10 },
 	{ clientId = 12317, sell = 950, itemName = "giant crab pincer", storageKey = Storage.Quest.U8_5.KillingInTheNameOf.Points, storageValue = 10 },
 	{ clientId = 11539, sell = 20, itemName = "goblin ear", storageKey = Storage.Quest.U8_5.KillingInTheNameOf.Points, storageValue = 10 },
-	{ clientId = 12314, sell = 400, itemName = "hollow stampor hoof", storageKey = Storage.Quest.U8_5.KillingInTheNameOf.Points, storageValue = 10 },
 	{ clientId = 10282, sell = 600, itemName = "hydra head", storageKey = Storage.Quest.U8_5.KillingInTheNameOf.Points, storageValue = 10 },
 	{ clientId = 10455, sell = 80, itemName = "lancer beetle shell", storageKey = Storage.Quest.U8_5.KillingInTheNameOf.Points, storageValue = 10 },
 	{ clientId = 10419, sell = 8000, itemName = "lizard trophy", storageKey = Storage.Quest.U8_5.KillingInTheNameOf.Points, storageValue = 10 },
@@ -61,8 +60,6 @@ npcConfig.shop = {
 	{ clientId = 10311, sell = 400, itemName = "sabretooth", storageKey = Storage.Quest.U8_5.KillingInTheNameOf.Points, storageValue = 10 },
 	{ clientId = 10456, sell = 20, itemName = "sandcrawler shell", storageKey = Storage.Quest.U8_5.KillingInTheNameOf.Points, storageValue = 10 },
 	{ clientId = 9631, sell = 280, itemName = "scarab pincers", storageKey = Storage.Quest.U8_5.KillingInTheNameOf.Points, storageValue = 10 },
-	{ clientId = 12312, sell = 280, itemName = "stampor horn", storageKey = Storage.Quest.U8_5.KillingInTheNameOf.Points, storageValue = 10 },
-	{ clientId = 12313, sell = 150, itemName = "stampor talons", storageKey = Storage.Quest.U8_5.KillingInTheNameOf.Points, storageValue = 10 },
 	{ clientId = 10454, sell = 60, itemName = "terramite legs", storageKey = Storage.Quest.U8_5.KillingInTheNameOf.Points, storageValue = 10 },
 	{ clientId = 10452, sell = 170, itemName = "terramite shell", storageKey = Storage.Quest.U8_5.KillingInTheNameOf.Points, storageValue = 10 },
 	{ clientId = 10273, sell = 95, itemName = "terrorbird beak", storageKey = Storage.Quest.U8_5.KillingInTheNameOf.Points, storageValue = 10 },
@@ -82,11 +79,6 @@ npcConfig.shop = {
 	{ clientId = 7393, sell = 40000, itemName = "demon trophy", storageKey = Storage.Quest.U8_5.KillingInTheNameOf.Points, storageValue = 70 },
 	{ clientId = 7399, sell = 10000, itemName = "dragon lord trophy", storageKey = Storage.Quest.U8_5.KillingInTheNameOf.Points, storageValue = 70 },
 	{ clientId = 10421, sell = 3000, itemName = "disgusting trophy", storageKey = Storage.Quest.U8_5.KillingInTheNameOf.Points, storageValue = 70 },
-	{ clientId = 22101, sell = 9000, itemName = "werebadger trophy", storageKey = Storage.Quest.U8_5.KillingInTheNameOf.Points, storageValue = 70 },
-	{ clientId = 22102, sell = 10000, itemName = "wereboar trophy", storageKey = Storage.Quest.U8_5.KillingInTheNameOf.Points, storageValue = 70 },
-	{ clientId = 22103, sell = 11000, itemName = "werebear trophy", storageKey = Storage.Quest.U8_5.KillingInTheNameOf.Points, storageValue = 70 },
-	{ clientId = 27706, sell = 9000, itemName = "werefox trophy", storageKey = Storage.Quest.U8_5.KillingInTheNameOf.Points, storageValue = 70 },
-	{ clientId = 34219, sell = 12000, itemName = "werehyaena trophy", storageKey = Storage.Quest.U8_5.KillingInTheNameOf.Points, storageValue = 70 },
 	-- Buy offers
 	{ clientId = 9601, buy = 1000, itemName = "demon backpack", storageKey = Storage.Quest.U8_5.KillingInTheNameOf.Points, storageValue = 70 },
 }
