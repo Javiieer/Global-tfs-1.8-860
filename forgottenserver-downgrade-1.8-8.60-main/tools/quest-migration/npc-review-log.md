@@ -2082,3 +2082,14 @@ Contrasté `data/npc/crystalserver/quests/a_restless_soul.lua` con el snapshot 8
 **Estado:** flujo y storages cotejados estáticamente contra 8.60; no es validación Astra. Pendiente iniciar desde Questline 36/37, comprobar bloqueo antes de habilitar al fantasma, respuesta `story`, que no se repita el avance tras llegar a 38, quest log y continuación con Hjaern.
 
 Fuente: [The Ice Islands Quest, snapshot 8.60](https://tibia-wiki.com/8.60/en/quests/The_Ice_Islands), que sitúa el contacto con A Restless Soul en Formorgar Mines 2 y reporta que su historia inicia Formorgar Mines 3.
+
+
+### Hjaern: entregar el Frost Charm sin perder el acceso (8.60)
+
+Al revisar el siguiente paso después de A Restless Soul, encontré que Hjaern avanzaba a Questline 39 y actualizaba Mission11/Mission12 antes de llamar `player:addItem(7289, 1)`. La API TFS crea el objeto con `canDropOnMap=true` por defecto; con inventario lleno podía dejar el charm en el suelo y bloquear los cuatro obeliscos como progreso personal. El snapshot 8.60 requiere que Hjaern entregue el Spirit/Frost Charm para marcar los cuatro obeliscos.
+
+Corregí el orden: si el personaje no tiene Frost Charm (7289), intenta agregarlo con `canDropOnMap=false`; ante falta de capacidad, conserva Questline 38 y las etapas de questlog y pide liberar espacio para reintentar. Solo avanza storages una vez que el objeto está en inventario. Si ya lo lleva, reutiliza el objeto sin duplicarlo. No cambié triggers ni mapa.
+
+**Estado:** adaptación estática del handoff; no probada en Astra. Pendiente verificar inventario lleno, reintento, uso del charm en los cuatro obeliscos, reporte, storages y recompensa de Norseman Outfit.
+
+Fuente: [The Ice Islands Quest, snapshot 8.60](https://tibia-wiki.com/8.60/en/quests/The_Ice_Islands), que indica que Hjaern entrega el Frost Charm antes de la etapa de los cuatro obeliscos.
