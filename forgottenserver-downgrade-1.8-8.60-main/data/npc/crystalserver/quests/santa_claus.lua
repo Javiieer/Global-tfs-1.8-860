@@ -77,7 +77,7 @@ local veryRareItems = {
 	{ 3001 },
 	{ 3553 },
 	{ 9604 },
-	{ 5804 },
+	{ 5809 },
 }
 
 local function getReward()

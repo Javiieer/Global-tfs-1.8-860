@@ -2240,6 +2240,14 @@ Porté las dos acciones de lectura que estaban en Alkurius (`cookbook.lua`, `coo
 
 **Estado:** acciones adaptadas estáticamente; interacción in-game, ubicación de los libros, puerta compartida y relectura tras relog pendientes en Astra. La guía 8.60 describe catorce recetas previas a ambos libros y el enfriamiento de diez minutos para repetir cada receta una vez terminada la progresión; la receta 15 Zaoan Sauce de la guía queda fuera del código objetivo. Referencia: [Hot Cuisine Quest, guía 8.60](https://tibia-wiki.com/8.60/en/quests/Hot_Cuisine_Quest).
 
+### Santa Claus: item del pool y selector de recompensas (8.60)
+
+La tabla oficial del evento 8.60 enumera Soul Stone entre los premios raros y no incluye Nose Ring. En `items.xml` Mateuz, Soul Stone es 5809 y Nose Ring 5804; corregí el quinto item del pool `veryRareItems` de 5804 a 5809. También cotejé las demás entradas con nombres de `items.xml`: las categorías comunes, semi-raras y raras del script representan los regalos del evento.
+
+Encontré un defecto distinto aún abierto en `getReward()`: toma un entero de 1 a 100, asigna `normalItems` para `<= 90` y después compara `<= 70`, `<= 30` y `<= 10`. Para los valores 91–100 la tabla queda vacía y `math.random(#rewardTable)` recibe un límite de 0. No cambié las probabilidades porque la guía confirma que el regalo es aleatorio pero no publica los pesos. La misma guía indica que Santa aparece del 12 al 31 de diciembre, permite un solo regalo en la temporada y entrega Blazebringer si el jugador ayudó a encender los diez basins de Lightbearer; no encontré en Mateuz un storage/registro de Lightbearer que permita implementar esa condición con seguridad.
+
+**Estado:** una discrepancia de item del pool corregida estáticamente; selector, recompensa especial Lightbearer, entrega con inventario lleno, ventana estacional y persistencia anual requieren adaptación adicional. Astra no ejecutado. Referencias: [Christmas Event 8.60](https://tibia-wiki.com/8.60/en/Events/Christmas), [Santa Claus NPC 8.0](https://tibia-wiki.com/8.0/en/Npcs/Santa_Claus).
+
 ### Xorlosh: diálogo del ascensor y pistas de Royal Rescue (8.60)
 
 Cotejé `npc/scripts/Xorlosh.lua` del snapshot Alkurius con el NPC de Mateuz y la guía 8.60 de Hidden City of Beregar. El flujo de Going Down coincide: `mission` ofrece el trabajo cuando GoingDown < 1; `yes` con el tema activo fija GoingDown=1 y DefaultStart=1; repetir `mission` en etapa 1 consume exactamente tres Gear Wheels y fija GoingDown=2. El ID origen 9690 y el de Mateuz 8775 se llaman `gear wheel` en sus respectivos catálogos. El NPC no entrega premio en este handoff; habilita la siguiente transición del ascensor.
