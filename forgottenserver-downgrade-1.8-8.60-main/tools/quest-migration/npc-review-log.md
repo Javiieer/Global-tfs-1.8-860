@@ -871,6 +871,8 @@ Referencia: [The New Frontier Quest 8.60, Mission 06](https://tibia-wiki.com/8.6
 
 Referencias: [The New Frontier Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest), [An Uneasy Alliance Quest 8.60](https://tibia-wiki.com/8.60/en/quests/An_Uneasy_Alliance).
 
+**Reconciliación de la variante de diálogo (2026-12-11).** Reabrí la guía archivada 8.60 de Mission 06: especifica literalmente `mission` → `prove` → `test`, y tras la supervivencia de dos minutos requiere volver a hablar con Curos. El script Alkurius disponible en `references/` salta de `mission` a `test`, así que no es autoridad para retirar `prove`; la secuencia actual de Mateuz sí coincide con la guía y sus topics 1/2 restringen correctamente las dos respuestas. El paso de combate y la transición posterior quedan sin validar en Astra. No cambié código en esta revisión.
+
 ### Hairycles: The Ape City, Shaman Outfit y entrega WAFQ
 
 Revisión estática del NPC de Mateuz frente a la guía histórica 8.60 y al candidato Alkuriuis. La guía 8.60 confirma las nueve misiones principales de The Ape City; el handler Mateuz conserva la cadena secuencial por Questline y separa los gates de Whisper Moss, Parchment Decyphering, los tres casks, Holy Ape Hair y Snake Destroyer. Se revisaron además la misión de Shaman Outfit tras Questline 18, el requisito de entrega única de cookie de What a Foolish Quest (Questline 31) y el permiso de trade tras completar la amistad. Estas ramas son compatibles con el alcance 8.60; no se encontraron ramas post-8.60 dentro de este handler.
