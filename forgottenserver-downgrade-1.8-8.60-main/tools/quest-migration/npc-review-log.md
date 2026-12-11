@@ -77,7 +77,7 @@ El fuente bloquea el saludo por nombre `Sniffler` salvo cuando Questline=1, desp
 
 ### Iskan: inicio de The Ice Islands
 
-El guía 8.60 pide completar Barbarian Test, hablar con Iskan por `mission`, aceptar, alimentar a Sniffler y reportar. El script fuente inicia la primera misión con `Questline < 1`; Mateuz solo la ofrecía cuando la Questline ya era `1`, por lo que un jugador nuevo con storage inicial `-1` no podía arrancarla. Se alineó el gate Mateuz a `< 1`. El retorno por `Questline == 2` sigue avanzando a etapa 3/Mission01 3. Se conserva la condición de Barbarian Test y el acceso a Nibelor según la progresión descrita por la guía.
+El guía 8.60 pide completar Barbarian Test, hablar con Iskan por `mission`, aceptar, alimentar a Sniffler y reportar. El script fuente inicia la primera misión con `Questline < 1`; Mateuz solo la ofrecía cuando la Questline ya era `1`, por lo que un jugador nuevo con storage inicial `-1` no podía arrancarla. Aunque la revisión previa anotaba la corrección, al reabrir el archivo el código aún tenía `== 1`; corregí el handler actual a `< 1`. El retorno por `Questline == 2` sigue avanzando a etapa 3/Mission01 3. Se conserva la condición de Barbarian Test y el acceso a Nibelor según la progresión descrita por la guía.
 
 **Pendiente Astra:** iniciar desde storage inicial, aceptar la misión, terminar Sniffler, reportar a Iskan, revisar el pasaje y persistencia/relogin. Referencia: [The Ice Islands Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Ice_Islands).
 
