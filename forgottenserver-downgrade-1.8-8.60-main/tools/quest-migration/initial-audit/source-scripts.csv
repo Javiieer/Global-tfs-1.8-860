@@ -155,7 +155,7 @@ action,actions/scripts/quest/Tibia/the travelling trader/outlawcampdoor.lua,391,
 action,actions/scripts/quest/Tibia/TheLightbearer/magical_torch.lua,478,id:9956,,,verify against 8.60 index and guide,not ported by this inventory
 action,actions/scripts/quest/Tibia/TheLightbearer/midnight_shard.lua,303,id:10531,,,verify against 8.60 index and guide,not ported by this inventory
 action,actions/scripts/quest/Tibia/what a foolish/catbasket.lua,1160,id:7486,,,verify against 8.60 index and guide,not ported by this inventory
-action,actions/scripts/quest/Tibia/what a foolish/contract.lua,457,id:7490,,,verify against 8.60 index and guide,not ported by this inventory
+action,actions/scripts/quest/Tibia/what a foolish/contract.lua,457,id:7490,,,verified 8.60; What a Foolish Quest 8.1,ported as what_a_foolish_contract.lua (7490->127); Astra pending
 action,actions/scripts/quest/Tibia/what a foolish/crate.lua,458,id:7482,,,verify against 8.60 index and guide,not ported by this inventory
 action,actions/scripts/quest/Tibia/what a foolish/cushion.lua,585,id:7485,,,verify against 8.60 index and guide,not ported by this inventory
 action,actions/scripts/quest/Tibia/what a foolish/disguise.lua,349,id:7502,,,verify against 8.60 index and guide,not ported by this inventory
