@@ -108,10 +108,15 @@ local function creatureSayCallback(npc, creature, type, message)
 		player:setStorageValue(TheNewFrontier.Mission05.KingTibianus, 3)
 		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 6 then
-		if questline == 14 and mission == 2 and player:removeItem(10009, 1) then
-			npcHandler:say("Ah, I vaguely remember that our little allies were eager to build some base. So speak up, what do you want?", npc, creature)
-			player:setStorageValue(TheNewFrontier.Mission05.KingTibianus, 1)
-			npcHandler:setTopic(playerId, 10)
+		if questline == 14 and mission == 2 then
+			if player:removeItem(10009, 1) then
+				npcHandler:say("Ah, I vaguely remember that our little allies were eager to build some base. So speak up, what do you want?", npc, creature)
+				player:setStorageValue(TheNewFrontier.Mission05.KingTibianus, 1)
+				npcHandler:setTopic(playerId, 10)
+			else
+				npcHandler:say("I will reconsider our negotiations if you bring me a Flask of Crown Polisher.", npc, creature)
+				npcHandler:setTopic(playerId, 0)
+			end
 		end
 	elseif (MsgContains(message, "plea") or MsgContains(message, "threaten") or MsgContains(message, "bluff"))
 		and questline == 14
