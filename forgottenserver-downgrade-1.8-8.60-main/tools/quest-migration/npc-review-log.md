@@ -2044,3 +2044,13 @@ Añadí dos storages dedicadas: los dos Bandits creados por Gamel reciben el GUI
 **Estado:** adaptación estática; no ejecuté Astra. Pendiente verificar que ambos monstruos aparezcan y se marquen, crédito de muertes normales y por summon, bloqueo de entrega a 0/2 y 1/2, aceptación a 2/2, consumo único de la carta y comportamiento tras reinicio si la emboscada queda incompleta. AVIN sigue parcial.
 
 Fuente histórica: [Secret Service Quest, captura 8.60, AVIN Mission 1](https://tibia-wiki.com/8.60/en/quests/Secret_Service_Quest), que indica matar los dos Bandits antes de hablar de nuevo con Gamel y entregar la carta.
+
+### AVIN Mission 02: File AH-X17L89
+
+El OTBM `OTMap-ClientID.otbm` de la instancia `C:\ASTRA Global 860\forgottenserver-downgrade-1.8-8.60-main` conserva el hash `FF8A454A8228800C69440ECA08805149844ACC306CE7AA219D5AA13BC36DAD89`, igual al caché utilizado para el TSV. Ese caché contiene el cajón ID `2433`, UID `12575`, AID `2000` en `(32311,32177,5)`, en la zona del castillo de Thais. En Mateuz, `items.xml` identifica el item `403` como `File AH-X17L89`, y Uncle lo consume para avanzar AVIN Mission 02.
+
+Añadí un handler por UID específico, sin editar el OTBM: solo durante `AVINMission02 = 1` concede un File, evita duplicarlo si ya está en el inventario y mantiene el progreso si no cabe. No se enlaza por ID de cajón global para evitar afectar otros drawers. La guía 8.60 sitúa el documento en los drawers del castillo de Thais y confirma el reporte a Uncle.
+
+**Estado:** implementación estática con candidato de mapa localizado; no ejecuté Nexa ni Astra para confirmar visualmente el cajón o probar entrega/capacidad/repetición. AVIN sigue parcial.
+
+Fuente: [Secret Service Quest 8.60, AVIN Mission 2](https://tibia-wiki.com/8.60/en/quests/Secret_Service_Quest).
