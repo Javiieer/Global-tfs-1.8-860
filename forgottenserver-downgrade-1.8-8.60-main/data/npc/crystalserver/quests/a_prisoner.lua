@@ -76,7 +76,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 	elseif MsgContains(message, "yes") then
 		if npcHandler:getTopic(playerId) == 2 then
-			if player:removeItem(3585, 7) then
+			if player:getItemCount(3585) >= 7 then
 				npcHandler:say("Mnjam - excellent apples. Now - about that key. You are sure want it?", npc, creature)
 				npcHandler:setTopic(playerId, 3)
 			else
@@ -90,12 +90,26 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("Really, really, really, really?", npc, creature)
 			npcHandler:setTopic(playerId, 5)
 		elseif npcHandler:getTopic(playerId) == 5 then
+			if player:getItemCount(3585) < 7 then
+				npcHandler:say("You need seven red apples. Bring them and say yes again.", npc, creature)
+				return true
+			end
+
+			local key = player:addItem(2969, 1)
+			if not key then
+				npcHandler:say("You need enough room to take the key. Make some room and say yes again.", npc, creature)
+				return true
+			end
+
+			if not player:removeItem(3585, 7) then
+				key:remove(1)
+				npcHandler:say("I still need seven red apples for the key. Bring them and say yes again.", npc, creature)
+				return true
+			end
+
+			key:setActionId(Storage.Quest.Key.ID3666)
 			player:setStorageValue(Storage.Quest.U7_24.MadMageRoom.APrisoner, 1)
 			npcHandler:say("Then take it and get happy - or die, hehe.", npc, creature)
-			local key = player:addItem(2969, 1)
-			if key then
-				key:setActionId(Storage.Quest.Key.ID3666)
-			end
 			npcHandler:setTopic(playerId, 0)
 		end
 	elseif MsgContains(message, "no") then
