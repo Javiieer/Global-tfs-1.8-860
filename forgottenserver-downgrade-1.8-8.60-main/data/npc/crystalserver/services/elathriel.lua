@@ -200,14 +200,14 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:setTopic(playerId, 1)
 	elseif MsgContains(message, "yes") then
 		if npcHandler:getTopic(playerId) == 1 then
-			local player = Player(creature)
-			if player:removeMoneyBank(5000) then
+			local key = player:addItem(2970, 1, false)
+			if not key then
+				npcHandler:say("Make room for the Copper Key and ask me again.", npc, creature)
+			elseif player:removeMoneyBank(5000) then
+				key:setActionId(3012)
 				npcHandler:say("Here it is.", npc, creature)
-				local key = player:addItem(2970, 1)
-				if key then
-					key:setActionId(3012)
-				end
 			else
+				key:remove()
 				npcHandler:say("Come back when you have enough money.", npc, creature)
 			end
 			npcHandler:setTopic(playerId, 0)

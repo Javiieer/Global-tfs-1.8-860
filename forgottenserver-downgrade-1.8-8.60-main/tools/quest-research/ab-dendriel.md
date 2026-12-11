@@ -16,6 +16,24 @@ escalera, la cadena de llaves de Draconia y el regreso quedan pendientes.
 [Plan y registro de Astra](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/ab-dendriel-hellgate.md) ·
 [Guía de la ruta](https://tibia.gg/en/wiki/draconia-quest)
 
+### Elathriel · compra de Copper Key
+
+La rama clásica `ashari` → `key` → `yes` ofrece la Copper Key por 5.000 gp.
+El script Mateuz usa el objeto 2970 y le asigna AID 3012, que coincide con
+la puerta de Hellgate del mapa ClientID. La compra ahora intenta colocar la
+llave directamente en el inventario antes de cobrar. Si no cabe, no descuenta
+dinero; si el pago bancario falla, retira la llave creada. Solo confirma la
+compra y asigna AID 3012 después de cobrar correctamente.
+
+**Estado: adaptación estática.** Revisado el flujo de pago, entrega y AID;
+no es una prueba funcional. Falta validar en Astra: inventario lleno con
+5.000 gp, compra exitosa y llave con AID 3012, fondos insuficientes sin llave,
+y apertura de la puerta de Hellgate. La ficha previa documenta la apertura
+de la puerta y el recorrido con una llave, pero no prueba estos cuatro casos
+de compra tras esta corrección.
+
+Fuente de NPC: [Elathriel en TibiaWiki](https://tibia.fandom.com/wiki/Elathriel).
+
 ## Exploración de Hellgate y Draconia
 
 El scout de Hellgate subió la escalera de `32725,31589,12`,
