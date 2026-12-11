@@ -168,17 +168,25 @@ local function creatureSayCallback(npc, creature, type, message)
 					storeTalkCid[playerId] = 2
 				end
 			else
-				player:addItem(3562, 1)
+				if not player:addItem(3562, 1, false) then
+					npcHandler:say("Make room for the coat and talk to me again.", npc, creature)
+					return true
+				end
+
 				npcHandler:say("Oh no, did you lose my coat? Well, lucky you, I have a spare one here. Don't lose it again! Now we're getting to the fun part, let's get you armed! Are you ready for some {action}?", npc, creature)
 				storeTalkCid[playerId] = 3
 			end
 		elseif storeTalkCid[playerId] == 3 then
+			if not player:addItem(3270, 1, false) then
+				npcHandler:say("Make room for the club and tell me when you are ready again.", npc, creature)
+				return true
+			end
+
 			npcHandler:say("I knew I could count on you. Here, take this good and sturdy weapon in your hand. Then go back to my house and down the ladder. Good luck, and {bye} for now!", npc, creature)
 			progress:set("journal", 4)
 			progress:set("greeting", 5)
 			Position(32036, 32277, 6):sendMagicEffect(CONST_ME_TUTORIALARROW)
 			showTutorialHint(player, "cellar")
-			player:addItem(3270, 1)
 			npcHandler:removeInteraction(npc, creature)
 			npcHandler:resetNpc(creature)
 		elseif storeTalkCid[playerId] == 4 then
@@ -202,12 +210,16 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:sendTutorial(19)
 			storeTalkCid[playerId] = 7
 		elseif storeTalkCid[playerId] == 7 then
+			if not player:addItem(3578, 1, false) then
+				npcHandler:say("Make room for the fish and answer yes again.", npc, creature)
+				return true
+			end
+
 			npcHandler:say({
 				"Here, take this fish which I've caught myself. Find it in your inventory, then 'Use' it to eat it. This will slowly refill your health. ...",
 				"By the way: If your hitpoints are below 150, you will regenerate back to 150 hitpoints after few seconds as long as you are not hungry, outside a protection zone and do not have a battle sign. {Easy}, yes?",
 			}, npc, creature)
 			progress:set("journal", 9)
-			player:addItem(3578, 1)
 			progress:set("greeting", 11)
 			storeTalkCid[playerId] = 8
 		elseif storeTalkCid[playerId] == 8 then
@@ -225,11 +237,15 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 	elseif MsgContains(message, "action") then
 		if storeTalkCid[playerId] == 3 then
+			if not player:addItem(3270, 1, false) then
+				npcHandler:say("Make room for the club and tell me when you are ready again.", npc, creature)
+				return true
+			end
+
 			npcHandler:say("I knew I could count on you. Here, take this good and sturdy weapon in your hand. Then go back to my house and down the ladder. Good luck, and {bye} for now!", npc, creature)
 			progress:set("journal", 4)
 			progress:set("greeting", 5)
 			Position(32036, 32277, 6):sendMagicEffect(CONST_ME_TUTORIALARROW)
-			player:addItem(3270, 1)
 			npcHandler:removeInteraction(npc, creature)
 			npcHandler:resetNpc(creature)
 		end

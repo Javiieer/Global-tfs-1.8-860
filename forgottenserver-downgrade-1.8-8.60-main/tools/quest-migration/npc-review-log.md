@@ -535,6 +535,7 @@ Se añadieron handlers TFS 1.8 en `data/scripts/actions/quests/explorer_society/
 - El código Mateuz usa `questKV("the-beginning")` para la secuencia de Santiago; al entrar en greeting stage 5/6 intenta consumir tres piernas, da 100 XP una vez y avanza a stage 7; las etapas siguientes cubren salud, daño, comida y derivación a Zirella.
 - Se verificó que las IDs de servidor cambiaron entre packs: club fuente `2382` (Alkuriuis) → Mateuz `3270` (nombre `club`, attack 7); cockroach leg fuente `8710` → Mateuz `7882`; coat `3562` se mantiene como `coat`. El código actual usa los IDs Mateuz correctos.
 - **Validación:** estática únicamente. El reporte anterior de que Santiago no avanzaba al entregar tres patas requiere reproducirse en Astra; revisar el `questKV`, el disparador del cofre y el ciclo greet/focus con personaje limpio antes de declarar la etapa funcional.
+- **Corrección de handoffs:** los objetos de reemplazo Coat 3562, Club 3270 (ambos caminos de confirmación) y Fish 3578 ahora se añaden con `canDropOnMap=false` antes de guardar progreso o cerrar el diálogo. Si el inventario está lleno, la etapa queda abierta para reintentar. El PASS de The Beginning del 25 de noviembre cubre el recorrido normal previo; no prueba estas rutas de capacidad ni la versión actual, por lo que se requiere retest Astra.
 
 
 ### Lee'Delle: Studded Legs Quest (Rookgaard)
