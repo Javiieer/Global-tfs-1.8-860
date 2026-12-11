@@ -39,7 +39,10 @@ local npcHandler = NpcHandler:new(keywordHandler)
 
 local hatMissionStorage = PlayerStorageKeys.scatterbrainedSorcerer
 local amarieMissionStorage = PlayerStorageKeys.scatterbrainedSorcererAmarie
+local grodrikMissionStorage = PlayerStorageKeys.scatterbrainedSorcererGrodrik
 local darkHatItemId = 9127 -- Mateuz item catalog: Hat for Eclesius (Dark)
+local amarieBookItemId = 9143
+local grodrikAxeItemId = 9142
 
 npcType.onThink = function(npc, interval)
 	npcHandler:onThink(npc, interval)
@@ -102,7 +105,16 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("There is something else you can do for me. I want to match an elf and a dwarf who are looking for a partner. Will you find them and bring me one personal item from each?", npc, creature)
 			npcHandler:setTopic(playerId, 7)
 		elseif stage == 10 then
-			npcHandler:say("Find Amarie in the Ab'Dendriel library and Grodrik in the Kazordoon tavern. Convince them to join my dating experiment and bring their personal items back to me.", npc, creature)
+			if player:getStorageValue(amarieMissionStorage) == 12 and player:getStorageValue(grodrikMissionStorage) == 19 then
+				npcHandler:say("You have found the elf and the dwarf and brought their personal items. Do you think they could get along?", npc, creature)
+				npcHandler:setTopic(playerId, 8)
+			else
+				npcHandler:say("Find Amarie in the Ab'Dendriel library and Grodrik in the Kazordoon tavern. Convince them to join my dating experiment and bring their personal items back to me.", npc, creature)
+			end
+		elseif stage == 11 then
+			npcHandler:say("I have the elf's book and the dwarf's axe. We still need to compare their answers before I prepare the experiment.", npc, creature)
+		elseif stage == 12 then
+			npcHandler:say("Ask Amarie and Grodrik the questions from the parchment in my library, then tell me what they have in common.", npc, creature)
 		else
 			npcHandler:say("Thank you for helping with my sandals. I will remember your service!", npc, creature)
 			npcHandler:setTopic(playerId, 0)
@@ -135,6 +147,35 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("Excellent! Visit Amarie in the Ab'Dendriel library and Grodrik in the Kazordoon tavern. Each should give you a personal item for the experiment.", npc, creature)
 		else
 			npcHandler:say("Come back when you are ready to help with my experiment.", npc, creature)
+		end
+		npcHandler:setTopic(playerId, 0)
+	elseif npcHandler:getTopic(playerId) == 8 then
+		if MsgContains(message, "no") then
+			if stage ~= 10 or player:getStorageValue(amarieMissionStorage) ~= 12 or player:getStorageValue(grodrikMissionStorage) ~= 19 then
+				npcHandler:say("I still need the personal items from both participants.", npc, creature)
+				return true
+			end
+			if player:getItemCount(amarieBookItemId) < 1 or player:getItemCount(grodrikAxeItemId) < 1 then
+				npcHandler:say("I need Amarie's book and Grodrik's axe before we can compare them.", npc, creature)
+				return true
+			end
+			if not player:removeItem(amarieBookItemId, 1) then
+				npcHandler:say("Please show me Amarie's book again.", npc, creature)
+				return true
+			end
+			if not player:removeItem(grodrikAxeItemId, 1) then
+				player:addItem(amarieBookItemId, 1)
+				npcHandler:say("Please show me Grodrik's axe as well.", npc, creature)
+				return true
+			end
+			player:setStorageValue(hatMissionStorage, 11)
+			player:setStorageValue(amarieMissionStorage, 13)
+			player:setStorageValue(grodrikMissionStorage, 20)
+			npcHandler:say("I agree. We need to learn more about them first. Find the questionnaire in my library and ask them the same questions.", npc, creature)
+		elseif MsgContains(message, "yes") then
+			npcHandler:say("They seem very different to me. Let's compare their answers before deciding.", npc, creature)
+		else
+			npcHandler:say("Do you think they could get along?", npc, creature)
 		end
 		npcHandler:setTopic(playerId, 0)
 	elseif npcHandler:getTopic(playerId) == 4 then
