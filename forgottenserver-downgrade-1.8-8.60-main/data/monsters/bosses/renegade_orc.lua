@@ -112,4 +112,17 @@ monster.immunities = {
 	{ type = "bleed", condition = false },
 }
 
+-- An Uneasy Alliance, Mission 1: credit the player who dealt the most damage.
+mType.onDeath = function(monster, corpse, killer, mostDamageKiller, lastHitUnjustified, mostDamageUnjustified)
+	local player = mostDamageKiller:getPlayer()
+	if not player then
+		return
+	end
+
+	local quest = Storage.Quest.U8_54.AnUneasyAlliance
+	if player:getStorageValue(quest.Questline) == 1 then
+		player:setStorageValue(quest.QuestDoor, 1)
+	end
+end
+
 mType:register(monster)
