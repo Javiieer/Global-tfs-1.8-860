@@ -91,7 +91,11 @@ local function creatureSayCallback(npc, creature, type, message)
 	elseif MsgContains(message, "old backpack") or MsgContains(message, "backpack") then
 		if player:getStorageValue(Storage.Quest.U7_5.SamsOldBackpack.SamsOldBackpackNpc) < 1 then
 			npcHandler:say("What? Are you telling me you found my old adventurer's backpack that I lost years ago??", npc, creature)
-			npcHandler:setTopic(playerId, 1)
+			npcHandler:setTopic(playerId, 5)
+		elseif player:getStorageValue(Storage.Quest.U7_5.SamsOldBackpack.SamsOldBackpackNpc) >= 3 then
+			npcHandler:say("Thank you again for bringing my backpack back. Kroox should have given you permission to retrieve the armor.", npc, creature)
+		else
+			npcHandler:say("I have already told you to ask my old friend Kroox in Kazordoon about the dwarven armor.", npc, creature)
 		end
 	elseif MsgContains(message, "2000 steel shields") then
 		if player:getStorageValue(Storage.Quest.U8_1.WhatAFoolishQuest.Questline) ~= 29 or player:getStorageValue(Storage.Quest.U8_1.WhatAFoolishQuest.Contract) >= 1 then
@@ -107,7 +111,10 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:setTopic(playerId, 4)
 		end
 	elseif MsgContains(message, "yes") then
-		if npcHandler:getTopic(playerId) == 1 then
+		if npcHandler:getTopic(playerId) == 5 then
+			npcHandler:say("Is it in pristine condition? I'll throw away any items I find inside. Did you check if there's anything left in there you want to keep?", npc, creature)
+			npcHandler:setTopic(playerId, 6)
+		elseif npcHandler:getTopic(playerId) == 6 then
 			if player:removeItem(3244, 1) then
 				npcHandler:say({
 					"Thank you very much! This brings back good old memories! Please, as a reward, travel to Kazordoon and ask my old friend Kroox to provide you a special dwarven armor. ...",
@@ -139,8 +146,8 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:setTopic(playerId, 0)
 		end
 	elseif MsgContains(message, "no") then
-		if npcHandler:getTopic(playerId) == 1 then
-			npcHandler:say("Then no.", npc, creature)
+		if npcHandler:getTopic(playerId) == 5 or npcHandler:getTopic(playerId) == 6 then
+			npcHandler:say("Then keep it for now. Come back when you are ready to hand it over.", npc, creature)
 		elseif table.contains({ 2, 3, 4 }, npcHandler:getTopic(playerId)) then
 			npcHandler:say("This deal sounded too good to be true anyway.", npc, creature)
 		end

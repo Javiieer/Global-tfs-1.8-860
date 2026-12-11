@@ -58,13 +58,18 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 
 	if MsgContains(message, "sam sent me") or MsgContains(message, "sam send me") then
-		if player:getStorageValue(Storage.Quest.U7_5.SamsOldBackpack.SamsOldBackpackNpc) == 1 then
+		local quest = Storage.Quest.U7_5.SamsOldBackpack
+		local stage = player:getStorageValue(quest.SamsOldBackpackNpc)
+		if stage == 1 then
 			npcHandler:say({
 				"Oh, so its you, he wrote me about? Sadly I have no dwarven armor in stock. But I give you the permission to retrive one from the mines. ...",
 				"The problem is, some giant spiders made the tunnels where the storage is their new home. Good luck.",
 			}, npc, creature)
-			player:setStorageValue(Storage.Quest.U7_5.SamsOldBackpack.SamsOldBackpackNpc, 2)
-			player:setStorageValue(Storage.Quest.U7_5.SamsOldBackpack.SamsOldBackpackDoor, 1)
+			player:setStorageValue(quest.SamsOldBackpackNpc, 2)
+			-- Generic Mateuz quest doors authorize by the map's action ID.
+			player:setStorageValue(42535, 1)
+		elseif stage >= 2 then
+			npcHandler:say("I have already given you permission to retrieve the dwarven armor from the mines.", npc, creature)
 		end
 	elseif message == "lokurs measurements" then
 		if player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.Mission07) >= 1 and player:getStorageValue(Storage.Quest.U7_24.ThePostmanMissions.MeasurementsKroox) ~= 1 then
