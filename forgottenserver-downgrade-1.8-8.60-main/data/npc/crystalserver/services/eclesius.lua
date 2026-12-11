@@ -131,6 +131,15 @@ local function creatureSayCallback(npc, creature, type, message)
 		elseif stage == 12 then
 			npcHandler:say("I have prepared two doses of the love potion. Are you ready to take them to Amarie and Grodrik?", npc, creature)
 			npcHandler:setTopic(playerId, 10)
+		elseif stage == 13 then
+			if player:getStorageValue(amarieMissionStorage) == 15 and player:getStorageValue(grodrikMissionStorage) == 22 then
+				npcHandler:say("You ruined it! I can see it in your eyes! Who fell in love with you: the dwarf, the elf, or even both?", npc, creature)
+				npcHandler:setTopic(playerId, 11)
+			else
+				npcHandler:say("Make sure both Amarie and Grodrik drank their dose, then report back to me.", npc, creature)
+			end
+		elseif stage == 14 then
+			npcHandler:say("The potion experiment is reported. I need to prepare the next part of my plan. Ask me about your mission later.", npc, creature)
 		else
 			npcHandler:say("Thank you for helping with my sandals. I will remember your service!", npc, creature)
 			npcHandler:setTopic(playerId, 0)
@@ -245,6 +254,20 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 		player:setStorageValue(hatMissionStorage, 13)
 		npcHandler:say("Here are the two doses. Give Amarie the first and tell her it is milk from a milkbug; tell Grodrik the other is beer. Then return to me.", npc, creature)
+		npcHandler:setTopic(playerId, 0)
+	elseif npcHandler:getTopic(playerId) == 11 then
+		if stage ~= 13 or player:getStorageValue(amarieMissionStorage) ~= 15 or player:getStorageValue(grodrikMissionStorage) ~= 22 then
+			npcHandler:say("Both participants must drink their dose before I can judge the experiment.", npc, creature)
+			npcHandler:setTopic(playerId, 0)
+			return true
+		end
+		if MsgContains(message, "both") then
+			player:addAchievement("Matchmaker")
+			player:setStorageValue(hatMissionStorage, 14)
+			npcHandler:say("MUAHAHA! My plan worked! You did well. I will make sure you get an extra bonus. Now, let me think about the next step.", npc, creature)
+		else
+			npcHandler:say("Think about what happened to both of them after they drank the potion.", npc, creature)
+		end
 		npcHandler:setTopic(playerId, 0)
 	elseif npcHandler:getTopic(playerId) == 4 then
 		if MsgContains(message, "yes") then

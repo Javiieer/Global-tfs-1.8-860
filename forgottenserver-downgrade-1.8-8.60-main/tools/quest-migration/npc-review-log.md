@@ -2263,6 +2263,14 @@ Revisé el transcript histórico estable de TibiaWiki de *The Scatterbrained Sor
 **Estado:** código sin cambio; evidencia estática confirma que el pool actual es parcial. Para adaptar las otras dos variantes hace falta un transcript con ambas respuestas a las ocho preguntas o evidencia de diálogo equivalente. Mission 3, su recompensa, retorno del encuentro, selectores del mapa y Astra siguen pendientes; ninguna prueba runtime se infiere de esta revisión.
 
 Fuente: [transcript histórico estable de The Scatterbrained Sorcerer Quest](https://www.tibiawiki.com.br/index.php?stableid=393514&title=The_Scatterbrained_Sorcerer_Quest), especialmente el transcript de preguntas y la nota de variantes.
+
+### Eclesius Mission 3: reporte tras las dos Love Potions (adaptación estática)
+
+Añadí el handoff de regreso a Eclesius para el estado 13. El NPC solo abre la pregunta de reporte cuando Amarie y Grodrik registran sus handoffs completos (storages 45216=15 y 45217=22); contestar `both` marca el reporte en el estado 45215=14 y concede el logro Matchmaker. Una respuesta distinta no consume objetos ni cambia el estado, y puede reintentarse hablando de nuevo con `mission`. El nombre y elegibilidad histórica del logro encajan con 8.60, cuando se introdujeron los achievements.
+
+**Estado:** código y gates revisados estáticamente; Astra pendiente. Esto no completa Mission 3: siguen sin estar verificados o implementados el acceso/retorno de la dimensión, las tres palancas en orden, reporte final, 750 gp y 2,500 XP. No se validó que los storages del mapa permitan esa secuencia.
+
+Referencias: [transcript de The Scatterbrained Sorcerer Quest](https://www.tibiawiki.com.br/index.php?stableid=393514&title=The_Scatterbrained_Sorcerer_Quest) (reporte `both`, achievement y continuidad de la misión), [Update 8.60](https://tibia.gg/en/wiki/update-8-60) (introducción de achievements).
 ### Santa Claus: calendario, reclamo seguro y premio Lightbearer (adaptación estática)
 
 La guía snapshot 8.60 limita la visita del 12 al 31 de diciembre, permite un presente regular por jugador durante el evento y documenta por separado el Blazebringer para quien completó Lightbearer y encendió los diez basins. La contraparte Mateuz no comprobaba calendario, usaba un storage permanente (`840293 = 1`), daba el item antes de guardar el estado y podía marcar el reclamo aunque el contenedor no cupiera. También podía ejecutar `math.random(0)` cuando el roll 91–100 no elegía ningún tier.
