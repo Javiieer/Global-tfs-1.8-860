@@ -128,8 +128,13 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:setTopic(playerId, 0)
 			end
 		elseif npcHandler:getTopic(playerId) == 3 then
+			local skull = player:addItem(10159, 1, false)
+			if not skull then
+				npcHandler:say("Make room for the skull and ask me again.", npc, creature)
+				npcHandler:setTopic(playerId, 0)
+				return true
+			end
 			npcHandler:say("Here take holy skull. You bring where you think is good. See as much as possible! See where other people live!", npc, creature)
-			player:addItem(10159, 1)
 			player:setStorageValue(UnnaturalSelection.Questline, 3)
 			player:setStorageValue(UnnaturalSelection.Mission02, 1) -- Questlog, Unnatural Selection Quest "Mission 2: All Around the World"
 			npcHandler:setTopic(playerId, 0)
@@ -150,16 +155,30 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:setStorageValue(UnnaturalSelection.Mission03, 1) -- Questlog, Unnatural Selection Quest "Mission 3: Dance Dance Evolution"
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 6 then
-			if player:removeItem(3465, 1, 3) then
-				npcHandler:say("We make big ritual soon and learn much about world outside. Me thank you many times for teaching us world. Very wise and adventurous you are!", npc, creature)
-				player:addItem(10198, 1)
-				player:setStorageValue(UnnaturalSelection.Questline, 15)
-				player:setStorageValue(UnnaturalSelection.Mission06, 3) -- Questlog, Unnatural Selection Quest "Mission 6: Firewater Burn"
-				npcHandler:setTopic(playerId, 0)
-			else
+			if player:getItemCount(3465) < 3 then
 				npcHandler:say("You do not have the brown strange water!", npc, creature)
 				npcHandler:setTopic(playerId, 0)
+				return true
 			end
+
+			local crest = player:addItem(10198, 1, false)
+			if not crest then
+				npcHandler:say("Make room for the tribal crest, then ask me again.", npc, creature)
+				npcHandler:setTopic(playerId, 0)
+				return true
+			end
+
+			if not player:removeItem(3465, 1, 3) then
+				crest:remove()
+				npcHandler:say("I could not take the brown strange water. Keep it and try again.", npc, creature)
+				npcHandler:setTopic(playerId, 0)
+				return true
+			end
+
+			npcHandler:say("We make big ritual soon and learn much about world outside. Me thank you many times for teaching us world. Very wise and adventurous you are!", npc, creature)
+			player:setStorageValue(UnnaturalSelection.Questline, 15)
+			player:setStorageValue(UnnaturalSelection.Mission06, 3) -- Questlog, Unnatural Selection Quest "Mission 6: Firewater Burn"
+			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 11 then
 			npcHandler:say("Me have many small task, but also big {mission}. You say what want.", npc, creature)
 			npcHandler:setTopic(playerId, 12)

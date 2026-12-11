@@ -1072,7 +1072,7 @@ El triage sigue siendo estático: no hubo recorrido Astra ni cambios de mapa. Lo
 | Kazzan | To Appease the Mighty está en alcance (Update 8.1), pero comparte handler con What a Foolish Quest. | Parcial; reconciliar ambos árboles completos y gates de facción. |
 | Klom Stonecutter | Handler de Dangerous Depths/Subterranean, posterior a 8.60; sin spawn QA. | Fuera de alcance; no borrar script/mapa automáticamente. |
 | Kulag, The Guard | Inquisition Mission 01 y avance guard/storage cotejados. | Estático; probar secuencia completa en Astra. |
-| Lazaran | Unnatural Selection (8.54) y New Frontier aparecen mezcladas con tareas repetibles de color, mushroom y hunt cuya fecha debe aislarse. | Parcial; portar solo las ramas demostradas 8.60. |
+| Lazaran | Unnatural Selection (8.54) y New Frontier están mezcladas con tareas repetibles de color, mushroom y hunt de fecha aún no aislada. Corregí la entrega del Skull of a Caveman y el canje final del Tribal Crest para no perder progreso/requisitos por falta de capacidad. | Adaptación estática parcial; faltan resolver las tareas repetibles y probar los handoffs en Astra. |
 | Leeland | New Frontier Mission 05, frase de negociación y resultado persistentemente almacenado cotejados. | Estático; probar aciertos/errores y retry. |
 | Legola | Hunter Outfit addon 2: consume Sniper Gloves y habilita addons; guía 8.60 confirma entrega a Legola o Elane. | Estático; Astra pendiente. |
 | Rabaz | An Interest in Botany: misión, acceso al almanaque, muestras y recompensa cotejados; item objetivo 11699 en Mateuz. | Estático; falta probar acciones del mapa y recuperación/recompensa. |
@@ -1965,3 +1965,13 @@ El handler usaba `os.date("%A")`, que cambia el día a medianoche local. El reco
 **Estado:** corrección estática de la frontera semanal; no ejecuté Astra. La misión entera sigue parcial: faltan confirmar con personaje normal cada handoff, el pedido de queso, paquete pesado, Fine Vase, Crimson Sword, Goldfish Bowl y reconocimiento final, además de la zona horaria/configuración del servidor publicado.
 
 Referencias: [The Travelling Trader Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Travelling_Trader_Quest), que indica iniciar el lunes y continuar después de cada server save; configuración actual del repo en `data/scripts/globalevents/serversave.lua` (`09:55`) y duración de aviso en `config.lua.dist` (5 minutos).
+
+### Lazaran: transacciones de Unnatural Selection
+
+La guía snapshot 8.60 define Unnatural Selection como Update 8.54 y documenta seis misiones. Confirmé los equivalentes por nombre de item: Skull of a Caveman fuente `11076` → Mateuz `10159`; Tribal Crest fuente `11115` → Mateuz `10198`; Pot fuente `2562` → Mateuz `3465`.
+
+Corregí dos handoffs en `data/npc/crystalserver/shops/buy/lazaran.lua`. Al devolver el skull para iniciar All Around the World, ahora intenta entregarlo sin permitir que caiga al suelo y conserva la etapa 2 si no cabe. Para el canje final, exige tres pots, intenta dar el crest antes de consumirlos, y solo actualiza Questline/Mission06 tras el consumo; si el consumo falla, elimina el crest recién creado y deja los pots.
+
+La misma guía snapshot lista también tareas repetibles de color, hongos y caza, pero no demuestra cuándo se añadieron ni si son parte del corte 8.60; no incorporé esas ramas ni las clasifiqué como custom. El handler Mateuz actual no las implementa. **Estado:** correcciones estáticas de dos handoffs; Astra pendiente para inventario lleno, entrega, consumos, storages y regreso. La clasificación histórica de las tareas repetibles sigue abierta.
+
+Referencia: [Unnatural Selection Quest, snapshot 8.60](https://tibia-wiki.com/8.60/en/quests/Unnatural_Selection_Quest).
