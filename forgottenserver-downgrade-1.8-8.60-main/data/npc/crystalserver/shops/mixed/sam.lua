@@ -72,7 +72,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:setStorageValue(Storage.Quest.U7_8.KnightOutfits.AddonHelmetTimer, os.time() + 7200) -- 2 hours
 			npcHandler:say("Oh, Gregor sent you? I see. It will be my pleasure to adorn your helmet. Please give me some time to finish it.", npc, creature)
 		elseif addonProgress == 6 then
-			if player:getStorageValue(Storage.Quest.U7_8.KnightOutfits.AddonHelmetTimer) < os.time() then
+			if player:getStorageValue(Storage.Quest.U7_8.KnightOutfits.AddonHelmetTimer) <= os.time() then
 				player:setStorageValue(Storage.Quest.U7_8.KnightOutfits.MissionHelmet, 0)
 				player:setStorageValue(Storage.Quest.U7_8.KnightOutfits.AddonHelmet, 7)
 				player:setStorageValue(Storage.OutfitQuest.Ref, math.min(0, player:getStorageValue(Storage.OutfitQuest.Ref) - 1))

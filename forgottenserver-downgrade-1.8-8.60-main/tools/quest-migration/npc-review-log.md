@@ -1854,3 +1854,13 @@ En Mateuz faltaba el action handler para esa combinación, por lo que el jugador
 **Estado:** acción y conversación de Sam adaptadas estáticamente al paso histórico 8.60; sin prueba Astra. Validar con personaje normal la etapa 28→29 de Bozo, entrega del inkwell, inicio y respuesta negativa de Sam, falta de espacio al recibir contrato, firma solo en etapa 1, consumo único de tinta y papel firmado, handoff de Sam a etapa 2 y reporte de Bozo 29→30; comprobar que volver a usar una etapa anterior no duplica ni salta el flujo.
 
 Referencia: [What a Foolish Quest 8.60](https://tibia-wiki.com/8.60/en/quests/What_a_Foolish_Quest); Alkuriuis `Bozo.lua`, `Sam.lua`, `actions/scripts/quest/Tibia/what a foolish/contract.lua` y `actions.xml`; Mateuz `data/npc/crystalserver/quests/bozo.lua`, `data/npc/crystalserver/shops/mixed/sam.lua` y `data/scripts/actions/quests/what_a_foolish_contract.lua`.
+
+### Sam follow-up: Knight helmet addon (Update 7.8, revisión estática)
+
+Comparé el handoff final de Gregor con la rama de Sam y la guía snapshot 8.60. Gregor solo deriva al herrero al alcanzar AddonHelmet=5; Sam acepta el encargo una vez, cambia la misión a 6 y persiste la hora de entrega con un plazo de 7,200 segundos. Al completarse el plazo, la rama entrega el addon 2 de los looktypes Knight masculino/femenino 131 y 139 y cierra la misión en estado 7. El flujo y la recompensa ya coincidían con la fuente; corregí el límite de tiempo para aceptar el reclamo cuando `now == deadline`, evitando un segundo extra de espera.
+
+No añadí el logro `In Shining Armor`: su ficha lo fecha en Update 8.62, fuera del corte 8.60, aunque algunas páginas actuales de la quest muestran recompensas acumuladas de versiones posteriores. La guía 8.60 sí confirma a Sam, la derivación de Gregor, la espera de dos horas y la entrega del addon.
+
+**Estado:** rama del addon revisada estáticamente, con corrección de borde de tiempo; sin prueba Astra. Verificar con personaje normal que no acepte antes de Gregor/estadio 5, que la espera persista tras relog, que quede bloqueada antes de 7,200 segundos y acepte al llegar al deadline, otorgue addon 2 a ambos sexos y no ofrezca contenido posterior a 8.60.
+
+Referencias: [Knight Outfits Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Knight_Outfits_Quest), [In Shining Armor, Update 8.62](https://tibia.gg/en/wiki/in-shining-armor); fuentes `npc/scripts/Sam.lua`, `npc/scripts/Gregor.lua` y `storages.lua`; destino `data/npc/crystalserver/shops/mixed/sam.lua` y `data/npc/crystalserver/quests/gregor.lua`.
