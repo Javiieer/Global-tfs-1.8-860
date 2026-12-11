@@ -1591,13 +1591,15 @@ La guía 8.60 asigna a Angus las respuestas `bluff` o `impress` y el objeto de r
 
 Referencia: [The New Frontier Quest 8.60, Mission 05 — Angus](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest). No se modificaron mapa, spawns ni acciones.
 
-### Buddel: gate de Helheim cotejado con la cadena Ice Islands
+### Buddel: decisión de destino coherente en los cinco handlers
 
-Revisé el handler y la puerta de keyword de Helheim: antes del acceso, Mateuz devuelve el diálogo informativo y no abre la rama de viaje; después de que Hjaern registra The Ice Islands en Questline 30, permite continuar con la misma lógica de pasaje que el NPC. La guía 8.60 indica que Hjaern concede el permiso antes de enviar al jugador con Buddel, así que el gate no es una rama custom que deba retirarse. Aún falta reconciliar con evidencia de la versión los destinos exactos, el precio de 50 gp, el orden de respuesta cuando hay Dwarven Ring, su consumo, el desvío por ebriedad y todos los retornos.
+La guía snapshot 8.60 describe que Buddel puede desembarcar al jugador en otra isla y pide primero el Dwarven Ring; responder “no” conserva el anillo y continúa con el pasaje de 50 gp, mientras que entregarlo garantiza el destino pedido y consume el anillo. Mateuz ya tenía la tarifa, destinos y gates de Barbarian Test/Helheim, pero ambos handlers “sí” recibían la misma función aleatoria. Al evaluarse de nuevo para el segundo handler, había una pequeña probabilidad de que ambas ramas fueran rechazadas y no hubiera viaje.
 
-**Estado:** revisión estática parcial; no se modificó el código ni se afirma que Buddel esté completo. Astra pendiente.
+Actualicé los cinco handlers (`buddel.lua`, `buddel_helheim.lua`, `buddel_okolnir.lua`, `buddel_raider_camp.lua`, `buddel_tyrsung.lua`) para sortear una vez por jugador e intento, usar la condición inversa en el segundo handler y limpiar la decisión al procesar la respuesta. Se conservan la lógica y distribución ya presentes, el pasaje de 50 gp y el descuento Postman. La decisión del Dwarven Ring sigue siendo una ruta directa con consumo del anillo. Revisé también el shim Mateuz de `KeywordNode`: primero comprueba la condición, luego ejecuta el action y finalmente el callback de viaje, lo que permite limpiar la decisión antes de teleportar.
 
-Referencias: [The Ice Islands Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Ice_Islands), que documenta la concesión de permiso de Hjaern; [Buddel](https://tibia.fandom.com/wiki/Buddel), con descripción de viajes y anillo, usada solo como apoyo secundario y no como prueba histórica concluyente.
+**Estado:** corrección y revisión estática; no se ejecutó Astra. No se afirma que Buddel esté completo: falta confirmar diálogo/gates de cada salida, destinos efectivos, consumo/retención del ring, tarifa/descuento y retornos en la instancia actual. El Alkuriuis candidato solo contiene cuatro destinos directos y no modela el comportamiento histórico de embriaguez; no se copió esa simplificación.
+
+Referencias: [The Ice Islands 8.60](https://tibia-wiki.com/8.60/en/quests/The_Ice_Islands), [guía actual de The Ice Islands](https://tibia.gg/en/wiki/the-ice-islands) (apoyo para diálogo y mecánica; la página no prueba por sí sola el corte histórico), y [Buddel](https://tibia.fandom.com/wiki/Buddel) (mecánica general de los destinos y anillo).
 
 ### Queen of the Banshees: requisito de nivel para el beso
 
