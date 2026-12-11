@@ -2232,6 +2232,14 @@ La contraparte Alkurius cobra 5.000 gp con `removeMoneyNpc`, entrega la Copper K
 
 Fuente: `data/npc/scripts/Elathriel.lua` de Alkurius y los catálogos de items de ambos datapacks; guías de [Draconia 8.60](https://tibia-wiki.com/8.60/en/quests/Draconia_Quest) y [Hellgate](https://tibia-wiki.com/8.60/en/quests/Hellgate_Quest).
 
+### Jean Pierre: lectura de los dos cookbooks (8.60)
+
+Porté las dos acciones de lectura que estaban en Alkurius (`cookbook.lua`, `cookbook1.lua`) a revscriptsys de Mateuz: `data/scripts/actions/quests/hot_cuisine/cookbook_i.lua` para el item 9093 y `cookbook_ii.lua` para el 11541. El primer libro lista las diez recetas iniciales; el segundo, las cuatro siguientes del alcance 8.60 (Coconut Shrimp Bake, Blackjack, Demonic Candy Balls y Sweet Mangonaise Elixir). Corregí en el segundo texto los mangoes de 50 a 20: el script Alkurius contradice tanto los ingredientes de Jean Pierre como la guía 8.60, y ambos especifican 20.
+
+**Resultado estático:** el parser identifica los dos IDs como items Mateuz y las acciones usan `item:getId()` con `player:showTextDialog`, igual que el spellbook nativo del datapack. El OTBM Client ID de QA, SHA-256 `FF8A454A8228800C69440ECA08805149844ACC306CE7AA219D5AA13BC36DAD89`, no contiene instancias sueltas de ninguno de los dos items; el escaneo fue completo, no limitado a una región. Así que el código puede mostrar las recetas, pero en ese mapa no hay copias físicas que el jugador pueda recoger. No coloqué objetos ni modifiqué el mapa porque la fuente disponible no contiene las posiciones originales de esos dos libros.
+
+**Estado:** acciones adaptadas estáticamente; interacción in-game, ubicación de los libros, puerta compartida y relectura tras relog pendientes en Astra. La guía 8.60 describe catorce recetas previas a ambos libros y el enfriamiento de diez minutos para repetir cada receta una vez terminada la progresión; la receta 15 Zaoan Sauce de la guía queda fuera del código objetivo. Referencia: [Hot Cuisine Quest, guía 8.60](https://tibia-wiki.com/8.60/en/quests/Hot_Cuisine_Quest).
+
 ### Xorlosh: diálogo del ascensor y pistas de Royal Rescue (8.60)
 
 Cotejé `npc/scripts/Xorlosh.lua` del snapshot Alkurius con el NPC de Mateuz y la guía 8.60 de Hidden City of Beregar. El flujo de Going Down coincide: `mission` ofrece el trabajo cuando GoingDown < 1; `yes` con el tema activo fija GoingDown=1 y DefaultStart=1; repetir `mission` en etapa 1 consume exactamente tres Gear Wheels y fija GoingDown=2. El ID origen 9690 y el de Mateuz 8775 se llaman `gear wheel` en sus respectivos catálogos. El NPC no entrega premio en este handoff; habilita la siguiente transición del ascensor.
