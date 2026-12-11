@@ -1,9 +1,12 @@
-local internalNpcName = "Rapanaio"
-local npcType = Game.createNpcType("Rapanaio (Isle of Evil)")
+local internalNpcName = "Rapanaioisleofevil"
+local npcDisplayName = "Rapanaio"
+local npcType = Game.createNpcType(internalNpcName)
+-- Keep the map binding key distinct while preserving the classic visible name.
+npcType:name(npcDisplayName)
 local npcConfig = {}
 
-npcConfig.name = internalNpcName
-npcConfig.description = internalNpcName
+npcConfig.name = npcDisplayName
+npcConfig.description = npcDisplayName
 
 npcConfig.health = 100
 npcConfig.maxHealth = npcConfig.health

@@ -2,7 +2,7 @@
 
 ## Status
 
-**Partial static adaptation; not runtime verified.** Mateuz has NPC handoffs for Rapanaio missions 1–5, Scutty's acceptance/reward handoff, and King Tibianus's final card exchange. The current data does not yet implement the complete fishing, Scutty worm, map recovery, submarine confirmation, island boss/reward, and return mechanics. Do not label the quest complete.
+**Partial static adaptation; not runtime verified.** Mateuz has Rapanaio NPC handoffs for missions 1–5, Scutty's worm minigame, the eight-confirmation departure to the Isle and the existing return-service NPC binding, plus King Tibianus's final card exchange. Nail-bait fishing, Mortimer/map recovery, island arrival/reward progression, boss corpses, and full return quest integration remain incomplete. Do not label the quest complete.
 
 ## Historical scope and required behavior
 
@@ -14,8 +14,8 @@ Reference: [The Isle of Evil Quest 8.60](https://tibia-wiki.com/8.60/en/quests/T
 
 - `data/npc/crystalserver/quests/rapanaio.lua` implements level-35 signup, item handoffs for the Mechanical Fish, ten rum vials, fruit juice, Machine Crate, and Nautical Map. It stops at stage 7; no eight-yes departure sequence or completed island stages are implemented there.
 - `data/npc/crystalserver/services/scutty.lua` gates the request behind Rapanaio stage 5, awards Worm Punisher and Machine Crate, checks free capacity before the crate, and now collects the 500 gp restart fee after a wrong hit. New action scripts heat the tool on the mapped red crucible, count six Carrion Worms, reset the task on a drilling-worm hit, and grant `Worm Whacker`.
-- `data/npc/crystalserver/travel/rapanaio_boat.lua` is a Kazordoon travel NPC to Kazordoon; it does not implement the Isle submarine route.
-- `data/npc/crystalserver/services/rapanaio_isle_of_evil.lua` is also a generic Kazordoon boat service. Its name/config and the spawn name `Rapanaioisleofevil` need runtime binding verification; it is not evidence of an implemented island return.
+- `data/npc/crystalserver/travel/rapanaio_boat.lua` now binds the exact map spawn key `Rapanaioboat` while keeping the displayed name Rapanaio. At quest stage 7 it implements the eight consecutive `yes` confirmations; a successful final teleport to the existing service destination `(32668,31457,6)` advances the questline to stage 8.
+- `data/npc/crystalserver/services/rapanaio_isle_of_evil.lua` now binds the exact map spawn key `Rapanaioisleofevil`, keeps the displayed name Rapanaio, and retains its Kazordoon return travel to `(32699,31993,14)`. The route is not proof that the tile is walkable or reachable in runtime.
 - `data/npc/crystalserver/quests/king_tibianus.lua` exchanges the Fan Club Membership Card (9391) for the doll (9389), 6,666 experience and achievement once, with capacity checked before consuming the card.
 - No static adaptation in this review copies the Alkuriuis hardcoded storage shortcut or its incomplete worm action.
 
@@ -37,19 +37,19 @@ The same OTBM scan found six temporary worm-hole tiles in the kennel, currently 
 
 Spawn XML places Scutty at `(32575, 31912, 12)` (relative to spawn center `(32575, 31913, 12)`). The spawn file contains no `Carrion Worm`, `Drillworm`, or `Drilling Worm` creature entries in the kennel. The six OTBM worm-hole tiles above form a plausible source for the temporary worm objects through the item decay cycles defined in `items.xml`; Astra must confirm that these cycles run and that the hole objects can be targeted as expected. This is not evidence of a missing room or blocked route.
 
-Mortimer is listed at `(32500, 31627, 7)`; the source XML also lists `Rapanaioisleofevil` at `(32667, 31454, 6)`, Rapanaio at `(32683, 31987, 14)`, and Rapanaioboat at `(32700, 31992, 14)`. XML entries alone do not prove their runtime script binding, accessibility, or the complete submerged route.
+Mortimer is listed at `(32500, 31627, 7)`; the spawn XML lists `Rapanaioisleofevil` at `(32667, 31454, 6)`, Rapanaio at `(32683, 31987, 14)`, and Rapanaioboat at `(32700, 31992, 14)`. The two variant scripts now register those exact names as their type keys and set the visible NPC name to Rapanaio. This resolves the static name mismatch; runtime spawn, accessibility, teleport tile and complete submerged route remain unverified.
 
 The item scanner was run in read-only mode against that OTBM and returned the crucibles above. It did not edit the map. No Astra session, server build, chest-content traversal, or player route was performed for this review.
 
 ## Remaining work before completion
 
-1. Verify NPC runtime names/bindings and the level-gated entrance/submarine route in the same QA instance.
+1. Verify both NPC variant bindings, the level-gated entrance and boat route in the same QA instance. Verify all eight confirmations, cancellation/retry, stage 7→8 and the landing/return tiles.
 2. Confirm kennel bounds from the map and compare its actual monster roster with the active spawn XML; do not invent spawn coordinates.
 3. Static code now ports the ten-second heat, six Carrion Worm counter, wrong-worm 500 gp/restart penalty and `Worm Whacker` award with separate storages. Verify each branch and the item decay timing in Astra.
-4. Verify Mortimer's map chest and its exact map selector/contents, then adapt the eight yes confirmations and island departure/return.
+4. Verify Mortimer's map chest and exact map selector/contents; the eight-confirmation dialogue is now implemented but still requires Astra validation.
 5. Reconcile all six boss corpses, their unique 8.60 items and ordering; finish Rapanaio's card stage and preserve King Tibianus's capacity-safe one-time reward.
 6. Validate dialogue, item consumption, storages, repeat/failure paths and the full route in Astra before marking any mission complete.
 
 ## Result
 
-This document records static code review and read-only map/spawn evidence only. The Scutty worm minigame is implemented statically; neither it nor the NPC chain is runtime verified. Isle of Evil remains incomplete pending the submarine/route/boss rewards and full Astra validation.
+This document records static code review and read-only map/spawn evidence only. The Scutty worm minigame, boat confirmation flow and variant name bindings are implemented statically; none is runtime verified. Isle of Evil remains incomplete pending fishing, Mortimer/map recovery, boss rewards/progression, return verification and full Astra validation.

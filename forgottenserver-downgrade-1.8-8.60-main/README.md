@@ -93,15 +93,41 @@ Use the ClientID-compatible map editor for this source:
 
 This repository also tracks an ongoing, evidence-based adaptation of classic Global 8.60 NPC behavior to the Mateuz TFS 1.8 datapack. Alkuriuis is a **comparison source**, not a drop-in dependency: every candidate is checked for historical scope, the target Mateuz implementation and item/storage differences before a change is made.
 
+<div align="center">
+
+![Migration scope](https://img.shields.io/badge/MIGRATION-NPCs%20%26%20Missions-7f1d1d?style=for-the-badge)
+![Historical target](https://img.shields.io/badge/HISTORICAL%20TARGET-Tibia%208.60-c08457?style=for-the-badge)
+![Runtime evidence](https://img.shields.io/badge/QA-Astra%20evidence%20tracked-334155?style=for-the-badge)
+
+</div>
+
+The migration is organized around **behavior and evidence**, not just script filenames. A single NPC can provide several independent interactions; each interaction should be tracked separately when its requirements, rewards or completion state differ.
+
 ### Content categories
 
 | Category | Review focus |
 |---|---|
-| **Quest NPCs** | Dialogue topics, prerequisites, stages, storage writes, item consumption, rewards, capacity handling, retries and repeatability |
-| **Travel NPCs** | Destination availability in 8.60, fare, route requirements and destination coordinates |
-| **Shops and exchanges** | Classic stock, item-ID mapping, payment or turn-in behavior, and removal of later additions |
-| **Services and ambient NPCs** | Identify which interactions are services or flavor only, so they are not misreported as quests |
-| **Out-of-scope content** | Exclude custom Alkuriuis mechanics and features introduced after 8.60; preserve unrelated classic behavior |
+| **Progression and tutorial missions** | Ordered dialogue, level or item requirements, mission stages, storage writes, item handoffs, retry behavior and whether the NPC gates access to another area |
+| **City and faction missions** | Historical availability, prerequisites across NPCs, task counters, turn-ins, reputation or access flags, and completion persistence |
+| **Quest rewards and containers** | Chest or object action, exact 8.60 item IDs and quantities, one-time claim rules, capacity handling, and map/action-ID dependency |
+| **Travel and access NPCs** | 8.60 destination, fare, route requirements, teleport position and the matching map exit or return path |
+| **Shops, exchanges and item services** | Classic stock, buy/sell behavior, item-ID mapping, payment or barter consumption, and rejected/insufficient-item dialogue |
+| **Healing, blessings and other services** | Service cost, eligibility and effect; keep these distinct from mission completion |
+| **Ambient dialogue and world flavor** | Preserve relevant classic dialogue without inventing quest state or rewards |
+| **Custom or post-8.60 candidates** | Record the source and reason for exclusion; do not migrate later mechanics into the 8.60 target |
+
+### Migration workflow
+
+| Stage | Work performed | Evidence recorded |
+|---|---|---|
+| **1. Inventory** | Find candidate NPC scripts and their spawn names in the source pack; identify the corresponding Mateuz file and map spawn. | Candidate and migration-status CSV rows |
+| **2. Historical scope** | Check whether the interaction existed by 8.60; separate classic behavior from Alkuriuis additions. | Versioned reference, dated source or an explicit unresolved note |
+| **3. Static adaptation** | Port dialogue/state flow to Mateuz APIs; verify storage keys, item IDs, consumption order, reward delivery and failure paths. | Code review notes and changed-file references |
+| **4. Map dependency review** | Check required NPC spawns, chests, doors, levers, teleports, coordinates and reachable route against the paired map/export. | Map or TSV identity/hash and coordinates; keep map edits backed up |
+| **5. Runtime QA** | Run the relevant path in Astra with test characters and record the setup, dialogue, result and persistence after relog where applicable. | Reproducible QA log, screenshots or server/client logs |
+| **6. Close or defer** | Mark complete only when all required behavior has evidence; list missing map work, uncertain history or manual checks as pending. | Review-log conclusion and next action |
+
+**Status labels are interaction-specific.** If one NPC has a verified shop and an untested mission, the shop may be complete while the mission remains partial.
 
 ### Review status
 
