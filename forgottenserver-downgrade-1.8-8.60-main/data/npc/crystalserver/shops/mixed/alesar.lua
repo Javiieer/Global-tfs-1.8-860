@@ -1,4 +1,3 @@
-dofile(DATA_DIRECTORY .. "/npc/alesar_functions.lua")
 
 local internalNpcName = "Alesar"
 local npcType = Game.createNpcType(internalNpcName)
@@ -158,7 +157,6 @@ local function creatureSayCallback(npc, creature, type, message)
 				"Needless to say, the Marid won't be too eager to part with it. Try not to get killed until you have delivered the stone to me.",
 			}, npc, creature)
 			player:setStorageValue(Storage.Quest.U7_4.DjinnWar.EfreetFaction.Mission02, 1)
-			player:setStorageValue(Storage.Quest.U7_4.DjinnWar.EfreetFaction.DoorToMaridTerritory, 1)
 		elseif MsgContains(message, "no") then
 			npcHandler:say("Then not.", npc, creature)
 		end
