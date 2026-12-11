@@ -2134,3 +2134,14 @@ Ahora el NPC asegura el Spiritual Charm de Mateuz (ID 10343) con `canDropOnMap=f
 **Estado:** corrección estática de transacción y mapeo revisado; no probada en Astra. Pendiente completar sueño, probar inventario lleno/reintento, recibir el charm, verificar storages/persistencia y probar paso por la puerta.
 
 Fuente: [Wrath of the Emperor Quest, snapshot 8.60](https://tibia-wiki.com/8.60/en/quests/Wrath_of_the_Emperor_Quest), misión 9.
+
+
+### Scutty: completar estáticamente el minijuego Worm Punisher (8.50)
+
+La guía 8.60 confirma que el Worm Punisher se calienta con el crisol rojo durante diez segundos; hay que ahuyentar seis Carrion Worms y, si se golpea un drilling worm, pagar 500 gp y reiniciar el conteo. El OTBM ClientID de QA (SHA-256 `FF8A454A8228800C69440ECA08805149844ACC306CE7AA219D5AA13BC36DAD89`) contiene el crisol rojo Mateuz 9244 en `(32569,31931,12)` y seis agujeros temporales en `(32574,31929,12)`, `(32577,31931,12)`, `(32579,31933,12)`, `(32585,31931,12)`, `(32578,31936,12)` y `(32576,31935,12)`. `items.xml` define el ciclo de los agujeros 9194→9197→9195→9196→9194 y del martillo caliente 9201→9234 en diez segundos.
+
+Añadí en `data/scripts/actions/quests/isle_of_evil_worm_task.lua` los dos usos dirigidos: calentar solo en el crisol rojo cuando Rapanaio está en la etapa 5 y Scutty ya inició la tarea; luego contar el martillo caliente exclusivamente en los seis agujeros registrados. Seis golpes válidos marcan el handoff de Scutty y dan el logro Worm Whacker. Golpear el drilling worm vuelve a enfriar el martillo, borra el conteo y marca un cobro pendiente de 500 gp; Scutty cobra antes de reiniciar y restaura el utensilio si se había perdido. Los contadores/penalidad usan storages nuevos 100167/100168, comprobados libres en el datapack.
+
+**Estado:** implementación y referencias cotejadas estáticamente; sintaxis/API aún por validar. No se editó OTBM ni se ejecutó Astra. Sigue pendiente confirmar en el cliente la animación de estado rojo, los ciclos del agujero, la interacción en los seis tiles, el tiempo real de diez segundos, consumo/reintento de 500 gp, logro y entrega del Machine Crate. El resto de Isle of Evil (pesca, Mortimer, submarino, seis jefes y regreso) permanece parcial.
+
+Referencias: [Isle of Evil Quest, snapshot 8.60](https://tibia-wiki.com/8.60/en/quests/The_Isle_of_Evil_Quest), [Worm Punisher caliente](https://tibia.gg/pt-br/wiki/heated-worm-punisher), [Updates 8.5: coordenada histórica de Scutty](https://www.tibiawiki.com.br/index.php?stableid=104858&title=Updates%2F8.5).

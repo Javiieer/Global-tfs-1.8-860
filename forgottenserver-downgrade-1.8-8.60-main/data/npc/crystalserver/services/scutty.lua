@@ -27,6 +27,8 @@ local npcHandler = NpcHandler:new(keywordHandler)
 
 local isleOfEvilStorage = PlayerStorageKeys.isleOfEvilQuestline
 local isleOfEvilWormStorage = PlayerStorageKeys.isleOfEvilWorms
+local isleOfEvilWormCount = PlayerStorageKeys.isleOfEvilWormCount
+local isleOfEvilWormPenalty = PlayerStorageKeys.isleOfEvilWormPenalty
 local item = {
 	WormPunisher = 9234,
 	MachineCrate = 9390,
@@ -72,7 +74,12 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("Rapanaio wants my steam machine? First, help me with an experiment. Some Carrion Worms have entered my drilling-worm kennel. Will you scare them away?", npc, creature)
 			npcHandler:setTopic(playerId, 81)
 		elseif wormStage == 1 then
-			npcHandler:say("Heat the Worm Punisher at the red crucible, then use it on six Carrion Worms before it cools. Do not hit the tame drilling worms. Report back when six Carrion Worms have fled.", npc, creature)
+			if player:getStorageValue(isleOfEvilWormPenalty) == 1 then
+				npcHandler:say("You hit one of my drilling worms! The fee for the damage is 500 gold. Do you want to pay and start over?", npc, creature)
+				npcHandler:setTopic(playerId, 82)
+			else
+				npcHandler:say("Heat the Worm Punisher at the red crucible, then use it on six Carrion Worms before it cools. Do not hit the tame drilling worms. Report back when six Carrion Worms have fled.", npc, creature)
+			end
 		elseif wormStage == 2 then
 			local crate = player:addItem(item.MachineCrate, 1, false)
 			if not crate then
@@ -84,11 +91,41 @@ local function creatureSayCallback(npc, creature, type, message)
 		else
 			npcHandler:say("I have already given you the machine. Take the crate to Rapanaio.", npc, creature)
 		end
+	elseif npcHandler:getTopic(playerId) == 82 then
+		if MsgContains(message, "yes") then
+			if player:getStorageValue(isleOfEvilStorage) ~= 5 or player:getStorageValue(isleOfEvilWormStorage) ~= 1 or player:getStorageValue(isleOfEvilWormPenalty) ~= 1 then
+				npcHandler:say("There is no restart fee to pay right now.", npc, creature)
+			else
+				local restoredPunisher = false
+				if player:getItemCount(item.WormPunisher) == 0 and player:getItemCount(9201) == 0 then
+					if not player:addItem(item.WormPunisher, 1, false) then
+						npcHandler:say("Make room for the Worm Punisher, then ask me to let you continue.", npc, creature)
+						return true
+					end
+					restoredPunisher = true
+				end
+				if player:removeMoney(500) then
+					player:setStorageValue(isleOfEvilWormCount, 0)
+					player:setStorageValue(isleOfEvilWormPenalty, 0)
+					npcHandler:say("The fee is paid. Start your worm hunt again, and do not hit the drilling worms this time.", npc, creature)
+				else
+					if restoredPunisher then
+						player:removeItem(item.WormPunisher, 1)
+					end
+					npcHandler:say("You need 500 gold to pay for the damage before you can start over.", npc, creature)
+				end
+			end
+		else
+			npcHandler:say("Come back when you are ready to pay the fee and restart the task.", npc, creature)
+		end
+		npcHandler:setTopic(playerId, 0)
 	elseif npcHandler:getTopic(playerId) == 81 then
 		if MsgContains(message, "yes") then
 			if player:getStorageValue(isleOfEvilQuestline) ~= 5 then
 				npcHandler:say("Ask Rapanaio about your mission first.", npc, creature)
 			elseif player:getItemCount(item.WormPunisher) > 0 then
+				player:setStorageValue(isleOfEvilWormCount, 0)
+				player:setStorageValue(isleOfEvilWormPenalty, 0)
 				player:setStorageValue(isleOfEvilWormStorage, 1)
 				npcHandler:say("Good. You already have a Worm Punisher. Heat it at the crucible and drive away six Carrion Worms; leave the tame worms alone.", npc, creature)
 			else
@@ -98,6 +135,8 @@ local function creatureSayCallback(npc, creature, type, message)
 					return true
 				end
 				player:setStorageValue(isleOfEvilWormStorage, 1)
+				player:setStorageValue(isleOfEvilWormCount, 0)
+				player:setStorageValue(isleOfEvilWormPenalty, 0)
 				npcHandler:say("Good. Heat the Worm Punisher at the crucible and drive away six Carrion Worms; leave the tame worms alone.", npc, creature)
 			end
 		else
