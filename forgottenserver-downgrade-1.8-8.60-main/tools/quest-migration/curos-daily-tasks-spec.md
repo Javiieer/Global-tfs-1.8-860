@@ -8,6 +8,14 @@ Referencias: [An Uneasy Alliance Quest 8.60](https://tibia-wiki.com/8.60/en/ques
 
 ## Matriz de comportamiento
 
+### Resolución de discrepancias de fuentes
+
+La captura 8.60 de la guía inglesa enumera cuatro tareas bajo un encabezado heredado que dice “3 Daily Tasks”; se cuentan las cuatro entradas individuales, no el rótulo. Para *To Feed a Beast*, la guía inglesa fija **2,250 gp**, mientras que la página portuguesa histórica indexada muestra 2,200 gp. Se adopta 2,250 gp porque es el dato explícito de la ruta inglesa 8.60 usada como referencia primaria para este port. No se toma el total agregado de 5,100 XP / 4,600 gp de la página portuguesa como autoridad, porque suma tareas distintas y su recompensa de caimán discrepa.
+
+La ruta 8.60 confirma también que el logro `The Milkman` pertenece a Milk Delivery y que la interacción de la tarea de caimán es Obsidian Knife sobre Killer Caiman. No publica la tasa de obtención del steak; sigue prohibido asignar una probabilidad inventada. La tarea de Foul Spirits menciona el punto de uso frente al espíritu, pero la página no da coordenadas de selector; confirmar el tile y el estado visual del espíritu en el mapa de QA antes de enlazar la flauta.
+
+Fuentes cotejadas en esta revisión: [An Uneasy Alliance, captura 8.60 en inglés](https://tibia-wiki.com/8.60/en/quests/An_Uneasy_Alliance) (tareas y diálogos, líneas 125–250); [Curos Tasks, página portuguesa](https://www.tibiawiki.com.br/index.php?stableid=161802&title=Curos_Tasks) (tabla y contexto de las tareas, incluida la cifra divergente de 2,200 gp).
+
 | Tarea | Aceptación / requisito | Evidencia de finalización esperada | Recompensa 8.60 | Estado de port
 | --- | --- | --- | --- |
 | Milk Delivery | Aceptar la tarea; llevar un Bucket of Milk | Entregar el bucket con leche a Curos; impedir cobro sin el objeto | 800 XP, 650 gp, logro `The Milkman` | Pendiente
