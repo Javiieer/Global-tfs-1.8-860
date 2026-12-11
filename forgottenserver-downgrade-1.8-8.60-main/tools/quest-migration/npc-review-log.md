@@ -40,6 +40,12 @@ La revisión de las llamadas de entrega encontró cuatro caminos donde el NPC po
 
 **Estado:** corregido y revisado estáticamente; no probado en Astra. Pendiente: probar inventario lleno y reintento para ambos encargos, reemplazo de jug con pago inventario/banco e insuficiente, compra de cura con pago e insuficiente, turn-ins en orden, persistencia de storages y diálogo completo. Esta adaptación no se declara funcionalmente concluida. Referencia histórica: [The Ice Islands Quest, snapshot 8.60](https://tibia-wiki.com/8.60/en/quests/The_Ice_Islands).
 
+### Yalahari: entrega de Ghost Charm en Mission 06
+
+La guía 8.60 de In Service of Yalahar confirma que Yalahari envía al jugador al Cemetery Quarter con un Ghost Charm; el siguiente paso lo coloca en el Strange Carving y carga Ghost Residues hasta producir un Charged Ghost Charm. En el fuente Alkuriuis el objeto inicial es 9737; Mateuz lo identifica como 8822 en `items.xml`. El handler Mateuz daba el objeto después de avanzar Questline 34→35 y Mission06=1, lo que podía dejar el progreso guardado si la entrega no cabía. Ahora intenta entregar el charm con `canDropOnMap=false` primero y solo avanza ambas storages tras recibir un item válido.
+
+**Estado:** corrección puntual revisada estáticamente; la cadena completa de Yalahar sigue parcial y Astra pendiente. Verificar el bloqueo por capacidad y reintento, uso del charm sobre el carving, tres residuos, handoff de Charged Ghost Charm a Palimuth o Azerus, storages/questlog y puertas del Cemetery Quarter. Referencia: [In Service of Yalahar Quest, snapshot 8.60](https://tibia-wiki.com/8.60/en/quests/In_Service_of_Yalahar_Quest).
+
 
 ### Enlace de Chrak en los spawns del mapa
 
