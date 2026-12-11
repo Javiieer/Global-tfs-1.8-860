@@ -53,3 +53,7 @@ El NPC fuente de Alkuriuis (`data/npc/scripts/Curos.lua`) no contiene ninguna de
 **Resultado actual:** investigación estática; ninguna de las cuatro tareas está implementada ni probada en Astra. El intervalo de 24 horas para el corte 8.60 está respaldado por la noticia oficial de 2013 que documenta el cambio 24→20 horas; el ancla exacta del timer en 8.60 aún requiere fuente contemporánea. La oferta aleatoria, storage de tarea activa y recompensas siguen pendientes de port; el porcentaje del steak, el estado visual del árbol y la coordenada exacta de la tumba siguen sin verificar. La identidad estática del Bucket of Milk quedó fijada a bucket `2873` con `FLUID_MILK`; el destino del recipiente al cobrar sigue pendiente de Astra. Esta ficha no declara Curos ni An Uneasy Alliance completados.
 
 **Referencia histórica del cooldown:** [Tibia.com, Content Patch 14 March 2013](https://www.tibia.com/news/?id=2328&subtopic=newsarchive): enumera las cuatro tareas de Curos entre las que pasaron de 24 a 20 horas.
+
+## Estado de la instancia Astra (11 dic 2026)
+
+Se inspeccionó la ventana Astra disponible; estaba conectada a `Alkurius Compat Test` como `Rook Campaign Scout`, y el `tfs.exe` local provenía del runtime del Bot Tester. No se ejecutó ninguna interacción porque no era el servidor Mateuz de este repo. La validación de Curos sigue pendiente en la instancia correcta.
