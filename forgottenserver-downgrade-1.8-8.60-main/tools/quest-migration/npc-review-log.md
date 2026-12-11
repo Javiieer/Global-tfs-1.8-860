@@ -878,11 +878,11 @@ Referencia: [archivo oficial de Tibia: Roshamuul y versión 10.30](https://www.t
 
 ### Captain Max: Explorer Society, Yalahar y retorno de Calassa
 
-El capitán de Liberty Bay conserva los gates clásicos de Calassa (Explorer Society) y Yalahar (The Way to Yalahar), con tarifas de 200 y 400 gp. Mateuz usa las storages equivalentes. Sin embargo, la posición de llegada a Yalahar difiere: source `Position(32816,31272,6)`, Mateuz `Position(32804,31270,6)`. No se eligió una coordenada por conjetura: el TSV de IDs de items no valida tiles y el OTBM activo no está en este checkout.
+El capitán de Liberty Bay conserva los gates clásicos de Calassa (Explorer Society) y Yalahar (The Way to Yalahar), con tarifas de 200 y 400 gp. Mateuz usa las storages equivalentes. La posición de llegada a Yalahar difiere: source `Position(32816,31272,6)`, Mateuz `Position(32804,31270,6)`. El OTBM configurado para Astra (SHA-256 `FF8A454A8228800C69440ECA08805149844ACC306CE7AA219D5AA13BC36DAD89`) contiene ambas tiles; la primera tiene item 486 (wooden floor) y la segunda 408 (wooden floor). Esto no selecciona la correcta ni prueba transitabilidad.
 
-La instancia de Captain Max en Calassa ofrece regreso gratis a Liberty Bay `Position(32298,32895,6)`, igual en ambos handlers. La tabla de mapa solo registra una aparición de Captain Max en Liberty Bay, y las dos definiciones source comparten el mismo nombre; no permite demostrar que el NPC de Calassa tenga su spawn/registro cargado.
+La misma instancia de `OTMap-spawn.xml` sí incluye `Captain Max Calassa` en `(31915,32710,6)` y `Captain Max` en Liberty Bay `(32298,32895,6)`, corrigiendo la nota previa de que solo aparecía uno. El punto de regreso `(32298,32895,6)` existe, con item 4971 (ventilation grille); validar arrival/path y bindings en Astra.
 
-**Estado:** ambas filas parciales; se requiere inspección del OTBM/spawn y recorrido Astra para el destino de Yalahar y el retorno desde Calassa.
+**Estado:** gate/precios y presencia estática de spawns/tiles confirmados; las dos filas siguen parciales hasta inspección visual de Nexa y recorrido Astra. Ver [`Captain Max`](captain-max-review.md) para evidencias por coordenada.
 
 Referencias: [Captain Max — rutas y requisitos](https://tibia.gg/en/wiki/captain-max), [The Way to Yalahar](https://tibia.gg/en/wiki/in-service-of-yalahar).
 
