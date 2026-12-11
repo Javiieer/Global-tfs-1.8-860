@@ -154,10 +154,6 @@ keywordHandler:addKeyword({ "eremo" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "It is said that he lives on a small island near Edron. Maybe the people there know more about him.",
 })
-keywordHandler:addKeyword({ "baah" }, StdModule.say, {
-	npcHandler = npcHandler,
-	text = "Baah is awesome dude that rewrote my outfit script.",
-})
 keywordHandler:addKeyword({ "job" }, StdModule.say, {
 	npcHandler = npcHandler,
 	text = "I am your sovereign, King Tibianus III, and it's my duty to uphold {justice} and provide guidance for my subjects.",

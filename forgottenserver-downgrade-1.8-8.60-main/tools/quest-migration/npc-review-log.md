@@ -1563,6 +1563,14 @@ La transcripción 8.60 muestra tres respuestas que dan apoyo: `flatter`, `impres
 
 Referencia: [The New Frontier Quest 8.60, Mission 05 — King Tibianus](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest). Item de recuperación confirmado en `data/items/items.xml`: 10009 `flask of crown polisher`.
 
+### King Tibianus: retirar respuesta de autor del datapack
+
+El handler Mateuz incluía la respuesta `baah` —“Baah is awesome dude that rewrote my outfit script”—, una referencia al autor del pack y no un diálogo del NPC. La transcripción de King Tibianus recoge su diálogo clásico y no incluye esa rama; además, la página del NPC fija su presencia desde Beta 5.0 y el snapshot del NPC indica su actualización hasta 8.60. Eliminé únicamente esa keyword custom; no toqué `outfit` ni la cadena de negociación/recompensa.
+
+**Estado:** limpieza estática del diálogo; Astra pendiente. La migración de King Tibianus permanece parcial hasta probar la negociación Mission 05, recuperación con Flask of Crown Polisher, recompensa de Isle of Evil y persistencia en juego.
+
+Referencias: [King Tibianus 8.60](https://tibia-wiki.com/8.60/es/Npcs/King_Tibianus), [transcripción de King Tibianus](https://tibia.gg/en/wiki/king-tibianus-transcripts), [The New Frontier Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest).
+
 ### Leeland: cerrar y recuperar de forma coherente Mission 05
 
 El handler tenía tres defectos de estado: las condiciones `or` sin agrupar permitían que `impress` o `reason` saltaran sus gates; tras un acierto o fallo el topic quedaba en 1; y un fallo inicial usando `reason`/`flatter` no movía `LeelandKeyword` al segundo conjunto, por lo que el Soul Contract podía devolverte al mismo reto sin acceso a la alternativa documentada. Además, el saludo de `farmine` trataba el estado completado como una invitación para volver a intentar.
