@@ -164,9 +164,9 @@ El handler Mateuz estaba entregando 100 Infernal Bolts por Soul Orb (200 en la r
 
 ### Al Dee: Pick Quest
 
-La guía histórica 8.60 indica conseguir un Small Axe y cambiarlo con Al Dee por una Pick. El handler Mateuz implementa el intercambio por keyword `pick`, pide confirmación `yes`, consume una unidad y entrega una Pick sin marcar una storage que impediría repetirlo. Los identificadores entre catálogos son distintos pero los nombres coinciden: Alkuriuis 2559/2553 = Small Axe/Pick; Mateuz 3462/3456 = Small Axe/Pick. No se requirió cambio de código.
+La guía histórica 8.60 indica conseguir un Small Axe y cambiarlo con Al Dee por una Pick. El handler Mateuz implementa el intercambio por keyword `pick`, pide confirmación `yes`, consume una unidad y no marca una storage que impediría repetirlo. Los identificadores entre catálogos son distintos pero los nombres coinciden: Alkuriuis 2559/2553 = Small Axe/Pick; Mateuz 3462/3456 = Small Axe/Pick. Encontré que la implementación podía consumir el Small Axe antes de una entrega que fallara; ahora crea la Pick con `canDropOnMap=false` primero y solo consume el hacha si la Pick llegó al inventario. El diálogo deja claro que se conserve el hacha si falta espacio.
 
-**Pendiente Astra:** comprobar con personaje normal que sin Small Axe no cobre, con uno consuma exactamente uno, entregue una Pick y permita repetir solo llevando otro Small Axe; revisar también inventario lleno. Referencia: [Pick Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Pick_Quest).
+**Estado:** transacción estática corregida; Astra pendiente. Comprobar con personaje normal que sin Small Axe no lo intercambie, con uno consuma exactamente uno, entregue una Pick y permita repetir solo llevando otro Small Axe; revisar capacidad llena y reintento. Referencia: [Pick Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Pick_Quest).
 
 ### A Dead Bureaucrats 1–4: Pits of Inferno
 
