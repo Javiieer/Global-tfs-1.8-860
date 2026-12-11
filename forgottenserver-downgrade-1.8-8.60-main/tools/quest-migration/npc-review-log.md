@@ -34,6 +34,12 @@ Fuentes históricas: [The New Frontier Quest 8.60](https://tibia-wiki.com/8.60/e
 
 La rama de Siflind en `npc/crystalserver/shops/mixed/siflind.lua` coincide en estático con las etapas de Ice Islands descritas para 8.60: jug (1000 gp), vial of paint, y los cinco turn-ins en orden (5 bat wings, 4 bear paws, 3 bonelord eyes, 2 fish fins, 1 green dragon scale), con sus avances de questline. Los IDs 7243 (empty jug), 7253 (flask with paint) y 8819 (animal cure Mateuz) se verificaron en `data/items/items.xml`. El cobro 1000/400 gp usa `removeMoneyBank`, cuyo helper descuenta inventario y banco como el `removeMoneyNpc` fuente. Sigue pendiente el diálogo con jugador y la validación en Astra. Referencia: [Ice Islands Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Ice_Islands).
 
+### Siflind: entrega segura ante falta de capacidad
+
+La revisión de las llamadas de entrega encontró cuatro caminos donde el NPC podía avanzar storage, cobrar dinero o perder la recompensa si el jugador no tenía espacio. Ahora el jug de Nibelor 2 y el vial de pintura de Nibelor 3 se entregan antes de guardar el avance; si el jugador ya lleva el objeto requerido se conserva y no se duplica. La compra de reemplazo por 1000 gp y la cura animal por 400 gp comprueban la entrega antes de cobrar, y retiran el objeto recién creado si el cobro falla. El flujo y los requisitos de la guía 8.60 no cambian.
+
+**Estado:** corregido y revisado estáticamente; no probado en Astra. Pendiente: probar inventario lleno y reintento para ambos encargos, reemplazo de jug con pago inventario/banco e insuficiente, compra de cura con pago e insuficiente, turn-ins en orden, persistencia de storages y diálogo completo. Esta adaptación no se declara funcionalmente concluida. Referencia histórica: [The Ice Islands Quest, snapshot 8.60](https://tibia-wiki.com/8.60/en/quests/The_Ice_Islands).
+
 
 ### Enlace de Chrak en los spawns del mapa
 

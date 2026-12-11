@@ -118,6 +118,11 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:setTopic(playerId, 2)
 	elseif MsgContains(message, "yes") then
 		if npcHandler:getTopic(playerId) == 1 then
+			if player:getItemCount(7243) == 0 and not player:addItem(7243, 1, false) then
+				npcHandler:say("Make room for the jug and answer yes again.", npc, creature)
+				return true
+			end
+
 			npcHandler:say({
 				"I am pleased to hear that. On the isle of Tyrsung foreign hunters have set up camp. They are hunting the animals there with no mercy. We will haveto find something that distracts them from hunting ...",
 				"Take this jug here and travel to the jungle of Tiquanda. There you will find a race of wood eating ants called termites. Use the jug on one of their hills to catch some of them ...",
@@ -125,21 +130,35 @@ local function creatureSayCallback(npc, creature, type, message)
 			}, npc, creature)
 			player:setStorageValue(Storage.Quest.U8_0.TheIceIslands.Questline, 6)
 			player:setStorageValue(Storage.Quest.U8_0.TheIceIslands.Mission03, 1) -- Questlog The Ice Islands Quest, Nibelor 2: Ecological Terrorism
-			player:addItem(7243, 1)
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 2 then
 			if player:getMoney() + player:getBankBalance() >= 1000 then
-				player:removeMoneyBank(1000)
+				local jug = player:addItem(7243, 1, false)
+				if not jug then
+					npcHandler:say("Make room for the jug first.", npc, creature)
+					return true
+				end
+
+				if not player:removeMoneyBank(1000) then
+					jug:remove(1)
+					npcHandler:say("You do not have enough gold for the jug.", npc, creature)
+					npcHandler:setTopic(playerId, 0)
+					return true
+				end
+
 				npcHandler:say("Here you are.", npc, creature)
 				npcHandler:setTopic(playerId, 0)
-				player:addItem(7243, 1)
 			end
 		elseif npcHandler:getTopic(playerId) == 3 then
 			npcHandler:say("Good! Now listen. To protect the animals there, we have to harm the profit of the hunters. Therefor, I ask you to ruin their best source of earnings. Are you willing to do that?", npc, creature)
 			npcHandler:setTopic(playerId, 4)
 		elseif npcHandler:getTopic(playerId) == 4 then
+			if player:getItemCount(7253) == 0 and not player:addItem(7253, 1, false) then
+				npcHandler:say("Make room for the vial of paint and answer yes again.", npc, creature)
+				return true
+			end
+
 			npcHandler:say("So let's proceed. Take this vial of paint. Travel to Tyrsung again and ruin as many pelts of baby seals as possible before the paint runs dry or freezes. Then return here to report about your mission. ", npc, creature)
-			player:addItem(7253, 1)
 			player:setStorageValue(Storage.Quest.U8_0.TheIceIslands.Questline, 8)
 			player:setStorageValue(Storage.Quest.U8_0.TheIceIslands.Mission04, 1) -- Questlog The Ice Islands Quest, Nibelor 3: Artful Sabotage
 			npcHandler:setTopic(playerId, 0)
@@ -199,11 +218,17 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("Im out of stock.", npc, creature)
 		end
 	elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 13 then
-		if npcHandler:getTopic(playerId) == 13 and player:removeMoneyBank(400) then
-			player:addItem(8819, 1)
+		local cure = player:addItem(8819, 1, false)
+		if not cure then
+			npcHandler:say("Make room for the animal cure first.", npc, creature)
+			return true
+		end
+
+		if player:removeMoneyBank(400) then
 			npcHandler:say("Here you go.", npc, creature)
 			npcHandler:setTopic(playerId, 0)
 		else
+			cure:remove(1)
 			npcHandler:say("You dont have enough of gold coins.", npc, creature)
 			npcHandler:setTopic(playerId, 0)
 		end
