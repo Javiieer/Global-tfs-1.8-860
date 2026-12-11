@@ -27,8 +27,34 @@ local npcHandler = NpcHandler:new(keywordHandler)
 
 local questStorage = PlayerStorageKeys.scatterbrainedSorcerer
 local grodrikStorage = PlayerStorageKeys.scatterbrainedSorcererGrodrik
+local amarieStorage = PlayerStorageKeys.scatterbrainedSorcererAmarie
+local commonAnswerStorage = PlayerStorageKeys.scatterbrainedSorcererCommonAnswer
+local grodrikQuestionsStorage = PlayerStorageKeys.scatterbrainedSorcererGrodrikQuestions
 local beerMugItemId = 2880
 local favouriteAxeItemId = 9142 -- Mateuz item catalog: Grodrik's favourite axe
+local lovePotionItemId = 9173
+
+local questionnaire = {
+	{ matches = { "relationship" }, answer = "The most important thing is a good supply of beer." },
+	{ matches = { "ideal date", "date location" }, answer = "I have never had a date. Right here in this tavern would do." },
+	{ matches = { "physical attribute" }, answer = "I like a long, well-combed beard." },
+	{ matches = { "something you love" }, answer = "Beer, of course. I love beer!" },
+	{ matches = { "something you dislike" }, answer = "I dislike weapons getting rusty. Rust is a curse for a smith." },
+	{ matches = { "character trait" }, answer = "Honesty. I get angry when someone lies to me." },
+	{ matches = { "favourite colour", "favorite color" }, answer = "Red, like fire and my favourite steel." },
+	{ matches = { "greatest fear" }, answer = "Dwarves have no fear, but jesters give me the creeps." },
+}
+
+local function getQuestionnaireAnswer(index, commonAnswer)
+	if index == 3 and commonAnswer == 1 then
+		return "I am also fond of blue eyes."
+	elseif index == 4 and commonAnswer == 2 then
+		return "I love chocolate. Put that down."
+	elseif index == 7 and commonAnswer == 3 then
+		return "My favourite colour today is yellow."
+	end
+	return questionnaire[index].answer
+end
 
 npcType.onThink = function(npc, interval)
 	npcHandler:onThink(npc, interval)
@@ -60,7 +86,8 @@ local function creatureSayCallback(npc, creature, type, message)
 	if not npcHandler:checkInteraction(npc, creature) then
 		return false
 	end
-	if player:getStorageValue(questStorage) ~= 10 then
+	local questStage = player:getStorageValue(questStorage)
+	if questStage ~= 10 and questStage ~= 11 and questStage ~= 13 then
 		return true
 	end
 
@@ -68,6 +95,75 @@ local function creatureSayCallback(npc, creature, type, message)
 	if stage < 0 then
 		stage = 0
 		player:setStorageValue(grodrikStorage, stage)
+	end
+
+	if questStage == 11 then
+		if stage == 20 then
+			if player:getStorageValue(amarieStorage) ~= 14 or player:getStorageValue(PlayerStorageKeys.scatterbrainedSorcererAmarieQuestions) ~= 255 then
+				npcHandler:say("Ask Amarie all eight questions first, then come back and ask me the same questions.", npc, creature)
+				return true
+			end
+			local questionMask = player:getStorageValue(grodrikQuestionsStorage)
+			if questionMask < 0 then
+				if MsgContains(message, "yes") then
+					player:setStorageValue(grodrikQuestionsStorage, 0)
+					npcHandler:say("All right, ask me the same eight questions you asked Amarie.", npc, creature)
+				else
+					npcHandler:say("Eclesius asked you to compare my answers with Amarie's. Are you ready?", npc, creature)
+				end
+				return true
+			end
+			for index, question in ipairs(questionnaire) do
+				local matchedQuestion = false
+				for _, keyword in ipairs(question.matches) do
+					if MsgContains(message, keyword) then
+						matchedQuestion = true
+						break
+					end
+				end
+				if matchedQuestion then
+					local bit = 2 ^ (index - 1)
+					local alreadyAsked = math.floor(questionMask / bit) % 2 == 1
+					local answer = getQuestionnaireAnswer(index, player:getStorageValue(commonAnswerStorage))
+					if not alreadyAsked then
+						questionMask = questionMask + bit
+						player:setStorageValue(grodrikQuestionsStorage, questionMask)
+					end
+					if questionMask == 255 then
+						player:setStorageValue(grodrikStorage, 21)
+						npcHandler:say(answer .. " That is all eight questions. Tell Eclesius what Amarie and I have in common.", npc, creature)
+					else
+						npcHandler:say(answer, npc, creature)
+					end
+					return true
+				end
+			end
+			npcHandler:say("Please ask one of the eight questions from the questionnaire.", npc, creature)
+			return true
+		elseif stage == 21 then
+			npcHandler:say("I have answered all eight questions. Tell Eclesius what Amarie and I have in common.", npc, creature)
+			return true
+		end
+	end
+
+	if questStage == 13 and MsgContains(message, "beer") then
+		if stage ~= 21 or player:getItemCount(lovePotionItemId) < 1 then
+			npcHandler:say("I am not ready for a beer, or you do not have the dose Eclesius prepared.", npc, creature)
+			return true
+		end
+		npcHandler:say("Sure, let's have a drink. Is this beer for me?", npc, creature)
+		npcHandler:setTopic(playerId, 22)
+		return true
+	elseif questStage == 13 and npcHandler:getTopic(playerId) == 22 then
+		if not MsgContains(message, "yes") or not player:removeItem(lovePotionItemId, 1) then
+			npcHandler:say("Come back when you have the beer.", npc, creature)
+			npcHandler:setTopic(playerId, 0)
+			return true
+		end
+		player:setStorageValue(grodrikStorage, 22)
+		npcHandler:say("Gulp, gulp! That is a strange beer. It makes me feel warm and fuzzy...", npc, creature)
+		npcHandler:setTopic(playerId, 0)
+		return true
 	end
 
 	local function takeBeer(nextStage, reply)

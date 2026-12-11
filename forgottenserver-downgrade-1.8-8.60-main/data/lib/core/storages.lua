@@ -26,6 +26,10 @@ PlayerStorageKeys = {
     scatterbrainedSorcererAmarie = 45216,
     -- Scatterbrained Sorcerer Quest (8.50): Grodrik's Mission 3 conversation state.
     scatterbrainedSorcererGrodrik = 45217,
+    -- Scatterbrained Sorcerer Mission 3: per-player common answer and questionnaire masks.
+    scatterbrainedSorcererCommonAnswer = 45218,
+    scatterbrainedSorcererAmarieQuestions = 45219,
+    scatterbrainedSorcererGrodrikQuestions = 45220,
     -- Isle of Evil 8.50: King Tibianus reward claimed once.
     isleOfEvilKingReward = 45110,
     -- Isle of Evil 8.50: staged NPC mission progress.

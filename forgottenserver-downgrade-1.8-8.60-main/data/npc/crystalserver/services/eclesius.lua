@@ -40,9 +40,13 @@ local npcHandler = NpcHandler:new(keywordHandler)
 local hatMissionStorage = PlayerStorageKeys.scatterbrainedSorcerer
 local amarieMissionStorage = PlayerStorageKeys.scatterbrainedSorcererAmarie
 local grodrikMissionStorage = PlayerStorageKeys.scatterbrainedSorcererGrodrik
+local commonAnswerStorage = PlayerStorageKeys.scatterbrainedSorcererCommonAnswer
+local amarieQuestionsStorage = PlayerStorageKeys.scatterbrainedSorcererAmarieQuestions
+local grodrikQuestionsStorage = PlayerStorageKeys.scatterbrainedSorcererGrodrikQuestions
 local darkHatItemId = 9127 -- Mateuz item catalog: Hat for Eclesius (Dark)
 local amarieBookItemId = 9143
 local grodrikAxeItemId = 9142
+local lovePotionItemId = 9173
 
 npcType.onThink = function(npc, interval)
 	npcHandler:onThink(npc, interval)
@@ -76,6 +80,9 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 
 	local stage = player:getStorageValue(hatMissionStorage)
+	if stage == 11 and player:getStorageValue(commonAnswerStorage) < 1 then
+		player:setStorageValue(commonAnswerStorage, math.random(3))
+	end
 	if MsgContains(message, "mission") then
 		if stage < 0 then
 			npcHandler:say("I need a new assistant to do a few simple tasks and missions for me. Are you interested?", npc, creature)
@@ -112,9 +119,18 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:say("Find Amarie in the Ab'Dendriel library and Grodrik in the Kazordoon tavern. Convince them to join my dating experiment and bring their personal items back to me.", npc, creature)
 			end
 		elseif stage == 11 then
-			npcHandler:say("I have the elf's book and the dwarf's axe. We still need to compare their answers before I prepare the experiment.", npc, creature)
+			if player:getStorageValue(amarieMissionStorage) == 14
+				and player:getStorageValue(grodrikMissionStorage) == 21
+				and player:getStorageValue(amarieQuestionsStorage) == 255
+				and player:getStorageValue(grodrikQuestionsStorage) == 255 then
+				npcHandler:say("You have asked both of them all the questions. What do they have in common?", npc, creature)
+				npcHandler:setTopic(playerId, 9)
+			else
+				npcHandler:say("Ask Amarie and Grodrik the same questions from my questionnaire, then tell me what their answers have in common.", npc, creature)
+			end
 		elseif stage == 12 then
-			npcHandler:say("Ask Amarie and Grodrik the questions from the parchment in my library, then tell me what they have in common.", npc, creature)
+			npcHandler:say("I have prepared two doses of the love potion. Are you ready to take them to Amarie and Grodrik?", npc, creature)
+			npcHandler:setTopic(playerId, 10)
 		else
 			npcHandler:say("Thank you for helping with my sandals. I will remember your service!", npc, creature)
 			npcHandler:setTopic(playerId, 0)
@@ -171,10 +187,64 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:setStorageValue(hatMissionStorage, 11)
 			player:setStorageValue(amarieMissionStorage, 13)
 			player:setStorageValue(grodrikMissionStorage, 20)
+			if player:getStorageValue(commonAnswerStorage) < 1 then
+				player:setStorageValue(commonAnswerStorage, math.random(3))
+			end
+			player:setStorageValue(amarieQuestionsStorage, -1)
+			player:setStorageValue(grodrikQuestionsStorage, -1)
 			npcHandler:say("Either way, we need to learn more before deciding. Find the questionnaire in my library and ask them the same questions.", npc, creature)
 		else
 			npcHandler:say("Do you think they could get along?", npc, creature)
 		end
+		npcHandler:setTopic(playerId, 0)
+	elseif npcHandler:getTopic(playerId) == 9 then
+		if stage ~= 11 or player:getStorageValue(amarieQuestionsStorage) ~= 255 or player:getStorageValue(grodrikQuestionsStorage) ~= 255 then
+			npcHandler:say("Ask both of them all eight questions first.", npc, creature)
+			return true
+		end
+		local commonAnswers = {
+			[1] = { "blue eyes", "their eyes are blue" },
+			[2] = { "chocolate", "they like chocolate" },
+			[3] = { "yellow", "they like yellow" },
+		}
+		local answerId = player:getStorageValue(commonAnswerStorage)
+		local matched = false
+		for _, answer in ipairs(commonAnswers[answerId] or {}) do
+			if MsgContains(message, answer) then
+				matched = true
+				break
+			end
+		end
+		if matched then
+			player:setStorageValue(hatMissionStorage, 12)
+			npcHandler:say("That is something we can build on. I have prepared a basic love potion; ask me about your mission again when you are ready.", npc, creature)
+		else
+			npcHandler:say("That is not the similarity I found in their answers. Think about the answers they gave you.", npc, creature)
+		end
+		npcHandler:setTopic(playerId, 0)
+	elseif npcHandler:getTopic(playerId) == 10 then
+		if stage ~= 12 or not MsgContains(message, "yes") then
+			npcHandler:say("Come back when you are ready for the two doses.", npc, creature)
+			npcHandler:setTopic(playerId, 0)
+			return true
+		end
+		local firstPotion = Game.createItem(lovePotionItemId, 1)
+		if not firstPotion or player:addItemEx(firstPotion, false) ~= RETURNVALUE_NOERROR then
+			if firstPotion then firstPotion:remove() end
+			npcHandler:say("Make room in your inventory, then ask me again for the potions.", npc, creature)
+			npcHandler:setTopic(playerId, 0)
+			return true
+		end
+		local secondPotion = Game.createItem(lovePotionItemId, 1)
+		if not secondPotion or player:addItemEx(secondPotion, false) ~= RETURNVALUE_NOERROR then
+			if secondPotion then secondPotion:remove() end
+			firstPotion:remove()
+			npcHandler:say("I cannot give you both doses safely. Make room and ask me again.", npc, creature)
+			npcHandler:setTopic(playerId, 0)
+			return true
+		end
+		player:setStorageValue(hatMissionStorage, 13)
+		npcHandler:say("Here are the two doses. Give Amarie the first and tell her it is milk from a milkbug; tell Grodrik the other is beer. Then return to me.", npc, creature)
 		npcHandler:setTopic(playerId, 0)
 	elseif npcHandler:getTopic(playerId) == 4 then
 		if MsgContains(message, "yes") then
