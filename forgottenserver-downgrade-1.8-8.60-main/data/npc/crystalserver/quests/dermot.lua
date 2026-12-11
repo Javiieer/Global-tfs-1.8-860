@@ -74,13 +74,17 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:setTopic(playerId, 0)
 			end
 		elseif npcHandler:getTopic(playerId) == 2 then
+			local key = player:addItem(2968, 1, false)
+			if not key then
+				npcHandler:say("Make room for the dungeon key and answer yes again.", npc, creature)
+				return true
+			end
+
 			if player:removeMoneyBank(2000) then
+				key:setActionId(3940)
 				npcHandler:say("Here it is.", npc, creature)
-				local key = player:addItem(2968, 1)
-				if key then
-					key:setActionId(3940)
-				end
 			else
+				key:remove(1)
 				npcHandler:say("You don't have enough money.", npc, creature)
 			end
 			npcHandler:setTopic(playerId, 0)

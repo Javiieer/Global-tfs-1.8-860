@@ -627,6 +627,8 @@ En Mission07, Kevin inicia en 1 y pide seis contribuciones: Benjamin, Kroox (la 
 
 **Alcance y estado:** adaptación estática de los handoffs de Dermot, Dove, Liane, Talphion, Benjamin y Chrystal; Kevin/Hugo son parciales porque Kevin conserva otras misiones pendientes y Hugo incluye la rama Beggar Outfit; Kroox es parcial porque también contiene Sam's Old Backpack. Lokur y Olrik tenían fichas previas; se corrigió Lokur y no se volvió a validar Olrik. Todos requieren Astra para validar conversación, consumos, dados, persistencia, recompensa, orden libre y cierre; no se ejecutó el cliente en este lote.
 
+**Corrección adicional de Dermot:** la relectura del handler encontró que la compra descontaba 2,000 gp antes de intentar crear la wooden key; si el inventario estaba lleno, el cobro podía quedar hecho sin entregar la llave. Mateuz ahora intenta añadir la llave 2968 sin permitir ground-drop, cobra solo si la entrega funciona y retira la llave si el pago falla. El AID 3940 se aplica únicamente tras cobrar. La guía 8.60 confirma el precio de 2,000 gp y que la llave 3940 abre el acceso del Deeper Fibula Quest. Pendiente probar en Astra: inventario lleno/reintento, oro en inventario y banco, sin fondos, AID 3940 y puerta correcta.
+
 Referencias: [The Postman Missions Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Postman_Missions_Quest), [guía histórica del Mission 05–06](https://tibia.fandom.com/wiki/The_Postman_Missions_Quest/Spoiler), scripts fuente `Kevin.lua`, `Dermot.lua`, `Hugo.lua`, `Talphion.lua`, `Benjamin.lua`, `Kroox.lua`, `Dove.lua`, `Liane.lua` y `Chrystal.lua`.
 
 
