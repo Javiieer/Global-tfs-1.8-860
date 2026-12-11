@@ -518,6 +518,7 @@ Se añadieron handlers TFS 1.8 en `data/scripts/actions/quests/explorer_society/
 
 - Se cotejaron los handoffs de Sven con el flujo histórico de la Barbarian Test: iniciar la prueba, aceptar, entregar Honeycomb para 20 usos del barril, comprobar la misión del oso, pasar a empujar al mamut y completar como honorary barbarian. El target ya consumía el honeycomb y otorgaba Mead Horn y Honorary Barbarian cuando correspondía.
 - **Defecto corregido:** el branch `hug` iniciaba Mission03 pero no cerraba `Mission02` (Bear Hugging); el branch `mammoth` avanzaba Questline a 8 pero no cerraba `Mission03`. Ahora registra `Mission02=3` al pasar a Mammoth Pushing y `Mission03=3` al completar la prueba, como el NPC fuente Alkuriuis.
+- **Corrección de handoff:** la entrega del Mead Horn 7140 ahora ocurre antes del avance Questline 3→4/Mission02=1, sin permitir que el objeto caiga en el suelo. Si el inventario no tiene espacio, el jugador conserva el stage 3 y puede reintentar. El snapshot 8.60 confirma que Sven entrega el horn al aprobar Barbarian Booze y que se usa para llenarlo en el barril.
 - **Estado:** corrección y revisión estática; no probado en Astra. El barril, el contador de sorbos, los triggers de abrazo/empuje, la ciudadanía y el logro requieren validación dentro del juego. Referencias: [Barbarian Test Quest 8.0](https://tibia-wiki.com/8.0/en/quests/Barbarian_Test_Quest), [The Ice Islands Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Ice_Islands).
 
 

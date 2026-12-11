@@ -80,6 +80,11 @@ local function creatureSayCallback(npc, creature, type, message)
 		npcHandler:say("Do you have some honey with you?", npc, creature)
 		npcHandler:setTopic(playerId, 4)
 	elseif MsgContains(message, "barbarian mead") and player:getStorageValue(Storage.Quest.U8_0.BarbarianTest.Questline) == 3 then
+		if not player:addItem(7140, 1, false) then
+			npcHandler:say("Make room for the mead horn and ask me about barbarian mead again.", npc, creature)
+			return true
+		end
+
 		npcHandler:say({
 			"An impressive start. Here, take your own mead horn to fill it at the mead bucket as often as you like ...",
 			"But there is much left to be done. Your next test will be to hug a bear ...",
@@ -88,7 +93,6 @@ local function creatureSayCallback(npc, creature, type, message)
 		}, npc, creature)
 		player:setStorageValue(Storage.Quest.U8_0.BarbarianTest.Questline, 4)
 		player:setStorageValue(Storage.Quest.U8_0.BarbarianTest.Mission02, 1) -- Questlog Barbarian Test Quest Barbarian Test 2: The Bear Hugging
-		player:addItem(7140, 1)
 		npcHandler:setTopic(playerId, 0)
 	elseif MsgContains(message, "hug") then
 		if player:getStorageValue(Storage.Quest.U8_0.BarbarianTest.Questline) == 5 then
