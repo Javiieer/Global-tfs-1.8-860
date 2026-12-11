@@ -1703,6 +1703,16 @@ Ajusté el catálogo de Uzgod a la lista de la ficha histórica 8.60: retiré of
 
 Referencias: [The Explorer Society Quest, snapshot 8.60](https://tibia-wiki.com/8.60/en/quests/The_Explorer_Society_Quest), [Uzgod, ficha 8.60](https://tibia-wiki.com/8.60/en/Npcs/Uzgod), [Crimson Sword (Uzgod)](https://tibia.fandom.com/wiki/Crimson_Sword_%28Uzgod%29).
 
+### Ruprecht: Navidad 8.60, intercambio de bolsa y catálogo de tokens
+
+La ficha histórica de Ruprecht para 8.60 registra la compra de un Christmas Token por una Christmas Present Bag y ocho premios: Gingerbreadman (1 token), Gingerbread Recipe (10), Jewel Case (25), Santa Hat (50), Santa Backpack (75), Santa Doll (100), Snowman Doll (150) y Santa Teddy (500). Dejé solo esas ocho ofertas en Mateuz y conservé el cambio de bolsa. Quité del diálogo Christmas Cookie Tray, Snow Flake Tapestry, Snow Globe y las figuras navideñas agregadas después; así el comando `offers` ya no invita a hacer intercambios fuera del corte 8.60.
+
+Corregí dos IDs del catálogo: `gingerbread recipe` entregaba el item Mateuz 174 (parchment), ahora usa 6522; `jewel case` usaba 7527, ahora usa el Jewel Case clásico 6104. Contrasté las identidades con `data/items/items.xml`. La compra ahora valida y consume el costo exacto; si falta espacio para el premio, intenta devolver los tokens y deja un mensaje de reintento. El handoff de la bolsa también revierte su consumo si no puede guardar el token. `no` cancela el intercambio y limpia el tema. No añadí storages: el trueque sigue siendo repetible, como corresponde a una tienda de evento.
+
+**Estado:** catálogo y handoffs adaptados estáticamente a 8.60. Sin prueba Astra; falta validar intercambio de bolsa, cada precio, falta de tokens, mochila/capacidad llena, cancelación, repetición y disponibilidad del NPC en el periodo del evento. El inventario de mapa registra un spawn (31953, 31718, 7), pero el handler no controla por sí mismo el calendario de Navidad.
+
+Referencias: [Ruprecht, ficha histórica 8.60](https://tibia-wiki.com/8.60/es/Npcs/Ruprecht) (tabla de nueve intercambios); [Winter Updates](https://tibia.fandom.com/wiki/Winter_Updates) y [Update 10.31](https://tibia.fandom.com/wiki/Updates/10.31) (adiciones posteriores al catálogo). Para los IDs Mateuz, `data/items/items.xml` confirma Gingerbread Recipe 6522, Jewel Case 6104, Santa Token 6526 y Christmas Present Bag 6496.
+
 
 ### Zoltan: The Paradox Tower y addon del sombrero de Ferumbras
 
