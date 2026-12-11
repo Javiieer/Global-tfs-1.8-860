@@ -199,6 +199,7 @@ local function creatureSayCallback(npc, creature, type, message)
 				player:addExperience(100 * 1000, true)
 				player:setStorageValue(Storage.Quest.U8_2.VampireHunterQuest.Rank, 6)
 				player:setStorageValue(Storage.Quest.U8_2.VampireHunterQuest.Door, 1)
+				player:addAchievement("Razing!")
 			end
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 9 then
