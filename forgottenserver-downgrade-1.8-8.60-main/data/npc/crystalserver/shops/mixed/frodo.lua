@@ -84,7 +84,45 @@ keywordHandler:addKeyword({ "thais" }, StdModule.say, { npcHandler = npcHandler,
 keywordHandler:addKeyword({ "donald" }, StdModule.say, { npcHandler = npcHandler, text = "He is a little shy. In his youth he dreamed to become a druid." })
 keywordHandler:addKeyword({ "baxter" }, StdModule.say, { npcHandler = npcHandler, text = "He's able to drink a bottle or two." })
 keywordHandler:addKeyword({ "bozo" }, StdModule.say, { npcHandler = npcHandler, text = "I am trying to hire him for an evening or two." })
-keywordHandler:addKeyword({ "eclesius" }, StdModule.say, { npcHandler = npcHandler, text = "Oh, that old guy! He's a good customer, that's for sure." })
+keywordHandler:addKeyword({ "eclesius" }, function(cid)
+	local player = Player(cid)
+	if player and player:getStorageValue(PlayerStorageKeys.scatterbrainedSorcerer) == 17 then
+		local trail = player:getStorageValue(PlayerStorageKeys.scatterbrainedSorcererFrodoTrail)
+		if trail < 1 then
+			player:setStorageValue(PlayerStorageKeys.scatterbrainedSorcererFrodoTrail, 1)
+			npcHandler:say("Oh, that old guy! He's a good customer, that's for sure.", cid)
+		else
+			npcHandler:say("Oh, that old guy! He's a good customer, that's for sure.", cid)
+		end
+	else
+		npcHandler:say("Oh, that old guy! He's a good customer, that's for sure.", cid)
+	end
+	return true
+end)
+keywordHandler:addKeyword({ "last night" }, function(cid)
+	local player = Player(cid)
+	if not player then
+		return false
+	end
+	player:setStorageValue(PlayerStorageKeys.scatterbrainedSorcererFrodoTrail, 2)
+	npcHandler:say("Yes, he was here last evening as well.", cid)
+	return true
+end, nil, function(player)
+	return player:getStorageValue(PlayerStorageKeys.scatterbrainedSorcerer) == 17
+		and player:getStorageValue(PlayerStorageKeys.scatterbrainedSorcererFrodoTrail) == 1
+end)
+keywordHandler:addKeyword({ "talked" }, function(cid)
+	local player = Player(cid)
+	if not player then
+		return false
+	end
+	player:setStorageValue(PlayerStorageKeys.scatterbrainedSorcererFrodoTrail, 3)
+	npcHandler:say("Who he talked to? Hm... I'm not sure, there were a few people around. No girls or women though. Maybe just ask around for Eclesius.", cid)
+	return true
+end, nil, function(player)
+	return player:getStorageValue(PlayerStorageKeys.scatterbrainedSorcerer) == 17
+		and player:getStorageValue(PlayerStorageKeys.scatterbrainedSorcererFrodoTrail) == 2
+end)
 keywordHandler:addKeyword({ "elane" }, StdModule.say, { npcHandler = npcHandler, text = "Can you believe that she actually told her guildfellows that alcohol is a bad thing?" })
 keywordHandler:addKeyword({ "galuna" }, StdModule.say, { npcHandler = npcHandler, text = "She makes excellent arrows and bows." })
 keywordHandler:addKeyword({ "gorn" }, StdModule.say, { npcHandler = npcHandler, text = "Many of his customers visit my Hut, too." })

@@ -32,6 +32,9 @@ PlayerStorageKeys = {
     scatterbrainedSorcererGrodrikQuestions = 45220,
     -- Scatterbrained Sorcerer Mission 4: current book-color question (1-6, 7 ready to report).
     scatterbrainedSorcererBookQuestion = 45221,
+    -- Scatterbrained Sorcerer Mission 5: Frodo dialogue trail and Xodet dialogue trail.
+    scatterbrainedSorcererFrodoTrail = 45222,
+    scatterbrainedSorcererXodetTrail = 45223,
     -- Isle of Evil 8.50: King Tibianus reward claimed once.
     isleOfEvilKingReward = 45110,
     -- Isle of Evil 8.50: staged NPC mission progress.

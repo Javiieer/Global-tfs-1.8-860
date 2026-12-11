@@ -44,10 +44,13 @@ local commonAnswerStorage = PlayerStorageKeys.scatterbrainedSorcererCommonAnswer
 local amarieQuestionsStorage = PlayerStorageKeys.scatterbrainedSorcererAmarieQuestions
 local grodrikQuestionsStorage = PlayerStorageKeys.scatterbrainedSorcererGrodrikQuestions
 local bookQuestionStorage = PlayerStorageKeys.scatterbrainedSorcererBookQuestion
+local frodoTrailStorage = PlayerStorageKeys.scatterbrainedSorcererFrodoTrail
+local xodetTrailStorage = PlayerStorageKeys.scatterbrainedSorcererXodetTrail
 local darkHatItemId = 9127 -- Mateuz item catalog: Hat for Eclesius (Dark)
 local amarieBookItemId = 9143
 local grodrikAxeItemId = 9142
 local lovePotionItemId = 9173
+local memoryPotionFormulaItemId = 9188
 
 local bookColorQuestions = {
 	{ title = "the Great Encyclopedia of the Magiverse", color = "light blue" },
@@ -183,7 +186,22 @@ local function creatureSayCallback(npc, creature, type, message)
 				npcHandler:setTopic(playerId, 13)
 			end
 		elseif stage == 16 then
-			npcHandler:say("You answered all the book questions correctly. I may have another task for you later.", npc, creature)
+			npcHandler:say("You answered all the book questions correctly. I have another problem: last night at Frodo's tavern I told someone about a formula for a memory potion. Can you find out who it was?", npc, creature)
+			npcHandler:setTopic(playerId, 14)
+		elseif stage == 17 then
+			if player:getStorageValue(frodoTrailStorage) >= 3 and player:getStorageValue(xodetTrailStorage) >= 7 then
+				npcHandler:say("You look as if you found out who I talked to. Who was it?", npc, creature)
+				npcHandler:setTopic(playerId, 15)
+			else
+				npcHandler:say("Ask Frodo who I talked to last night, then ask Xodet about the potion and its formula. Report back when you know who heard about it.", npc, creature)
+			end
+		elseif stage == 18 then
+			npcHandler:say("Did you find Xodet's first wand? Bring it to him and remind him of our old friendship.", npc, creature)
+		elseif stage == 19 then
+			npcHandler:say("Were you successful and did you convince Xodet to hand over the formula?", npc, creature)
+			npcHandler:setTopic(playerId, 17)
+		elseif stage == 20 then
+			npcHandler:say("Thank you for helping me recover the formula. I am preparing the potion now.", npc, creature)
 		else
 			npcHandler:say("Thank you for helping with my sandals. I will remember your service!", npc, creature)
 			npcHandler:setTopic(playerId, 0)
@@ -350,6 +368,54 @@ local function creatureSayCallback(npc, creature, type, message)
 		else
 			npcHandler:say("Come back when you are ready to report your answers.", npc, creature)
 		end
+		npcHandler:setTopic(playerId, 0)
+	elseif npcHandler:getTopic(playerId) == 14 then
+		if stage ~= 16 or not MsgContains(message, "yes") then
+			npcHandler:say("Come back when you are ready to help me find out who heard about the formula.", npc, creature)
+			npcHandler:setTopic(playerId, 0)
+			return true
+		end
+		player:setStorageValue(hatMissionStorage, 17)
+		player:setStorageValue(frodoTrailStorage, 0)
+		player:setStorageValue(xodetTrailStorage, 0)
+		npcHandler:say("Thank you. Find out who I talked to last night at Frodo's tavern, then ask that person about the memory potion formula.", npc, creature)
+		npcHandler:setTopic(playerId, 0)
+	elseif npcHandler:getTopic(playerId) == 15 then
+		if stage ~= 17 or player:getStorageValue(frodoTrailStorage) < 3 or player:getStorageValue(xodetTrailStorage) < 7 then
+			npcHandler:say("Please finish asking around first, then tell me who you found.", npc, creature)
+			npcHandler:setTopic(playerId, 0)
+			return true
+		end
+		if MsgContains(message, "xodet") then
+			npcHandler:say("Xodet! We were good friends long ago. I gave him his first wand and taught him magic. Could you look for that wand and take it to him?", npc, creature)
+			npcHandler:setTopic(playerId, 16)
+		else
+			npcHandler:say("I don't think that was the person I spoke to. Who was it?", npc, creature)
+		end
+	elseif npcHandler:getTopic(playerId) == 16 then
+		if stage ~= 17 or not MsgContains(message, "yes") then
+			npcHandler:say("Find Xodet's first wand in the basement of his shop and take it to him.", npc, creature)
+			npcHandler:setTopic(playerId, 0)
+			return true
+		end
+		player:setStorageValue(hatMissionStorage, 18)
+		npcHandler:say("Thank you. I hope you can find it. The shop's basement can be reached through the south-east sewers.", npc, creature)
+		npcHandler:setTopic(playerId, 0)
+	elseif npcHandler:getTopic(playerId) == 17 then
+		if stage ~= 19 or not MsgContains(message, "yes") then
+			npcHandler:say("Come back when you have the formula from Xodet.", npc, creature)
+			npcHandler:setTopic(playerId, 0)
+			return true
+		end
+		if player:getItemCount(memoryPotionFormulaItemId) < 1 or not player:removeItem(memoryPotionFormulaItemId, 1) then
+			npcHandler:say("I don't see the formula. Please bring it to me from Xodet.", npc, creature)
+			npcHandler:setTopic(playerId, 0)
+			return true
+		end
+		player:addMoney(500)
+		player:addExperience(1000, true)
+		player:setStorageValue(hatMissionStorage, 20)
+		npcHandler:say("Thank you! I will start brewing the potion immediately. Here is your reward.", npc, creature)
 		npcHandler:setTopic(playerId, 0)
 	elseif npcHandler:getTopic(playerId) == 4 then
 		if MsgContains(message, "yes") then

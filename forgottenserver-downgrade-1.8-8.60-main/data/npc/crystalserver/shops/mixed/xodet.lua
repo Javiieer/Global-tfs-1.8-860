@@ -135,6 +135,36 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
+	if MsgContains(message, "your first wand") then
+		if player:getStorageValue(PlayerStorageKeys.scatterbrainedSorcerer) ~= 18 then
+			npcHandler:say("I don't know what you mean.", npc, creature)
+			return true
+		end
+		local wandCount = player:getItemCount(9187)
+		if wandCount < 1 then
+			npcHandler:say("That looks like my first wand! Please bring it closer so I can see it.", npc, creature)
+			return true
+		end
+		if player:getItemCount(9188) > 0 then
+			npcHandler:say("I have already given you the formula. Take it back to Eclesius.", npc, creature)
+			return true
+		end
+		local formula = Game.createItem(9188, 1)
+		if not formula or player:addItemEx(formula, false) ~= RETURNVALUE_NOERROR then
+			if formula then formula:remove() end
+			npcHandler:say("Make room in your inventory, then show me the wand again.", npc, creature)
+			return true
+		end
+		if not player:removeItem(9187, 1) then
+			formula:remove()
+			npcHandler:say("I could not take the wand safely. Please show it to me again.", npc, creature)
+			return true
+		end
+		player:setStorageValue(PlayerStorageKeys.scatterbrainedSorcerer, 19)
+		npcHandler:say("My first wand... I remember now. Here, take this formula to Eclesius and tell him I'm sorry.", npc, creature)
+		return true
+	end
+
 	local categoryTable = itemsTable[message:lower()]
 	local itemId = items[player:getVocation():getBaseId()]
 	if MsgContains(message, "first rod") or MsgContains(message, "first wand") then
@@ -165,6 +195,40 @@ local function creatureSayCallback(npc, creature, type, message)
 	end
 	return true
 end
+
+local function addMemoryPotionTrailKeyword(keywords, expectedStep, nextStep, text, exactMatch)
+	local keys = keywords
+	if exactMatch then
+		keys.callback = function(_, message)
+			return message == exactMatch
+		end
+	end
+	keywordHandler:addKeyword(keys, function(cid)
+		local player = Player(cid)
+		if not player then
+			return false
+		end
+		player:setStorageValue(PlayerStorageKeys.scatterbrainedSorcererXodetTrail, nextStep)
+		npcHandler:say(text, cid)
+		return true
+	end, nil, function(player)
+		return player:getStorageValue(PlayerStorageKeys.scatterbrainedSorcerer) == 17
+			and player:getStorageValue(PlayerStorageKeys.scatterbrainedSorcererFrodoTrail) >= 3
+			and player:getStorageValue(PlayerStorageKeys.scatterbrainedSorcererXodetTrail) == expectedStep
+	end)
+end
+
+local eclesiusKeyword = { "eclesius" }
+eclesiusKeyword.callback = function(_, message)
+	return message == "eclesius"
+end
+addMemoryPotionTrailKeyword(eclesiusKeyword, 0, 1, "Huh? Erm... yes, I know him... but uhm... only vaguely.")
+addMemoryPotionTrailKeyword({ "potion" }, 1, 2, "Yes, ehem, I do sell potions. But... only the conventional ones. Really.", "potion")
+addMemoryPotionTrailKeyword({ "formula" }, 2, 3, "A new formula for a potion? Oh... no, no, of course not. I'm not a magician, you know.")
+addMemoryPotionTrailKeyword(eclesiusKeyword, 3, 4, "Yes, we might have chatted a bit last night, but not about... important things. Just the usual chit-chat.")
+addMemoryPotionTrailKeyword({ "chit chat" }, 4, 5, "We talked about... well... uhm... that's none of your business! Who are you anyway to think you have the right to pose me these questions?")
+addMemoryPotionTrailKeyword({ "magician" }, 5, 6, "Well, how about - I don't care? Unless you're sent by someone important, leave me in peace. So who sent you?")
+addMemoryPotionTrailKeyword(eclesiusKeyword, 6, 7, "You're Eclesius' assistant? Well... I see. So he remembers after all, does he? I don't care! Go away, topic closed!")
 
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:setMessage(

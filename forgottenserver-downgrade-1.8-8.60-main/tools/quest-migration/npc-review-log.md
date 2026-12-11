@@ -2290,3 +2290,13 @@ La adaptación estática ahora restringe ambos diálogos al intervalo navideño,
 **Pendiente Astra:** reclamar un presente con inventario/capacidad normal y lleno, reintentar sin perder contenido, reclamar en año posterior, denegar fuera de ventana, intentar Blazebringer sin/con `True Lightbearer`, denegar mount duplicado y comprobar cada tier una vez que se documente su probabilidad. Mientras el gate de mundo y las odds sigan abiertos, Santa Claus no cuenta como misión concluida.
 
 Referencias: [Christmas, snapshot 8.60](https://tibia-wiki.com/8.60/en/Events/Christmas), [Transcendence Potion (ID 49271, versión de introducción 15.00)](https://tibia.gg/en/wiki/transcendence-potion), `data/items/items.xml`, `data/xml/mounts.xml` (Blazebringer ID 9) y `data/lib/core/achievements.lua` (True Lightbearer).
+
+### Eclesius Mission 5 — A Drink to Remember (adaptación estática, 2026-12-11)
+
+Porté los handoffs NPC del recorrido 8.60. Frodo registra la secuencia `eclesius` → `last night` → `talked`; Xodet registra `eclesius` → `potion` → `formula` → `eclesius` → `chit chat` → `magician` → `eclesius`. Eclesius solo acepta el reporte de Xodet después de ambas secuencias y luego habilita la búsqueda de su primer wand. En Xodet, el objeto Mateuz 9187 se intercambia por el Formula for a Memory Potion (9188) únicamente en la etapa correcta. La entrega valida capacidad antes de consumir el wand; el retorno a Eclesius consume una fórmula, entrega 500 gp y 1,000 XP y avanza a la etapa siguiente una sola vez.
+
+Actualicé los storages 45222–45223, `eclesius.lua`, `frodo.lua`, `xodet.lua`, la ficha de Eclesius y las filas candidatas de Eclesius/Xodet. Frodo no aparecía como candidato independiente en el extracto Alkuriuis, pero es un endpoint requerido por la guía histórica y el NPC Mateuz ya existe en el mapa. El mapa XML del servidor declara Thais Frodo en `(32355,32209,7)` y Xodet en `(32399,32222,7)`, contando los offsets del spawn.
+
+**Límite:** la guía 8.60 confirma que el wand está en el sótano de la tienda de Xodet, accesible desde las alcantarillas del sudeste. El nodo de cofre localizado por el escaneo OTBM no quedó identificado con evidencia visual ni enlazado al wand; por eso no añadí selector de cofre ni edité el mapa. La misión no está completa: faltan ese objeto/selector, la ruta, verificar el quest log y ejecutar todo el flujo en Astra, incluyendo inventario lleno y prevención de recompensa duplicada. Esta revisión es estática únicamente.
+
+Referencia: [The Scatterbrained Sorcerer Quest 8.60, Mission 5](https://tibia-wiki.com/8.60/en/quests/The_Scatterbrained_Sorcerer_Quest).

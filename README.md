@@ -74,9 +74,9 @@ La carpeta donde vive un NPC no determina si tiene una misión. Las ramas de que
 | Estado resumido | Filas | Lectura correcta |
 |---|---:|---|
 | Revisión/adaptación estática | 249 | Se cotejó o modificó código; Astra sigue pendiente salvo que exista evidencia explícita enlazada. |
-| Revisión/adaptación parcial | 40 | Hay pasos, condiciones, mapa, fuente o comportamiento pendiente. |
+| Revisión/adaptación parcial | 41 | Hay pasos, condiciones, mapa, fuente o comportamiento pendiente. |
 | Fuera de alcance 8.60 | 77 | Contenido posterior, custom o sin candidato aplicable; la causa queda en la fila. |
-| Sin misión clásica identificada | 20 | La fuente revisada muestra servicio o diálogo, sin mecánica de quest reconocida. |
+| Sin misión clásica identificada | 19 | La fuente revisada muestra servicio o diálogo, sin mecánica de quest reconocida. |
 | Con evidencia Astra reportada | 3 | El estado menciona una aprobación previa; revisar su ficha y evidencia antes de extenderla. |
 | Pendiente de clasificación/seguimiento | 4 | Requiere revisión específica antes de asignar una categoría final. |
 | **Total** | **393** | Clasificación agrupada a partir del texto del estado de cada fila. |
