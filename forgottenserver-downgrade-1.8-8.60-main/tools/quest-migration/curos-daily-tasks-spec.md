@@ -4,7 +4,7 @@
 
 La guía snapshot 8.60 de **An Uneasy Alliance** indica que, tras completar ambas misiones con Curos, ofrece una tarea aleatoria cada 20 horas. El jugador solicita una misión y acepta; al terminar, reporta con `task` (y, para entregas, confirma con `yes`). La misma guía documenta cuatro tareas y sus recompensas. El snapshot local de Alkuriuis conserva la conversación de las dos misiones principales, pero no contiene una implementación localizada de estas cuatro tareas; se deben portar desde el comportamiento histórico documentado, sin copiar sistemas custom.
 
-Referencia: [An Uneasy Alliance Quest 8.60](https://tibia-wiki.com/8.60/en/quests/An_Uneasy_Alliance), apartados “Daily Tasks of Curos”.
+Referencias: [An Uneasy Alliance Quest 8.60](https://tibia-wiki.com/8.60/en/quests/An_Uneasy_Alliance) y [An Uneasy Alliance en TibiaGG](https://tibia.gg/pt-br/wiki/an-uneasy-alliance), secciones de tareas y transcripciones.
 
 ## Matriz de comportamiento
 
@@ -15,7 +15,11 @@ Referencia: [An Uneasy Alliance Quest 8.60](https://tibia-wiki.com/8.60/en/quest
 | Honour The Dead | Aceptar la tarea | Meditar/estar sobre el Master Grave indicado al norte de Dragonblaze Peaks y registrar el evento una sola vez | 1,100 XP, 1,000 gp | Pendiente
 | Foul Spirits | Aceptar la tarea; tener Wooden Flute | Tocar ante el espíritu arbóreo del infested grove; la guía indica que un intento fallido invoca esbirros y no se puede apaciguar mientras el espíritu está visible; repetir hasta éxito y reportar | 1,400 XP, 750 gp | Pendiente
 
-La guía establece el intervalo de 20 horas para las tareas, pero la traducción exacta de selección aleatoria y punto de inicio del temporizador debe contrastarse con una instancia histórica antes de fijar semántica. No inventar coordenadas, AID/UID ni reemplazos visuales para el Master Grave o el espíritu: obtenerlos del OTBM ClientID y sidecar de la misma instancia, y verificar los objetos/monstruos en Nexa/Astra.
+La guía aclara que solo se asigna una tarea por vez al azar y que el temporizador de 20 horas comienza cuando se entrega la tarea; la aceptación inicial no inicia el cooldown. Para Milk Delivery y To Feed a Beast, la transcripción solicita `task` y luego `yes` para entregar; para Honour The Dead y Foul Spirits, el reporte es `task`. No inventar AID/UID ni reemplazos visuales: verificar visualmente en Nexa el punto de tumba enlazado y el sqm con sangre frente al árbol antes de elegir los selectores; ambos candidatos observados en OTBM/TSV se anotan arriba.
+
+## Localización preliminar en la instancia activa
+
+Las coordenadas enlazadas por la guía apuntan a la tumba en `(33139,31276,7)` y al sqm frente al árbol en `(33298,31388,7)`. Revisé de forma solo lectura esos vecindarios en `C:\ASTRA Global 860\forgottenserver-downgrade-1.8-8.60-main\data\world\OTMap-ClientID.otbm` (SHA256 `FF8A454A8228800C69440ECA08805149844ACC306CE7AA219D5AA13BC36DAD89`) y su TSV de la misma instancia. Cerca del punto de tumba está el objeto `1979` (Sanctified Grave) en `(33139,31275,7)`, una casilla al norte del punto enlazado. En el punto del árbol aparecen los IDs `1004` y `9996` (Dry Solstice Tree); el sidecar mapea esos IDs de forma idéntica. **Son candidatos respaldados por coordenadas del mapa de referencia y por contenido OTBM, no confirmación del selector de acción**: falta inspección visual Nexa y prueba de paso/uso en Astra. No se tocó el mapa.
 
 ## Correspondencia de objetos Mateuz inspeccionada
 
@@ -30,7 +34,7 @@ La guía establece el intervalo de 20 horas para las tareas, pero la traducción
 2. Guardar por jugador la tarea vigente y el vencimiento de cooldown; no asignar otra mientras haya una pendiente ni permitir reportes de una tarea distinta.
 3. Aplicar comprobación, consumo, entrega de recompensa y persistencia en orden transaccional: si no cabe el oro/objeto de recompensa, no consumir la entrada ni cerrar la tarea; si todo es oro/XP, completar sin duplicar con repetición del diálogo.
 4. La tarea de Caimán debe requerir específicamente Killer Caiman y Obsidian Knife y producir el item Mateuz Crocodile Steak 10219; revisar drop/cadáver y consumo exacto antes de codificar.
-5. La tumba y el árbol requieren transiciones de mapa con selector y coordenadas respaldadas por la instancia activa. Probar exclusividad por jugador, repetición, intentos fallidos y coexistencia con el uso normal de la flauta.
+5. La tumba requiere completar al pararse sobre el sqm exacto indicado por el mapa. La tarea del espíritu requiere tocar la flauta desde el sqm con sangre frente al árbol; una falla invoca dos Haunted Treelings o dos Carniphilas y debe esperar al estado inicial del espíritu antes de otro intento. Ambos requieren selector y coordenadas respaldados por la instancia activa. Probar exclusividad por jugador, repetición, intentos fallidos y coexistencia con el uso normal de la flauta.
 6. En Astra, probar cada tarea asignada y completada, cooldown inmediato y cumplido, abandono/reintento, objeto incorrecto, inventario/capacidad y doble `task`/`yes`. Registrar captura/log y el SHA del mapa.
 
 **Resultado actual:** investigación estática; ninguna de las cuatro tareas está implementada ni probada en Astra. Esta ficha no declara Curos ni An Uneasy Alliance completados.
