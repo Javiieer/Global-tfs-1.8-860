@@ -1713,6 +1713,14 @@ Corregí dos IDs del catálogo: `gingerbread recipe` entregaba el item Mateuz 17
 
 Referencias: [Ruprecht, ficha histórica 8.60](https://tibia-wiki.com/8.60/es/Npcs/Ruprecht) (tabla de nueve intercambios); [Winter Updates](https://tibia.fandom.com/wiki/Winter_Updates) y [Update 10.31](https://tibia.fandom.com/wiki/Updates/10.31) (adiciones posteriores al catálogo). Para los IDs Mateuz, `data/items/items.xml` confirma Gingerbread Recipe 6522, Jewel Case 6104, Santa Token 6526 y Christmas Present Bag 6496.
 
+### Captain Sinbeard: revisión de Travora (seguimiento)
+
+La referencia 8.60 confirma que Travora ya existía (introducida en 8.53), y una tabla de rutas actual asocia Ankrahmun → Travora con Captain Sinbeard por 1.000 gp. Eso no basta para portar el viaje al corte 8.60: el script Alkuriuis y el handler Mateuz no implementan la ruta, y el `OTMap-spawn.xml` Mateuz registra Captain Tiberius en `(0, 0, 6)`, sin una llegada utilizable que permita inferir el destino. No inventé coordenadas ni agregué un teleport. Siguiente evidencia necesaria: identificar en el OTBM ClientID la casilla de desembarco de Travora y confirmar tarifa/discount del periodo 8.60; después validar salida y regreso en Astra.
+
+**Estado:** investigación estática ampliada; ruta aún no adaptada ni probada. La tarifa de 1.000 gp es una referencia de rutas actual, no una confirmación histórica independiente para el corte 8.60.
+
+Referencias: [Travora, ficha 8.60](https://tibia-wiki.com/8.60/es/Locations/Travora) (existencia y alta en 8.53); [tabla de rutas de transporte](https://tibia.gg/en/wiki/transport-routes) (tarifa actual de 1.000 gp y asignación a Sinbeard); [Captain Sinbeard, ficha actual](https://tibia.gg/en/wiki/captain-sinbeard).
+
 
 ### Zoltan: The Paradox Tower y addon del sombrero de Ferumbras
 
