@@ -35,24 +35,71 @@ Developed and maintained by [Mateuzkl](https://github.com/Mateuzkl), based on [N
 
 ---
 
-# 🚨 IMPORTANT — CLEAN BASE / CONTENT NOT INCLUDED 🚨
+# Global 8.60 · Mateuz TFS 1.8
 
-![Clean Base](https://img.shields.io/badge/BASE-CLEAN%20ENGINE-red?style=for-the-badge)
-![Content](https://img.shields.io/badge/GLOBAL%20CONTENT-NOT%20INCLUDED-red?style=for-the-badge)
+![Server](https://img.shields.io/badge/server-Mateuz%20TFS%201.8-7c3aed?style=for-the-badge)
+![Target](https://img.shields.io/badge/target-Tibia%208.60-f97316?style=for-the-badge)
+![Map](https://img.shields.io/badge/map-ClientID-2563eb?style=for-the-badge)
 
-> ## ⚠️ PLEASE READ BEFORE USING THIS PROJECT
->
-> This repository is a **clean TFS 1.8-based server engine for protocol 8.60**. It is **not** a complete Global/Canary/Crystal datapack and it is **not intended to ship every quest, hunting area, boss, mechanic, script, map, or gameplay system from newer Tibia versions**.
->
-> The project provides the **server core, protocol support, ClientID-native item/map compatibility, optional engine features, libraries, and selected systems**. Content that belongs to a specific datapack or world must be added separately.
->
-> If you want to use content from **Crystal Server, Canary, Global maps, custom datapacks, Baiak, or another project**, you are responsible for **porting and adapting that content to this TFS base**. This may include maps, quests, monsters, NPCs, actions, movements, events, bosses, hunting areas, mechanics, scripts, configuration, and any related database changes.
->
-> This is the same general concept as starting from a clean **TFS 1.4.2, Nekiro downgrade, or other engine-focused distribution**: the engine is the foundation, while the final datapack and game content are built or ported by the server owner.
->
-> **Enabling an optional feature in `config.lua` does not automatically import the complete official content associated with that feature.** A feature flag enables the server-side support that exists in this project; any missing world content, quest logic, NPCs, monsters, maps, assets, or supplementary scripts still need to be ported separately when required.
->
-> **In short:** if you want a full Crystal/Canary/Global experience, **port the required content to this TFS base**. The goal of this repository is to provide a clean, modern, extensible 8.60 foundation—not a prebuilt full global datapack.
+This fork combines the **Mateuz TFS 1.8 engine** with the ongoing adaptation of a classic Global world for protocol 8.60. The engine, datapack, ClientID map, item catalog, client and database must be treated as one compatible build.
+
+Alkurius is used as a **reference source** for candidate scripts, map triggers and NPC behavior. Its custom systems and content outside the 8.60 scope are not copied as canonical gameplay. A quest is called complete only when its 8.60 scope and requirements are established and the relevant mechanics have runtime evidence; code review alone is recorded as static adaptation.
+
+> **Scope:** this is a project fork, not the upstream Mateuz distribution and not a claim that every Global quest or map detail is finished. The audit documents are the source of truth for current coverage and remaining checks.
+
+## Project guide
+
+| Category | What it covers | Main reference |
+|---|---|---|
+| Engine and build | Mateuz TFS 1.8, protocol 8.60, dependencies and compilation | [Compilation](#compilation) · [Client configuration](#client-configuration) |
+| Game content | NPCs, quests, actions, movements, monsters, events and configuration | [`data/`](data/) |
+| Quests and historical scope | Candidate inventory, per-city lists, version exclusions and audit findings | [Quest audit](tools/quest-audit/README.md) |
+| Runtime QA | Astra scenarios, scout reports, observed outcomes and evidence | [Astra research](tools/quest-research/README.md) |
+| World and map | ClientID OTBM, spawns, houses and NexaMap workflow | [`data/world/`](data/world/) · [NexaMap](https://github.com/Mateuzkl/NexaMap-Editor) |
+| Client | Astra and other compatible 8.60 clients | [Available clients](#available-clients) |
+| Configuration | Optional systems and NPC backend selection | [Optional systems](#optional-systems) |
+
+## Quest migration status and evidence
+
+Quest work is organized by city and evidence level so a script change is not confused with a verified in-game result:
+
+1. **Candidate:** found in a reference datapack or community index; historical version still needs confirmation.
+2. **Static review:** NPC dialogue, conditions, storage values, item IDs, consumption, reward and repeat behavior inspected or adapted for Mateuz.
+3. **Map checked:** required NPCs, triggers, doors, chests, transitions and exits compared against the project ClientID map.
+4. **Astra tested:** a test character exercised the stated scenario on the matching Mateuz server, client and map; the report identifies what was observed.
+5. **Complete for 8.60:** historical scope, required stages, reward and return path have sufficient evidence. Any manual or map-dependent gap stays open.
+
+Use these records for the detailed, changing counts rather than copying a stale total into this overview:
+
+- [Coverage audit and open fixes](tools/quest-audit/Auditor%C3%ADa%20de%20cobertura%208.60.md)
+- [Quest inventory for 8.60](tools/quest-audit/Inventario%20de%20quests%208.60.md)
+- [Quest tracking by city](tools/quest-audit/Quests%20por%20ciudad.md)
+- [Edron status](tools/quest-audit/Edron%208.60.md)
+- [Astra test reports and procedures](tools/quest-research/README.md)
+
+### 8.60 compatibility rules
+
+- Confirm a quest or mission stage existed by Tibia 8.60 before including it.
+- Keep classic NPC dialogue and interactions when the same NPC also has later content; assess each branch separately.
+- Adapt to Mateuz APIs, storage conventions and item catalog. Alkurius IDs are references, not target item IDs.
+- Record missing map objects and unclear paths as unresolved. Do not claim a wall, door or route is blocked from a missing TSV row or timeout alone.
+- Keep static code review, map inspection, automated observations and human Astra confirmation distinct in reports.
+- Back up the map before any authorized map edit and record the map hash used for the test.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `src/`, `vc18/` | TFS engine and Windows build project |
+| `data/scripts/`, `data/npc/` | RevScriptSys actions, movements, events, spells and NPCs |
+| `data/world/` | ClientID world map, house data and spawn data |
+| `data/items/` | Server item definitions for the matched item catalog |
+| `config.lua.dist` | Documented server configuration template |
+| `tools/quest-audit/` | Inventory, coverage audit, city tracking and map/source analysis |
+| `tools/quest-research/` | Astra plans, scenario reports and supporting evidence |
+| `docs/` | Build and client setup documentation |
+
+Keep the server executable, client assets, map and `items.otb` from the same tested project build. A successful compilation does not by itself validate the datapack or map at runtime.
 
 ---
 
