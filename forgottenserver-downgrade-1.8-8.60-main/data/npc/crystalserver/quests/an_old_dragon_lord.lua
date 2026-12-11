@@ -58,18 +58,28 @@ local function greetCallback(npc, creature)
 	local player = Player(creature)
 	local playerId = player:getId()
 
-	if player:getStorageValue(Storage.Dragonfetish) == 1 then
-		npcHandler:say("LEAVE THE DRAGONS' CEMETERY AT ONCE!", npc, creature)
+	if player:getItemCount(3206) > 0 then
+		npcHandler:say("You already carry a dragonfetish. Use it before asking me for another one.", npc, creature)
 		return false
 	end
 
-	if not player:removeItem(3723, 1) then
+	if player:getItemCount(3723) < 1 then
 		npcHandler:say("AHHHH THE PAIN OF AGESSS! I NEED MUSSSSHRROOOMSSS TO EASSSE MY PAIN! BRRRING ME MUSHRRROOOMSSS!", npc, creature)
 		return false
 	end
 
-	player:setStorageValue(Storage.Dragonfetish, 1)
-	player:addItem(3206, 1)
+	local reward = player:addItem(3206, 1, false)
+	if not reward then
+		npcHandler:say("Make room in your inventory first, then greet me again with a white mushroom.", npc, creature)
+		return false
+	end
+
+	if not player:removeItem(3723, 1) then
+		reward:remove()
+		npcHandler:say("I could not take the mushroom. Keep it and try again.", npc, creature)
+		return false
+	end
+
 	npcHandler:say("AHHH MUSHRRROOOMSSS! NOW MY PAIN WILL BE EASSSED FOR A WHILE! TAKE THISS AND LEAVE THE DRAGONSSS' CEMETERY AT ONCE!", npc, creature)
 	return false
 end

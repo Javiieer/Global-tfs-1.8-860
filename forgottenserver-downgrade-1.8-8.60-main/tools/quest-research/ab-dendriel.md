@@ -33,3 +33,9 @@ Queda recuperar la llave y comprobar el cierre con la cadena jugable.
 
 [Planes, recorridos y hallazgos](https://github.com/Javiieer/Tester-Bot-TFS-1.8/blob/codex/venore-quests/assets/qa/edron-ab-scouts.md) ·
 [Coordenadas de la ruta hacia Redbone Castle](https://mortha.net/quest?id=draconia)
+
+## An Old Dragonlord: intercambio White Mushroom → Dragonfetish
+
+IDs Mateuz verificados en `data/items/items.xml`: White Mushroom `3723`; Dragonfetish `3206`. La guía de Draconia describe el intercambio como una salida alternativa; el handler se corrigió estáticamente para no consumir el hongo antes de entregar el fetiche y para impedir duplicarlo mientras el anterior siga en posesión. Se eliminó la referencia a `Storage.Dragonfetish`, que no existe en las definiciones de storages del repo. La fuente consultada sobre repetición indica que se puede pedir otro después de usar el primero.
+
+**No probado en Astra:** falta confirmar que el fetiche se consuma en el altar del mapa actual, que el NPC permita repetir después de ese consumo y que el hongo permanezca intacto cuando no hay capacidad.
