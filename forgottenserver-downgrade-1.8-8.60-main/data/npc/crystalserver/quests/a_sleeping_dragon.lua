@@ -208,6 +208,11 @@ local function creatureSayCallback(npc, creature, type, message)
 			}, npc, creature)
 			npcHandler:setTopic(playerId, 41)
 		elseif MsgContains(message, "yes") and npcHandler:getTopic(playerId) == 41 then
+			if player:getItemCount(10343) == 0 and not player:addItem(10343, 1, false) then
+				npcHandler:say("Make room for the spiritual charm and say yes again.", npc, creature)
+				return true
+			end
+
 			npcHandler:say({
 				"SAETHELON TORILUN GARNUM. ...",
 				"SLEEP. ...",
@@ -218,7 +223,6 @@ local function creatureSayCallback(npc, creature, type, message)
 			}, npc, creature)
 			player:setStorageValue(Storage.Quest.U8_6.WrathOfTheEmperor.Questline, 29)
 			player:setStorageValue(Storage.Quest.U8_6.WrathOfTheEmperor.Mission10, 1) --Questlog, Wrath of the Emperor "Mission 10: A Message of Freedom"
-			player:addItem(10343, 1)
 			npcHandler:setTopic(playerId, 0)
 		end
 	end

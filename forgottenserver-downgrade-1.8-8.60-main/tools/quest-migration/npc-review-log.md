@@ -2093,3 +2093,14 @@ Corregí el orden: si el personaje no tiene Frost Charm (7289), intenta agregarl
 **Estado:** adaptación estática del handoff; no probada en Astra. Pendiente verificar inventario lleno, reintento, uso del charm en los cuatro obeliscos, reporte, storages y recompensa de Norseman Outfit.
 
 Fuente: [The Ice Islands Quest, snapshot 8.60](https://tibia-wiki.com/8.60/en/quests/The_Ice_Islands), que indica que Hjaern entrega el Frost Charm antes de la etapa de los cuatro obeliscos.
+
+
+### A Sleeping Dragon: entrega segura del Spiritual Charm (8.60)
+
+La revisión del handoff Wayfarer detectó que el NPC escribía Questline 29 y Mission10 1 antes de llamar `player:addItem(10343, 1)`. En esta API `addItem` permite por defecto dejar el objeto en el suelo; con inventario lleno el jugador podía avanzar a Mission 10 sin recibir el Spiritual Charm que necesita para progresar. El snapshot 8.60 confirma que `wayfarer` → `mission` → `yes` concede el Spiritual Charm tras resolver el sueño.
+
+Ahora el NPC asegura el Spiritual Charm de Mateuz (ID 10343) con `canDropOnMap=false` antes de avanzar storages. Si falta capacidad, conserva Questline 28 y el topic para reintentar con `yes`; si el personaje ya lleva el charm, lo reutiliza y no crea duplicado. El ID fuente Alkuriuis 11260 se mantiene separado del item ID Mateuz.
+
+**Estado:** corrección estática de transacción y mapeo revisado; no probada en Astra. Pendiente completar sueño, probar inventario lleno/reintento, recibir el charm, verificar storages/persistencia y probar paso por la puerta.
+
+Fuente: [Wrath of the Emperor Quest, snapshot 8.60](https://tibia-wiki.com/8.60/en/quests/Wrath_of_the_Emperor_Quest), misión 9.
