@@ -35,6 +35,20 @@ Developed and maintained by [Mateuzkl](https://github.com/Mateuzkl), based on [N
 
 ---
 
+## Repository Guide
+
+This repository combines the Mateuz TFS 1.8 engine with a separately tracked, ongoing Global 8.60 content migration. Use this index to find the right material quickly:
+
+| Category | What it covers | Start here |
+|---|---|---|
+| **Server engine** | TFS 1.8 core, protocol 8.60, build and runtime configuration | [Compilation](#compilation), [`config.lua.dist`](config.lua.dist) |
+| **NPC and quest migration** | Alkuriuis candidate review, classic scope decisions, Mateuz adaptations and outstanding evidence | [Global 8.60 Content Migration](#global-860-content-migration) |
+| **Client setup** | Client feature compatibility and configuration | [Client Configuration](#client-configuration) |
+| **Map editor** | ClientID-compatible mapping workflow | [Map Editor](#map-editor) |
+| **Contributing** | Focused fixes, reproducible reports and pull requests | [Contributing](#contributing) |
+
+> **Project boundary:** the engine is the Mateuz TFS 1.8 / 8.60 base. The Global map and its datapack content are a separate integration layer; a script being present in a source datapack does not make it part of this server until it is reviewed and adapted.
+
 # 🚨 IMPORTANT — CLEAN BASE / CONTENT NOT INCLUDED 🚨
 
 ![Clean Base](https://img.shields.io/badge/BASE-CLEAN%20ENGINE-red?style=for-the-badge)
@@ -77,13 +91,40 @@ Use the ClientID-compatible map editor for this source:
 
 ## Global 8.60 Content Migration
 
-This project includes an ongoing, evidence-based port of classic Global 8.60 quests and NPC behavior to the Mateuz TFS 1.8 datapack. Alkuriuis is used as a comparison source; its custom and post-8.60 content is not copied as-is.
+This repository also tracks an ongoing, evidence-based adaptation of classic Global 8.60 NPC behavior to the Mateuz TFS 1.8 datapack. Alkuriuis is a **comparison source**, not a drop-in dependency: every candidate is checked for historical scope, the target Mateuz implementation and item/storage differences before a change is made.
+
+### Content categories
+
+| Category | Review focus |
+|---|---|
+| **Quest NPCs** | Dialogue topics, prerequisites, stages, storage writes, item consumption, rewards, capacity handling, retries and repeatability |
+| **Travel NPCs** | Destination availability in 8.60, fare, route requirements and destination coordinates |
+| **Shops and exchanges** | Classic stock, item-ID mapping, payment or turn-in behavior, and removal of later additions |
+| **Services and ambient NPCs** | Identify which interactions are services or flavor only, so they are not misreported as quests |
+| **Out-of-scope content** | Exclude custom Alkuriuis mechanics and features introduced after 8.60; preserve unrelated classic behavior |
+
+### Review status
+
+- **Static review/adaptation** means code, item mappings and historical references were inspected. It does not prove that the NPC appears, the route is reachable, or the flow works in game.
+- **Partial** means one or more pieces remain absent or unverified; the review log names the gap.
+- **Astra verified** is reserved for a recorded in-client run with the relevant character, prerequisites, dialogue, map interaction, reward and persistence checked. Do not infer this status from compilation or Lua syntax alone.
+- **Out of scope** means the feature is custom or newer than the 8.60 cutoff and should not be migrated as classic content.
+
+### Migration records
 
 - **Candidate inventory:** [`npc-script-candidates.csv`](tools/quest-migration/initial-audit/npc-script-candidates.csv)
 - **Migration status:** [`npc-migration-status.csv`](tools/quest-migration/initial-audit/npc-migration-status.csv)
 - **Review log and evidence:** [`npc-review-log.md`](tools/quest-migration/npc-review-log.md)
 
-Status labels distinguish static code review from in-game Astra verification. A script review alone does not mean the route, map objects, item consumption, reward, or full quest has passed runtime QA. Map edits require a backup and are tracked separately from server-script changes.
+Use the candidate inventory to locate Alkuriuis scripts, the status CSV to see the Mateuz counterpart and next evidence needed, and the review log for the reasoning and historical references. The log records migration batches rather than claiming every listed NPC or quest is complete.
+
+### Scope and QA rules
+
+- Keep the target at **Tibia 8.60** and adapt code to **Mateuz TFS 1.8** APIs, storages and item IDs.
+- Do not copy Alkuriuis custom systems or post-8.60 mechanics into the classic datapack.
+- Verify requirements, successful and rejected dialogue paths, exact consumption/reward, full-capacity retry behavior, repeat rules and relog persistence.
+- Keep **static review**, **Astra runtime evidence**, and **map-editor work** distinct in reports. A server-side adaptation does not establish that the map has the required chest, lever, door or route.
+- Back up the map before any authorized map mutation; keep map commits separate from server-script commits when practical.
 
 ---
 
