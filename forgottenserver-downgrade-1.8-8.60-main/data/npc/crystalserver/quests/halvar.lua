@@ -87,6 +87,12 @@ local function creatureSayCallback(npc, creature, type, message)
 
 	local arenaId = player:getStorageValue(arenaStorage.Arena)
 	if MsgContains(message, "fight") or MsgContains(message, "pit") or MsgContains(message, "challenge") or MsgContains(message, "arena") then
+		if player:getStorageValue(Storage.Quest.U8_0.BarbarianTest.Questline) < 8 then
+			npcHandler:say("You need to complete the Barbarian Test before you can challenge the arena.", npc, creature)
+			npcHandler:setTopic(playerId, 0)
+			return true
+		end
+
 		if player:getStorageValue(arenaStorage.Pit) == 1 then
 			npcHandler:say("You already paid the fee, go and fight!", npc, creature)
 			return true
@@ -106,6 +112,12 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 	elseif npcHandler:getTopic(playerId) == 1 then
 		if MsgContains(message, "yes") then
+			if player:getStorageValue(Storage.Quest.U8_0.BarbarianTest.Questline) < 8 then
+				npcHandler:say("You need to complete the Barbarian Test before you can challenge the arena.", npc, creature)
+				npcHandler:setTopic(playerId, 0)
+				return true
+			end
+
 			if not arenas[arenaId] then
 				npcHandler:setTopic(playerId, 0)
 				return true

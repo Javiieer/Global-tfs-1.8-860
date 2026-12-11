@@ -1294,6 +1294,12 @@ De 393 filas fuente: 225 revisiones estáticas, 65 parciales, 100 sin misión 8.
 - **Not complete:** all 10 pit transitions, per-player kill progression, timeout/death recovery, arena reset, trophy spawning/reward gating, and Astra runtime remain open. The item transformations from Alkuriuis cannot be copied by numeric ID until reconciled to Mateuz's item catalog.
 - Validation level: static diff only; Astra not run, no server build.
 
+### Halvar follow-up: Barbarian Test prerequisite (8.60 static correction)
+
+The 8.60 Barbarian Arena guide lists completion of the Barbarian Test as a prerequisite. Halvar now checks Mateuz's `Storage.Quest.U8_0.BarbarianTest.Questline >= 8` before opening the challenge and again before charging the fee; players can still ask about rules without the test. This blocks both initial negotiation and payment for characters who have not completed the three test missions. The Alkuriuis Halvar script did not enforce this requirement, so the guard follows the historical guide rather than copying that omission.
+
+**State:** prerequisite gate adapted statically; no Astra run or build. The arena itself remains incomplete as listed above. Reference: [Barbarian Arena Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Barbarian_Arena_Quest); Mateuz test closure: `data/npc/crystalserver/quests/sven.lua` writes Questline 8.
+
 
 ### Eclesius / Irmana: Hat for the Sane (8.50) — first mission adapted (2026-12-05)
 
