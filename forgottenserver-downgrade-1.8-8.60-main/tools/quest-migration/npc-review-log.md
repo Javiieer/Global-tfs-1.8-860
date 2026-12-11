@@ -2255,6 +2255,14 @@ Cotejé `npc/scripts/Xorlosh.lua` del snapshot Alkurius con el NPC de Mateuz y l
 Las pistas `tunnel` y `book` de Mateuz solo responden con RoyalRescue=1. El snapshot original ofrece el libro durante ese mismo estado y dirige al jugador a la biblioteca; la respuesta `book` adicional de Mateuz es un alias sin cambio de progreso. En esta revisión no encontré una divergencia que justifique cambiar el script. La guía y las menciones del log no bastan para certificar el elevador: faltan verificar visualmente el dispositivo en el OTBM de QA, sus transiciones, el consumo de 3 ruedas, el bloqueo/reintento, el quest log, y la ida y salida de la mina en Astra.
 
 **Estado:** reconciliación NPC estática; sin cambio de código. El NPC sigue parcial hasta resolver el mapa y ejecutar las pruebas en la instancia Mateuz. Fuente: [Hidden City of Beregar Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Hidden_City_of_Beregar_Quest).
+
+### Eclesius Mission 3: variantes de respuestas confirmadas como hueco (8.60)
+
+Revisé el transcript histórico estable de TibiaWiki de *The Scatterbrained Sorcerer Quest*. Confirma que el resultado compartido depende del personaje; muestra un diálogo completo para “blue eyes” y enumera “portion of tolerance”, “lonely” y “they like chocolate” como otras respuestas posibles. Mateuz solo implementa tres pares completos: ojos azules, chocolate y amarillo. El texto fuente no identifica qué respuestas exactas de Amarie y Grodrik producen “portion of tolerance” o “lonely”, así que no agregué aliases ni respuestas fabricadas. “They like chocolate” ya es aceptado por Eclesius.
+
+**Estado:** código sin cambio; evidencia estática confirma que el pool actual es parcial. Para adaptar las otras dos variantes hace falta un transcript con ambas respuestas a las ocho preguntas o evidencia de diálogo equivalente. Mission 3, su recompensa, retorno del encuentro, selectores del mapa y Astra siguen pendientes; ninguna prueba runtime se infiere de esta revisión.
+
+Fuente: [transcript histórico estable de The Scatterbrained Sorcerer Quest](https://www.tibiawiki.com.br/index.php?stableid=393514&title=The_Scatterbrained_Sorcerer_Quest), especialmente el transcript de preguntas y la nota de variantes.
 ### Santa Claus: calendario, reclamo seguro y premio Lightbearer (adaptación estática)
 
 La guía snapshot 8.60 limita la visita del 12 al 31 de diciembre, permite un presente regular por jugador durante el evento y documenta por separado el Blazebringer para quien completó Lightbearer y encendió los diez basins. La contraparte Mateuz no comprobaba calendario, usaba un storage permanente (`840293 = 1`), daba el item antes de guardar el estado y podía marcar el reclamo aunque el contenedor no cupiera. También podía ejecutar `math.random(0)` cuando el roll 91–100 no elegía ningún tier.
