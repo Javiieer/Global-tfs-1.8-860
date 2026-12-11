@@ -1484,7 +1484,7 @@ En la etapa final (Questline 35), el NPC responde al saludo solo si el jugador l
 
 Se cotejó la cadena de cuatro entregas con la referencia 8.60 (Update 8.20) y el source Alkuriuis. Mateuz conserva el orden y el consumo de cinco unidades por etapa; se añadieron los cuatro mensajes que faltaban cuando el jugador no trae la cantidad requerida. Esas ramas no consumen objetos ni alteran `FishForASerpent`. Los IDs Mateuz se comprobaron por nombre en `items.xml`: Fish 3578, Northern Pike 3580, Green Perch 7159 y Rainbow Trout 7158. El quiz de instrucciones marinas ya tenía su corrección estática registrada.
 
-**Estado:** hand-ins del NPC revisados estáticamente; quest completa no verificada. Persisten acciones de mapa, avance a `QuestLine=2`, destino exacto, cuevas y retorno; no se probó en Astra. Ver `captain-haba-review.md`.
+**Ampliación de auditoría del mapa QA:** OTBM SHA-256 `FF8A454A8228800C69440ECA08805149844ACC306CE7AA219D5AA13BC36DAD89` contiene crane 3496 `(31942,31041,6)`, ship's telescope 938 `(31942,31045,2)` y ambos tiles candidatos de llegada. El spawn XML del mapa solo declara a Captain Haba en Svargrond `(32353,31124,6)`; no declara una segunda instancia open-sea. Tampoco hay AID/UID de quest en el área del barco. Este es un hueco de configuración por resolver, no prueba de una pared ni de error de navegabilidad. Las acciones del crane/telescope, descubrimiento, QuestLine=2, caves y retorno siguen sin migrarse ni validarse en Astra. Detalle: [`Captain Haba`](captain-haba-review.md).
 
 
 ### To Appease the Mighty: orden libre y atajo de paz en Umar
