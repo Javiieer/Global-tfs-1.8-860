@@ -25,9 +25,15 @@ La guía de [Short Sword Quest del snapshot 8.60](https://tibia-wiki.com/8.60/en
 |---|---|---|---|
 | Chrak (`npc/scripts/Chrak.lua`) | `npc/crystalserver/quests/chrak.lua` | XML fuente registra `Chrak`; el handler Mateuz también declara `Chrak`. El flujo existente incluye autorización de batalla en pareja y reporte tras vencer para avanzar a la misión final. La guía 8.60 lista The New Frontier como Update 8.54 y describe 10 misiones, la batalla y el reporte a Chrak antes de New Horizons. Se conserva el flujo Mateuz en vez de copiar el handler fuente que termina una etapa antes. | Confirmar con Astra los storages reales que deja el arena/boss y el handoff Chrak → Ongulf. |
 | Siflind (`npc/scripts/Silfind.lua`) | `npc/crystalserver/shops/mixed/siflind.lua` | Alias XML resuelto; etapas de questline y entregas comparadas estáticamente con Ice Islands 8.60; pagos nativos conservan el flujo inventario+banco. | Verificar diálogo, consumos, storages y persistencia en Astra. |
-| ChrakNPC (`npc/scripts/ChrakNPC.lua`) | — | No está referenciado por ningún XML NPC fuente. El XML `ChrakNPC.xml` apunta a `Chrak.lua`, no a `ChrakNPC.lua`; es un duplicado candidato sin enlace de ejecución. | No portarlo salvo que aparezca referencia real en mapa/configuración. |
+| ChrakNPC (`npc/scripts/ChrakNPC.lua`) | — | No está referenciado por ningún XML NPC fuente. El XML `ChrakNPC.xml` apunta a `Chrak.lua`, no a `ChrakNPC.lua`; no es una misión NPC independiente. El spawn de Mateuz sí usaba el alias `ChrakNPC`, que no coincide con el tipo registrado `Chrak`; corregí el enlace versionado a `Chrak`. | Confirmar aparición y flujo de The New Frontier en Astra; no portar un segundo handler. |
 
 Fuentes históricas: [The New Frontier Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_New_Frontier_Quest), [The Ice Islands Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Ice_Islands). La lista ahora resuelve contrapartes usando el `name` del XML fuente y el `internalNpcName` del script Mateuz, además del nombre de archivo; esto recupera el alias Siflind y evita asumir que todo archivo duplicado está en uso.
+
+### Corrección del registro de spawn de Chrak
+
+La revisión del estado actual encontró que `data/world/OTMap-spawn.xml` todavía registraba `ChrakNPC`, mientras `data/npc/crystalserver/quests/chrak.lua` registra el tipo `Chrak`. El punto de spawn calculado del XML es `(33078,31022,4)`; cambié solo el nombre del NPC en ese spawn para que TFS resuelva el handler existente. No se modificó el OTBM. El Lua de Alkuriuis `ChrakNPC.lua` queda clasificado como duplicado sin XML propio y sin handler adicional que migrar.
+
+**Estado:** el enlace del XML fue corregido estáticamente. No es prueba de que el NPC aparezca en ejecución. La aparición, autorización de dos jugadores, combate y reporte de Mortal Combat siguen pendientes de Astra.
 
 
 ### Revisión de mecánica Siflind

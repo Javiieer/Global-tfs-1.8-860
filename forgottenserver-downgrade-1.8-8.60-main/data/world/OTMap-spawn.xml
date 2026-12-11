@@ -633,7 +633,7 @@
 		<monster name="Lizard High Guard" x="2" y="2" z="2" spawntime="180" />
 	</spawn>
 	<spawn centerx="33077" centery="31022" centerz="2" radius="1">
-		<npc name="ChrakNPC" x="1" y="0" z="2" spawntime="1200" direction="2" />
+		<npc name="Chrak" x="1" y="0" z="2" spawntime="1200" direction="2" />
 	</spawn>
 	<spawn centerx="33089" centery="31027" centerz="2" radius="3">
 		<monster name="Lizard Legionnaire" x="-1" y="-2" z="2" spawntime="180" />
