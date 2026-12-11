@@ -66,7 +66,6 @@ El NPC participa en Druid Outfit Quest, contenido desde 7.8 y presente en el cor
 
 **Dictamen estático:** no se detectó divergencia de mecánica entre Alkuriuis y Mateuz que requiera parche. **Pendiente Astra:** requisito denegado antes de aprender idioma, aceptación, persistencia tras relog, y addons en personajes masculino/femenino. Referencia: [A Majestic Warwolf](https://tibia.gg/en/wiki/a-majestic-warwolf) y [Druid Outfit Quest 8.60](https://tibia-wiki.com/8.60/en/quests/Druid_Outfits_Quest).
 
-
 ### A Restless Soul: The Ice Islands, Formorgar Mines
 
 El diálogo del espíritu informa sobre el culto y debe activarse cuando la Questline está en etapa 37. Source y Mateuz coinciden estáticamente: requisito 37, transición de Questline 37→38 y escrituras Mission10=2 y Mission11=1; no entrega ni consume ítems. Mateuz usa los storages bajo el namespace U8_0, coherente con The Ice Islands (Update 8.0), vigente antes del límite 8.60. No se encontró divergencia de mecánica que requiera parche.
@@ -2075,3 +2074,11 @@ La referencia con snapshot 8.60 lista que A Prisoner compra Blank Rune por 10 gp
 **Estado:** revisión estática del handler, item ID y precio; Astra aún no ejecutado. Falta validar apertura de la ventana, venta de una y varias runas, pago exacto, falta de runas, salida/cancelación, el intercambio de la llave 3666 y persistencia de sus storages.
 
 Fuente histórica: [Blank Rune, snapshot Tibia 8.60](https://tibia-wiki.com/8.60/en/Items/Blank_Rune), que lista a A Prisoner como comprador por 10 gp; [A Prisoner en TibiaDB](https://tibiadb.wiki/npc/a-prisoner), que aclara la frase de 50,000 gp y el pago real de 10 gp.
+
+### A Restless Soul: Formorgar Mines 2 → 3 (8.60)
+
+Contrasté `data/npc/crystalserver/quests/a_restless_soul.lua` con el snapshot 8.60 de The Ice Islands y el handoff precedente en `hjaern.lua`. Hjaern habilita el espíritu al llegar a Questline 37 y pone Mission10 en 1; al decir `story`, A Restless Soul cuenta la historia de Tylaf, avanza Questline a 38, pone Mission10 en 2 y abre Mission11 en 1. Es una transición solo de diálogo: no consume objetos ni concede recompensa aquí. Hjaern usa Questline 38 para ofrecer la misión siguiente (Formorgar Mines 3: The Secret). No encontré una divergencia estática que requiera cambiar Lua.
+
+**Estado:** flujo y storages cotejados estáticamente contra 8.60; no es validación Astra. Pendiente iniciar desde Questline 36/37, comprobar bloqueo antes de habilitar al fantasma, respuesta `story`, que no se repita el avance tras llegar a 38, quest log y continuación con Hjaern.
+
+Fuente: [The Ice Islands Quest, snapshot 8.60](https://tibia-wiki.com/8.60/en/quests/The_Ice_Islands), que sitúa el contacto con A Restless Soul en Formorgar Mines 2 y reporta que su historia inicia Formorgar Mines 3.
