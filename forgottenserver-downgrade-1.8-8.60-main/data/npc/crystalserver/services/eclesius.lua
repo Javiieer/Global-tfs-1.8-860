@@ -150,7 +150,7 @@ local function creatureSayCallback(npc, creature, type, message)
 		end
 		npcHandler:setTopic(playerId, 0)
 	elseif npcHandler:getTopic(playerId) == 8 then
-		if MsgContains(message, "no") then
+		if MsgContains(message, "yes") or MsgContains(message, "no") then
 			if stage ~= 10 or player:getStorageValue(amarieMissionStorage) ~= 12 or player:getStorageValue(grodrikMissionStorage) ~= 19 then
 				npcHandler:say("I still need the personal items from both participants.", npc, creature)
 				return true
@@ -171,9 +171,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:setStorageValue(hatMissionStorage, 11)
 			player:setStorageValue(amarieMissionStorage, 13)
 			player:setStorageValue(grodrikMissionStorage, 20)
-			npcHandler:say("I agree. We need to learn more about them first. Find the questionnaire in my library and ask them the same questions.", npc, creature)
-		elseif MsgContains(message, "yes") then
-			npcHandler:say("They seem very different to me. Let's compare their answers before deciding.", npc, creature)
+			npcHandler:say("Either way, we need to learn more before deciding. Find the questionnaire in my library and ask them the same questions.", npc, creature)
 		else
 			npcHandler:say("Do you think they could get along?", npc, creature)
 		end
