@@ -2054,3 +2054,13 @@ Añadí un handler por UID específico, sin editar el OTBM: solo durante `AVINMi
 **Estado:** implementación estática con candidato de mapa localizado; no ejecuté Nexa ni Astra para confirmar visualmente el cajón o probar entrega/capacidad/repetición. AVIN sigue parcial.
 
 Fuente: [Secret Service Quest 8.60, AVIN Mission 2](https://tibia-wiki.com/8.60/en/quests/Secret_Service_Quest).
+
+### AVIN Mission 05: Family Signet Ring
+
+La guía snapshot 8.60 describe el recorrido por las catacumbas de Isle of the Kings y el anillo como objeto que se recoge en la caja del cuarto profundo. En la instancia QA, el OTBM `OTMap-ClientID.otbm` mantiene SHA256 `FF8A454A8228800C69440ECA08805149844ACC306CE7AA219D5AA13BC36DAD89`, igual al caché. El TSV de disparadores/caché ubica una caja ID `2473`, UID `39109`, AID `2000` en `(32180,31930,11)`; es el único nodo con ese UID. `items.xml` identifica el reward original como Family Signet Ring ID `406`, y Uncle lo consume para AVIN Mission 05.
+
+Añadí un handler específico del UID `39109`: concede el anillo solo con `AVINMission05 = 1`, evita duplicados y no consume/avanza nada si no cabe. No edité el OTBM ni vinculé el handler globalmente a cajas.
+
+**Estado:** adaptación estática con candidato de mapa localizado; falta confirmar visualmente en Nexa que esta caja corresponde al cofre descrito, además de probar puerta/ruta, obtención, entrega a Uncle, capacidad y repetición en Astra. AVIN sigue parcial.
+
+Fuente histórica: [Secret Service Quest 8.60, AVIN Mission 5](https://tibia-wiki.com/8.60/en/quests/Secret_Service_Quest).
