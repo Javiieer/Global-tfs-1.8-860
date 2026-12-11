@@ -2185,3 +2185,9 @@ After Eclesius advances the mission to stage 11, Amarie and Grodrik now accept a
 On a correct answer Eclesius offers two Love Potions (Mateuz item 9173). He records stage 13 only after both doses fit; a failed second insertion removes the first new dose and leaves the prior stage retryable. Amarie consumes one only after the milkbug-milk dialogue; Grodrik consumes one only in the beer dialogue. Their per-NPC stage markers stop repeated use on an already completed participant. Mission 3 still lacks the post-potion report, void entry/return, three-lever outcome, 750 gp / 2,500 XP reward and verified map selectors. The parchment selector remains absent from the current OTBM evidence. No Astra/build was run; all results are static.
 
 References: [Tibia-Wiki 8.60 quest guide](https://tibia-wiki.com/8.60/en/quests/The_Scatterbrained_Sorcerer_Quest), [historical questionnaire and transcript variants](https://www.tibiawiki.com.br/The_Scatterbrained_Sorcerer_Quest).
+
+### Eclesius Mission 3: bounded scene scan (static map evidence)
+
+Revalidated the installed QA config: `mapName = "OTMap-ClientID"`, active OTBM SHA-256 `FF8A454A8228800C69440ECA08805149844ACC306CE7AA219D5AA13BC36DAD89`. Read-only scan with `tester_bot.otbm.map_tags` over `x=32278..32308, y=32275..32310, z=7..12` visited 3,605 item nodes. No ordinary lever items `2772/2773` or portal nodes with an endpoint in the bounds were found. One tagged item was present: ID `6258` at `(32288,32292,7)`, AID `1000`, UID `0`.
+
+This does not establish that the scene is absent outside those bounds; no map changes were made. The three-lever scene, participant return report, final exit/reward and Astra remain pending. Historical order is left, right, middle; final reward is 750 gp and 2,500 XP. Detail: [`eclesius-hat-mission-review.md`](eclesius-hat-mission-review.md). Reference: [The Scatterbrained Sorcerer Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Scatterbrained_Sorcerer_Quest).
