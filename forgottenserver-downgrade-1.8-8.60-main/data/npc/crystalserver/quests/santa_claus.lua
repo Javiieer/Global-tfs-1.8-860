@@ -25,6 +25,9 @@ npcConfig.flags = {
 local keywordHandler = KeywordHandler:new()
 local npcHandler = NpcHandler:new(keywordHandler)
 
+local presentStorage = 840293
+local blazebringerMountId = 9
+
 local talkState = {}
 npcType.onAppear = function(npc, creature)
 	npcHandler:onAppear(npc, creature)
@@ -93,34 +96,115 @@ local function getReward()
 		rewardTable = veryRareItems
 	end
 
+	-- The historical probabilities for these tiers are not documented in the
+	-- 8.60 guide. Keep the current tier thresholds unchanged until verified, but
+	-- avoid an empty-table error for rolls that match no branch.
+	if #rewardTable == 0 then
+		rewardTable = normalItems
+	end
+
 	local rewardItem = rewardTable[math.random(#rewardTable)]
 	return rewardItem
 end
 
+local function isChristmasPeriod()
+	local monthDay = tonumber(os.date("%m%d"))
+	return monthDay >= 1212 and monthDay <= 1231
+end
+
+local function getPresentClaimYear(player)
+	local value = player:getStorageValue(presentStorage)
+	if value <= 0 then
+		return nil
+	end
+
+	-- The previous Mateuz handler stored 1 permanently. Treat that legacy flag
+	-- as a claim for this event year, then migrate to an explicit year on success.
+	if value == 1 then
+		return tonumber(os.date("%Y"))
+	end
+
+	-- Alkurius variants stored os.time() + one day as a cooldown. Normalize it
+	-- back to the year in which that claim was made.
+	if value > 1000000000 then
+		return tonumber(os.date("%Y", value - 86400))
+	end
+
+	return value
+end
+
 local function creatureSayCallback(npc, creature, type, message)
 	local talkUser = NPCHANDLER_CONVBEHAVIOR == CONVERSATION_DEFAULT and 0 or creature
+	local player = Player(creature)
+	if not player then
+		return true
+	end
+
+	if MsgContains(message, "very special present") or MsgContains(message, "blazebringer") then
+		if not isChristmasPeriod() then
+			npcHandler:say("Come back between December 12 and December 31.", npc, creature)
+			return false
+		end
+
+		if not player:hasAchievement("True Lightbearer") then
+			npcHandler:say("You have not lit all ten Lightbringer's Basins.", npc, creature)
+			return false
+		end
+
+		if player:hasMount(blazebringerMountId) then
+			npcHandler:say("You already received this special present.", npc, creature)
+			return false
+		end
+
+		if player:addMount(blazebringerMountId) then
+			npcHandler:say("Here is your very special present: the Blazebringer!", npc, creature)
+		else
+			npcHandler:say("I cannot give you this present right now. Please try again later.", npc, creature)
+		end
+		return false
+	end
 
 	if MsgContains(message, "present") then
-		local player = Player(creature)
-		if player:getStorageValue(840293) == 1 then
-			npcHandler:say("You can't get other present.", npc, creature)
+		if not isChristmasPeriod() then
+			npcHandler:say("Come back between December 12 and December 31.", npc, creature)
+			return false
+		end
+
+		local currentYear = tonumber(os.date("%Y"))
+		if getPresentClaimYear(player) == currentYear then
+			npcHandler:say("You already got your present! Don't be greedy!", npc, creature)
 			return false
 		end
 
 		local reward = getReward()
-		local cont = Container(Player(creature):addItem(6510):getUniqueId())
-		local count = 1
-
-		for i = 1, #reward do
-			if reward[i] == 2992 or reward[i] == 3599 then
-				count = 10
+		local present = Game.createItem(6510, 1)
+		local container = present and Container(present:getUniqueId())
+		if not container then
+			if present then
+				present:remove()
 			end
-
-			cont:addItem(reward[i], count)
+			npcHandler:say("I cannot prepare your present right now. Please try again.", npc, creature)
+			return false
 		end
 
-		player:setStorageValue(840293, 1)
-		npcHandler:say("Merry Christmas!", npc, creature)
+		for i = 1, #reward do
+			local itemId = reward[i]
+			local count = (itemId == 2992 or itemId == 3599) and 10 or 1
+			if not container:addItem(itemId, count) then
+				present:remove()
+				npcHandler:say("I cannot prepare your present right now. Please try again.", npc, creature)
+				return false
+			end
+		end
+
+		if player:addItemEx(present, false) ~= RETURNVALUE_NOERROR then
+			present:remove()
+			npcHandler:say("Please make room in your inventory and ask me again.", npc, creature)
+			return false
+		end
+
+		player:setStorageValue(presentStorage, currentYear)
+		npcHandler:say("Here is your present! Enjoy!", npc, creature)
 	end
 
 	return true
