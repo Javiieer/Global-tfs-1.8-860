@@ -87,14 +87,32 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("Oh my, oh my. I'm so excited! So let's seal this deal as fast as possible so I can visit my very own dwarven bridge. Are you ready for the transaction?", npc, creature)
 			npcHandler:setTopic(playerId, 4)
 		elseif npcHandler:getTopic(playerId) == 4 then
-			local player = Player(creature)
+			if player:getItemCount(7866) < 1 then
+				npcHandler:say("I need the forged deed before we can seal this transaction.", npc, creature)
+				npcHandler:setTopic(playerId, 0)
+				return true
+			end
+
+			local painting = Game.createItem(7871, 1)
+			if not painting or player:addItemEx(painting, false) ~= RETURNVALUE_NOERROR then
+				if painting then
+					painting:remove()
+				end
+				npcHandler:say("Make room for the painting, then we can complete the transaction.", npc, creature)
+				npcHandler:setTopic(playerId, 0)
+				return true
+			end
+
 			if player:removeItem(7866, 1) then
-				player:addItem(7871, 1)
 				player:setStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Mission04, 7)
 				npcHandler:say({
 					"Excellent! Here is the painting you requested. It's quite precious to my father, but imagine his joy when I tell him about my clever deal! ...",
 					"Now leave me alone please. I have to prepare for my departure. Now my family will not call me a squandering fool anymore!",
 				}, npc, creature)
+				npcHandler:setTopic(playerId, 0)
+			else
+				painting:remove()
+				npcHandler:say("I cannot find the forged deed anymore. The transaction is still open; show it to me again.", npc, creature)
 				npcHandler:setTopic(playerId, 0)
 			end
 		end

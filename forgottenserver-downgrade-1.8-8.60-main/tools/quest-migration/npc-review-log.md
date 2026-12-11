@@ -753,6 +753,12 @@ Se quitó el alias `join`: en la guía y el source clásico la admisión se inic
 
 **Estado:** cotejo estático/adaptación del handoff de Dorian. Astra pendiente; la cadena completa, sus NPCs de apoyo, mapa, consumos y recompensa de puerta aún requieren recorrido normal antes de declarar la quest completa.
 
+### Nurik: canje de Mission 04 seguro ante capacidad insuficiente
+
+La guía 8.60 confirma que el Nurik del depot de Venore recibe el Deed of Ownership disfrazado de embajador enano y entrega The Famous Mina Losa Painting. El handler Mateuz consumía el documento antes de `addItem(7871)`, cuyo resultado no se comprobaba. Ahora verifica el documento, crea y entrega la pintura con `addItemEx` antes de consumir el deed; si no cabe, elimina el objeto temporal, informa cómo reintentar y mantiene el documento y la etapa. Si la retirada del documento falla tras la entrega, elimina exactamente el objeto de pintura recién creado y no avanza el storage.
+
+**Estado:** corrección estática del handoff; Astra pendiente para revisar apariencia lookType 66, secuencia de cuatro confirmaciones, capacidad llena, entrega/reintento, etapa 7 y reporte posterior a Dorian.
+
 Referencia: [The Thieves Guild Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Thieves_Guild_Quest).
 
 
