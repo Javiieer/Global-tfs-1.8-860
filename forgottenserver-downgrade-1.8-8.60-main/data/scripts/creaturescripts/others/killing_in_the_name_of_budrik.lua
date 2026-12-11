@@ -7,6 +7,21 @@ local minotaurKills = {
 	["minotaur mage"] = Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.MinotaurMageCount,
 }
 
+-- Raymond Striker's classic 3,000-pirate task (8.5, retained in 8.60).
+local pirateKills = {
+	["pirate marauder"] = Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.PirateMarauderCount,
+	["pirate cutthroat"] = Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.PirateCutthroadCount,
+	["pirate buccaneer"] = Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.PirateBuccaneerCount,
+	["pirate corsair"] = Storage.Quest.U8_5.KillingInTheNameOf.AltKillCount.PirateCorsairCount,
+}
+
+local pirateBosses = {
+	["brutus bloodbeard"] = true,
+	["deadeye devious"] = true,
+	["lethal lissy"] = true,
+	["ron the ripper"] = true,
+}
+
 local function getPlayerFromAttacker(attacker)
 	if not attacker then
 		return nil
@@ -50,7 +65,10 @@ function killCounter.onDeath(creature, corpse, killer, mostDamageKiller)
 	local altCounter = minotaurKills[name]
 	local isMinotaur = altCounter ~= nil
 	local isHornedFox = name == "the horned fox"
-	if not isMinotaur and not isHornedFox then
+	local pirateCounter = pirateKills[name]
+	local isPirate = pirateCounter ~= nil
+	local isPirateBoss = pirateBosses[name] == true
+	if not isMinotaur and not isHornedFox and not isPirate and not isPirateBoss then
 		return true
 	end
 
@@ -63,6 +81,18 @@ function killCounter.onDeath(creature, corpse, killer, mostDamageKiller)
 			local altCount = math.max(0, player:getStorageValue(altCounter)) + 1
 			player:setStorageValue(totalKey, total)
 			player:setStorageValue(altCounter, altCount)
+		elseif isPirate
+			and player:getStorageValue(PlayerStorageKeys.killingInTheNameOfJoin) == 1
+			and player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.PirateTask) == 0 then
+			local totalKey = Storage.Quest.U8_5.KillingInTheNameOf.MonsterKillCount.PirateCount
+			local total = math.min(3000, math.max(0, player:getStorageValue(totalKey)) + 1)
+			player:setStorageValue(totalKey, total)
+			player:setStorageValue(pirateCounter, math.max(0, player:getStorageValue(pirateCounter)) + 1)
+			player:sendTextMessage(MESSAGE_STATUS_CONSOLE_BLUE, "You kill: " .. total .. "/3000 pirates.")
+		elseif isPirateBoss
+			and player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.PirateTask) == 1
+			and player:getStorageValue(PlayerStorageKeys.raymondPirateTaskRepeatCount) <= 3 then
+			player:setStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.PirateTask, 2)
 		elseif isHornedFox
 			and player:getStorageValue(PlayerStorageKeys.killingInTheNameOfJoin) == 1
 			and player:getStorageValue(Storage.Quest.U8_5.KillingInTheNameOf.BudrikMinos) == 1

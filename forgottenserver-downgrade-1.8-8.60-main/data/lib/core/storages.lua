@@ -34,6 +34,8 @@ PlayerStorageKeys = {
     isleOfEvilWorms = 100160,
     -- The Shattered Isles (7.8): Chondur's five separate pirate voodoo doll hand-ins.
     chondurPirateVoodooDolls = 100163,
+    -- Raymond Striker's repeat count for the classic pirate task.
+    raymondPirateTaskRepeatCount = 100164,
     -- To Appease the Mighty (8.1): remember which treaty fortresses were visited.
     toAppeaseUmarVisited = 100161,
     toAppeaseUbaidVisited = 100162,
