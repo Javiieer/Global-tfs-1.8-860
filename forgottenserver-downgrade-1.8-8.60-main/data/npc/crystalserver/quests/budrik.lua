@@ -65,9 +65,17 @@ local function creatureSayCallback(npc, creature, type, message)
 			}, npc, creature)
 			npcHandler:setTopic(playerId, 1)
 		elseif player:getStorageValue(Storage.Quest.U8_1.ToOutfoxAFoxQuest.Questline) == 1 then
-			if player:removeItem(139, 1) then
+			if player:getItemCount(139) > 0 then
+				local spareHelmet = Game.createItem(875, 1)
+				if not spareHelmet or player:addItemEx(spareHelmet, false) ~= RETURNVALUE_NOERROR then
+					if spareHelmet then
+						spareHelmet:remove()
+					end
+					npcHandler:say("Make some room for my spare mining helmet and come back to me.", npc, creature)
+					return true
+				end
+				player:removeItem(139, 1)
 				player:setStorageValue(Storage.Quest.U8_1.ToOutfoxAFoxQuest.Questline, 2)
-				player:addItem(875, 1)
 				npcHandler:say("As I was just saying to the others, 'this brave fellow will bring me my mining helmet back' and here you are with it!! Here take my spare helmet, I don't need it anymore!", npc, creature)
 			else
 				npcHandler:say("We presume the hideout of The Horned Fox is somewhere in the south-west near the coast, good luck finding my mining helmet!", npc, creature)

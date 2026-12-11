@@ -1645,6 +1645,12 @@ La revisión del handler mostró que Budrik reiniciaba `MinotaurCount` y esperab
 
 **Estado:** la pieza faltante del contador ahora está implementada estáticamente; no ejecuté Astra. El mapa todavía requiere comprobar que el acceso/raid de Horned Fox y el marcador que Budrik promete estén correctamente configurados. Tampoco se certifica la funcionalidad global de Killing in the Name Of: este evento cubre solo la misión Minotaur de Budrik y no toca las otras tablas/tareas ni Paw & Fur posterior a 8.60.
 
+### Budrik: handoff del Mining Helmet sin pérdida por capacidad
+
+El reporte de To Outfox a Fox comprobaba que el personaje tuviera el Mining Helmet (Mateuz 139), lo consumía y luego intentaba añadir el repuesto (875) sin revisar el resultado. Cambié el orden para crear y entregar primero el repuesto con `Game.createItem`/`player:addItemEx`; si no cabe, elimina el objeto temporal, conserva el casco requerido, no avanza `Questline` y permite reintentar. Tras una entrega exitosa consume el casco requerido, avanza 1→2 y responde el diálogo. Ambos IDs corresponden a Mining Helmet en el catálogo `data/items/items.xml`.
+
+**Estado:** corrección estática del intercambio; no se ejecutó Astra. Falta comprobar el handoff con y sin Mining Helmet, capacidad/espacio insuficiente, persistencia del estado y el mapa del escondite/marcador del Horned Fox. No se presenta la misión como funcionalmente concluida.
+
 ### A Dead Bureaucrat: cerrar el bypass y limitar las vocaciones al corte 8.60
 
 Al reabrir los cuatro handlers para cotejar la secuencia encontré que aún conservaban una rama residual `bribe` que cobraba 10,000 gp y escribía directamente `ThronePumin=9`. El tracker anterior afirmaba que ya se había eliminado, pero el código contradecía esa nota. Quité la ruta de soborno de Bureaucrats 1–4 y su salto directo al estado final; se conserva la escritura legítima 8→9 después del último formulario. El acceso vuelve a depender de la cadena compartida: 356 → 287 → 411 → 145 → 356 → permiso. También retiré la respuesta de Monk del formulario 4. Monk es posterior al corte (Update 15.00, 2025), y los dos handlers que interpolan la respuesta ahora rechazan de forma controlada cualquier vocación sin entrada clásica en su tabla, sin generar texto `nil` ni avanzar storage.
