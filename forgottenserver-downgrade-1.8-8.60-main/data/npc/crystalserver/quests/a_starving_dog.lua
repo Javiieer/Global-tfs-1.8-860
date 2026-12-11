@@ -53,21 +53,35 @@ local function creatureSayCallback(npc, creature, type, message)
 		return false
 	end
 
-	if MsgContains(message, "meat") then
+	if MsgContains(message, "meat") and npcHandler:getTopic(playerId) == 1 then
+		if player:getStorageValue(Storage.Quest.U8_0.TheIceIslands.Questline) ~= 1 or player:getStorageValue(Storage.Quest.U8_0.TheIceIslands.Mission01) ~= 1 then
+			npcHandler:setTopic(playerId, 0)
+			return true
+		end
+
 		if player:removeItem(3577, 1) then
 			npcHandler:say("<munch>", npc, creature)
-			if player:getStorageValue(Storage.Quest.U8_0.TheIceIslands.Mission01) == 1 then
-				player:setStorageValue(Storage.Quest.U8_0.TheIceIslands.Questline, 2)
-				player:setStorageValue(Storage.Quest.U8_0.TheIceIslands.Mission01, 2) -- Questlog The Ice Islands Quest, Befriending the Musher
-			end
+			player:setStorageValue(Storage.Quest.U8_0.TheIceIslands.Questline, 2)
+			player:setStorageValue(Storage.Quest.U8_0.TheIceIslands.Mission01, 2) -- Questlog The Ice Islands Quest, Befriending the Musher
+			npcHandler:setTopic(playerId, 0)
 			npcHandler:removeInteraction(npc, creature)
+		else
+			npcHandler:say("I smell no meat. Come back when you have some.", npc, creature)
 		end
 	end
 	return true
 end
 
 npcHandler:setMessage(MESSAGE_WALKAWAY, "")
-keywordHandler:addGreetKeyword({ "sniffler" }, { npcHandler = npcHandler, text = "<sniff>" })
+keywordHandler:addGreetKeyword({ "sniffler" }, function(npc, player)
+	if player:getStorageValue(Storage.Quest.U8_0.TheIceIslands.Questline) ~= 1 or player:getStorageValue(Storage.Quest.U8_0.TheIceIslands.Mission01) ~= 1 then
+		return false
+	end
+
+	npcHandler:setTopic(player, 1)
+	npcHandler:say("<sniff>", npc, player)
+	return true
+end, { npcHandler = npcHandler })
 npcHandler:setCallback(CALLBACK_MESSAGE_DEFAULT, creatureSayCallback)
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
