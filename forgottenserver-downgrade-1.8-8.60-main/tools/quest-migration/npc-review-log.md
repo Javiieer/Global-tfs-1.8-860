@@ -2045,6 +2045,8 @@ Añadí dos storages dedicadas: los dos Bandits creados por Gamel reciben el GUI
 
 Fuente histórica: [Secret Service Quest, captura 8.60, AVIN Mission 1](https://tibia-wiki.com/8.60/en/quests/Secret_Service_Quest), que indica matar los dos Bandits antes de hablar de nuevo con Gamel y entregar la carta.
 
+**Seguimiento estático:** añadí recuperación de la emboscada incompleta. Cuando un jugador con Mission 01 activa vuelve a saludar a Gamel, el NPC suma las muertes persistidas y los Bandits aún vivos del mismo propietario dentro del área del NPC, e invoca solo los que falten hasta el total de dos. Así una sesión interrumpida puede retomarse sin contar monstruos ajenos ni repetir los que siguen vivos. El caso de reinicio y la distancia de búsqueda aún requieren Astra.
+
 ### AVIN Mission 02: File AH-X17L89
 
 El OTBM `OTMap-ClientID.otbm` de la instancia `C:\ASTRA Global 860\forgottenserver-downgrade-1.8-8.60-main` conserva el hash `FF8A454A8228800C69440ECA08805149844ACC306CE7AA219D5AA13BC36DAD89`, igual al caché utilizado para el TSV. Ese caché contiene el cajón ID `2433`, UID `12575`, AID `2000` en `(32311,32177,5)`, en la zona del castillo de Thais. En Mateuz, `items.xml` identifica el item `403` como `File AH-X17L89`, y Uncle lo consume para avanzar AVIN Mission 02.

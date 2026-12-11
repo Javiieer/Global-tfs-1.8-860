@@ -59,17 +59,38 @@ end
 local function greetCallback(npc, creature)
 	local playerId = creature:getId()
 	local player = Player(creature)
-
-	if player:getStorageValue(Storage.Quest.U8_1.SecretService.AVINMission01) == 1 and player:getItemCount(402) > 0 then
-		player:setStorageValue(Storage.Quest.U8_1.SecretService.AVINMission01, 2)
-		player:setStorageValue(PlayerStorageKeys.avinGamelBanditKills, 0)
-		npcHandler:say("I don't like the way you look. Help me boys!", npc, creature)
-		for i = 1, 2 do
-			local bandit = Game.createMonster("Bandit", npc:getPosition())
-			if bandit then
-				bandit:setStorageValue(PlayerStorageKeys.avinGamelBanditOwner, player:getGuid())
+	local missionStorage = Storage.Quest.U8_1.SecretService.AVINMission01
+	local killStorage = PlayerStorageKeys.avinGamelBanditKills
+	local ownerStorage = PlayerStorageKeys.avinGamelBanditOwner
+	local function restoreMissingBandits()
+		local kills = math.min(2, math.max(0, player:getStorageValue(killStorage)))
+		local living = 0
+		for _, spectator in ipairs(Game.getSpectators(npc:getPosition(), false, false, 8, 8, 8, 8)) do
+			if spectator:isMonster()
+				and spectator:getName():lower() == "bandit"
+				and spectator:getStorageValue(ownerStorage) == player:getGuid() then
+				living = living + 1
 			end
 		end
+
+		local missing = math.max(0, 2 - kills - living)
+		for i = 1, missing do
+			local bandit = Game.createMonster("Bandit", npc:getPosition())
+			if bandit then
+				bandit:setStorageValue(ownerStorage, player:getGuid())
+			end
+		end
+		return missing
+	end
+
+	if player:getStorageValue(missionStorage) == 1 and player:getItemCount(402) > 0 then
+		player:setStorageValue(missionStorage, 2)
+		player:setStorageValue(killStorage, 0)
+		restoreMissingBandits()
+		npcHandler:say("I don't like the way you look. Help me boys!", npc, creature)
+		npcHandler:setTopic(playerId, 0)
+	elseif player:getStorageValue(missionStorage) == 2 and restoreMissingBandits() > 0 then
+		npcHandler:say("I don't like the way you look. Help me boys!", npc, creature)
 		npcHandler:setTopic(playerId, 0)
 	else
 		npcHandler:setMessage(MESSAGE_GREET, "Pssst! Be silent. Do you wish to {buy} something?")
