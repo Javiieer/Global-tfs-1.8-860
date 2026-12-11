@@ -1777,3 +1777,12 @@ Revisé las ramas compartidas con The Djinn War y What a Foolish Quest contra Al
 **Estado:** corrección y revisión estática del NPC; no probé en Astra. Pendiente validar las dos facciones, item lleno/reintento, acceso y recompensa única, además del diálogo de cookie, consumo y logro. Esto no valida los cofres, puertas ni el recorrido físico del Djinn War.
 
 Referencias: [Djinn War Efreet 8.60](https://tibia-wiki.com/8.60/en/quests/The_Djinn_War_Efreet_Faction), [Djinn War Marid 8.60](https://tibia-wiki.com/8.60/en/quests/The_Djinn_War_Marid_Faction), [What a Foolish Quest 8.60](https://tibia-wiki.com/8.60/en/quests/What_a_Foolish_Quest); scripts Alkuriuis y `items.xml` Mateuz/fuente.
+
+
+### Cranky Lizard Crone follow-up: corrigió el estado de los addons (revisión estática, 2026-12-11)
+
+Al reabrir el handler encontré que ambos callbacks de Wayfarer consultaban `Storage.WayfarerOutfit`, símbolo que no existe en el datapack Mateuz. Eso podía causar un error de comparación con `nil`; por tanto, el registro anterior que los describía como handoffs independientes no era suficiente para considerarlos correctos. Reemplacé esas lecturas por el estado persistente `Player:hasOutfit(lookType, addon)`, gateando ambos addons hasta completar The Spirit Will Get You. Verifiqué en el binding C++ Mateuz que `hasOutfit` recibe el looktype y addon y que `addOutfitAddon` está disponible. El callback consume Old Cape 11701 para addon 1 o Sedge Hat 11700 para addon 2 solo cuando el jugador aún no tiene ese addon; los nombres de ambos IDs y Faded Last Will 11544 coinciden con `data/items/items.xml`.
+
+La guía snapshot 8.60 confirma que se requieren las tres Faded Last Wills tras aceptar Wrath of the Emperor, y que completar The Spirit Will Get You habilita los dos handoffs: Old Cape para addon 1 y Sedge Hat para addon 2. Referencias: [The Spirit Will Get You 8.60](https://tibia-wiki.com/8.60/en/quests/The_Spirit_Will_Get_You_Quest), [Wayfarer Outfits 8.60](https://tibia-wiki.com/8.60/en/quests/Wayfarer_Outfits_Quest).
+
+**Estado:** corrección estática del handler, sin ejecución Astra. La misión sigue parcial: el escaneo de ambas instancias de mapa no localizó los contenedores ni las Faded Last Wills en la región revisada; faltan confirmar las tres posiciones/recompensas, revisar visualmente el área y probar el diálogo, los gates, consumos, almacenamiento, recompensa, addon, repetición y ruta con personaje normal. No se editaron mapa ni servidor en ejecución.

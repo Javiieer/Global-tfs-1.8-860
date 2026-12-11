@@ -121,54 +121,46 @@ missionNode:addChildKeyword({ "yes" }, acceptSpiritMission, {})
 missionNode:addChildKeyword({ "no" }, declineSpiritMission, {})
 
 --WAYFARER START --
-function WayfarerFirst(npc, creature, message, keywords, parameters, node)
+local function wayfarerAddon(npc, creature, itemId, addon)
 	local player = Player(creature)
 	if not player then
-		return
+		return true
 	end
 
-	if player:isPremium() then
-		if player:getStorageValue(Storage.WayfarerOutfit) < 1 then
-			if player:getItemCount(11701) > 0 then
-				if player:removeItem(11701, 1) then
-					npcHandler:say(newAddon, npc, creature)
-					player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
-					player:addOutfitAddon(366, 1)
-					player:addOutfitAddon(367, 1)
-					player:setStorageValue(Storage.WayfarerOutfit, 1)
-				end
-			else
-				npcHandler:say(noItems, npc, creature)
-			end
-		else
-			npcHandler:say(already, npc, creature)
-		end
+	if not player:isPremium() then
+		npcHandler:say("You need a premium account to obtain a Wayfarer addon.", npc, creature)
+		return true
 	end
+
+	if player:getStorageValue(spiritQuest.Questline) < 2 then
+		npcHandler:say("First help me fulfill my family's last wishes. Then I can grant you a Wayfarer addon.", npc, creature)
+		return true
+	end
+
+	local lookType = player:getSex() == PLAYERSEX_FEMALE and 367 or 366
+	if player:hasOutfit(lookType, addon) then
+		npcHandler:say(already, npc, creature)
+		return true
+	end
+
+	if not player:removeItem(itemId, 1) then
+		npcHandler:say(noItems, npc, creature)
+		return true
+	end
+
+	npcHandler:say(newAddon, npc, creature)
+	player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
+	player:addOutfitAddon(366, addon)
+	player:addOutfitAddon(367, addon)
+	return true
 end
 
-function WayfarerSecond(npc, creature, message, keywords, parameters, node)
-	local player = Player(creature)
-	if not player then
-		return
-	end
+local function wayfarerFirst(npc, creature, message, keywords, parameters, node)
+	return wayfarerAddon(npc, creature, 11701, 1)
+end
 
-	if player:isPremium() then
-		if player:getStorageValue(Storage.WayfarerOutfit + 1) < 1 then
-			if player:getItemCount(11700) > 0 then
-				if player:removeItem(11700, 1) then
-					npcHandler:say(newAddon, npc, creature)
-					player:getPosition():sendMagicEffect(CONST_ME_MAGIC_BLUE)
-					player:addOutfitAddon(366, 2)
-					player:addOutfitAddon(367, 2)
-					player:setStorageValue(Storage.WayfarerOutfit + 1, 1)
-				end
-			else
-				npcHandler:say(noItems, npc, creature)
-			end
-		else
-			npcHandler:say(already, npc, creature)
-		end
-	end
+local function wayfarerSecond(npc, creature, message, keywords, parameters, node)
+	return wayfarerAddon(npc, creature, 11700, 2)
 end
 
 -- WAYFARER END --
@@ -178,15 +170,15 @@ keywordHandler:addKeyword({ "storage" }, StdModule.say, { npcHandler = npcHandle
 
 keywordHandler:addKeyword({ "outfit" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Ask about {first addon} or {second addon}." })
 
-keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "llected all the required pieces, say 'yes' and voila - you got yourself an addon!" })
+keywordHandler:addKeyword({ "help" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Collect all the required pieces, say 'yes' and voila - you got yourself an addon!" })
 
-local node1 = keywordHandler:addKeyword({ "first addon" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "To achieve the first storage addon you need to give me the Old Cape. Do you have them with you?" })
-node1:addChildKeyword({ "yes" }, WayfarerFirst, {})
-node1:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Alright then. Come back when you got all neccessary items.", reset = true })
+local node1 = keywordHandler:addKeyword({ "first addon" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "To achieve the first Wayfarer addon you need to give me the Old Cape. Do you have it with you?" })
+node1:addChildKeyword({ "yes" }, wayfarerFirst, {})
+node1:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Alright then. Come back when you have all the necessary items.", reset = true })
 
-local node2 = keywordHandler:addKeyword({ "second addon" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "To achieve the second storage addon you need to give me the Sedge Hat. Do you have them with you?" })
-node2:addChildKeyword({ "yes" }, WayfarerSecond, {})
-node2:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Alright then. Come back when you got all neccessary items.", reset = true })
+local node2 = keywordHandler:addKeyword({ "second addon" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "To achieve the second Wayfarer addon you need to give me the Sedge Hat. Do you have it with you?" })
+node2:addChildKeyword({ "yes" }, wayfarerSecond, {})
+node2:addChildKeyword({ "no" }, StdModule.say, { npcHandler = npcHandler, onlyFocus = true, text = "Alright then. Come back when you have all the necessary items.", reset = true })
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table
