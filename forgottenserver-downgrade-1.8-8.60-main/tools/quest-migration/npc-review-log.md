@@ -2191,3 +2191,9 @@ References: [Tibia-Wiki 8.60 quest guide](https://tibia-wiki.com/8.60/en/quests/
 Revalidated the installed QA config: `mapName = "OTMap-ClientID"`, active OTBM SHA-256 `FF8A454A8228800C69440ECA08805149844ACC306CE7AA219D5AA13BC36DAD89`. Read-only scan with `tester_bot.otbm.map_tags` over `x=32278..32308, y=32275..32310, z=7..12` visited 3,605 item nodes. No ordinary lever items `2772/2773` or portal nodes with an endpoint in the bounds were found. One tagged item was present: ID `6258` at `(32288,32292,7)`, AID `1000`, UID `0`.
 
 This does not establish that the scene is absent outside those bounds; no map changes were made. The three-lever scene, participant return report, final exit/reward and Astra remain pending. Historical order is left, right, middle; final reward is 750 gp and 2,500 XP. Detail: [`eclesius-hat-mission-review.md`](eclesius-hat-mission-review.md). Reference: [The Scatterbrained Sorcerer Quest 8.60](https://tibia-wiki.com/8.60/en/quests/The_Scatterbrained_Sorcerer_Quest).
+
+### Curos: cooldown histórico corregido para 8.60
+
+La especificación de las cuatro tareas de Curos tomaba las 20 horas de la guía viva como si fueran originales de 8.60. Se corrigió el intervalo objetivo a **24 horas**: el parche oficial de 14 de marzo de 2013 enumera Milk Delivery, Honour the Dead, Foul Spirits y To Feed a Beast como tareas que cambiaron de 24 a 20 horas. El ancla exacta del temporizador para la mecánica 8.60 queda pendiente de una fuente contemporánea; “desde el cobro” aparece en la guía actual y se conserva como evidencia secundaria, no como hecho histórico confirmado.
+
+No se implementaron tareas ni se ejecutó Astra. La corrección evita incorporar una regla post-8.60 en el port. Referencias: [parche oficial 14 March 2013](https://www.tibia.com/news/?id=2328&subtopic=newsarchive), [An Uneasy Alliance, estado actual de la guía](https://tibia.gg/en/wiki/an-uneasy-alliance).
