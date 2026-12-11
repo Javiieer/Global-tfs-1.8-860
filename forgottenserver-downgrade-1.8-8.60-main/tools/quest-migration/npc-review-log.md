@@ -1327,6 +1327,8 @@ Referencia: [Hidden City of Beregar 8.60](https://tibia-wiki.com/8.60/en/quests/
 
 De 393 filas fuente: 225 revisiones estáticas, 65 parciales, 100 sin misión 8.60/fuera de alcance, 0 pendientes de triage, 2 migraciones integrales pendientes y 1 script fuente no registrado. Las dos migraciones integrales aún sin código completo son Svargrond Arena (Halvar) e Isle of Evil (Rapanaio). Eclesius/Irmana también necesitan la cadena Scatterbrained Sorcerer 8.60, pero están clasificadas parciales porque el source Alkuriuis solo trae un stub incompleto. La fila no registrada es ChrakNPC.lua; confirmar si el mapa lo usa antes de excluirlo. La validación Astra sigue pendiente para todos los estados estáticos/parciales.
 
+**Corrección de estado (2026-12-11):** el párrafo anterior es un snapshot del 2026-12-05 y ya no representa el avance de Halvar. Desde entonces la cadena de Barbarian Arena se adaptó estáticamente en `data/scripts/actions/quests/svargrond_arena.lua`, su NPC y ficha `halvar-arena-review.md`; queda pendiente la validación visual y de recorrido en Astra, no la portación integral del código. Rapanaio continúa parcial por los huecos de mecánica/mapa descritos en `isle-of-evil-review.md`; Eclesius también es parcial, con las tareas diarias y Missions 3-6 aún incompletas. Para el estado por candidato, usar `initial-audit/npc-migration-status.csv`; los totales de este snapshot no son cifras actuales ni deben reutilizarse como tales.
+
 
 ### Halvar: NPC fee callback repaired; Barbarian Arena still open (2026-12-05)
 
