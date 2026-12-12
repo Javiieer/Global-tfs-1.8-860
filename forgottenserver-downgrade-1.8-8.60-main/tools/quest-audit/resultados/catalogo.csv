@@ -1,5 +1,5 @@
 ﻿quest_o_grupo,storage_solo_referencia,misiones_de_diario,regiones,posiciones_con_aid_uid,referencias,estado,tibiawiki,version_verificada
-A Father's Burden,50203,9,Farmine,0,quest/Farmine/fathers burden/corpse.lua,"Tereban: ocho entregas y progreso adaptados en Mateuz; corregida recompensa final de 8,000 gp; pendiente Astra",https://tibia-wiki.com/8.60/en/quests/A_Fathers_Burden_Quest,8.60
+A Father's Burden,50203,9,Farmine,0,quest/Farmine/fathers burden/corpse.lua,"Tereban: ocho entregas, Quest Log Mateuz y premio final corregidos; pendiente Astra",https://tibia-wiki.com/8.60/en/quests/A_Fathers_Burden_Quest,8.60
 Alawar's Vault,,,Carlin,1,quest/Carlin/Alawar's Vault/senjaCastleLever.lua,palanca de Senja y dos cofres adaptados; ruta de Folda pendiente,https://tibia-wiki.com/8.60/en/quests/Alawars_Vault_Quest,6.5
 An Uneasy Alliance Quest,45220,1,,0,,sin implementar en esta migracion,https://www.tibiawiki.com.br/wiki/Quests,pendiente
 annihilator,,,Edron,2,quest/Edron/annihilator/door.lua | quest/Edron/annihilator/lever.lua,"cuatro scouts: requisito de grupo, combate, premio único por personaje y regreso verificados en Astra",https://www.tibiawiki.com.br/wiki/The_Annihilator_Quest,8.60 o anterior

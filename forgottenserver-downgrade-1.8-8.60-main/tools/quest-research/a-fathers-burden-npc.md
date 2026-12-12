@@ -6,6 +6,10 @@ La lógica del NPC ya vive en Mateuz, en `data/npc/crystalserver/services/tereba
 
 Esta revisión encontró y corrigió una omisión en el pago final: el código entregaba la Old Cape y 8.000 XP, pero no los 8.000 gp del premio 8.60. Ahora añade la Old Cape (`11701`) al inventario sin permitir que caiga al suelo; si no cabe, conserva el progreso en 8/8 y permite volver a pedir la recompensa cuando haya espacio. Luego entrega los 8.000 gp con `player:addMoney(8000)` y paga 8.000 XP una sola vez. El motor deposita monedas en inventario o en el tile si no caben. El objeto queda consistente con el catálogo Mateuz 8.60: el ID de Alkurius `12657` figura como `RESERVED SPRITE` en `data/items/items.xml`, mientras `11701` es `old cape`.
 
+También se agregó la entrada de Quest Log que faltaba en `data/XML/quests.xml`: una misión general y las ocho entregas. Sus storages coinciden con los valores numéricos que genera `CrystalCompat` para `Storage.Quest.U8_6.AFathersBurden.*`; no se copiaron los IDs crudos 50203–50213 del XML de Alkurius. Al cobrar el cierre, Tereban ahora completa el storage general además del estado de NPC, por lo que la misión debe aparecer cerrada cuando las ocho entregas estén en estado 2.
+
+La guía 8.60 enumera 10 etapas jugables (aceptar, ocho materiales y reporte final), mientras el XML de referencia modela 9 filas de Quest Log: una fila general y ocho materiales. Se conserva ese esquema de nueve filas; el reporte final completa la fila general. Falta confirmarlo visualmente en Astra.
+
 ## Flujo que debe conservarse
 
 1. `hi` → `mission` → `yes` inicia el encargo de Tereban.
@@ -18,7 +22,7 @@ Esta revisión encontró y corrigió una omisión en el pago final: el código e
 - **Versión:** 8.60, explícita en la guía histórica enlazada abajo.
 - **Referencia Alkurius:** `data/npc/scripts/Tereban.lua` del RAR local. Conserva los textos y estados de las ocho entregas, pero usa el ID de objeto `12657`; ese ID no se debe copiar al catálogo Mateuz.
 - **Referencia Mateuz:** `data/npc/crystalserver/services/tereban.lua`, `data/npc/crystalserver/shops/buy/tereban_functions.lua`, `data/items/items.xml`.
-- **Adaptación estática:** corregido el premio final y el control de capacidad. El catálogo de auditoría ahora identifica la misión y enlaza su versión.
+- **Adaptación estática:** corregidos premio final y cierre del storage; añadidas nueve entradas de misión al Quest Log Mateuz con IDs de storage derivados de CrystalCompat. El catálogo de auditoría ahora identifica la misión y enlaza su versión.
 - **Astra:** no ejecutada en esta revisión. Marcar como pendiente hasta comprobar las ocho entregas, rechazo sin objeto, persistencia, recompensa completa, capacidad insuficiente y repetición después del cierre con personaje de prueba.
 - **Post-8.60:** el mismo helper contiene un diálogo separado de Threatened Dreams (U11.40). No se usa para A Father's Burden ni se incluye como contenido clásico en esta adaptación.
 

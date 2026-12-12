@@ -316,7 +316,7 @@ def audit(args):
              ("item_mateuz", "aid", "uid", "x", "y", "z", "referencia_action",
               "referencia_movement", "registros_literales_mateuz", "uid_duplicado"), records)
     status = {
-        "a fathers burden": "Tereban: ocho entregas y progreso adaptados en Mateuz; corregida recompensa final de 8,000 gp; pendiente Astra",
+        "a fathers burden": "Tereban: ocho entregas, Quest Log Mateuz y premio final corregidos; pendiente Astra",
         "annihilator": "cuatro scouts: requisito de grupo, combate, premio único por personaje y regreso verificados en Astra",
         "behemoth": "palanca, puerta nivel 80, cuatro cofres y regreso verificados en Astra",
         "alawars vault": "palanca de Senja y dos cofres adaptados; ruta de Folda pendiente",

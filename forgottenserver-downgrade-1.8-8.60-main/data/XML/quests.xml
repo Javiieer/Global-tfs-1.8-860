@@ -11,4 +11,42 @@
 			<missionstate id="5" description="Example description 2" />
 		</mission>
 	</quest>
+	<quest name="A Father's Burden" startstorageid="1352906879" startstoragevalue="1">
+		<mission name="The Birthday Presents" storageid="1352906879" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Gather the material Tereban listed. Talk to him about your mission when you have given him everything he was looking for." />
+			<missionstate id="2" description="You brought all the required materials to Tereban and guaranteed his sons a great birthday party." />
+		</mission>
+		<mission name="The Magic Bow - Sinew" storageid="678662357" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Find the wyvern Heoni in the Edron mountains and take his sinew to Tereban." />
+			<missionstate id="2" description="You delivered Heoni's sinew to Tereban." />
+		</mission>
+		<mission name="The Magic Bow - Wood" storageid="1220382958" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Find the special wood in the barbarian camps of Hrodmir and bring it to Tereban." />
+			<missionstate id="2" description="You delivered the wood to Tereban." />
+		</mission>
+		<mission name="The Magic Robe - Cloth" storageid="973427005" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Find the spectral cloth hidden deep in the crypts of the Isle of the Kings and bring it to Tereban." />
+			<missionstate id="2" description="You delivered the spectral cloth to Tereban." />
+		</mission>
+		<mission name="The Magic Robe - Silk" storageid="1211287242" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Find exquisite silk in the spider caves of southern Zao and deliver it to Tereban." />
+			<missionstate id="2" description="You brought Tereban the required silk." />
+		</mission>
+		<mission name="The Magic Rod - Crystal" storageid="1400740577" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Find a magic crystal in the tomb buried under the sand east of Ankrahmun and bring it to Tereban." />
+			<missionstate id="2" description="Tereban received the magic crystal he was looking for." />
+		</mission>
+		<mission name="The Magic Rod - Root" storageid="1209142519" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Find the mystic root under the city of Banuta and bring it to Tereban." />
+			<missionstate id="2" description="The mystic root was delivered to Tereban." />
+		</mission>
+		<mission name="The Magic Shield - Iron" storageid="1188961177" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Find old iron in the mines beneath Kazordoon and bring it to Tereban." />
+			<missionstate id="2" description="You delivered the old iron to Tereban." />
+		</mission>
+		<mission name="The Magic Shield - Scale" storageid="664951617" startvalue="1" endvalue="2">
+			<missionstate id="1" description="Find Glitterscale in the caves north of Thais and bring its flexible dragon scale to Tereban." />
+			<missionstate id="2" description="You delivered Glitterscale's scale to Tereban." />
+		</mission>
+	</quest>
 </quests>

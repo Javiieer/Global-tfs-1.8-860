@@ -144,6 +144,7 @@ function ParseTerebanSay(npc, creature, message, npcHandler)
 				end
 
 				player:addMoney(8000)
+				player:setStorageValue(Storage.Quest.U8_6.AFathersBurden.QuestLog, 2)
 				player:setStorageValue(Storage.Quest.U8_6.AFathersBurden.Status, 2)
 				player:addExperience(8000, true)
 				npcHandler:say({
