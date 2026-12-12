@@ -25,6 +25,7 @@ EXCLUDED = {
     "the order of the cobra": ("12.20", "https://www.tibiawiki.com.br/wiki/The_Order_of_the_Cobra_Quest"),
 }
 VERIFIED = {
+    "a fathers burden": ("8.60", "https://tibia-wiki.com/8.60/en/quests/A_Fathers_Burden_Quest"),
     "katana": ("5.2", "https://tibia-wiki.com/8.60/en/quests/Katana_Quest"),
     "bearroom quest lever": ("5.2", "https://tibia-wiki.com/8.60/en/quests/Bear_Room_Quest"),
     "alawars vault": ("6.5", "https://tibia-wiki.com/8.60/en/quests/Alawars_Vault_Quest"),
@@ -315,7 +316,8 @@ def audit(args):
              ("item_mateuz", "aid", "uid", "x", "y", "z", "referencia_action",
               "referencia_movement", "registros_literales_mateuz", "uid_duplicado"), records)
     status = {
-        "annihilator": "implementacion Mateuz; verificacion completa pendiente",
+        "a fathers burden": "Tereban: ocho entregas y progreso adaptados en Mateuz; corregida recompensa final de 8,000 gp; pendiente Astra",
+        "annihilator": "cuatro scouts: requisito de grupo, combate, premio único por personaje y regreso verificados en Astra",
         "behemoth": "palanca, puerta nivel 80, cuatro cofres y regreso verificados en Astra",
         "alawars vault": "palanca de Senja y dos cofres adaptados; ruta de Folda pendiente",
         "katana": "palanca y tres cobros comprobados; recorrido completo pendiente",
@@ -326,7 +328,7 @@ def audit(args):
         "doublet": "tabla de recompensa adaptada",
         "the desert dungeon": "palanca y dos cofres adaptados; prueba de cuatro jugadores pendiente",
         "the exterminator": "frasco AID 4207, diario y cuatro gemas comprobados en Astra",
-        "parchment room": "cofre y trampa adaptados; recorrido pendiente",
+        "parchment room": "cofre, premio único, llave 6010 en la bolsa y encuentro de cuatro Demons verificados en Astra; recorrido completo pendiente",
         "plate armor": "premio implementado en Mateuz; acceso y cobro pendientes",
     }
     catalog = []

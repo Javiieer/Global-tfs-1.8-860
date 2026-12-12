@@ -155,7 +155,7 @@
 2970,4502,0,32201,31571,10,,,,False
 355,131,0,32040,31636,8,,,,False
 7043,4503,0,32035,31642,8,,,,False
-2772,4210,0,32180,31633,8,quest/Carlin/Alawar's Vault/senjaCastleLever.lua,,,False
+2772,4210,0,32180,31633,8,quest/Carlin/Alawar's Vault/senjaCastleLever.lua,,data/scripts/quests/alkurius/classic_passages.lua,False
 2472,2000,9214,32030,31688,8,quest/systems/system.lua,,,False
 2970,4503,0,32030,31688,8,,,,False
 7741,4225,0,32011,31709,7,,,,False
@@ -250,17 +250,17 @@
 1632,1001,0,32677,31699,8,,,,False
 2472,2000,9903,32699,31719,2,quest/systems/system.lua,,,False
 6252,1001,0,32218,31753,7,,,,False
-775,0,50021,32171,31853,15,,quests/the queen of the banshees/theSecondSealFlame.lua,,False
-1949,50017,0,32176,31869,15,,quests/the queen of the banshees/theSecondSealPearl.lua,,False
-1949,50017,0,32177,31869,15,,quests/the queen of the banshees/theSecondSealPearl.lua,,False
-431,50016,0,32215,31838,15,,quests/the queen of the banshees/theThirdSealWarlockTile.lua,,False
-431,50016,0,32216,31838,15,,quests/the queen of the banshees/theThirdSealWarlockTile.lua,,False
+775,0,50021,32171,31853,15,,quests/the queen of the banshees/theSecondSealFlame.lua,data/scripts/quests/alkurius/banshees_plague.lua,False
+1949,50017,0,32176,31869,15,,quests/the queen of the banshees/theSecondSealPearl.lua,data/scripts/quests/alkurius/banshees_plague.lua,False
+1949,50017,0,32177,31869,15,,quests/the queen of the banshees/theSecondSealPearl.lua,data/scripts/quests/alkurius/banshees_plague.lua,False
+431,50016,0,32215,31838,15,,quests/the queen of the banshees/theThirdSealWarlockTile.lua,data/scripts/quests/alkurius/banshees_demonrage.lua,False
+431,50016,0,32216,31838,15,,quests/the queen of the banshees/theThirdSealWarlockTile.lua,data/scripts/quests/alkurius/banshees_demonrage.lua,False
 2773,0,50018,32220,31842,15,quest/Carlin/the queen of the banshees/theThirdSeal.lua,,,False
 2773,0,50015,32220,31843,15,quest/Carlin/the queen of the banshees/theThirdSeal.lua,,,False
 2773,0,50017,32220,31844,15,quest/Carlin/the queen of the banshees/theThirdSeal.lua,,,False
 2773,0,50016,32220,31845,15,quest/Carlin/the queen of the banshees/theThirdSeal.lua,,,False
 2773,0,50019,32220,31846,15,quest/Carlin/the queen of the banshees/theThirdSeal.lua,,,False
-1959,0,50020,32215,31849,15,,quests/the queen of the banshees/theThirdSealFlame.lua,,False
+1959,0,50020,32215,31849,15,,quests/the queen of the banshees/theThirdSealFlame.lua,data/scripts/quests/alkurius/banshees_demonrage.lua,False
 5102,1060,0,32223,31869,14,,,,False
 5113,50021,0,32246,31861,14,quest/Carlin/the queen of the banshees/lastDoor.lua,,,False
 5113,50021,0,32246,31862,14,quest/Carlin/the queen of the banshees/lastDoor.lua,,,False
@@ -285,10 +285,10 @@
 2472,2000,9166,32212,31896,15,quest/systems/system.lua,,,False
 2472,2000,9165,32226,31896,15,quest/systems/system.lua,,,False
 430,0,50013,32243,31892,14,,quests/the queen of the banshees/theFourthSealSacrifice.lua,,False
-1959,0,50014,32250,31892,14,,quests/the queen of the banshees/theFourthSealFlame.lua,,False
+1959,0,50014,32250,31892,14,,quests/the queen of the banshees/theFourthSealFlame.lua,data/scripts/quests/alkurius/banshees_sacrifice.lua,False
 2472,2000,9167,32212,31910,15,quest/systems/system.lua,,,False
 2472,2000,9170,32218,31912,15,quest/systems/system.lua,,,False
-1949,0,50022,32219,31913,15,,quests/the queen of the banshees/theLastFlame.lua,,False
+1949,0,50022,32219,31913,15,,quests/the queen of the banshees/theLastFlame.lua,data/scripts/quests/alkurius/banshees_final_room.lua,False
 2472,2000,9169,32220,31912,15,quest/systems/system.lua,,,False
 2472,2000,9168,32226,31910,15,quest/systems/system.lua,,,False
 2472,2000,61900,32078,31976,8,quest/systems/system.lua,,,False
@@ -332,7 +332,7 @@
 431,50014,0,32190,31940,14,,quests/the queen of the banshees/theFifthSealPath.lua,,False
 431,50014,0,32191,31940,14,,quests/the queen of the banshees/theFifthSealPath.lua,,False
 1983,2000,12576,32156,31954,13,quest/systems/system.lua,,,False
-1959,0,50012,32192,31938,14,,quests/the queen of the banshees/theFifthSealFlame.lua,,False
+1959,0,50012,32192,31938,14,,quests/the queen of the banshees/theFifthSealFlame.lua,data/scripts/quests/alkurius/banshees_true_path.lua,False
 9561,1001,0,32318,31751,5,,,,False
 5916,4202,0,32312,31754,7,,,,False
 464,12332,0,32316,31752,0,,quests/unnatural selection/Mission2AllAroundtheWorld.lua,,False
@@ -354,8 +354,8 @@
 6249,3520,0,32398,31804,8,,,,False
 622,4207,0,32306,31821,9,,,,False
 622,4207,0,32306,31822,9,,,,False
-4240,2000,51003,32262,31861,11,quest/systems/system.lua,,,False
-2772,0,50002,32266,31863,11,quest/Carlin/the queen of the banshees/theFirstSeal.lua,,,False
+4240,2000,51003,32262,31861,11,quest/systems/system.lua,,data/scripts/quests/alkurius/white_raven_monastery.lua,False
+2772,0,50002,32266,31863,11,quest/Carlin/the queen of the banshees/theFirstSeal.lua,,data/scripts/quests/alkurius/banshees_hidden.lua,False
 9355,1001,0,32336,31811,6,,,,False
 7892,12503,0,32337,31812,6,,,,False
 7891,12502,0,32337,31814,6,quest/Tibia/the thieves guild/climbingVine.lua,,,False
@@ -363,7 +363,7 @@
 1676,45252,0,32441,31855,12,,,,False
 2482,2000,45253,32445,31857,12,quest/systems/system.lua,,,False
 355,101,0,32266,31892,12,,,,False
-1959,0,50004,32278,31903,13,,quests/the queen of the banshees/theFirstSealFlame.lua,,False
+1959,0,50004,32278,31903,13,,quests/the queen of the banshees/theFirstSealFlame.lua,data/scripts/quests/alkurius/banshees_hidden.lua,False
 355,101,0,32266,31916,12,,,,False
 2772,0,49998,32313,31908,12,quest/Carlin/the queen of the banshees/theFirstSeal.lua,,,False
 3634,0,11001,32497,31887,7,quest/Kazordoon/paradox tower/key.lua,,,False
@@ -386,7 +386,7 @@
 2772,0,50007,32312,31975,13,quest/Carlin/the queen of the banshees/theSixthSeal.lua,,,False
 2772,0,50009,32314,31975,13,quest/Carlin/the queen of the banshees/theSixthSeal.lua,,,False
 2772,0,50006,32310,31976,13,quest/Carlin/the queen of the banshees/theSixthSeal.lua,,,False
-1959,0,50011,32311,31978,13,,quests/the queen of the banshees/theSixthSealFlame.lua,,False
+1959,0,50011,32311,31978,13,,quests/the queen of the banshees/theSixthSealFlame.lua,data/scripts/quests/alkurius/banshees_logic.lua,False
 2772,0,50008,32312,31976,13,quest/Carlin/the queen of the banshees/theSixthSeal.lua,,,False
 2772,0,50010,32314,31976,13,quest/Carlin/the queen of the banshees/theSixthSeal.lua,,,False
 355,109,0,32363,31967,12,,,,False
@@ -543,11 +543,12 @@
 408,5639,0,32084,32181,8,quest/Rookgaard/doubletQuest.lua,,,False
 2473,2000,2013,32092,32181,8,quest/systems/system.lua,,,False
 6249,100,0,32099,32179,6,,,,False
+2473,0,64135,32097,32187,8,,,,False
 4240,2000,64110,32176,32132,9,quest/systems/system.lua,,,False
 2969,4603,0,32176,32132,9,,,,False
 4240,2000,64112,32175,32145,11,quest/systems/system.lua,,,False
 4240,2000,64111,32174,32149,11,quest/systems/system.lua,,,False
-2773,5637,0,32182,32145,11,quest/Rookgaard/katanaQuestLever.lua,,,False
+2773,5637,0,32182,32145,11,quest/Rookgaard/katanaQuestLever.lua,,data/scripts/quests/alkurius/classic_passages.lua,False
 5107,4603,0,32179,32149,10,,,,False
 2472,2000,64128,32137,32170,4,quest/systems/system.lua,,,False
 3639,5641,0,32172,32169,7,quest/Rookgaard/bananaQuest.lua,,,False
@@ -556,8 +557,9 @@
 1629,100,0,32042,32205,6,,,,False
 6252,100,0,32015,32230,12,,,,False
 2473,2000,64120,32099,32198,9,quest/systems/system.lua,,,False
+2772,5643,0,32098,32204,8,,,,False
+2772,5643,0,32104,32204,8,,,,False
 2473,2000,64119,32102,32235,8,quest/systems/system.lua,,,False
-2472,2000,63002,32106,32243,7,quest/systems/system.lua,,,False
 2472,2000,64130,32171,32197,7,quest/systems/system.lua,,,False
 4025,2000,64122,32179,32224,9,quest/systems/system.lua,,,False
 355,106,0,32377,32029,12,,,,False
@@ -728,7 +730,7 @@
 2772,50057,0,32532,32191,10,,,,False
 2772,50057,0,32540,32191,10,,,,False
 5102,1040,0,32544,32179,14,,,,False
-2772,0,3400,32614,32173,9,quest/POH/the outlaw camp/oven.lua,,,False
+2772,0,3400,32614,32173,9,quest/POH/the outlaw camp/oven.lua,,data/scripts/quests/alkurius/outlaw_oven.lua,False
 1632,3303,0,32614,32175,9,,,,False
 2472,2000,3314,32623,32187,9,quest/systems/system.lua,,,False
 2972,3304,0,32623,32187,9,,,,False
@@ -750,8 +752,8 @@
 1648,1045,0,32602,32207,10,,,,False
 2472,2000,9134,32620,32198,10,quest/systems/system.lua,,,False
 6252,3304,0,32620,32199,10,,,,False
-2772,0,3401,32594,32212,9,quest/POH/the outlaw camp/powerswitch.lua,,,False
-2772,0,3402,32616,32222,10,quest/POH/the outlaw camp/powerburn.lua,,,False
+2772,0,3401,32594,32212,9,quest/POH/the outlaw camp/powerswitch.lua,,data/scripts/quests/alkurius/outlaw_circuit.lua,False
+2772,0,3402,32616,32222,10,quest/POH/the outlaw camp/powerburn.lua,,data/scripts/quests/alkurius/outlaw_circuit.lua,False
 1632,3302,0,32619,32240,8,,,,False
 1632,3301,0,32619,32241,8,,,,False
 3634,2001,3312,32609,32244,7,quest/systems/system2.lua,,,False
@@ -807,10 +809,6 @@
 1629,1001,0,32505,32270,8,,,,False
 2471,2000,1246,32506,32269,9,quest/systems/system.lua,,,False
 1632,1001,0,32508,32268,9,,,,False
-1672,1001,0,32475,32313,7,,,,False
-1674,62102,0,32482,32306,7,,,,False
-1674,62101,0,32486,32315,7,,,,False
-1676,62100,0,32483,32317,7,,,,False
 3656,4200,0,32344,32359,7,,,,False
 3656,4200,0,32345,32356,7,,,,False
 3656,4200,0,32348,32359,7,,,,False
@@ -1388,6 +1386,7 @@
 2469,2000,9227,33158,31621,15,quest/systems/system.lua,,,False
 2469,2000,9164,33158,31622,15,quest/systems/system.lua,,,False
 2469,2001,3012,33152,31640,11,quest/systems/system2.lua,,,False
+5098,6010,0,33211,31634,13,,,,False
 5102,1100,0,33211,31638,13,,,,False
 1979,4012,0,33215,31667,7,,,,False
 1979,4010,0,33210,31670,7,,,,False
@@ -1473,12 +1472,13 @@
 6249,1001,0,32850,31915,8,,,,False
 2472,2000,14298,32867,31909,8,quest/systems/system.lua,,,False
 6252,1001,0,32850,31923,8,,,,False
+3634,5558,0,32800,31959,7,quest/Venore/Black Knight/blackKnightQuest.lua,,,False
 3634,5558,0,32813,31964,7,quest/Venore/Black Knight/blackKnightQuest.lua,,,False
 6252,1001,0,32817,31965,8,,,,False
 3634,2001,50032,32769,31968,7,quest/systems/system2.lua,,,False
 7875,2002,0,32779,31979,9,quest/Tibia/inquisition/vampireHunt.lua,,,False
 1989,2002,0,32779,31980,9,quest/Tibia/inquisition/vampireHunt.lua,,,False
-6249,5010,0,32824,31969,8,,,,False
+6248,5010,0,32824,31969,8,,,,False
 3634,2001,3027,32868,31955,11,quest/systems/system2.lua,,,False
 5104,12554,0,32872,31957,11,,,,False
 2469,2000,12570,32872,31958,11,quest/systems/system.lua,,,False
@@ -1548,7 +1548,7 @@
 2772,0,9028,33273,31840,12,,,,False
 4024,2000,50042,33127,31885,9,quest/systems/system.lua,,,False
 2473,2000,9141,33155,31880,11,quest/systems/system.lua,,,False
-2772,0,9192,33172,31896,8,Map/edron/orcEdronLever.lua,,,False
+2772,0,9192,33172,31896,8,Map/edron/orcEdronLever.lua,,data/scripts/quests/alkurius/edron_levers.lua,False
 2469,2000,50041,33199,31923,11,quest/systems/system.lua,,,False
 2469,2000,9147,33184,31945,11,quest/systems/system.lua,,,False
 2469,2000,9146,33185,31945,11,quest/systems/system.lua,,,False
@@ -1718,6 +1718,7 @@
 431,0,3303,32826,32273,11,,quests/pits of inferno/secondTrap.lua,,False
 431,0,14551,32826,32273,12,,,,False
 4240,2000,9178,32816,32279,8,quest/systems/system.lua,,,False
+4024,0,9224,32818,32283,8,,,,False
 355,101,0,32774,32289,10,,,,False
 353,28833,0,32830,32308,9,,quests/pits of inferno/tileTeleports.lua,,False
 2772,0,2272,32838,32263,14,quest/Venore/dreamer challenge/tic_tac.lua,,,False

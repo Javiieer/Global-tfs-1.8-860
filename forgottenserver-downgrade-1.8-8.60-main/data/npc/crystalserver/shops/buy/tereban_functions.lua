@@ -137,8 +137,14 @@ function ParseTerebanSay(npc, creature, message, npcHandler)
 					return true
 				end
 
+				local reward = player:addItem(11701, 1, false) -- Old Cape; do not drop the reward on the floor
+				if not reward then
+					npcHandler:say("You need enough room and capacity to take the reward.", npc, creature)
+					return true
+				end
+
+				player:addMoney(8000)
 				player:setStorageValue(Storage.Quest.U8_6.AFathersBurden.Status, 2)
-				player:addItem(11701, 1)
 				player:addExperience(8000, true)
 				npcHandler:say({
 					"I'm so glad I finally have all the parts for the presents. Your reward is my eternal gratitude. Well, that and some gold of course. ...",
