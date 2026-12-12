@@ -330,6 +330,7 @@ def audit(args):
         "the exterminator": "frasco AID 4207, diario y cuatro gemas comprobados en Astra",
         "parchment room": "cofre, premio único, llave 6010 en la bolsa y encuentro de cuatro Demons verificados en Astra; recorrido completo pendiente",
         "plate armor": "premio implementado en Mateuz; acceso y cobro pendientes",
+        "sea of light": "NPCs y lógica de tres misiones 8.54 en Mateuz; recorrido completo y premio documentados en Astra; Quest Log Mateuz añadido",
     }
     catalog = []
     excluded = [(name, version, link, "no detectada en el catalogo de referencia")
