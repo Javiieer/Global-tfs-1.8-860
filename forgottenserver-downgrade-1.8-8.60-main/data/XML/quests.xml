@@ -11,59 +11,59 @@
 			<missionstate id="5" description="Example description 2" />
 		</mission>
 	</quest>
-	<quest name="Sea of Light Quest" startstorageid="1406570350" startstoragevalue="1">
-		<mission name="Mission 1: The Plans" storageid="1027626553" startvalue="1" endvalue="4">
+	<quest name="Sea of Light Quest" startstorageid="906570350" startstoragevalue="1">
+		<mission name="Mission 1: The Plans" storageid="527626553" startvalue="1" endvalue="4">
 			<missionstate id="1" description="Ask Spectulus for a mission and find the Shoddy Beggar in Edron." />
 			<missionstate id="2" description="The Shoddy Beggar told you about the Lightboat and gave you the plans." />
 			<missionstate id="3" description="Bring the plans to Spectulus and give him 30 minutes to study them." />
 			<missionstate id="4" description="Spectulus studied the plans and asked you to find a rare crystal in the Lost Mines." />
 		</mission>
-		<mission name="Mission 2: The Collector" storageid="1027626554" startvalue="1" endvalue="3">
+		<mission name="Mission 2: The Collector" storageid="527626554" startvalue="1" endvalue="3">
 			<missionstate id="1" description="Find a rare crystal in the Lost Mines and bring it to Spectulus." />
 			<missionstate id="2" description="You recovered the rare crystal. Show it to Spectulus." />
 			<missionstate id="3" description="Spectulus received the rare crystal and told you how to reach the Collector." />
 		</mission>
-		<mission name="Mission 3: The Mirror Crystal" storageid="1027626555" startvalue="1" endvalue="4">
+		<mission name="Mission 3: The Mirror Crystal" storageid="527626555" startvalue="1" endvalue="4">
 			<missionstate id="1" description="Spectulus gave you a carrying device. Use the rare crystal at the well near Vega." />
 			<missionstate id="2" description="You entered the Collector's lair. Find the mirror crystal." />
 			<missionstate id="3" description="Store the mirror crystal in the carrying device and return to Spectulus." />
 			<missionstate id="4" description="Spectulus recovered the mirror crystal from the device. The Sea of Light research is complete." />
 		</mission>
 	</quest>
-	<quest name="A Father's Burden" startstorageid="1352906879" startstoragevalue="1">
-		<mission name="The Birthday Presents" storageid="1352906879" startvalue="1" endvalue="2">
+	<quest name="A Father's Burden" startstorageid="852906879" startstoragevalue="1">
+		<mission name="The Birthday Presents" storageid="852906879" startvalue="1" endvalue="2">
 			<missionstate id="1" description="Gather the material Tereban listed. Talk to him about your mission when you have given him everything he was looking for." />
 			<missionstate id="2" description="You brought all the required materials to Tereban and guaranteed his sons a great birthday party." />
 		</mission>
-		<mission name="The Magic Bow - Sinew" storageid="678662357" startvalue="1" endvalue="2">
+		<mission name="The Magic Bow - Sinew" storageid="1178662357" startvalue="1" endvalue="2">
 			<missionstate id="1" description="Find the wyvern Heoni in the Edron mountains and take his sinew to Tereban." />
 			<missionstate id="2" description="You delivered Heoni's sinew to Tereban." />
 		</mission>
-		<mission name="The Magic Bow - Wood" storageid="1220382958" startvalue="1" endvalue="2">
+		<mission name="The Magic Bow - Wood" storageid="720382958" startvalue="1" endvalue="2">
 			<missionstate id="1" description="Find the special wood in the barbarian camps of Hrodmir and bring it to Tereban." />
 			<missionstate id="2" description="You delivered the wood to Tereban." />
 		</mission>
-		<mission name="The Magic Robe - Cloth" storageid="973427005" startvalue="1" endvalue="2">
+		<mission name="The Magic Robe - Cloth" storageid="1473427005" startvalue="1" endvalue="2">
 			<missionstate id="1" description="Find the spectral cloth hidden deep in the crypts of the Isle of the Kings and bring it to Tereban." />
 			<missionstate id="2" description="You delivered the spectral cloth to Tereban." />
 		</mission>
-		<mission name="The Magic Robe - Silk" storageid="1211287242" startvalue="1" endvalue="2">
+		<mission name="The Magic Robe - Silk" storageid="711287242" startvalue="1" endvalue="2">
 			<missionstate id="1" description="Find exquisite silk in the spider caves of southern Zao and deliver it to Tereban." />
 			<missionstate id="2" description="You brought Tereban the required silk." />
 		</mission>
-		<mission name="The Magic Rod - Crystal" storageid="1400740577" startvalue="1" endvalue="2">
+		<mission name="The Magic Rod - Crystal" storageid="900740577" startvalue="1" endvalue="2">
 			<missionstate id="1" description="Find a magic crystal in the tomb buried under the sand east of Ankrahmun and bring it to Tereban." />
 			<missionstate id="2" description="Tereban received the magic crystal he was looking for." />
 		</mission>
-		<mission name="The Magic Rod - Root" storageid="1209142519" startvalue="1" endvalue="2">
+		<mission name="The Magic Rod - Root" storageid="709142519" startvalue="1" endvalue="2">
 			<missionstate id="1" description="Find the mystic root under the city of Banuta and bring it to Tereban." />
 			<missionstate id="2" description="The mystic root was delivered to Tereban." />
 		</mission>
-		<mission name="The Magic Shield - Iron" storageid="1188961177" startvalue="1" endvalue="2">
+		<mission name="The Magic Shield - Iron" storageid="688961177" startvalue="1" endvalue="2">
 			<missionstate id="1" description="Find old iron in the mines beneath Kazordoon and bring it to Tereban." />
 			<missionstate id="2" description="You delivered the old iron to Tereban." />
 		</mission>
-		<mission name="The Magic Shield - Scale" storageid="664951617" startvalue="1" endvalue="2">
+		<mission name="The Magic Shield - Scale" storageid="1164951617" startvalue="1" endvalue="2">
 			<missionstate id="1" description="Find Glitterscale in the caves north of Thais and bring its flexible dragon scale to Tereban." />
 			<missionstate id="2" description="You delivered Glitterscale's scale to Tereban." />
 		</mission>
