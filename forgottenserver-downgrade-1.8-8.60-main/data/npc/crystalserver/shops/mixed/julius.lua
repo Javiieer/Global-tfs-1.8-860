@@ -318,7 +318,7 @@ local function creatureSayCallback(npc, creature, type, message)
 			player:setStorageValue(Storage.Quest.U8_4.BloodBrothers.BloodCrystalDoor, 1)
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 21 then
-			if player:getItemCount(9369) >= 1 then
+			if player:getItemCount(8453) >= 1 then
 				npcHandler:say({
 					"Oh, look how it shimmers... such a pretty sight... now we just need to get it filled with magic energy. Maybe if you could find someone ...",
 					"... someone who lost something or someone dear to him or her. Sometimes those people unknowingly emit massive amounts of energy - during their life and even after their death. ...",
@@ -334,11 +334,16 @@ local function creatureSayCallback(npc, creature, type, message)
 			npcHandler:say("Once you have a charged crystal, hurry back to me. I don't know how long that power will last. Good luck!", npc, creature)
 			npcHandler:setTopic(playerId, 0)
 		elseif npcHandler:getTopic(playerId) == 23 then
-			npcHandler:say({
-				"Very good, now don't lose that precious crystal! I doubt you'll be able to get another one. While you've been on the road, I wasn't lazy either. ...",
-				"I have good news and bad news. Which do you want to hear first?",
-			}, npc, creature)
-			npcHandler:setTopic(playerId, 24)
+			if player:getItemCount(8225) >= 1 then
+				npcHandler:say({
+					"Very good, now don't lose that precious crystal! I doubt you'll be able to get another one. While you've been on the road, I wasn't lazy either. ...",
+					"I have good news and bad news. Which do you want to hear first?",
+				}, npc, creature)
+				npcHandler:setTopic(playerId, 24)
+			else
+				npcHandler:say("You need to bring me a charged blood crystal first.", npc, creature)
+				npcHandler:setTopic(playerId, 0)
+			end
 		elseif npcHandler:getTopic(playerId) == 24 then
 			npcHandler:say({
 				"Well, in that case I'll tell you the good news first. I figured out how you can get into the castle using that blood crystal, quite easy actually. ...",

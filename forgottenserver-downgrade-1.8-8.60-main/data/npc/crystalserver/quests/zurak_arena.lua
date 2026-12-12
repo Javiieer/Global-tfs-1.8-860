@@ -1,5 +1,5 @@
 local internalNpcName = "Zurak"
-local npcType = Game.createNpcType("Zurak (Arena)")
+local npcType = Game.createNpcType("zurakarena")
 local npcConfig = {}
 
 npcConfig.name = internalNpcName

@@ -22851,7 +22851,7 @@
 	</item>
 	<item id="8225" article="a" name="blood crystal">
 		<attribute key="description" value="It is charged with magic energy, but that won't last forever" />
-		<attribute key="duration" value="604800" />
+		<attribute key="duration" value="86400" />
 		<attribute key="decayTo" value="8453" />
 		<attribute key="weight" value="890" />
 		<attribute key="primarytype" value="quest items" />

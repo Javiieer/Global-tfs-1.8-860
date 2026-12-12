@@ -1,5 +1,5 @@
 local internalNpcName = "Captain Max"
-local npcType = Game.createNpcType("Captain Max (Calassa)")
+local npcType = Game.createNpcType("Captain Max Calassa")
 local npcConfig = {}
 
 npcConfig.name = internalNpcName

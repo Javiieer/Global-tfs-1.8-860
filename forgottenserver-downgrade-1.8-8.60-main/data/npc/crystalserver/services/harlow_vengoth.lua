@@ -1,5 +1,5 @@
 local internalNpcName = "Harlow"
-local npcType = Game.createNpcType("Harlow (Vengoth)")
+local npcType = Game.createNpcType("Harlow Vengoth")
 local npcConfig = {}
 
 npcConfig.name = internalNpcName
