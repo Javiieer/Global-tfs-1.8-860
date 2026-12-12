@@ -26,6 +26,20 @@ class BloodCrystalMateuzMigrationTests(unittest.TestCase):
         self.assertEqual(attrs.get("duration"), "86400")
         self.assertEqual(attrs.get("decayTo"), "8453")
 
+    def test_black_bert_uses_dorians_completion_and_explicit_unloaded_id(self):
+        shops = ROOT / "data/npc/crystalserver/shops/mixed"
+        bert = (shops / "black_bert.lua").read_text(encoding="utf-8")
+        dorian = (shops / "dorian.lua").read_text(encoding="utf-8")
+        key = "Storage.Quest.U8_2.TheThievesGuildQuest.Questline"
+        self.assertIn(f"setStorageValue({key}, 9)", dorian)
+        self.assertIn(f"getStorageValue({key}) < 9", bert)
+        self.assertIn("setCallback(CALLBACK_ONTRADEREQUEST, canTrade)", bert)
+        self.assertEqual(self.item(8453).get("name"), self.item(8225).get("name"))
+        offers = [line for line in bert.splitlines() if 'itemname = "blood crystal"' in line]
+        self.assertEqual(len(offers), 1)
+        self.assertIn("{ id = 8453,", offers[0])
+        self.assertIn("buy = 50000", offers[0])
+
     def test_julius_uses_mateuz_item_ids_and_requires_charged_crystal(self):
         self.assertIn("player:getItemCount(8453) >= 1", self.julius)
         self.assertIn("player:getItemCount(8225) >= 1", self.julius)

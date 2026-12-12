@@ -31,7 +31,8 @@ npcConfig.shop = {
 	{ itemname = "bale of white cloth", clientid = 142, buy = 6000 },
 	{ itemname = "beer bottle", clientid = 136, buy = 600 },
 	{ itemname = "bill", clientid = 3216, buy = 8000 },
-	{ itemname = "blood crystal", clientid = 8453, buy = 50000 },
+	-- Both states share a name. The shop resolves id before itemname.
+	{ id = 8453, itemname = "blood crystal", clientid = 8453, buy = 50000 },
 	{ itemname = "bloodkiss flower", clientid = 9241, buy = 10000 },
 	{ itemname = "book with old legends", clientid = 25239, buy = 2000 },
 	{ itemname = "bundle of rags", clientid = 9191, buy = 5000 },
@@ -196,6 +197,20 @@ end
 npcHandler:setMessage(MESSAGE_GREET, "Hi there, |PLAYERNAME|! You look like you are eager to {trade}!")
 npcHandler:setMessage(MESSAGE_FAREWELL, "Bye, |PLAYERNAME|")
 
+-- Dorian grants access on turning in mission eight, not on accepting it.
+local function canTrade(npc, creature)
+	local player = Player(creature)
+	if not player then
+		return false
+	end
+	if player:getStorageValue(Storage.Quest.U8_2.TheThievesGuildQuest.Questline) < 9 then
+		npcHandler:say("Finish your work for Dorian before we trade.", npc, creature)
+		return false
+	end
+	return true
+end
+
+npcHandler:setCallback(CALLBACK_ONTRADEREQUEST, canTrade)
 npcHandler:addModule(FocusModule:new(), npcConfig.name, true, true, true)
 
 -- npcType registering the npcConfig table

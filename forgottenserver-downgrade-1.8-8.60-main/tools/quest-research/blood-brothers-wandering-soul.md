@@ -73,10 +73,20 @@ Cada scout comenzó junto al NPC en una casilla del OTBM. La posición de refere
 
 Los intentos previos registraron daño de monstruos, parada por salud y rechazo por cuenta todavía conectada. Se equiparon knights de QA de nivel 200, grupo 1. El primer scout derrotó dos Haunted Treelings y esperó 69,15 s en el paso de salida segura. No se cambió la regla de una sesión por cuenta.
 
-**Pendiente de probar** la obtención en Black Bert, el viaje entre NPC con el mismo personaje, dos cristales simultáneos, el decaimiento real de 24 horas y el acceso cooperativo de cuatro jugadores. Este lote acredita los diálogos indicados, no toda la quest.
+**Pendiente de probar** el viaje entre NPC con el mismo personaje, dos cristales simultáneos, el decaimiento real de 24 horas y el acceso cooperativo de cuatro jugadores. Black Bert ya tiene una prueba separada y aprobada. Este lote acredita los diálogos y el comercio, no toda la quest.
 
 ## Repetición y límites
 
 En `b6632b885f71471096c7a4c9ac4f52e7` Julius se despidió antes de la aceptación final. Cinco casos pasaron en el cliente y el lote quedó sin verificar. Se redujo la distancia de saludo a una casilla y se añadió un reintento limitado tras despedida explícita, volviendo a preguntar por la misión.
 
 La corrida final `090619646a8c44baa9f208bb658c6ccd` aprobó los seis casos y los seis estados persistidos. Pico del cliente de 655 MiB, mínimo libre de 1067 MiB. No se activó el reintento en esta corrida. El perfil ligero ya no llama al analizador ausente al salir. Astra sigue avisando de preferencias locales sin escritura y una textura ausente. Se verificaron las diez huellas del perfil y el archivo de inicio de sesión después de cerrar.
+
+## Black Bert en Astra
+
+La corrida `bfe5705eaa1f45c49984f4db7247b387` aprobó tres escenarios con salida segura y lectura de inventario persistente.
+
+- Storage 8: el comercio fue rechazado y se conservaron cinco Crystal Coins.
+- Storage 9 con cinco Crystal Coins: ofreció el Blood Crystal sin cargar a 50.000 gp y entregó un ID 8453.
+- Storage 9 con seis Crystal Coins: entregó el mismo objeto y conservó una moneda.
+
+El cliente alcanzó 633 MiB y dejó 1.100 MiB libres como mínimo. La tienda ahora comprueba `Storage.Quest.U8_2.TheThievesGuildQuest.Questline >= 9`. El catálogo usa explícitamente `id = 8453`, ya que los dos estados del objeto comparten el nombre visible `blood crystal` en `items.xml`.
