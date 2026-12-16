@@ -641,7 +641,11 @@ void SaveManager::recoverPendingFlushes()
 	// Controlled recovery only. Never replay into a live session or while workers
 	// can still apply an earlier generation for that GUID.
 	Database& db = Database::getInstance();
-	auto rows = db.storeQuery("SELECT `guid`,`query_index`,`query_text` FROM `player_save_async_pending` ORDER BY `guid`,`query_index`");
+	bool recoveryReadSucceeded = false;
+	auto rows = db.storeQueryChecked("SELECT `guid`,`query_index`,`query_text` FROM `player_save_async_pending` ORDER BY `guid`,`query_index`", recoveryReadSucceeded);
+	if (!recoveryReadSucceeded) {
+		throw std::runtime_error("Cannot read pending player saves; refusing unsafe recovery.");
+	}
 	if (!rows) {
 		return;
 	}
