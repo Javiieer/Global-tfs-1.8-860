@@ -365,7 +365,7 @@ void IOGuild::guildWar(Player* player, const std::string& param)
 
 	} else {
 		// all other actions require looking up the war entry
-		DBResult_ptr result = db.storeQuery(fmt::format("SELECT `id`, `guild1`, `guild2`, `status`, `started`, `ended`, `payment`, `fraglimit` FROM `guild_wars` WHERE (`guild1` = {:d} AND `guild2` = {:d}) OR (`guild1` = {:d} AND `guild2` = {:d}) AND `status` IN (0, 1)", guild->getId(), enemyId, enemyId, guild->getId()));
+		DBResult_ptr result = db.storeQuery(fmt::format("SELECT `id`, `guild1`, `guild2`, `status`, `started`, `ended`, `payment`, `fraglimit` FROM `guild_wars` WHERE ((`guild1` = {:d} AND `guild2` = {:d}) OR (`guild1` = {:d} AND `guild2` = {:d})) AND `status` IN (0, 1)", guild->getId(), enemyId, enemyId, guild->getId()));
 		
 		if (!result) {
 			player->sendCancelMessage("There is no active invitation or war with this guild.");
