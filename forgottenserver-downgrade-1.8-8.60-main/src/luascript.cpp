@@ -4971,6 +4971,10 @@ int LuaScriptInterface::luaDatabaseTableExists(lua_State* L)
 
 int LuaScriptInterface::luaDatabaseBeginTransaction(lua_State* L)
 {
+	if (Database::getInstance().isInTransaction()) {
+		Lua::pushBoolean(L, false);
+		return 1;
+	}
 	bool success = Database::getInstance().beginTransaction();
 	if (success) {
 		getScriptEnv()->hasOpenTransaction = true;
@@ -5014,7 +5018,7 @@ int LuaScriptInterface::luaDatabaseTransaction(lua_State* L)
 	}
 
 	auto* env = getScriptEnv();
-	if (!Database::getInstance().beginTransaction()) {
+	if (Database::getInstance().isInTransaction() || !Database::getInstance().beginTransaction()) {
 		Lua::pushBoolean(L, false);
 		return 1;
 	}
