@@ -14,6 +14,7 @@
 #include "game.h"
 #include "iomapserialize.h"
 #include "logger.h"
+#include "performance_metrics.h"
 #include "thread_pool.h"
 #include "tasks.h"
 #include "tools.h"
@@ -52,6 +53,7 @@ void SaveManager::saveAll(std::string_view reason, bool mandatory)
 		return;
 	}
 
+	PerformanceScope scope(PerformanceMetric::SaveAllDispatcher);
 	lastSaveTimestamp.store(nowMs, std::memory_order_relaxed);
 	auto startTime = std::chrono::high_resolution_clock::now();
 	cycleStarted = std::chrono::steady_clock::now();
@@ -157,6 +159,7 @@ bool SaveManager::savePlayer(Player* player)
 
 bool SaveManager::savePlayerSync(Player* player)
 {
+	PerformanceScope scope(PerformanceMetric::SavePlayerSync);
 	if (!player || !g_dispatcher.isDispatcherThread() || hasFailedRecovery(player->getGUID())) {
 		return false;
 	}
@@ -241,6 +244,7 @@ bool SaveManager::canSavePlayersSync(const std::vector<Player*>& players) const
 SaveManager::AtomicSaveResult SaveManager::savePlayersAtomic(
     const std::vector<Player*>& players, const std::function<bool()>& transactionQueries)
 {
+	PerformanceScope scope(PerformanceMetric::SavePlayersAtomic);
 	if (!g_dispatcher.isDispatcherThread()) {
 		LOG_ERROR("[SaveManager] savePlayersAtomic must be called on the dispatcher thread.");
 		return AtomicSaveResult::Failed;

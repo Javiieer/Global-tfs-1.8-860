@@ -43,6 +43,9 @@ enum class PerformanceMetric : uint8_t
 	CombatAreaProcessTiles,
 	CombatAreaApplyTargets,
 	CreatureExecuteConditions,
+	SaveAllDispatcher,
+	SavePlayerSync,
+	SavePlayersAtomic,
 	Count,
 };
 
