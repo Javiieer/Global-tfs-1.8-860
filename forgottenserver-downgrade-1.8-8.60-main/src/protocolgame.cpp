@@ -2904,6 +2904,9 @@ void ProtocolGame::parseTextWindow(NetworkMessage& msg)
 {
 	uint32_t windowTextID = msg.get<uint32_t>();
 	auto newText = msg.getString();
+	if (msg.isOverrun()) {
+		return;
+	}
 	g_game.playerWriteItem(player->getID(), windowTextID, newText);
 }
 
@@ -2912,6 +2915,9 @@ void ProtocolGame::parseHouseWindow(NetworkMessage& msg)
 	uint8_t doorId = msg.getByte();
 	uint32_t id = msg.get<uint32_t>();
 	auto text = msg.getString();
+	if (msg.isOverrun()) {
+		return;
+	}
 	g_game.playerUpdateHouseWindow(player->getID(), doorId, id, text);
 }
 
@@ -2919,6 +2925,9 @@ void ProtocolGame::parseLookInShop(NetworkMessage& msg)
 {
 	uint16_t id = msg.get<uint16_t>();
 	uint8_t count = msg.getByte();
+	if (msg.isOverrun()) {
+		return;
+	}
 	g_game.playerLookInShop(player->getID(), id, count);
 }
 
@@ -2931,6 +2940,9 @@ void ProtocolGame::parsePlayerPurchase(NetworkMessage& msg)
 	                            : msg.getByte();
 	bool ignoreCap = msg.getByte() != 0;
 	bool inBackpacks = msg.getByte() != 0;
+	if (msg.isOverrun()) {
+		return;
+	}
 	g_game.playerPurchaseItem(player->getID(), id, count, amount, ignoreCap, inBackpacks);
 }
 
@@ -2940,6 +2952,9 @@ void ProtocolGame::parsePlayerSale(NetworkMessage& msg)
 	uint8_t count = msg.getByte();
 	uint16_t amount = (isAstraClient || isFonticakClient) ? msg.get<uint16_t>() : msg.getByte();
 	bool ignoreEquipped = msg.getByte() != 0;
+	if (msg.isOverrun()) {
+		return;
+	}
 	g_game.playerSellItem(player->getID(), id, count, amount, ignoreEquipped);
 }
 
@@ -2954,6 +2969,9 @@ void ProtocolGame::parseRequestTrade(NetworkMessage& msg)
 	uint16_t spriteId = msg.get<uint16_t>();
 	uint8_t stackpos = msg.getByte();
 	uint32_t playerId = msg.get<uint32_t>();
+	if (msg.isOverrun()) {
+		return;
+	}
 	g_game.playerRequestTrade(player->getID(), pos, stackpos, playerId, spriteId);
 }
 
@@ -2961,18 +2979,27 @@ void ProtocolGame::parseLookInTrade(NetworkMessage& msg)
 {
 	bool counterOffer = (msg.getByte() == 0x01);
 	uint8_t index = msg.getByte();
+	if (msg.isOverrun()) {
+		return;
+	}
 	g_game.playerLookInTrade(player->getID(), counterOffer, index);
 }
 
 void ProtocolGame::parseAddVip(NetworkMessage& msg)
 {
 	auto name = msg.getString();
+	if (msg.isOverrun()) {
+		return;
+	}
 	g_game.playerRequestAddVip(player->getID(), name);
 }
 
 void ProtocolGame::parseRemoveVip(NetworkMessage& msg)
 {
 	uint32_t guid = msg.get<uint32_t>();
+	if (msg.isOverrun()) {
+		return;
+	}
 	g_game.playerRequestRemoveVip(player->getID(), guid);
 }
 
@@ -2981,6 +3008,9 @@ void ProtocolGame::parseRotateItem(NetworkMessage& msg)
 	Position pos = msg.getPosition();
 	uint16_t spriteId = msg.get<uint16_t>();
 	uint8_t stackpos = msg.getByte();
+	if (msg.isOverrun()) {
+		return;
+	}
 	g_game.playerRotateItem(player->getID(), pos, stackpos, spriteId);
 }
 
