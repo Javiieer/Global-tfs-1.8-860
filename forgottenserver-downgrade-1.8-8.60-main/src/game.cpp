@@ -3167,14 +3167,14 @@ void Game::addMoney(Cylinder* cylinder, uint64_t money, uint32_t flags /*= 0*/)
 	for (const auto& it : Item::items.currencyItems) {
 		const uint64_t worth = it.first;
 
-		uint32_t currencyCoins = money / worth;
+		uint64_t currencyCoins = money / worth;
 		if (currencyCoins == 0) {
 			continue;
 		}
 
 		money -= currencyCoins * worth;
 		while (currencyCoins > 0) {
-			const uint16_t count = std::min<uint16_t>(100, static_cast<uint16_t>(currencyCoins));
+			const uint16_t count = static_cast<uint16_t>(std::min<uint64_t>(100, currencyCoins));
 
 			auto remaindItem = Item::CreateItem(it.second, count);
 
