@@ -185,7 +185,7 @@ void ProtocolAdmin::parsePacket(NetworkMessage& msg)
 					loginTries++;
 					output->addByte(AP_MSG_LOGIN_FAILED);
 					output->addString("wrong password");
-					addLogLine("login failed.(" + pass + ")");
+					addLogLine("login failed.");
 				}
 			} else {
 				output->addByte(AP_MSG_LOGIN_FAILED);
