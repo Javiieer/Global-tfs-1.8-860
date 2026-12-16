@@ -26,6 +26,7 @@ constexpr std::array<std::string_view, static_cast<size_t>(PerformanceMetric::Co
 	"Combat::doCombat", "Combat::doAreaCombat", "Combat::area.buildTiles",
 	"Combat::area.prepareDamage", "Combat::area.collectSpectators", "Combat::area.processTiles+collectTargets",
 	"Combat::area.applyTargets", "Creature::executeConditions",
+	"SaveManager::saveAllDispatcher", "SaveManager::savePlayerSync", "SaveManager::savePlayersAtomic",
 };
 
 constexpr std::array<std::string_view, static_cast<size_t>(MonsterIdleMetric::Count)> MONSTER_IDLE_METRIC_NAMES = {
