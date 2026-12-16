@@ -488,7 +488,12 @@ bool mainLoader(const std::shared_ptr<ServiceManager>& services, StartupRuntimeS
 	}
 
 	// Recover any pending async saves from a previous crash
-	g_saveManager.recoverPendingFlushes();
+	try {
+		g_saveManager.recoverPendingFlushes();
+	} catch (const std::exception& error) {
+		startupErrorMessage(error.what());
+		return false;
+	}
 
 	if (getBoolean(ConfigManager::OPTIMIZE_DATABASE) && !DatabaseManager::optimizeTables()) {
 		LOG_INFO(">> No tables were optimized.");
