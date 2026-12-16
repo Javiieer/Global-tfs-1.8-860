@@ -573,6 +573,13 @@ bool Database::executeQuery(std::string_view query)
 
 DBResult_ptr Database::storeQuery(std::string_view query)
 {
+	bool success = false;
+	return storeQueryChecked(query, success);
+}
+
+DBResult_ptr Database::storeQueryChecked(std::string_view query, bool& success)
+{
+	success = false;
 	ConnectionContext& ctx = getContext();
 	if (!ctx.handle) {
 		LOG_ERROR(">> Database: not initialized.");
@@ -622,6 +629,7 @@ DBResult_ptr Database::storeQuery(std::string_view query)
 
 	// retrieving results of query
 	DBResult_ptr result = std::make_shared<DBResult>(std::move(res));
+	success = true;
 	if (!result->hasNext()) {
 		return nullptr;
 	}
