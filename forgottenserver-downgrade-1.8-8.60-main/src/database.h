@@ -91,6 +91,8 @@ public:
 	 * @return results object (nullptr on error)
 	 */
 	DBResult_ptr storeQuery(std::string_view query);
+	// Success also covers an empty result set; false means the query failed.
+	DBResult_ptr storeQueryChecked(std::string_view query, bool& success);
 
 	/**
 	 * Escapes string for query.
