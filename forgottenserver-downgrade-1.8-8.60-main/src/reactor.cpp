@@ -62,6 +62,9 @@ bool TaskReactor::send(ReactorCallback&& callback, std::string description, std:
 	size_t pendingInbox = 0;
 	{
 		std::scoped_lock lock(mutex);
+		if (threadState.load(std::memory_order_acquire) != THREAD_STATE_RUNNING) {
+			return false;
+		}
 		task.fireAt = std::chrono::steady_clock::now();
 		task.sequence = nextSequence.fetch_add(1, std::memory_order_relaxed);
 		sendInbox.push_back(std::move(task));
@@ -101,6 +104,9 @@ bool TaskReactor::send(std::chrono::milliseconds expirationTime, ReactorCallback
 	size_t pendingTasks = 0;
 	{
 		std::scoped_lock lock(mutex);
+		if (threadState.load(std::memory_order_acquire) != THREAD_STATE_RUNNING) {
+			return false;
+		}
 		pendingTasks = pendingTaskCountUnsafe();
 		if (maxInboxSize > 0 && pendingTasks >= maxInboxSize) {
 			rejected = true;
@@ -159,6 +165,9 @@ uint32_t TaskReactor::schedule(std::chrono::milliseconds delay, ReactorCallback&
 	size_t pendingInbox = 0;
 	{
 		std::scoped_lock lock(mutex);
+		if (threadState.load(std::memory_order_acquire) != THREAD_STATE_RUNNING) {
+			return 0;
+		}
 		if (activeIdentifiers.size() >= (std::numeric_limits<uint32_t>::max)()) {
 			g_performanceMetrics.recordTaskDropped();
 			LOG_WARN("[TaskReactor] task identifier space exhausted, dropping scheduled task");
@@ -211,6 +220,9 @@ void TaskReactor::cancel(uint32_t taskIdentifier)
 	size_t pendingInbox = 0;
 	{
 		std::scoped_lock lock(mutex);
+		if (threadState.load(std::memory_order_acquire) != THREAD_STATE_RUNNING) {
+			return;
+		}
 		if (!activeIdentifiers.contains(taskIdentifier) || !cancellationRequests.insert(taskIdentifier).second) {
 			return;
 		}
