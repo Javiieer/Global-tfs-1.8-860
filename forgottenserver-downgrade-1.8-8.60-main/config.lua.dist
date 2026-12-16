@@ -526,7 +526,8 @@ statsVerySlowLogTime = 0
 
 -- Admin Protocol
 adminPort = 7170
-adminPassword = "admin"
+-- Empty password disables the admin protocol. Set a strong secret only when needed.
+adminPassword = ""
 adminLocalhostOnly = true
 adminRequireLogin = true
 adminEncryption = ""
